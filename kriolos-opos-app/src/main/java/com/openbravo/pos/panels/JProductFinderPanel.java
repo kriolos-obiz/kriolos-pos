@@ -1,5 +1,5 @@
 //    KriolOS POS
-//    Copyright (c) 2019-2023 KriolOS
+//    Copyright (c) 2019-2026 KriolOS
 //
 //    This program is free software: you can redistribute it and/or modify
 //    it under the terms of the GNU General Public License as published by
@@ -18,30 +18,57 @@ package com.openbravo.pos.panels;
 
 import com.openbravo.basic.BasicException;
 import com.openbravo.data.gui.modal.PosUIModal;
+import com.openbravo.data.gui.JImageViewer;
 import com.openbravo.data.user.ListProvider;
 import com.openbravo.data.user.ListProviderCreator;
+import com.openbravo.editor.JEditorKeys;
 import com.openbravo.pos.catalog.CatalogService;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.pim.DataLogicPIM;
 import com.openbravo.pos.ticket.ProductFilterSales;
 import com.openbravo.pos.ticket.ProductInfoExt;
 import com.openbravo.pos.ticket.ProductRenderer;
-import java.awt.*;
+
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.Insets;
+import java.awt.event.ActionEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.io.Serial;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.AbstractListModel;
+import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JList;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.ListSelectionModel;
+import javax.swing.event.ListSelectionEvent;
 
 /**
  * Panel-First modal for searching and selecting products, managed via {@link PosUIModal}.
+ * Fully modernized with pure programmatic Swing layout (zero NetBeans form coupling).
  *
  * @author KriolOS
  */
 public class JProductFinderPanel extends JPanel {
 
+    @Serial
     private static final long serialVersionUID = 1L;
+    private static final Logger LOGGER = Logger.getLogger(JProductFinderPanel.class.getName());
 
-    public final static int PRODUCT_ALL = 0;
-    public final static int PRODUCT_NORMAL = 1;
-    public final static int PRODUCT_AUXILIAR = 2;
-    public final static int PRODUCT_BUNDLE = 3;
+    public static final int PRODUCT_ALL = 0;
+    public static final int PRODUCT_NORMAL = 1;
+    public static final int PRODUCT_AUXILIAR = 2;
+    public static final int PRODUCT_BUNDLE = 3;
 
     private ProductInfoExt m_ReturnProduct;
     private ListProvider lpr;
@@ -49,15 +76,23 @@ public class JProductFinderPanel extends JPanel {
     private DataLogicPIM dataLogicPIM;
     private PosUIModal modalContext;
 
+    // Visual Controls
+    private JPanel m_jProductSelect;
+    private JButton jButton3; // Execute filter
+    private JList<ProductInfoExt> jListProducts;
+    private JScrollPane jScrollPane1;
+    private JEditorKeys m_jKeys;
+    private JImageViewer jImageViewerProduct;
+    private JButton jcmdCancel;
+    private JButton jcmdOK;
+
     public JProductFinderPanel() {
         initComponents();
-        setPreferredSize(new Dimension(758, 634));
         initDomainAdapters();
     }
 
     public JProductFinderPanel(AppView app, int productsType) {
         initComponents();
-        setPreferredSize(new Dimension(758, 634));
         init(app, productsType);
         initDomainAdapters();
     }
@@ -68,6 +103,9 @@ public class JProductFinderPanel extends JPanel {
         jcmdOK.setName("kriolos:products:btn-ok");
         jcmdCancel.setName("kriolos:products:btn-cancel");
         jListProducts.setName("kriolos:products:list-products");
+        m_jKeys.setName("kriolos:products:keys");
+        jImageViewerProduct.setName("kriolos:products:image-viewer");
+        m_jProductSelect.setName("kriolos:products:filter-container");
     }
 
     public void setModalContext(PosUIModal modalContext) {
@@ -99,7 +137,10 @@ public class JProductFinderPanel extends JPanel {
         return panel.getSelectedProduct();
     }
 
-    private void init(AppView app, int productsType) {
+    public void init(AppView app, int productsType) {
+        if (app == null) {
+            return;
+        }
 
         catalogService = app.getBean(CatalogService.class);
         dataLogicPIM = (catalogService instanceof DataLogicPIM) ? (DataLogicPIM) catalogService : null;
@@ -113,17 +154,15 @@ public class JProductFinderPanel extends JPanel {
         m_jProductSelect.add(jproductfilter, BorderLayout.CENTER);
         m_jProductSelect.revalidate();
         m_jProductSelect.repaint();
-        switch (productsType) {
-            case PRODUCT_NORMAL:
-                lpr = new ListProviderCreator(catalogService.getProductListNormal(), jproductfilter);
-                break;
-            case PRODUCT_AUXILIAR:
-                lpr = new ListProviderCreator(catalogService.getProductListAuxiliar(), jproductfilter);
-                break;
-            default: // PRODUCT_ALL
-                lpr = new ListProviderCreator(catalogService.getProductList(), jproductfilter);
-                break;
+
+        if (catalogService != null) {
+            switch (productsType) {
+                case PRODUCT_NORMAL -> lpr = new ListProviderCreator(catalogService.getProductListNormal(), jproductfilter);
+                case PRODUCT_AUXILIAR -> lpr = new ListProviderCreator(catalogService.getProductListAuxiliar(), jproductfilter);
+                default -> lpr = new ListProviderCreator(catalogService.getProductList(), jproductfilter);
+            }
         }
+
         jListProducts.setCellRenderer(new ProductRenderer());
 
         if (getRootPane() != null) {
@@ -134,16 +173,34 @@ public class JProductFinderPanel extends JPanel {
         repaint();
     }
 
-    private static class MyListData extends javax.swing.AbstractListModel {
+    public void executeSearch() {
+        if (lpr == null) {
+            return;
+        }
 
-        private final java.util.List m_data;
+        try {
+            jListProducts.setModel(new MyListData(lpr.loadData()));
+            if (jListProducts.getModel().getSize() > 0) {
+                jListProducts.setSelectedIndex(0);
+            }
+        } catch (BasicException e) {
+            LOGGER.log(Level.WARNING, "Exception during product search", e);
+        }
+    }
 
-        public MyListData(java.util.List data) {
-            m_data = data;
+    private static class MyListData extends AbstractListModel<ProductInfoExt> {
+
+        @Serial
+        private static final long serialVersionUID = 1L;
+
+        private final List<ProductInfoExt> m_data;
+
+        public MyListData(List data) {
+            m_data = data != null ? data : new ArrayList<>();
         }
 
         @Override
-        public Object getElementAt(int index) {
+        public ProductInfoExt getElementAt(int index) {
             return m_data.get(index);
         }
 
@@ -153,202 +210,148 @@ public class JProductFinderPanel extends JPanel {
         }
     }
 
-    /**
-     * This method is called from within the constructor to initialize the form.
-     * WARNING: Do NOT modify this code. The content of this method is always
-     * regenerated by the Form Editor.
-     */
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        setLayout(new BorderLayout());
 
-        jPanel2 = new javax.swing.JPanel();
-        m_jProductSelect = new javax.swing.JPanel();
-        jPanel3 = new javax.swing.JPanel();
-        jButton3 = new javax.swing.JButton();
-        jPanel5 = new javax.swing.JPanel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jListProducts = new javax.swing.JList();
-        jPanel4 = new javax.swing.JPanel();
-        m_jKeys = new com.openbravo.editor.JEditorKeys();
-        jPanel1 = new javax.swing.JPanel();
-        jcmdCancel = new javax.swing.JButton();
-        jcmdOK = new javax.swing.JButton();
-        jPanel6 = new javax.swing.JPanel();
-        jImageViewerProduct = new com.openbravo.data.gui.JImageViewer();
+        // West Area: Filter and Products List
+        var westContainer = new JPanel(new BorderLayout());
+        westContainer.setPreferredSize(new Dimension(450, 0));
 
-        setLayout(new java.awt.BorderLayout());
+        // Top Filter Panel
+        m_jProductSelect = new JPanel(new BorderLayout());
 
-        jPanel2.setPreferredSize(new java.awt.Dimension(450, 0));
-        jPanel2.setLayout(new java.awt.BorderLayout());
-
-        m_jProductSelect.setLayout(new java.awt.BorderLayout());
-
-        jButton3.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/ok.png"))); // NOI18N
-        jButton3.setText(AppLocal.getIntString("button.executefilter")); // NOI18N
+        var filterButtonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 5));
+        jButton3 = new JButton();
+        jButton3.setFont(new Font("Arial", Font.PLAIN, 12));
+        var okIcon = getClass().getResource("/com/openbravo/images/ok.png");
+        if (okIcon != null) {
+            jButton3.setIcon(new ImageIcon(okIcon));
+        }
+        jButton3.setText(AppLocal.getIntString("button.executefilter"));
         jButton3.setToolTipText("Execute Filter");
-        jButton3.setPreferredSize(new java.awt.Dimension(110, 45));
-        jButton3.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton3ActionPerformed(evt);
-            }
-        });
-        jPanel3.add(jButton3);
+        jButton3.setPreferredSize(new Dimension(110, 45));
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+        filterButtonPanel.add(jButton3);
 
-        m_jProductSelect.add(jPanel3, java.awt.BorderLayout.SOUTH);
+        m_jProductSelect.add(filterButtonPanel, BorderLayout.SOUTH);
+        westContainer.add(m_jProductSelect, BorderLayout.NORTH);
 
-        jPanel2.add(m_jProductSelect, java.awt.BorderLayout.NORTH);
+        // List Panel
+        var listContainer = new JPanel(new BorderLayout());
+        listContainer.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        listContainer.setFont(new Font("Arial", Font.PLAIN, 12));
+        listContainer.setPreferredSize(new Dimension(450, 140));
 
-        jPanel5.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
-        jPanel5.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jPanel5.setPreferredSize(new java.awt.Dimension(450, 140));
-        jPanel5.setLayout(new java.awt.BorderLayout());
-
-        jScrollPane1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jScrollPane1.setPreferredSize(new java.awt.Dimension(400, 147));
-
-        jListProducts.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jListProducts.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        jListProducts.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
+        jListProducts = new JList<>();
+        jListProducts.setFont(new Font("Arial", Font.PLAIN, 12));
+        jListProducts.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        jListProducts.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent evt) {
                 jListProductsMouseClicked(evt);
             }
         });
-        jListProducts.addListSelectionListener(new javax.swing.event.ListSelectionListener() {
-            public void valueChanged(javax.swing.event.ListSelectionEvent evt) {
-                jListProductsValueChanged(evt);
-            }
-        });
-        jScrollPane1.setViewportView(jListProducts);
+        jListProducts.addListSelectionListener(this::jListProductsValueChanged);
 
-        jPanel5.add(jScrollPane1, java.awt.BorderLayout.CENTER);
+        jScrollPane1 = new JScrollPane(jListProducts);
+        jScrollPane1.setFont(new Font("Arial", Font.PLAIN, 12));
+        jScrollPane1.setPreferredSize(new Dimension(400, 147));
+        listContainer.add(jScrollPane1, BorderLayout.CENTER);
 
-        jPanel2.add(jPanel5, java.awt.BorderLayout.WEST);
+        westContainer.add(listContainer, BorderLayout.CENTER);
+        add(westContainer, BorderLayout.WEST);
 
-        add(jPanel2, java.awt.BorderLayout.WEST);
+        // East Area: Keypad, Product Image Viewer, and Action Buttons
+        var eastContainer = new JPanel(new BorderLayout());
+        eastContainer.setPreferredSize(new Dimension(300, 0));
 
-        jPanel4.setPreferredSize(new java.awt.Dimension(300, 0));
-        jPanel4.setLayout(new java.awt.BorderLayout());
+        m_jKeys = new JEditorKeys();
+        m_jKeys.setPreferredSize(new Dimension(290, 300));
+        eastContainer.add(m_jKeys, BorderLayout.NORTH);
 
-        m_jKeys.setPreferredSize(new java.awt.Dimension(290, 300));
-        m_jKeys.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jKeysActionPerformed(evt);
-            }
-        });
-        jPanel4.add(m_jKeys, java.awt.BorderLayout.NORTH);
+        var imageContainer = new JPanel(new BorderLayout());
+        imageContainer.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
 
-        jPanel1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
+        jImageViewerProduct = new JImageViewer();
+        jImageViewerProduct.setPreferredSize(new Dimension(288, 222));
+        imageContainer.add(jImageViewerProduct, BorderLayout.CENTER);
 
-        jcmdCancel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jcmdCancel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/cancel.png"))); // NOI18N
-        jcmdCancel.setText(AppLocal.getIntString("button.cancel")); // NOI18N
-        jcmdCancel.setMargin(new java.awt.Insets(8, 16, 8, 16));
-        jcmdCancel.setMaximumSize(new java.awt.Dimension(103, 44));
-        jcmdCancel.setMinimumSize(new java.awt.Dimension(103, 44));
-        jcmdCancel.setPreferredSize(new java.awt.Dimension(110, 45));
-        jcmdCancel.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdCancelActionPerformed(evt);
-            }
-        });
-        jPanel1.add(jcmdCancel);
+        eastContainer.add(imageContainer, BorderLayout.CENTER);
 
-        jcmdOK.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jcmdOK.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/ok.png"))); // NOI18N
-        jcmdOK.setText(AppLocal.getIntString("button.ok")); // NOI18N
+        var actionButtonsPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 5));
+
+        jcmdCancel = new JButton();
+        jcmdCancel.setFont(new Font("Arial", Font.PLAIN, 12));
+        var cancelIcon = getClass().getResource("/com/openbravo/images/cancel.png");
+        if (cancelIcon != null) {
+            jcmdCancel.setIcon(new ImageIcon(cancelIcon));
+        }
+        jcmdCancel.setText(AppLocal.getIntString("button.cancel"));
+        jcmdCancel.setMargin(new Insets(8, 16, 8, 16));
+        jcmdCancel.setPreferredSize(new Dimension(110, 45));
+        jcmdCancel.addActionListener(this::jcmdCancelActionPerformed);
+        actionButtonsPanel.add(jcmdCancel);
+
+        jcmdOK = new JButton();
+        jcmdOK.setFont(new Font("Arial", Font.PLAIN, 12));
+        if (okIcon != null) {
+            jcmdOK.setIcon(new ImageIcon(okIcon));
+        }
+        jcmdOK.setText(AppLocal.getIntString("button.ok"));
         jcmdOK.setEnabled(false);
-        jcmdOK.setMargin(new java.awt.Insets(8, 16, 8, 16));
-        jcmdOK.setMaximumSize(new java.awt.Dimension(103, 44));
-        jcmdOK.setMinimumSize(new java.awt.Dimension(103, 44));
-        jcmdOK.setPreferredSize(new java.awt.Dimension(110, 45));
-        jcmdOK.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdOKActionPerformed(evt);
-            }
-        });
-        jPanel1.add(jcmdOK);
+        jcmdOK.setMargin(new Insets(8, 16, 8, 16));
+        jcmdOK.setPreferredSize(new Dimension(110, 45));
+        jcmdOK.addActionListener(this::jcmdOKActionPerformed);
+        actionButtonsPanel.add(jcmdOK);
 
-        jPanel4.add(jPanel1, java.awt.BorderLayout.PAGE_END);
+        eastContainer.add(actionButtonsPanel, BorderLayout.PAGE_END);
 
-        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
-        jPanel6.setLayout(jPanel6Layout);
-        jPanel6Layout.setHorizontalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel6Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jImageViewerProduct, javax.swing.GroupLayout.DEFAULT_SIZE, 288, Short.MAX_VALUE)
-                .addContainerGap())
-        );
-        jPanel6Layout.setVerticalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel6Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jImageViewerProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 222, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
-        );
+        add(eastContainer, BorderLayout.EAST);
+    }
 
-        jPanel4.add(jPanel6, java.awt.BorderLayout.CENTER);
-
-        add(jPanel4, java.awt.BorderLayout.EAST);
-    }// </editor-fold>//GEN-END:initComponents
-
-    private void jListProductsMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jListProductsMouseClicked
-
-        m_ReturnProduct = (ProductInfoExt) jListProducts.getSelectedValue();
+    private void jListProductsMouseClicked(MouseEvent evt) {
+        m_ReturnProduct = jListProducts.getSelectedValue();
 
         if (m_ReturnProduct != null) {
             jImageViewerProduct.setImage(m_ReturnProduct.getImage());
         }
 
-    }//GEN-LAST:event_jListProductsMouseClicked
+        if (evt.getClickCount() == 2 && m_ReturnProduct != null) {
+            if (modalContext != null) {
+                modalContext.setResult(m_ReturnProduct);
+                modalContext.close();
+            }
+        }
+    }
 
-    private void jcmdOKActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcmdOKActionPerformed
-
-        m_ReturnProduct = (ProductInfoExt) jListProducts.getSelectedValue();
+    private void jcmdOKActionPerformed(ActionEvent evt) {
+        m_ReturnProduct = jListProducts.getSelectedValue();
         if (modalContext != null) {
             modalContext.setResult(m_ReturnProduct);
             modalContext.close();
         }
+    }
 
-    }//GEN-LAST:event_jcmdOKActionPerformed
-
-    private void jcmdCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcmdCancelActionPerformed
-
+    private void jcmdCancelActionPerformed(ActionEvent evt) {
         m_ReturnProduct = null;
         if (modalContext != null) {
             modalContext.close();
         }
+    }
 
-    }//GEN-LAST:event_jcmdCancelActionPerformed
-
-    private void jListProductsValueChanged(javax.swing.event.ListSelectionEvent evt) {//GEN-FIRST:event_jListProductsValueChanged
-
-        m_ReturnProduct = (ProductInfoExt) jListProducts.getSelectedValue();
+    private void jListProductsValueChanged(ListSelectionEvent evt) {
+        m_ReturnProduct = jListProducts.getSelectedValue();
 
         if (m_ReturnProduct != null) {
             jImageViewerProduct.setImage(m_ReturnProduct.getImage());
         }
 
         jcmdOK.setEnabled(jListProducts.getSelectedValue() != null);
+    }
 
-    }//GEN-LAST:event_jListProductsValueChanged
-
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-
-        try {
-            jListProducts.setModel(new MyListData(lpr.loadData()));
-            if (jListProducts.getModel().getSize() > 0) {
-                jListProducts.setSelectedIndex(0);
-            }
-        } catch (BasicException e) {
-        }
-
-    }//GEN-LAST:event_jButton3ActionPerformed
-
-    private void m_jKeysActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_m_jKeysActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_m_jKeysActionPerformed
+    private void jButton3ActionPerformed(ActionEvent evt) {
+        executeSearch();
+    }
 
     public CatalogService getCatalogService() {
         return catalogService;
@@ -359,20 +362,40 @@ public class JProductFinderPanel extends JPanel {
         return dataLogicPIM;
     }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton3;
-    private com.openbravo.data.gui.JImageViewer jImageViewerProduct;
-    private javax.swing.JList jListProducts;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel6;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JButton jcmdCancel;
-    private javax.swing.JButton jcmdOK;
-    private com.openbravo.editor.JEditorKeys m_jKeys;
-    private javax.swing.JPanel m_jProductSelect;
-    // End of variables declaration//GEN-END:variables
+    // Component Getters for Verification & Automation
+    public JButton getBtnExecute() {
+        return jButton3;
+    }
+
+    public JButton getCmdOK() {
+        return jcmdOK;
+    }
+
+    public JButton getCmdCancel() {
+        return jcmdCancel;
+    }
+
+    public JList<ProductInfoExt> getProductList() {
+        return jListProducts;
+    }
+
+    public JEditorKeys getEditorKeys() {
+        return m_jKeys;
+    }
+
+    public JImageViewer getImageViewer() {
+        return jImageViewerProduct;
+    }
+
+    public JPanel getProductSelectPanel() {
+        return m_jProductSelect;
+    }
+
+    public ListProvider getListProvider() {
+        return lpr;
+    }
+
+    public void setListProvider(ListProvider lpr) {
+        this.lpr = lpr;
+    }
 }
