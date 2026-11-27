@@ -12,6 +12,7 @@
 *** xref:ui-guidelines.adoc[UI Guidelines]
 *** xref:spec-iconography.adoc[Specification: Iconography & Agnostic Vector Assets]
 *** xref:ui-modal-migration.adoc[Modal Architecture (PosUIModal)]
+*** xref:ui-finder-modernization.adoc[Finder Dialog Modernization (Epic A)]
 *** xref:ui-custom-buttons.adoc[Custom Buttons & Events]
 ** Tickets & Sales
 *** xref:sales-layout-migration.adoc[Sales Layout Architecture Migration]

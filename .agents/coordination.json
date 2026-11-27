@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-075",
+        "ticket": "KP-186",
+        "agent": "antigravity",
+        "branch": "docs/KP-186-epic-a-finder-modernization-docs",
+        "title": "Document Epic A Programmatic Finder Dialog Modernization and URN Registry",
+        "description": "Authored AsciiDoc documentation in docs/modules/guide-devel/ covering Epic A programmatic Swing finder layouts, Rule 7.2 URN registry, and headless testing patterns.",
+        "completed_at": "2026-11-27T02:20:00Z"
+      },
+      {
         "id": "TASK-074",
         "ticket": "KP-185",
         "agent": "antigravity",

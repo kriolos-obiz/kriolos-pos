@@ -1,0 +1,154 @@
+= Programmatic Finder Dialog Modernization (Epic A)
+:navtitle: Finder Dialog Modernization (Epic A)
+:toc: left
+:toclevels: 3
+:sectnums:
+:source-highlighter: rouge
+
+This document records the architectural blueprint, Rule 7.2 URN registry, and headless testing standard established by **Epic A: Finder & Filter Dialog Form Elimination & Programmatic UI Modernization** (`KP-179` through `KP-185`).
+
+== 1. Architectural Blueprint
+
+All seven legacy NetBeans `.form` finder dialogs in `kriolos-opos-app` have been converted to pure programmatic Java 17 Swing panels extending `javax.swing.JPanel` and orchestrated by `PosUIModal`.
+
+=== Key Design Principles
+1. **Zero `.form` XML Dependencies**: Eliminated NetBeans `GroupLayout` generated code blocks (`//GEN-BEGIN:initComponents`) and `.form` metadata files, preventing XML/code drift and enabling standard IDE refactoring.
+2. **Programmatic Layout Composition**:
+   * **Root**: `BorderLayout` separating filter/results (`BorderLayout.CENTER`) from keypad/preview/modal actions (`BorderLayout.LINE_END`).
+   * **Filter Forms**: `GridBagLayout` for multi-field search forms (`JCustomerFinderPanel`, `JSupplierFinderPanel`, `JTicketsFinderPanel`, `JBusinessPartnerFinderPanel`) and `FlowLayout` for single-field search headers (`JPeopleFinderPanel`, `JEmployeeFinderPanel`).
+   * **Action Bars**: `FlowLayout(FlowLayout.CENTER)` for filter execution (`Reset` / `Execute`) and `FlowLayout(FlowLayout.RIGHT)` for modal confirmation (`Cancel` / `OK`).
+3. **Type-Safe Collections & Java 17**: Replaced raw `JList` and `AbstractListModel` usages with parameterized `JList<T>` and `AbstractListModel<T>` implementations, method-reference listeners (`this::...`), and local variable type inference (`var`).
+4. **Domain Service Decoupling**: Constructors accept domain port interfaces (`CustomerService`, `SupplierService`, `TicketLifecycleService`, `TaxService`, `PeopleService`, `ShiftService`) while preserving `@Deprecated` legacy `DataLogic*` overloads for backward compatibility.
+5. **Testability Accessors**: Every modernized finder exposes typed package/public getters (`getBtnExecute()`, `getBtnReset()`, `getCmdOK()`, `getCmdCancel()`, list and input accessors) for deterministic headless Swing testing.
+
+---
+
+== 2. Modernized Finder Inventory
+
+[cols="1,3,3,2",options="header"]
+|===
+| Ticket | Finder Panel | Unit Test Suite | Commit
+
+| `KP-179`
+| `com.openbravo.pos.customers.JCustomerFinderPanel`
+| `JCustomerFinderPanelTest` (8 tests)
+| `73e1bd2f`
+
+| `KP-180`
+| `com.openbravo.pos.suppliers.JSupplierFinderPanel`
+| `JSupplierFinderPanelTest` (8 tests)
+| `9ec977a7`
+
+| `KP-181`
+| `com.openbravo.pos.panels.JProductFinderPanel`
+| `JProductFinderPanelTest` (5 tests)
+| `1df114bc`
+
+| `KP-182`
+| `com.openbravo.pos.panels.JTicketsFinderPanel`
+| `JTicketsFinderPanelTest` (7 tests)
+| `d6e48c63`
+
+| `KP-183`
+| `com.openbravo.pos.admin.JPeopleFinderPanel`
+| `JPeopleFinderPanelTest` (8 tests)
+| `c8436d22`
+
+| `KP-184`
+| `com.openbravo.pos.epm.JEmployeeFinderPanel`
+| `JEmployeeFinderPanelTest` (8 tests)
+| `d5740008`
+
+| `KP-185`
+| `com.openbravo.pos.businesspartner.JBusinessPartnerFinderPanel`
+| `JBusinessPartnerFinderPanelTest` (8 tests)
+| `54105988`
+|===
+
+---
+
+== 3. Rule 7.2 Component URN Registry
+
+Each finder panel anchors its interactive components in `initDomainAdapters()` using the canonical `kriolos:<domain>:<component-id>` format defined in xref:ui-guidelines.adoc[UI Guidelines].
+
+=== Customers (`kriolos:customers:*`)
+* `kriolos:customers:finder-panel` — Root panel
+* `kriolos:customers:input-taxid`, `kriolos:customers:input-searchkey`, `kriolos:customers:input-postal`, `kriolos:customers:input-name`, `kriolos:customers:input-phone`, `kriolos:customers:input-email` — QBF filter inputs
+* `kriolos:customers:btn-reset`, `kriolos:customers:btn-execute` — Filter action buttons
+* `kriolos:customers:list-customers` — Results `JList`
+* `kriolos:customers:image-viewer` — Customer image preview
+* `kriolos:customers:keys` — On-screen `JEditorKeys` keypad
+* `kriolos:customers:btn-ok`, `kriolos:customers:btn-cancel` — Modal confirmation buttons
+
+=== Suppliers (`kriolos:suppliers:*`)
+* `kriolos:suppliers:finder-panel` — Root panel
+* `kriolos:suppliers:input-taxid`, `kriolos:suppliers:input-searchkey`, `kriolos:suppliers:input-postal`, `kriolos:suppliers:input-name`, `kriolos:suppliers:input-phone`, `kriolos:suppliers:input-email` — QBF filter inputs
+* `kriolos:suppliers:btn-reset`, `kriolos:suppliers:btn-execute` — Filter action buttons
+* `kriolos:suppliers:list-suppliers` — Results `JList`
+* `kriolos:suppliers:image-viewer` — Supplier image preview
+* `kriolos:suppliers:keys` — On-screen `JEditorKeys` keypad
+* `kriolos:suppliers:btn-ok`, `kriolos:suppliers:btn-cancel` — Modal confirmation buttons
+
+=== Products (`kriolos:products:*`)
+* `kriolos:products:finder-panel` — Root panel
+* `kriolos:products:filter-container` — Embedded `JProductFilter` criteria container
+* `kriolos:products:btn-execute` — Filter execution button
+* `kriolos:products:list-products` — Results `JList`
+* `kriolos:products:image-viewer` — Product image preview
+* `kriolos:products:keys` — On-screen `JEditorKeys` keypad
+* `kriolos:products:btn-ok`, `kriolos:products:btn-cancel` — Modal confirmation buttons
+
+=== Tickets (`kriolos:tickets:*`)
+* `kriolos:tickets:finder-panel` — Root panel
+* `kriolos:tickets:input-ticketid`, `kriolos:tickets:combo-ticket-type` — Ticket ID & type filter
+* `kriolos:tickets:input-start-date`, `kriolos:tickets:btn-start-date`, `kriolos:tickets:input-end-date`, `kriolos:tickets:btn-end-date` — Date range inputs and calendar triggers
+* `kriolos:tickets:input-customer`, `kriolos:tickets:btn-customer` — Customer filter & picker trigger
+* `kriolos:tickets:combo-user`, `kriolos:tickets:combo-money`, `kriolos:tickets:input-money` — Tax/user and total amount filters
+* `kriolos:tickets:btn-reset`, `kriolos:tickets:btn-execute` — Filter action buttons
+* `kriolos:tickets:list-tickets` — Results `JList`
+* `kriolos:tickets:lbl-count`, `kriolos:tickets:lbl-return-count` — Result counter labels
+* `kriolos:tickets:keys` — On-screen `JEditorKeys` keypad
+* `kriolos:tickets:btn-ok`, `kriolos:tickets:btn-cancel` — Modal confirmation buttons
+
+=== People / Users (`kriolos:admin:*`)
+* `kriolos:admin:people-finder-panel` — Root panel
+* `kriolos:admin:input-name` — Name filter input
+* `kriolos:admin:btn-reset`, `kriolos:admin:btn-execute` — Filter action buttons
+* `kriolos:admin:list-people` — Results `JList<PeopleInfo>`
+* `kriolos:admin:keys` — On-screen `JEditorKeys` keypad
+* `kriolos:admin:btn-ok`, `kriolos:admin:btn-cancel` — Modal confirmation buttons
+
+=== Employees (`kriolos:epm:*`)
+* `kriolos:epm:employee-finder-panel` — Root panel
+* `kriolos:epm:input-name` — Name filter input
+* `kriolos:epm:btn-reset`, `kriolos:epm:btn-execute` — Filter action buttons
+* `kriolos:epm:list-employees` — Results `JList<EmployeeInfoExt>`
+* `kriolos:epm:keys` — On-screen `JEditorKeys` keypad
+* `kriolos:epm:btn-ok`, `kriolos:epm:btn-cancel` — Modal confirmation buttons
+
+=== Business Partners (`kriolos:bp:*`)
+* `kriolos:bp:finder-panel` — Root panel
+* `kriolos:bp:input-taxid`, `kriolos:bp:input-searchkey`, `kriolos:bp:input-name`, `kriolos:bp:input-postal`, `kriolos:bp:input-phone`, `kriolos:bp:input-email` — QBF filter inputs
+* `kriolos:bp:btn-reset`, `kriolos:bp:btn-execute` — Filter action buttons
+* `kriolos:bp:list-partners` — Results `JList<CustomerInfo>`
+* `kriolos:bp:keys` — On-screen `JEditorKeys` keypad
+* `kriolos:bp:btn-ok`, `kriolos:bp:btn-cancel` — Modal confirmation buttons
+
+---
+
+== 4. Headless Unit Testing Standard
+
+Every finder panel is verified without spawning OS windows by testing the panel directly in JUnit 5 with Mockito:
+
+1. **URN Anchoring Contract**: Verify `panel.getName()` and all interactive component `getName()` values match the Rule 7.2 URN registry, and verify `cmdOK` starts disabled.
+2. **QBF Filter Array Generation (`createValue()`)**:
+   * Default/empty state produces `QBFCompareEnum.COMP_NONE` with `null` values.
+   * Populated fields produce `QBFCompareEnum.COMP_RE` (`"%value%"`) or `QBFCompareEnum.COMP_EQUALS` for exact/numeric selectors.
+3. **Selection & OK Enablement**: Populating the `JList` model and selecting index `0` updates `getSelected*()` and enables `getCmdOK()`.
+4. **Search Execution (`executeSearch()`)**: Mocking `ListProvider.loadData()` verifies list population, auto-selection of the first match, and `loadData()` invocation count.
+5. **Modal Lifecycle (`PosUIModal`)**: Clicking `getCmdOK().doClick()` invokes `modalContext.setResult(...)` and `modalContext.close()`; clicking `getCmdCancel().doClick()` clears selection and invokes `modalContext.close()`.
+
+[NOTE]
+====
+When refactoring a Swing class that previously used NetBeans `.form` anonymous inner classes (`ClassName$1`, `ClassName$2`) to lambdas/method references, always clean stale `.class` artifacts in `target/classes` (or run `./mvnw clean test`) so `maven-compiler-plugin` incremental builds do not leave stale bytecode references.
+====

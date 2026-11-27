@@ -377,3 +377,9 @@ When sorted alphabetically in any file manager, each baseline and migrated pair 
 * `10_sort_dialog_MODAL.png`
 
 This convention guarantees pixel-perfect visual fidelity and effortless side-by-side inspection by developers.
+
+---
+
+== 8. Programmatic Finder Dialog Modernization (Epic A)
+
+All legacy NetBeans `.form` finder dialogs (`JCustomerFinderPanel`, `JSupplierFinderPanel`, `JProductFinderPanel`, `JTicketsFinderPanel`, `JPeopleFinderPanel`, `JEmployeeFinderPanel`, and `JBusinessPartnerFinderPanel`) have been migrated to pure programmatic Swing layouts with Rule 7.2 URN anchoring and headless JUnit 5 test suites. See xref:ui-finder-modernization.adoc[Finder Dialog Modernization (Epic A)] for the complete inventory, URN registry, and testing pattern.
