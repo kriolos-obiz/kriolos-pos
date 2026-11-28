@@ -16,26 +16,32 @@
 
 package com.openbravo.pos.suppliers;
 
+import com.openbravo.basic.AppLocal;
 import com.openbravo.basic.BasicException;
 import com.openbravo.data.gui.MessageInf;
 import com.openbravo.data.gui.modal.PosUIModal;
-import com.openbravo.basic.AppLocal;
 import com.openbravo.data.loader.TableDefinition;
 import com.openbravo.data.user.DirtyManager;
-import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.panels.AppView;
+
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JPanel;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Insets;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JPanel;
+import java.awt.event.ActionEvent;
+import java.io.Serial;
 
+/**
+ * Programmatic Swing dialog panel for quick creation of a new supplier record.
+ */
 public class JNewSupplierPanel extends JPanel {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private SupplierService dlSupplier;
@@ -44,18 +50,25 @@ public class JNewSupplierPanel extends JPanel {
     private SuppliersView suppliersView;
     private PosUIModal modalContext;
 
+    // UI Components
+    private JPanel jFormPanel;
+    private JButton m_jBtnCancel;
+    private JButton m_jBtnOK;
+
     public JNewSupplierPanel() {
         initComponents();
         initDomainAdapters();
     }
 
     public JNewSupplierPanel(AppView app) {
+        initComponents();
         init(app);
         initDomainAdapters();
     }
 
     private void initDomainAdapters() {
         setName("kriolos:suppliers:new-supplier-panel");
+        jFormPanel.setName("kriolos:suppliers:new-supplier-form-container");
         m_jBtnOK.setName("kriolos:suppliers:btn-ok");
         m_jBtnCancel.setName("kriolos:suppliers:btn-cancel");
     }
@@ -65,7 +78,7 @@ public class JNewSupplierPanel extends JPanel {
     }
 
     public static SupplierInfoExt show(Component parent, AppView app) {
-        JNewSupplierPanel panel = new JNewSupplierPanel(app);
+        var panel = new JNewSupplierPanel(app);
         PosUIModal modal = PosUIModal.create(parent, panel)
                 .setTitle(AppLocal.getIntString("label.supplier"))
                 .setModal(true)
@@ -76,15 +89,16 @@ public class JNewSupplierPanel extends JPanel {
     }
 
     private void init(AppView app) {
+        if (app == null) {
+            return;
+        }
         dlSupplier = app.getBean(SupplierService.class);
-        tsuppliers = dlSupplier.getTableSuppliers();
-
-        initComponents();
+        tsuppliers = dlSupplier != null ? dlSupplier.getTableSuppliers() : null;
 
         DirtyManager dirty = new DirtyManager();
         suppliersView = new SuppliersView(app, dirty);
         suppliersView.writeValueInsert();
-        jFormPanel.setLayout(new BorderLayout());
+        jFormPanel.removeAll();
         jFormPanel.add(suppliersView, BorderLayout.CENTER);
 
         if (getRootPane() != null) {
@@ -100,62 +114,53 @@ public class JNewSupplierPanel extends JPanel {
         return selectedSupplier;
     }
 
-    @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-
-        jFormPanel = new JPanel();
-        jPanel2 = new JPanel();
-        m_jBtnCancel = new JButton();
-        m_jBtnOK = new JButton();
-
         setLayout(new BorderLayout());
 
-        jFormPanel.setFont(new Font("Arial", 0, 14)); // NOI18N
+        jFormPanel = new JPanel(new BorderLayout());
+        jFormPanel.setFont(new Font("Arial", Font.PLAIN, 14));
         jFormPanel.setPreferredSize(new Dimension(660, 310));
-        jFormPanel.setLayout(new BorderLayout());
-        add(jFormPanel, BorderLayout.NORTH);
-        jFormPanel.getAccessibleContext().setAccessibleName("");
+        add(jFormPanel, BorderLayout.CENTER);
 
-        jPanel2.setLayout(new FlowLayout(FlowLayout.RIGHT));
+        var actionsPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 5));
 
-        m_jBtnCancel.setFont(new Font("Arial", 0, 14)); // NOI18N
-        m_jBtnCancel.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/cancel.png"))); // NOI18N
-        m_jBtnCancel.setText(AppLocal.getIntString("button.cancel")); // NOI18N
+        m_jBtnCancel = new JButton();
+        m_jBtnCancel.setFont(new Font("Arial", Font.PLAIN, 14));
+        var cancelIcon = getClass().getResource("/com/openbravo/images/cancel.png");
+        if (cancelIcon != null) {
+            m_jBtnCancel.setIcon(new ImageIcon(cancelIcon));
+        }
+        m_jBtnCancel.setText(AppLocal.getIntString("button.cancel"));
         m_jBtnCancel.setFocusPainted(false);
         m_jBtnCancel.setFocusable(false);
         m_jBtnCancel.setMargin(new Insets(8, 16, 8, 16));
-        m_jBtnCancel.setPreferredSize(new Dimension(80, 45));
+        m_jBtnCancel.setPreferredSize(new Dimension(110, 45));
         m_jBtnCancel.setRequestFocusEnabled(false);
-        m_jBtnCancel.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jBtnCancelActionPerformed(evt);
-            }
-        });
-        jPanel2.add(m_jBtnCancel);
+        m_jBtnCancel.addActionListener(this::m_jBtnCancelActionPerformed);
+        actionsPanel.add(m_jBtnCancel);
 
-        m_jBtnOK.setFont(new Font("Arial", 0, 14)); // NOI18N
-        m_jBtnOK.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/ok.png"))); // NOI18N
-        m_jBtnOK.setText(AppLocal.getIntString("button.ok")); // NOI18N
+        m_jBtnOK = new JButton();
+        m_jBtnOK.setFont(new Font("Arial", Font.PLAIN, 14));
+        var okIcon = getClass().getResource("/com/openbravo/images/ok.png");
+        if (okIcon != null) {
+            m_jBtnOK.setIcon(new ImageIcon(okIcon));
+        }
+        m_jBtnOK.setText(AppLocal.getIntString("button.ok"));
         m_jBtnOK.setFocusPainted(false);
         m_jBtnOK.setFocusable(false);
         m_jBtnOK.setMargin(new Insets(8, 16, 8, 16));
-        m_jBtnOK.setPreferredSize(new Dimension(80, 45));
+        m_jBtnOK.setPreferredSize(new Dimension(110, 45));
         m_jBtnOK.setRequestFocusEnabled(false);
-        m_jBtnOK.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jBtnOKActionPerformed(evt);
-            }
-        });
-        jPanel2.add(m_jBtnOK);
+        m_jBtnOK.addActionListener(this::m_jBtnOKActionPerformed);
+        actionsPanel.add(m_jBtnOK);
 
-        add(jPanel2, BorderLayout.SOUTH);
-    }// </editor-fold>//GEN-END:initComponents
+        add(actionsPanel, BorderLayout.SOUTH);
+    }
 
-    private void m_jBtnOKActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_m_jBtnOKActionPerformed
+    private void m_jBtnOKActionPerformed(ActionEvent evt) {
         try {
             SupplierInfo supplier = createValue();
-            if (supplier == null) {
+            if (supplier == null || tsuppliers == null || dlSupplier == null) {
                 return;
             }
             String m_oId = supplier.getId();
@@ -178,19 +183,34 @@ public class JNewSupplierPanel extends JPanel {
                     AppLocal.getIntString("message.nosave"), ex);
             msg.show(this);
         }
-    }//GEN-LAST:event_m_jBtnOKActionPerformed
+    }
 
-    private void m_jBtnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_m_jBtnCancelActionPerformed
+    private void m_jBtnCancelActionPerformed(ActionEvent evt) {
         selectedSupplier = null;
         if (modalContext != null) {
             modalContext.close();
         }
-    }//GEN-LAST:event_m_jBtnCancelActionPerformed
+    }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private JPanel jFormPanel;
-    private JPanel jPanel2;
-    private JButton m_jBtnCancel;
-    private JButton m_jBtnOK;
-    // End of variables declaration//GEN-END:variables
+    // Component Getters & Test Hooks
+    public JPanel getFormPanel() {
+        return jFormPanel;
+    }
+
+    public JButton getBtnOK() {
+        return m_jBtnOK;
+    }
+
+    public JButton getBtnCancel() {
+        return m_jBtnCancel;
+    }
+
+    void setSupplierService(SupplierService dlSupplier) {
+        this.dlSupplier = dlSupplier;
+        this.tsuppliers = dlSupplier != null ? dlSupplier.getTableSuppliers() : null;
+    }
+
+    void setSuppliersView(SuppliersView suppliersView) {
+        this.suppliersView = suppliersView;
+    }
 }
