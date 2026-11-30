@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-091",
+        "ticket": "KP-202",
+        "agent": "antigravity",
+        "branch": "feature/KP-202-admin-epm-views-form-elimination",
+        "title": "Eliminate NetBeans Forms and Implement Programmatic Layout for PeopleView, ResourcesView, BreaksView, and LeavesView",
+        "description": "Eliminated NetBeans form files and generated code for PeopleView, ResourcesView, BreaksView, and LeavesView, implemented programmatic Swing layout, anchored Rule 7.2 URNs, and added unit test suite.",
+        "completed_at": "2026-11-30T18:59:15Z"
+      },
+      {
         "id": "TASK-090",
         "ticket": "KP-201",
         "agent": "antigravity",
