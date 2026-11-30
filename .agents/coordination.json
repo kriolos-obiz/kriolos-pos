@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-095",
+        "ticket": "KP-206",
+        "agent": "antigravity",
+        "branch": "feature/KP-206-imports-views-modernization",
+        "title": "Modernize CustomerCSVImport, JPanelCSV, JPanelCSVImport, and StockQtyImport",
+        "description": "Removed NetBeans guard comments, anchored Rule 7.2 URNs, added headless getters and null-session guard in StockQtyImport, and added ImportsViewsTest suite.",
+        "completed_at": "2026-11-30T20:18:15Z"
+      },
+      {
         "id": "TASK-094",
         "ticket": "KP-205",
         "agent": "antigravity",
