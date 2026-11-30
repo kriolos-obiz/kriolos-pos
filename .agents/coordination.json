@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-087",
+        "ticket": "KP-198",
+        "agent": "antigravity",
+        "branch": "feature/KP-198-payment-bank-slip-debt-form-elimination",
+        "title": "Eliminate NetBeans Forms and Implement Programmatic Layout for JPaymentBank, JPaymentSlip, and JPaymentDebt",
+        "description": "Eliminated NetBeans form files and generated code for JPaymentBank, JPaymentSlip, and JPaymentDebt, implemented programmatic Swing layout, anchored Rule 7.2 URNs, and added unit test suite.",
+        "completed_at": "2026-11-30T16:56:25Z"
+      },
+      {
         "id": "TASK-086",
         "ticket": "KP-197",
         "agent": "antigravity",
