@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-085",
+        "ticket": "KP-196",
+        "agent": "antigravity",
+        "branch": "feature/KP-196-payment-simple-panels-form-elimination",
+        "title": "Eliminate NetBeans Forms and Implement Programmatic Layout for JPaymentFree, JPaymentRefund, and PaymentPanelBasic",
+        "description": "Eliminated NetBeans form files and generated code for JPaymentFree, JPaymentRefund, and PaymentPanelBasic, implemented programmatic Swing layout, anchored Rule 7.2 URNs, and added unit test suite.",
+        "completed_at": "2026-11-30T16:19:30Z"
+      },
+      {
         "id": "TASK-084",
         "ticket": "KP-195",
         "agent": "antigravity",
