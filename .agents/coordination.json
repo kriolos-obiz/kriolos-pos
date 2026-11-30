@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-078",
+        "ticket": "KP-189",
+        "agent": "antigravity",
+        "branch": "feature/KP-189-change-password-panel-form-elimination",
+        "title": "Eliminate NetBeans Form and Implement Programmatic Layout for JChangePasswordPanel",
+        "description": "Eliminated NetBeans form file and generated code for JChangePasswordPanel, implemented clean modern programmatic Swing layout, removed deprecated setLabel usage, anchored Rule 7.2 component URNs, and added unit test suite.",
+        "completed_at": "2026-11-29T08:52:00Z"
+      },
+      {
         "id": "TASK-077",
         "ticket": "KP-188",
         "agent": "antigravity",
