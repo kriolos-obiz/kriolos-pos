@@ -48,6 +48,11 @@ public abstract class Formats<T> {
     public final static Formats<Date> DATETIME = new FormatsDATETIME();
 
     //Support those format up
+    private static final Object INTEGER_LOCK = new Object();
+    private static final Object DOUBLE_LOCK = new Object();
+    private static final Object CURRENCY_LOCK = new Object();
+    private static final Object PERCENT_LOCK = new Object();
+
     private static NumberFormat m_integerformat = NumberFormat.getIntegerInstance();
     private static NumberFormat m_doubleformat = NumberFormat.getNumberInstance();
     private static NumberFormat m_currencyformat = NumberFormat.getCurrencyInstance();
@@ -108,25 +113,33 @@ public abstract class Formats<T> {
 
     public static void setIntegerFormatter(NumberFormat format) {
         if (format != null) {
-            m_integerformat = format;
+            synchronized (INTEGER_LOCK) {
+                m_integerformat = format;
+            }
         }
     }
 
     public static void setDoubleFormat(NumberFormat format) {
         if (format != null) {
-            m_doubleformat = format;
+            synchronized (DOUBLE_LOCK) {
+                m_doubleformat = format;
+            }
         }
     }
 
     public static void setCurrencyFormat(NumberFormat format) {
         if (format != null) {
-            m_currencyformat = format;
+            synchronized (CURRENCY_LOCK) {
+                m_currencyformat = format;
+            }
         }
     }
 
     public static void setPercentFormatter(NumberFormat format) {
         if (format != null) {
-            m_percentformat = format;
+            synchronized (PERCENT_LOCK) {
+                m_percentformat = format;
+            }
         }
     }
 
@@ -247,7 +260,9 @@ public abstract class Formats<T> {
     }
 
     public static int getCurrencyDecimals() {
-        return m_currencyformat.getMaximumFractionDigits();
+        synchronized (CURRENCY_LOCK) {
+            return m_currencyformat.getMaximumFractionDigits();
+        }
     }
 
     public String formatValue(T value) {
@@ -275,34 +290,42 @@ public abstract class Formats<T> {
     }
 
     public static void setIntegerPattern(String pattern) {
-        if (pattern == null || pattern.equals("")) {
-            m_integerformat = NumberFormat.getIntegerInstance();
-        } else {
-            m_integerformat = new DecimalFormat(pattern);
+        synchronized (INTEGER_LOCK) {
+            if (pattern == null || pattern.equals("")) {
+                m_integerformat = NumberFormat.getIntegerInstance();
+            } else {
+                m_integerformat = new DecimalFormat(pattern);
+            }
         }
     }
 
     public static void setDoublePattern(String pattern) {
-        if (pattern == null || pattern.equals("")) {
-            m_doubleformat = NumberFormat.getNumberInstance();
-        } else {
-            m_doubleformat = new DecimalFormat(pattern);
+        synchronized (DOUBLE_LOCK) {
+            if (pattern == null || pattern.equals("")) {
+                m_doubleformat = NumberFormat.getNumberInstance();
+            } else {
+                m_doubleformat = new DecimalFormat(pattern);
+            }
         }
     }
 
     public static void setCurrencyPattern(String pattern) {
-        if (pattern == null || pattern.equals("")) {
-            m_currencyformat = NumberFormat.getCurrencyInstance();
-        } else {
-            m_currencyformat = new DecimalFormat(pattern);
+        synchronized (CURRENCY_LOCK) {
+            if (pattern == null || pattern.equals("")) {
+                m_currencyformat = NumberFormat.getCurrencyInstance();
+            } else {
+                m_currencyformat = new DecimalFormat(pattern);
+            }
         }
     }
 
     public static void setPercentPattern(String pattern) {
-        if (pattern == null || pattern.equals("")) {
-            m_percentformat = NumberFormat.getPercentInstance();
-        } else {
-            m_percentformat = new DecimalFormat(pattern);
+        synchronized (PERCENT_LOCK) {
+            if (pattern == null || pattern.equals("")) {
+                m_percentformat = NumberFormat.getPercentInstance();
+            } else {
+                m_percentformat = new DecimalFormat(pattern);
+            }
         }
     }
 
@@ -352,12 +375,16 @@ public abstract class Formats<T> {
 
         @Override
         protected String formatValueInt(Integer value) {
-            return m_integerformat.format(((Number) value).longValue());
+            synchronized (INTEGER_LOCK) {
+                return m_integerformat.format(((Number) value).longValue());
+            }
         }
 
         @Override
         protected Integer parseValueInt(String value) throws ParseException {
-            return m_integerformat.parse(value).intValue();
+            synchronized (INTEGER_LOCK) {
+                return m_integerformat.parse(value).intValue();
+            }
         }
 
         @Override
@@ -388,12 +415,16 @@ public abstract class Formats<T> {
 
         @Override
         protected String formatValueInt(Double value) {
-            return m_doubleformat.format(Formats.fixDecimals((Number) value)); // quickfix for 3838
+            synchronized (DOUBLE_LOCK) {
+                return m_doubleformat.format(Formats.fixDecimals((Number) value)); // quickfix for 3838
+            }
         }
 
         @Override
         protected Double parseValueInt(String value) throws ParseException {
-            return m_doubleformat.parse(value).doubleValue();
+            synchronized (DOUBLE_LOCK) {
+                return m_doubleformat.parse(value).doubleValue();
+            }
         }
 
         @Override
@@ -406,16 +437,22 @@ public abstract class Formats<T> {
 
         @Override
         protected String formatValueInt(Double value) {
-            return m_percentformat.format(Formats.fixDecimals((Number) value)); // quickfix for 3838
+            synchronized (PERCENT_LOCK) {
+                return m_percentformat.format(Formats.fixDecimals((Number) value)); // quickfix for 3838
+            }
         }
 
         @Override
         protected Double parseValueInt(String value) throws ParseException {
             try {
-                return m_percentformat.parse(value).doubleValue();
+                synchronized (PERCENT_LOCK) {
+                    return m_percentformat.parse(value).doubleValue();
+                }
             } catch (ParseException e) {
                 // Segunda oportunidad como numero normalito
-                return m_doubleformat.parse(value).doubleValue() / 100;
+                synchronized (DOUBLE_LOCK) {
+                    return m_doubleformat.parse(value).doubleValue() / 100;
+                }
             }
         }
 
@@ -429,15 +466,21 @@ public abstract class Formats<T> {
 
         @Override
         protected String formatValueInt(Double value) {
-            return m_currencyformat.format(Formats.fixDecimals((Number) value));
+            synchronized (CURRENCY_LOCK) {
+                return m_currencyformat.format(Formats.fixDecimals((Number) value));
+            }
         }
 
         @Override
         protected Double parseValueInt(String value) throws ParseException {
             try {
-                return m_currencyformat.parse(value).doubleValue();
+                synchronized (CURRENCY_LOCK) {
+                    return m_currencyformat.parse(value).doubleValue();
+                }
             } catch (ParseException e) {
-                return m_doubleformat.parse(value).doubleValue();
+                synchronized (DOUBLE_LOCK) {
+                    return m_doubleformat.parse(value).doubleValue();
+                }
             }
         }
 

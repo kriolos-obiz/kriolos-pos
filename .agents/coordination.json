@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-081",
+        "ticket": "KP-192",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-192-formats-numberformat-thread-safety",
+        "title": "Synchronize NumberFormat access in Formats for thread safety",
+        "description": "Synchronized NumberFormat instances (INT, DOUBLE, CURRENCY, PERCENT) in Formats.java to prevent DecimalFormat DigitList corruption across concurrent threads, and added FormatsConcurrencyTest.",
+        "completed_at": "2026-11-30T15:52:00Z"
+      },
+      {
         "id": "TASK-080",
         "ticket": "KP-191",
         "agent": "antigravity",
