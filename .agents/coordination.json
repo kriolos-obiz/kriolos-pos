@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-084",
+        "ticket": "KP-195",
+        "agent": "antigravity",
+        "branch": "docs/KP-195-epic-b-panel-modernization-docs",
+        "title": "Document Epic B Programmatic Panel Modernizations and URN Registry",
+        "description": "Authored AsciiDoc documentation in docs/modules/guide-devel/ covering Epic B programmatic Swing panel modernizations (KP-187 through KP-194), Rule 7.2 URN registry, and Formats thread-safety fix (KP-192).",
+        "completed_at": "2026-11-30T16:10:00Z"
+      },
+      {
         "id": "TASK-083",
         "ticket": "KP-194",
         "agent": "antigravity",
