@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-086",
+        "ticket": "KP-197",
+        "agent": "antigravity",
+        "branch": "feature/KP-197-payment-cash-cheque-paper-form-elimination",
+        "title": "Eliminate NetBeans Forms and Implement Programmatic Layout for JPaymentCashPos, JPaymentCheque, and JPaymentPaper",
+        "description": "Eliminated NetBeans form files and generated code for JPaymentCashPos, JPaymentCheque, and JPaymentPaper, implemented programmatic Swing layout, anchored Rule 7.2 URNs, and added unit test suite.",
+        "completed_at": "2026-11-30T16:30:15Z"
+      },
+      {
         "id": "TASK-085",
         "ticket": "KP-196",
         "agent": "antigravity",
