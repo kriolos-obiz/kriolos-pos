@@ -1,5 +1,5 @@
 //    KriolOS POS
-//    Copyright (c) 2019-2023 KriolOS
+//    Copyright (c) 2019-2026 KriolOS
 //
 //    This program is free software: you can redistribute it and/or modify
 //    it under the terms of the GNU General Public License as published by
@@ -15,11 +15,6 @@
 //    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 package com.openbravo.pos.reports;
 
-import com.openbravo.pos.panels.JPanelView;
-import com.openbravo.pos.sales.TaxService;
-import com.openbravo.pos.panels.AppView;
-import com.openbravo.pos.container.BeanFactoryApp;
-import com.openbravo.pos.container.BeanFactoryException;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.basic.BasicException;
 import com.openbravo.data.gui.MessageInf;
@@ -27,23 +22,39 @@ import com.openbravo.data.loader.BaseSentence;
 import com.openbravo.data.loader.SentenceList;
 import com.openbravo.data.loader.Session;
 import com.openbravo.data.user.EditorCreator;
+import com.openbravo.pos.container.BeanFactoryApp;
+import com.openbravo.pos.container.BeanFactoryException;
+import com.openbravo.pos.panels.AppView;
+import com.openbravo.pos.panels.JPanelView;
+import com.openbravo.pos.sales.TaxService;
 import com.openbravo.pos.sales.TaxesLogic;
+
+import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JComponent;
+import javax.swing.JPanel;
+import javax.swing.JToggleButton;
 import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.io.Serial;
 import java.sql.Connection;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.MissingResourceException;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.swing.JComponent;
-import javax.swing.JPanel;
 
 /**
- *
- * @author JG uniCenta
+ * Abstract programmatic Swing base panel for JasperReports views with collapsible filter headers.
  */
 public abstract class JPanelReport extends JPanel implements JPanelView, BeanFactoryApp {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
 
     private static final Logger LOGGER = Logger.getLogger(JPanelReport.class.getName());
     private JRViewer400 reportviewer = null;
@@ -54,22 +65,26 @@ public abstract class JPanelReport extends JPanel implements JPanelView, BeanFac
     protected SentenceList taxsent;
     protected TaxesLogic taxeslogic;
 
-    /**
-     * Creates new form JPanelReport
-     */
-    public JPanelReport() {
+    // UI Components
+    private JButton jButton1;
+    private JPanel jPanelFilter;
+    private JPanel jPanelHeader;
+    private JToggleButton jToggleFilter;
 
+    public JPanelReport() {
         initComponents();
+        initDomainAdapters();
     }
 
-    /**
-     *
-     * @param app
-     * @throws BeanFactoryException
-     */
+    private void initDomainAdapters() {
+        setName("kriolos:reports:report-panel");
+        jPanelFilter.setName("kriolos:reports:filter-panel");
+        jButton1.setName("kriolos:reports:btn-run");
+        jToggleFilter.setName("kriolos:reports:btn-toggle-filter");
+    }
+
     @Override
     public void init(AppView app) throws BeanFactoryException {
-
         m_App = app;
 
         TaxService taxService = app.getBean(TaxService.class);
@@ -78,72 +93,38 @@ public abstract class JPanelReport extends JPanel implements JPanelView, BeanFac
         }
 
         editor = getEditorCreator();
-        if (editor instanceof ReportEditorCreator) {
-            jPanelFilter.add(((ReportEditorCreator) editor).getComponent(), BorderLayout.CENTER);
+        if (editor instanceof ReportEditorCreator reportEditorCreator) {
+            jPanelFilter.add(reportEditorCreator.getComponent(), BorderLayout.CENTER);
         }
 
         reportviewer = new JRViewer400(null);
-
         add(reportviewer, BorderLayout.CENTER);
     }
 
-    /**
-     *
-     * @return
-     */
     @Override
     public Object getBean() {
         return this;
     }
 
-    /**
-     *
-     * @return
-     */
     protected abstract String getReport();
 
-    /**
-     *
-     * @return
-     */
     protected abstract String getResourceBundle();
 
-    /**
-     *
-     * @return
-     */
     protected abstract BaseSentence getSentence();
 
-    /**
-     *
-     * @return
-     */
     protected abstract ReportFields getReportFields();
 
-    /**
-     *
-     * @return
-     */
     protected EditorCreator getEditorCreator() {
         return null;
     }
 
-    /**
-     *
-     * @return
-     */
     @Override
     public JComponent getComponent() {
         return this;
     }
 
-    /**
-     *
-     * @throws BasicException
-     */
     @Override
     public void activate() throws BasicException {
-
         setVisibleFilter(true);
         if (taxeslogic == null && m_App != null) {
             TaxService taxService = m_App.getBean(TaxService.class);
@@ -153,66 +134,44 @@ public abstract class JPanelReport extends JPanel implements JPanelView, BeanFac
         }
     }
 
-    /**
-     *
-     * @return
-     */
     @Override
     public boolean deactivate() {
-
-        reportviewer.loadJasperPrint(null);
+        if (reportviewer != null) {
+            reportviewer.loadJasperPrint(null);
+        }
         return true;
     }
 
-    /**
-     *
-     * @param value
-     */
     protected void setVisibleButtonFilter(boolean value) {
         jToggleFilter.setVisible(value);
     }
 
-    /**
-     *
-     * @param value
-     */
     protected void setVisibleFilter(boolean value) {
         jToggleFilter.setSelected(value);
         jToggleFilterActionPerformed(null);
     }
 
     private void launchreport() {
-
         m_App.waitCursorBegin();
 
         String reportFilename = getReport();
-        LOGGER.log(Level.INFO, "Launch report file: "+reportFilename);
+        LOGGER.log(Level.INFO, "Launch report file: {0}", reportFilename);
         try {
+            String res = getResourceBundle();
+            Object params = (editor == null) ? null : editor.createValue();
+            BaseSentence statement = getSentence();
+            ReportFields fields = getReportFields();
 
-  
-                //RESOURCE FILE
-                String res = getResourceBundle();
+            Map<String, Object> reportparams = new HashMap<>();
+            reportparams.put("ARG", params);
+            if (res != null) {
+                reportparams.put("REPORT_RESOURCE_BUNDLE", ResourceBundle.getBundle(res));
+            }
+            reportparams.put("TAXESLOGIC", taxeslogic);
 
-                //GET PARAMETER AND DATA
-                Object params = (editor == null) ? null : editor.createValue();
-                
-                BaseSentence statement = getSentence();
-                
-                ReportFields fields = getReportFields();
+            PrintReportUtils.loadReport(reportviewer, reportFilename, statement, fields, params, reportparams);
 
-                //PARAMETERS
-                Map<String, Object> reportparams = new HashMap<>();
-                reportparams.put("ARG", params);
-                if (res != null) {
-                    reportparams.put("REPORT_RESOURCE_BUNDLE", ResourceBundle.getBundle(res));
-                }
-                reportparams.put("TAXESLOGIC", taxeslogic);
-
-                PrintReportUtils.loadReport(reportviewer, reportFilename, statement, fields, params, reportparams);
-
-                setVisibleFilter(false);
-            
-
+            setVisibleFilter(false);
         } catch (Throwable ex) {
             LOGGER.log(Level.SEVERE, "Exception launch report file: " + reportFilename, ex);
             MessageInf.showDialogWarn(this, "<html>" + AppLocal.getIntString("message.cannotloadreportdata") + "<br>" + reportFilename, ex);
@@ -221,79 +180,67 @@ public abstract class JPanelReport extends JPanel implements JPanelView, BeanFac
         }
     }
 
-    /**
-     * This method is called from within the constructor to initialize the form.
-     * WARNING: Do NOT modify this code. The content of this method is always
-     * regenerated by the Form Editor.
-     */
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        setFont(new Font("Arial", Font.PLAIN, 12));
+        setLayout(new BorderLayout());
 
-        jPanelHeader = new javax.swing.JPanel();
-        jPanelFilter = new javax.swing.JPanel();
-        jPanel1 = new javax.swing.JPanel();
-        jToggleFilter = new javax.swing.JToggleButton();
-        jButton1 = new javax.swing.JButton();
+        jPanelHeader = new JPanel(new BorderLayout());
 
-        setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
-        setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        setLayout(new java.awt.BorderLayout());
+        jPanelFilter = new JPanel(new BorderLayout());
+        jPanelHeader.add(jPanelFilter, BorderLayout.CENTER);
 
-        jPanelHeader.setLayout(new java.awt.BorderLayout());
+        var actionsPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 5));
 
-        jPanelFilter.setLayout(new java.awt.BorderLayout());
-        jPanelHeader.add(jPanelFilter, java.awt.BorderLayout.CENTER);
-
-        jPanel1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
-
-        jToggleFilter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/1downarrow.png"))); // NOI18N
+        jToggleFilter = new JToggleButton();
+        var downIcon = getClass().getResource("/com/openbravo/images/1downarrow.png");
+        if (downIcon != null) {
+            jToggleFilter.setIcon(new ImageIcon(downIcon));
+        }
+        var upIcon = getClass().getResource("/com/openbravo/images/1uparrow.png");
+        if (upIcon != null) {
+            jToggleFilter.setSelectedIcon(new ImageIcon(upIcon));
+        }
         jToggleFilter.setSelected(true);
         jToggleFilter.setToolTipText("Hide/Show Filter");
-        jToggleFilter.setPreferredSize(new java.awt.Dimension(80, 45));
-        jToggleFilter.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/1uparrow.png"))); // NOI18N
-        jToggleFilter.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jToggleFilterActionPerformed(evt);
-            }
-        });
-        jPanel1.add(jToggleFilter);
+        jToggleFilter.setPreferredSize(new Dimension(80, 45));
+        jToggleFilter.addActionListener(this::jToggleFilterActionPerformed);
+        actionsPanel.add(jToggleFilter);
 
-        jButton1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/ok.png"))); // NOI18N
-        jButton1.setText(AppLocal.getIntString("button.executereport")); // NOI18N
+        jButton1 = new JButton();
+        jButton1.setFont(new Font("Arial", Font.PLAIN, 12));
+        var okIcon = getClass().getResource("/com/openbravo/images/ok.png");
+        if (okIcon != null) {
+            jButton1.setIcon(new ImageIcon(okIcon));
+        }
+        jButton1.setText(AppLocal.getIntString("button.executereport"));
         jButton1.setToolTipText("Execute Report");
-        jButton1.setPreferredSize(new java.awt.Dimension(150, 45));
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
-            }
-        });
-        jPanel1.add(jButton1);
+        jButton1.setPreferredSize(new Dimension(150, 45));
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+        actionsPanel.add(jButton1);
 
-        jPanelHeader.add(jPanel1, java.awt.BorderLayout.SOUTH);
+        jPanelHeader.add(actionsPanel, BorderLayout.SOUTH);
+        add(jPanelHeader, BorderLayout.NORTH);
+    }
 
-        add(jPanelHeader, java.awt.BorderLayout.NORTH);
-    }// </editor-fold>//GEN-END:initComponents
-
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-
+    private void jButton1ActionPerformed(ActionEvent evt) {
         launchreport();
+    }
 
-    }//GEN-LAST:event_jButton1ActionPerformed
-
-    private void jToggleFilterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleFilterActionPerformed
-
+    private void jToggleFilterActionPerformed(ActionEvent evt) {
         jPanelFilter.setVisible(jToggleFilter.isSelected());
+    }
 
-    }//GEN-LAST:event_jToggleFilterActionPerformed
+    // Component Getters for Automation & Testing
+    public JPanel getFilterPanel() {
+        return jPanelFilter;
+    }
 
+    public JButton getBtnRun() {
+        return jButton1;
+    }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanelFilter;
-    private javax.swing.JPanel jPanelHeader;
-    private javax.swing.JToggleButton jToggleFilter;
-    // End of variables declaration//GEN-END:variables
-
+    public JToggleButton getBtnToggleFilter() {
+        return jToggleFilter;
+    }
 }

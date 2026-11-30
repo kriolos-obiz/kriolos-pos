@@ -1,5 +1,5 @@
 //    KriolOS POS
-//    Copyright (c) 2019-2023 KriolOS
+//    Copyright (c) 2019-2026 KriolOS
 //
 //    This program is free software: you can redistribute it and/or modify
 //    it under the terms of the GNU General Public License as published by
@@ -15,41 +15,64 @@
 //    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 package com.openbravo.pos.panels;
 
-import com.openbravo.pos.container.BeanFactoryApp;
-import com.openbravo.pos.container.BeanFactoryException;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.basic.BasicException;
-import com.openbravo.data.gui.*;
+import com.openbravo.data.gui.JCounter;
+import com.openbravo.data.gui.JLabelDirty;
+import com.openbravo.data.gui.JListNavigator;
+import com.openbravo.data.gui.JNavigator;
+import com.openbravo.data.gui.JSaver;
+import com.openbravo.data.gui.MessageInf;
 import com.openbravo.data.loader.ComparatorCreator;
 import com.openbravo.data.loader.Vectorer;
-import com.openbravo.data.user.*;
-import java.awt.BorderLayout;
-import java.awt.Component;
-import java.util.logging.Logger;
+import com.openbravo.data.user.BrowsableEditableData;
+import com.openbravo.data.user.DirtyManager;
+import com.openbravo.data.user.EditorRecord;
+import com.openbravo.data.user.ListProvider;
+import com.openbravo.data.user.SaveProvider;
+import com.openbravo.pos.container.BeanFactoryApp;
+import com.openbravo.pos.container.BeanFactoryException;
+
+import javax.swing.BorderFactory;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.ListCellRenderer;
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.io.Serial;
+import java.util.logging.Logger;
 
 /**
- *
- * @author adrianromero
+ * Abstract programmatic Swing base panel for CRUD master-detail table views.
  */
 public abstract class JPanelTable extends JPanel implements JPanelView, BeanFactoryApp {
 
+    @Serial
     private static final long serialVersionUID = 1L;
-    private final static Logger LOGEER = Logger.getLogger(JPanelTable.class.getName());
+    private static final Logger LOGEER = Logger.getLogger(JPanelTable.class.getName());
 
     protected BrowsableEditableData bd;
     protected DirtyManager dirty;
     protected AppView app;
 
+    private JPanel container;
+    private JPanel toolbar;
+
     public JPanelTable() {
         initComponents();
+        initDomainAdapters();
+    }
+
+    private void initDomainAdapters() {
+        setName("kriolos:panels:table-panel");
+        container.setName("kriolos:panels:table-container");
+        toolbar.setName("kriolos:panels:table-toolbar");
     }
 
     @Override
     public void init(AppView app) throws BeanFactoryException {
-
         LOGEER.info("Init JPanelTable");
         this.app = app;
         dirty = new DirtyManager();
@@ -63,52 +86,48 @@ public abstract class JPanelTable extends JPanel implements JPanelView, BeanFact
     }
 
     private void startNavigation() {
-
         if (bd == null) {
-            // init browsable editable data
             bd = new BrowsableEditableData(getListProvider(), getSaveProvider(), getEditor(), dirty);
         }
 
-        // Add the filter panel
         Component c = getFilter();
         if (c != null) {
             c.applyComponentOrientation(getComponentOrientation());
             add(c, BorderLayout.NORTH);
         }
 
-        // Add the editor
         c = getEditor().getComponent();
         if (c != null) {
             c.applyComponentOrientation(getComponentOrientation());
             container.add(c, BorderLayout.CENTER);
         }
 
-        // el panel este
         ListCellRenderer cr = getListCellRenderer();
         if (cr != null) {
-            JListNavigator nl = new JListNavigator(bd);
+            var nl = new JListNavigator(bd);
             nl.applyComponentOrientation(getComponentOrientation());
             nl.setCellRenderer(cr);
-            container.add(nl, java.awt.BorderLayout.LINE_START);
+            container.add(nl, BorderLayout.LINE_START);
         }
 
-        // add toolbar extras
         c = getToolbarExtras();
         if (c != null) {
             c.applyComponentOrientation(getComponentOrientation());
             toolbar.add(c);
         }
 
-        // La Toolbar
         c = new JLabelDirty(dirty);
         c.applyComponentOrientation(getComponentOrientation());
         toolbar.add(c);
+
         c = new JCounter(bd);
         c.applyComponentOrientation(getComponentOrientation());
         toolbar.add(c);
+
         c = new JNavigator(bd, getVectorer(), getComparatorCreator());
         c.applyComponentOrientation(getComponentOrientation());
         toolbar.add(c);
+
         c = new JSaver(bd);
         c.applyComponentOrientation(getComponentOrientation());
         toolbar.add(c);
@@ -147,6 +166,14 @@ public abstract class JPanelTable extends JPanel implements JPanelView, BeanFact
         return this;
     }
 
+    public JPanel getContainer() {
+        return container;
+    }
+
+    public JPanel getToolbar() {
+        return toolbar;
+    }
+
     @Override
     public void activate() throws BasicException {
         LOGEER.info("Call active");
@@ -156,41 +183,28 @@ public abstract class JPanelTable extends JPanel implements JPanelView, BeanFact
 
     @Override
     public boolean deactivate() {
-
+        if (bd == null) {
+            return true;
+        }
         try {
             return bd.actionClosingForm(this);
         } catch (BasicException eD) {
-            MessageInf msg = new MessageInf(MessageInf.SGN_NOTICE, AppLocal.getIntString("message.CannotMove"), eD);
+            var msg = new MessageInf(MessageInf.SGN_NOTICE, AppLocal.getIntString("message.CannotMove"), eD);
             msg.show(this);
             return false;
         }
     }
 
-    /**
-     * This method is called from within the constructor to initialize the form.
-     * WARNING: Do NOT modify this code. The content of this method is always
-     * regenerated by the Form Editor.
-     */
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        setLayout(new BorderLayout());
 
-        container = new javax.swing.JPanel();
-        toolbar = new javax.swing.JPanel();
+        container = new JPanel(new BorderLayout());
+        container.setFont(new Font("Arial", Font.PLAIN, 12));
 
-        setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
-        setLayout(new java.awt.BorderLayout());
+        toolbar = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 5));
+        container.add(toolbar, BorderLayout.NORTH);
 
-        container.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        container.setLayout(new java.awt.BorderLayout());
-        container.add(toolbar, java.awt.BorderLayout.NORTH);
-
-        add(container, java.awt.BorderLayout.CENTER);
-    }// </editor-fold>//GEN-END:initComponents
-
-
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JPanel container;
-    private javax.swing.JPanel toolbar;
-    // End of variables declaration//GEN-END:variables
-
+        add(container, BorderLayout.CENTER);
+    }
 }
