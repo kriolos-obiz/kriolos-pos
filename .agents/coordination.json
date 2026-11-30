@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-082",
+        "ticket": "KP-193",
+        "agent": "antigravity",
+        "branch": "feature/KP-193-presence-and-menu-form-elimination",
+        "title": "Eliminate NetBeans Forms and Implement Programmatic Layout for JPanelEmployeePresence and JPanelMenu",
+        "description": "Eliminated NetBeans form files and generated code for JPanelEmployeePresence and JPanelMenu, implemented programmatic Swing layout, anchored Rule 7.2 URNs, and added unit test suites.",
+        "completed_at": "2026-11-30T15:56:30Z"
+      },
+      {
         "id": "TASK-081",
         "ticket": "KP-192",
         "agent": "antigravity",
