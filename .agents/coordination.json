@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-089",
+        "ticket": "KP-199",
+        "agent": "antigravity",
+        "branch": "feature/KP-199-payment-voucher-card-magcard-form-elimination",
+        "title": "Eliminate NetBeans Forms and Implement Programmatic Layout for JPaymentVoucher, JPaymentCard, and JPaymentMagcard",
+        "description": "Eliminated NetBeans form files and generated code for JPaymentVoucher, JPaymentCard, and JPaymentMagcard, fixed totalToPay shadowing in JPaymentCard, implemented programmatic Swing layout, anchored Rule 7.2 URNs, and added unit test suite.",
+        "completed_at": "2026-11-30T17:58:00Z"
+      },
+      {
         "id": "TASK-088",
         "ticket": "KP-200",
         "agent": "antigravity",
