@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-105",
+        "ticket": "KP-216",
+        "agent": "antigravity",
+        "branch": "feature/KP-216-immutable-ticket-liquibase-schema",
+        "title": "Add Liquibase v5.1.0 Immutable Ticket schema and migration test",
+        "description": "Added db-changelog-v5_1_0.xml (6 changesets: extend tickets & ticketlines, create tickettaxes, ticketcustomers, ticketsecurity, and backfill tickettaxes from taxlines), registered in db-changelog-master.xml, and verified all 185 changesets + constraint enforcement with ImmutableTicketSchemaMigrationTest on H2 (1/1 passing).",
+        "completed_at": "2026-12-01T20:32:00Z"
+      },
+      {
         "id": "TASK-104",
         "ticket": "KP-215",
         "agent": "antigravity",

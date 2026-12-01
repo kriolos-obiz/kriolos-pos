@@ -1,0 +1,244 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+                   xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext
+                    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                    http://www.liquibase.org/xml/ns/pro
+                    http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.9.xsd
+                    http://www.liquibase.org/xml/ns/dbchangelog
+                    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
+
+    <!-- =================================================================== -->
+    <!-- KP-216 (Phase 1): Immutable Ticket (WORM) Schema & Regional Security -->
+    <!-- =================================================================== -->
+
+    <changeSet id="20261201-01" author="antigravity (KP-216)">
+        <comment>Extend tickets table with immutable header snapshots, financial totals, and Document Series (#87) hooks</comment>
+        <addColumn tableName="tickets">
+            <column name="money" type="VARCHAR(255)"/>
+            <column name="datenew" type="datetime"/>
+            <column name="host" type="VARCHAR(255)"/>
+            <column name="person_name" type="VARCHAR(255)"/>
+            <column name="subtotal" type="DECIMAL(19,4)"/>
+            <column name="tax_total" type="DECIMAL(19,4)"/>
+            <column name="discount_total" type="DECIMAL(19,4)"/>
+            <column name="total" type="DECIMAL(19,4)"/>
+            <column name="articles_count" type="DECIMAL(19,4)"/>
+            <column name="currency_code" type="VARCHAR(8)"/>
+            <column name="doc_series_id" type="VARCHAR(64)"/>
+            <column name="doc_type" type="VARCHAR(32)"/>
+            <column name="doc_number" type="VARCHAR(64)"/>
+            <column name="parent_ticket_id" type="VARCHAR(255)"/>
+            <column name="finalized_at" type="datetime"/>
+        </addColumn>
+        <createIndex indexName="idx_tickets_doc_series_num" tableName="tickets">
+            <column name="doc_series_id"/>
+            <column name="doc_number"/>
+        </createIndex>
+        <createIndex indexName="idx_tickets_parent" tableName="tickets">
+            <column name="parent_ticket_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="20261201-02" author="antigravity (KP-216)">
+        <comment>Extend ticketlines table with frozen product, cost, tax rule, and line calculation snapshots</comment>
+        <addColumn tableName="ticketlines">
+            <column name="product_reference" type="VARCHAR(255)"/>
+            <column name="product_code" type="VARCHAR(255)"/>
+            <column name="product_name" type="VARCHAR(255)"/>
+            <column name="product_category_id" type="VARCHAR(255)"/>
+            <column name="product_category_name" type="VARCHAR(255)"/>
+            <column name="product_pricebuy" type="DECIMAL(19,4)"/>
+            <column name="product_is_service" type="BOOLEAN"/>
+            <column name="tax_name" type="VARCHAR(255)"/>
+            <column name="tax_category_id" type="VARCHAR(255)"/>
+            <column name="tax_category_name" type="VARCHAR(255)"/>
+            <column name="tax_rate" type="DECIMAL(10,6)"/>
+            <column name="tax_rate_cascade" type="BOOLEAN"/>
+            <column name="tax_rate_order" type="INT"/>
+            <column name="line_subtotal" type="DECIMAL(19,4)"/>
+            <column name="line_tax" type="DECIMAL(19,4)"/>
+            <column name="line_total" type="DECIMAL(19,4)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="20261201-03" author="antigravity (KP-216)">
+        <comment>Create tickettaxes table storing immutable per-tax summary (rate, line_count, base, amount, total)</comment>
+        <createTable tableName="tickettaxes">
+            <column name="id" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tickettaxes"/>
+            </column>
+            <column name="ticket" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="taxid" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="tax_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="tax_category_id" type="VARCHAR(255)"/>
+            <column name="tax_category_name" type="VARCHAR(255)"/>
+            <column name="tax_rate" type="DECIMAL(10,6)" defaultValueNumeric="0.000000">
+                <constraints nullable="false"/>
+            </column>
+            <column name="rate_cascade" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="rate_order" type="INT"/>
+            <column name="line_count" type="INT" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="base" type="DECIMAL(19,4)" defaultValueNumeric="0.0000">
+                <constraints nullable="false"/>
+            </column>
+            <column name="amount" type="DECIMAL(19,4)" defaultValueNumeric="0.0000">
+                <constraints nullable="false"/>
+            </column>
+            <column name="total" type="DECIMAL(19,4)" defaultValueNumeric="0.0000">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint baseColumnNames="ticket"
+                                 baseTableName="tickettaxes"
+                                 constraintName="fk_tickettaxes_ticket"
+                                 deferrable="false"
+                                 initiallyDeferred="false"
+                                 onDelete="RESTRICT"
+                                 onUpdate="RESTRICT"
+                                 referencedColumnNames="id"
+                                 referencedTableName="tickets"/>
+        <createIndex indexName="idx_tickettaxes_ticket" tableName="tickettaxes">
+            <column name="ticket"/>
+        </createIndex>
+        <createIndex indexName="idx_tickettaxes_taxid" tableName="tickettaxes">
+            <column name="taxid"/>
+        </createIndex>
+        <createIndex indexName="idx_tickettaxes_taxcat" tableName="tickettaxes">
+            <column name="tax_category_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="20261201-04" author="antigravity (KP-216)">
+        <comment>Create ticketcustomers table storing immutable 1:0..1 customer snapshot at checkout</comment>
+        <createTable tableName="ticketcustomers">
+            <column name="ticket" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_ticketcustomers"/>
+            </column>
+            <column name="customer_id" type="VARCHAR(255)"/>
+            <column name="searchkey" type="VARCHAR(255)"/>
+            <column name="taxid" type="VARCHAR(255)"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="taxcategory_id" type="VARCHAR(255)"/>
+            <column name="taxcategory_name" type="VARCHAR(255)"/>
+            <column name="card" type="VARCHAR(255)"/>
+            <column name="address" type="VARCHAR(255)"/>
+            <column name="address2" type="VARCHAR(255)"/>
+            <column name="postal" type="VARCHAR(255)"/>
+            <column name="city" type="VARCHAR(255)"/>
+            <column name="region" type="VARCHAR(255)"/>
+            <column name="country" type="VARCHAR(255)"/>
+            <column name="email" type="VARCHAR(255)"/>
+            <column name="phone" type="VARCHAR(255)"/>
+            <column name="is_vip" type="BOOLEAN"/>
+            <column name="discount" type="DECIMAL(10,6)"/>
+        </createTable>
+        <addForeignKeyConstraint baseColumnNames="ticket"
+                                 baseTableName="ticketcustomers"
+                                 constraintName="fk_ticketcustomers_ticket"
+                                 deferrable="false"
+                                 initiallyDeferred="false"
+                                 onDelete="RESTRICT"
+                                 onUpdate="RESTRICT"
+                                 referencedColumnNames="id"
+                                 referencedTableName="tickets"/>
+        <createIndex indexName="idx_ticketcustomers_custid" tableName="ticketcustomers">
+            <column name="customer_id"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="20261201-05" author="antigravity (KP-216)">
+        <comment>Create ticketsecurity table storing pluggable integrity hashes and country/region fiscal signatures</comment>
+        <createTable tableName="ticketsecurity">
+            <column name="id" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_ticketsecurity"/>
+            </column>
+            <column name="ticket" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="region_code" type="VARCHAR(16)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="scheme" type="VARCHAR(64)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="algorithm" type="VARCHAR(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="hash_value" type="VARCHAR(512)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="prev_hash" type="VARCHAR(512)"/>
+            <column name="key_version" type="VARCHAR(32)"/>
+            <column name="signed_payload" type="CLOB"/>
+            <column name="metadata_json" type="CLOB"/>
+            <column name="created_at" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint baseColumnNames="ticket"
+                                 baseTableName="ticketsecurity"
+                                 constraintName="fk_ticketsecurity_ticket"
+                                 deferrable="false"
+                                 initiallyDeferred="false"
+                                 onDelete="RESTRICT"
+                                 onUpdate="RESTRICT"
+                                 referencedColumnNames="id"
+                                 referencedTableName="tickets"/>
+        <addUniqueConstraint columnNames="ticket, scheme"
+                             constraintName="uk_ticketsecurity_ticket_scheme"
+                             tableName="ticketsecurity"/>
+        <createIndex indexName="idx_ticketsecurity_region_scheme" tableName="ticketsecurity">
+            <column name="region_code"/>
+            <column name="scheme"/>
+            <column name="created_at"/>
+        </createIndex>
+        <modifySql dbms="mysql,mariadb">
+            <replace replace="CLOB" with="LONGTEXT"/>
+        </modifySql>
+    </changeSet>
+
+    <changeSet id="20261201-06" author="antigravity (KP-216)">
+        <comment>Backfill tickettaxes from legacy taxlines for existing finalized tickets</comment>
+        <sql>
+            INSERT INTO tickettaxes (
+                id, ticket, taxid, tax_name, tax_category_id, tax_category_name,
+                tax_rate, rate_cascade, rate_order, line_count, base, amount, total
+            )
+            SELECT
+                tl.id,
+                tl.receipt,
+                tl.taxid,
+                t.name,
+                t.category,
+                tc.name,
+                t.rate,
+                t.ratecascade,
+                t.rateorder,
+                0,
+                tl.base,
+                tl.amount,
+                tl.base + tl.amount
+            FROM taxlines tl
+            INNER JOIN tickets tk ON tk.id = tl.receipt
+            INNER JOIN taxes t ON t.id = tl.taxid
+            LEFT JOIN taxcategories tc ON tc.id = t.category
+            WHERE NOT EXISTS (
+                SELECT 1 FROM tickettaxes tt WHERE tt.id = tl.id
+            )
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

@@ -15,5 +15,6 @@
     <include file="pos_liquidbase/db-changelog-v5_0.xml"/>
     <include file="pos_liquidbase/db-changelog-v5_0_1.xml"/>
     <include file="pos_liquidbase/db-changelog-v5_0_2.xml"/>
+    <include file="pos_liquidbase/db-changelog-v5_1_0.xml"/>
     
 </databaseChangeLog>
