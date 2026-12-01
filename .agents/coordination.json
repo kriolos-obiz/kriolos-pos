@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-099",
+        "ticket": "KP-210",
+        "agent": "antigravity",
+        "branch": "feature/KP-210-hardware-report-misc-modernization",
+        "title": "Modernize hardware, lib-report, PaymentPanelEMV, and RolesView UI panels",
+        "description": "Removed NetBeans guard comments across DeviceFiscalPrinterJavaPOS, DeviceDisplayPanel, DeviceDisplayWindow, JRViewer400, PaymentPanelEMV, and RolesView, anchored Rule 7.2 URNs, and added HardwareUiPanelsTest and PaymentPanelEMVTest (all passing).",
+        "completed_at": "2026-12-01T13:00:30Z"
+      },
+      {
         "id": "TASK-098",
         "ticket": "KP-209",
         "agent": "antigravity",
