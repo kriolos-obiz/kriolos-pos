@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-102",
+        "ticket": "KP-213",
+        "agent": "antigravity",
+        "branch": "feature/KP-213-sales-ui-modernization",
+        "title": "Modernize 20 sales/ UI classes",
+        "description": "Removed NetBeans guard comments across all 20 UI classes in com.openbravo.pos.sales (sales/, restaurant/, shared/), anchored Rule 7.2 kriolos:sales:* URNs, and added SalesUiPanelsTest (1/1 passing).",
+        "completed_at": "2026-12-01T18:40:00Z"
+      },
+      {
         "id": "TASK-101",
         "ticket": "KP-212",
         "agent": "antigravity",

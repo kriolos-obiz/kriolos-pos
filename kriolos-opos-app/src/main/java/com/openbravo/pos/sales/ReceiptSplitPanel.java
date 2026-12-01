@@ -128,7 +128,6 @@ public class ReceiptSplitPanel extends JPanel {
     }
 
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
         GridBagConstraints gridBagConstraints;
 
@@ -267,9 +266,9 @@ public class ReceiptSplitPanel extends JPanel {
         jPanel1.add(jPanel3);
 
         add(jPanel1, BorderLayout.CENTER);
-    }// </editor-fold>//GEN-END:initComponents
+    }
 
-    private void m_jButtonOKActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_m_jButtonOKActionPerformed
+    private void m_jButtonOKActionPerformed(java.awt.event.ActionEvent evt) {
         if (receipttwo.getTicket().getLinesCount() > 0) {
             accepted = true;
             if (modalContext != null) {
@@ -277,44 +276,43 @@ public class ReceiptSplitPanel extends JPanel {
                 modalContext.close();
             }
         }
-    }//GEN-LAST:event_m_jButtonOKActionPerformed
+    }
 
-    private void m_jButtonCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_m_jButtonCancelActionPerformed
+    private void m_jButtonCancelActionPerformed(java.awt.event.ActionEvent evt) {
         accepted = false;
         if (modalContext != null) {
             modalContext.close();
         }
-    }//GEN-LAST:event_m_jButtonCancelActionPerformed
+    }
 
-    private void jBtnToRightAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnToRightAllActionPerformed
+    private void jBtnToRightAllActionPerformed(java.awt.event.ActionEvent evt) {
         TicketLineInfo[] lines = receiptone.getSelectedLines();
         if (lines != null) {
             receipttwo.addSelectedLines(lines);
         }
-    }//GEN-LAST:event_jBtnToRightAllActionPerformed
+    }
 
-    private void jBtnToRightOneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnToRightOneActionPerformed
+    private void jBtnToRightOneActionPerformed(java.awt.event.ActionEvent evt) {
         TicketLineInfo[] lines = receiptone.getSelectedLinesUnit();
         if (lines != null) {
             receipttwo.addSelectedLines(lines);
         }
-    }//GEN-LAST:event_jBtnToRightOneActionPerformed
+    }
 
-    private void jBtnToLeftOneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnToLeftOneActionPerformed
+    private void jBtnToLeftOneActionPerformed(java.awt.event.ActionEvent evt) {
         TicketLineInfo[] lines = receipttwo.getSelectedLinesUnit();
         if (lines != null) {
             receiptone.addSelectedLines(lines);
         }
-    }//GEN-LAST:event_jBtnToLeftOneActionPerformed
+    }
 
-    private void jBtnToLeftAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnToLeftAllActionPerformed
+    private void jBtnToLeftAllActionPerformed(java.awt.event.ActionEvent evt) {
         TicketLineInfo[] lines = receipttwo.getSelectedLines();
         if (lines != null) {
             receiptone.addSelectedLines(lines);
         }
-    }//GEN-LAST:event_jBtnToLeftAllActionPerformed
+    }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
     private JButton jBtnToLeftAll;
     private JButton jBtnToLeftOne;
     private JButton jBtnToRightAll;
@@ -326,5 +324,4 @@ public class ReceiptSplitPanel extends JPanel {
     private JPanel jPanel5;
     private JButton m_jButtonCancel;
     private JButton m_jButtonOK;
-    // End of variables declaration//GEN-END:variables
 }

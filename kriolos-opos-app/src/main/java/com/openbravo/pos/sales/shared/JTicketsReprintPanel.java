@@ -193,7 +193,6 @@ public class JTicketsReprintPanel extends JPanel {
     }
 
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         jPanel1 = new JPanel();
@@ -241,15 +240,14 @@ public class JTicketsReprintPanel extends JPanel {
         jPanel3.add(m_jButtonCancel);
 
         add(jPanel3, BorderLayout.SOUTH);
-    }// </editor-fold>//GEN-END:initComponents
+    }
 
-    private void m_jButtonCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_m_jButtonCancelActionPerformed
+    private void m_jButtonCancelActionPerformed(java.awt.event.ActionEvent evt) {
         if (modalContext != null) {
             modalContext.close();
         }
-    }//GEN-LAST:event_m_jButtonCancelActionPerformed
+    }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
     private JPanel jPanel1;
     private JPanel jPanel2;
     private JPanel jPanel3;
@@ -257,5 +255,4 @@ public class JTicketsReprintPanel extends JPanel {
     private JScrollPane jScrollPane1;
     private JButton m_jButtonCancel;
     private JPanel m_jtickets;
-    // End of variables declaration//GEN-END:variables
 }
