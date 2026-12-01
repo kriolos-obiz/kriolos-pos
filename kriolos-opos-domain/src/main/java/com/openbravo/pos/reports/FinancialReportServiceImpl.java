@@ -54,17 +54,18 @@ public class FinancialReportServiceImpl implements FinancialReportService {
 
         report.setPaymentLines(paymentLines != null ? paymentLines : new ArrayList<>());
 
-        // 3. Category Sales Summary
+        // 3. Category Sales Summary (immutable ticketlines snapshot with legacy fallback)
         Object[] valcategorysales = (Object[]) new PreparedSentence(session,
                 "SELECT COUNT(*), "
-                        + "SUM(ticketlines.UNITS), "
-                        + "SUM((ticketlines.PRICE + ticketlines.PRICE * taxes.RATE ) * ticketlines.UNITS) "
-                        + "FROM ticketlines, tickets, receipts, taxes "
-                        + "WHERE ticketlines.TICKET = tickets.ID AND tickets.ID = receipts.ID "
-                        + "AND ticketlines.TAXID = taxes.ID "
-                        + "AND ticketlines.PRODUCT IS NOT NULL "
-                        + "AND receipts.MONEY = ? "
-                        + "GROUP BY receipts.MONEY",
+                        + "SUM(tl.UNITS), "
+                        + "SUM(COALESCE(tl.LINE_TOTAL, (tl.PRICE + tl.PRICE * COALESCE(tl.TAX_RATE, tx.RATE)) * tl.UNITS)) "
+                        + "FROM ticketlines tl "
+                        + "INNER JOIN tickets tk ON tl.TICKET = tk.ID "
+                        + "LEFT OUTER JOIN receipts r ON tk.ID = r.ID "
+                        + "LEFT OUTER JOIN taxes tx ON tl.TAXID = tx.ID "
+                        + "WHERE tl.PRODUCT IS NOT NULL "
+                        + "AND COALESCE(tk.MONEY, r.MONEY) = ? "
+                        + "GROUP BY COALESCE(tk.MONEY, r.MONEY)",
                 SerializerWriteString.INSTANCE,
                 new SerializerReadBasic(new Datas[] { Datas.INT, Datas.DOUBLE, Datas.DOUBLE }))
                 .find(money);
@@ -80,16 +81,20 @@ public class FinancialReportServiceImpl implements FinancialReportService {
             report.setCategorySalesTotal(0.0);
         }
 
-        // 4. Category Sales Lines
+        // 4. Category Sales Lines (immutable ticketlines snapshot with legacy fallback)
         List<CategorySalesLine> categorys = new PreparedSentence(session,
-                "SELECT a.NAME, SUM(c.UNITS), SUM(c.UNITS * (c.PRICE + (c.PRICE * d.RATE))) "
-                        + "FROM categories as a "
-                        + "LEFT JOIN products as b on a.id = b.CATEGORY "
-                        + "LEFT JOIN ticketlines as c on b.id = c.PRODUCT "
-                        + "LEFT JOIN taxes as d on c.TAXID = d.ID "
-                        + "LEFT JOIN receipts as e on c.TICKET = e.ID "
-                        + "WHERE e.MONEY = ? "
-                        + "GROUP BY a.NAME",
+                "SELECT COALESCE(tl.PRODUCT_CATEGORY_NAME, cat.NAME), "
+                        + "SUM(tl.UNITS), "
+                        + "SUM(COALESCE(tl.LINE_TOTAL, tl.UNITS * (tl.PRICE + (tl.PRICE * COALESCE(tl.TAX_RATE, tx.RATE))))) "
+                        + "FROM ticketlines tl "
+                        + "INNER JOIN tickets tk ON tl.TICKET = tk.ID "
+                        + "LEFT OUTER JOIN receipts r ON tk.ID = r.ID "
+                        + "LEFT OUTER JOIN products p ON tl.PRODUCT = p.ID "
+                        + "LEFT OUTER JOIN categories cat ON p.CATEGORY = cat.ID "
+                        + "LEFT OUTER JOIN taxes tx ON tl.TAXID = tx.ID "
+                        + "WHERE COALESCE(tk.MONEY, r.MONEY) = ? "
+                        + "AND COALESCE(tl.PRODUCT_CATEGORY_NAME, cat.NAME) IS NOT NULL "
+                        + "GROUP BY COALESCE(tl.PRODUCT_CATEGORY_NAME, cat.NAME)",
                 SerializerWriteString.INSTANCE,
                 new SerializerReadClass(CategorySalesLine.class))
                 .list(money);
@@ -114,11 +119,13 @@ public class FinancialReportServiceImpl implements FinancialReportService {
             report.setSalesBase(0.0);
         }
 
-        // 6. Taxes Summary
+        // 6. Taxes Summary (immutable tickettaxes)
         Object[] rectaxes = (Object[]) new PreparedSentence(session,
-                "SELECT COALESCE(SUM(taxlines.AMOUNT), 0), COALESCE(SUM(taxlines.BASE), 0) "
-                        + "FROM receipts, taxlines "
-                        + "WHERE receipts.ID = taxlines.RECEIPT AND receipts.MONEY = ?",
+                "SELECT COALESCE(SUM(tt.AMOUNT), 0), COALESCE(SUM(tt.BASE), 0) "
+                        + "FROM tickettaxes tt "
+                        + "INNER JOIN tickets tk ON tt.TICKET = tk.ID "
+                        + "LEFT OUTER JOIN receipts r ON tk.ID = r.ID "
+                        + "WHERE COALESCE(tk.MONEY, r.MONEY) = ?",
                 SerializerWriteString.INSTANCE,
                 new SerializerReadBasic(new Datas[] { Datas.DOUBLE, Datas.DOUBLE }))
                 .find(money);
@@ -130,13 +137,17 @@ public class FinancialReportServiceImpl implements FinancialReportService {
             report.setSalesTaxes(0.0);
         }
 
-        // 7. Sales Lines (Taxes breakdown)
+        // 7. Sales Lines (Taxes breakdown from immutable tickettaxes)
         List<SalesLine> asales = new PreparedSentence(session,
-                "SELECT taxcategories.NAME, COALESCE(SUM(taxlines.AMOUNT),0), COALESCE(SUM(taxlines.BASE),0), COALESCE(SUM(taxlines.BASE + taxlines.AMOUNT),0) "
-                        + "FROM receipts, taxlines, taxes, taxcategories "
-                        + "WHERE receipts.ID = taxlines.RECEIPT AND taxlines.TAXID = taxes.ID AND taxes.CATEGORY = taxcategories.ID "
-                        + "AND receipts.MONEY = ?"
-                        + "GROUP BY taxcategories.NAME",
+                "SELECT COALESCE(tt.TAX_CATEGORY_NAME, tt.TAX_NAME), "
+                        + "COALESCE(SUM(tt.AMOUNT), 0), "
+                        + "COALESCE(SUM(tt.BASE), 0), "
+                        + "COALESCE(SUM(tt.TOTAL), 0) "
+                        + "FROM tickettaxes tt "
+                        + "INNER JOIN tickets tk ON tt.TICKET = tk.ID "
+                        + "LEFT OUTER JOIN receipts r ON tk.ID = r.ID "
+                        + "WHERE COALESCE(tk.MONEY, r.MONEY) = ? "
+                        + "GROUP BY COALESCE(tt.TAX_CATEGORY_NAME, tt.TAX_NAME)",
                 SerializerWriteString.INSTANCE,
                 new SerializerReadClass(SalesLine.class))
                 .list(money);
@@ -167,17 +178,17 @@ public class FinancialReportServiceImpl implements FinancialReportService {
 
         report.setDrawerOpenedLines(drawerOpenedLines != null ? drawerOpenedLines : new ArrayList<>());
 
-        // 10. Product Sales Summary
+        // 10. Product Sales Summary (immutable ticketlines snapshot with legacy fallback)
         Object[] valproductsales = (Object[]) new PreparedSentence(session,
-                "SELECT COUNT(*), SUM(ticketlines.UNITS), "
-                        + "SUM((ticketlines.PRICE + ticketlines.PRICE * taxes.RATE ) * ticketlines.UNITS) "
-                        + "FROM ticketlines, tickets, receipts, taxes "
-                        + "WHERE ticketlines.TICKET = tickets.ID "
-                        + "AND tickets.ID = receipts.ID "
-                        + "AND ticketlines.TAXID = taxes.ID "
-                        + "AND ticketlines.PRODUCT IS NOT NULL "
-                        + "AND receipts.MONEY = ? "
-                        + "GROUP BY receipts.MONEY",
+                "SELECT COUNT(*), SUM(tl.UNITS), "
+                        + "SUM(COALESCE(tl.LINE_TOTAL, (tl.PRICE + tl.PRICE * COALESCE(tl.TAX_RATE, tx.RATE)) * tl.UNITS)) "
+                        + "FROM ticketlines tl "
+                        + "INNER JOIN tickets tk ON tl.TICKET = tk.ID "
+                        + "LEFT OUTER JOIN receipts r ON tk.ID = r.ID "
+                        + "LEFT OUTER JOIN taxes tx ON tl.TAXID = tx.ID "
+                        + "WHERE tl.PRODUCT IS NOT NULL "
+                        + "AND COALESCE(tk.MONEY, r.MONEY) = ? "
+                        + "GROUP BY COALESCE(tk.MONEY, r.MONEY)",
                 SerializerWriteString.INSTANCE,
                 new SerializerReadBasic(new Datas[] { Datas.INT, Datas.DOUBLE, Datas.DOUBLE }))
                 .find(money);
@@ -193,16 +204,20 @@ public class FinancialReportServiceImpl implements FinancialReportService {
             report.setProductSalesTotal(0.0);
         }
 
-        // 11. Product Sales Lines
+        // 11. Product Sales Lines (immutable ticketlines snapshot with legacy fallback)
         List<ProductSalesLine> products = new PreparedSentence(session,
-                "SELECT products.NAME, SUM(ticketlines.UNITS), ticketlines.PRICE, taxes.RATE "
-                        + "FROM ticketlines, tickets, receipts, products, taxes "
-                        + "WHERE ticketlines.PRODUCT = products.ID "
-                        + "AND ticketlines.TICKET = tickets.ID "
-                        + "AND tickets.ID = receipts.ID "
-                        + "AND ticketlines.TAXID = taxes.ID "
-                        + "AND receipts.MONEY = ? "
-                        + "GROUP BY products.NAME, ticketlines.PRICE, taxes.RATE",
+                "SELECT COALESCE(tl.PRODUCT_NAME, p.NAME), "
+                        + "SUM(tl.UNITS), "
+                        + "tl.PRICE, "
+                        + "COALESCE(tl.TAX_RATE, tx.RATE) "
+                        + "FROM ticketlines tl "
+                        + "INNER JOIN tickets tk ON tl.TICKET = tk.ID "
+                        + "LEFT OUTER JOIN receipts r ON tk.ID = r.ID "
+                        + "LEFT OUTER JOIN products p ON tl.PRODUCT = p.ID "
+                        + "LEFT OUTER JOIN taxes tx ON tl.TAXID = tx.ID "
+                        + "WHERE COALESCE(tk.MONEY, r.MONEY) = ? "
+                        + "AND COALESCE(tl.PRODUCT_NAME, p.NAME) IS NOT NULL "
+                        + "GROUP BY COALESCE(tl.PRODUCT_NAME, p.NAME), tl.PRICE, COALESCE(tl.TAX_RATE, tx.RATE)",
                 SerializerWriteString.INSTANCE,
                 new SerializerReadClass(ProductSalesLine.class))
                 .list(money);

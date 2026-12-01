@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-109",
+        "ticket": "KP-220",
+        "agent": "antigravity",
+        "branch": "feature/KP-220-immutable-close-cash-and-core-reports",
+        "title": "Migrate FinancialReportServiceImpl and Priority 1 tax/profit reports to immutable ticket* snapshots",
+        "description": "Migrated FinancialReportServiceImpl Queries 3, 4, 6, 7, 10, 11 and Priority 1 report scripts (sales_taxes, sales_saletaxes, sales_taxcatsales, sales_productsalesprofit, sales_productsalesprofit_1) to read from tickettaxes and ticketlines snapshots with COALESCE legacy fallback; verified with FinancialReportImmutabilityTest on H2 (0 drift after mutating products, categories, taxes, and taxcategories).",
+        "completed_at": "2026-12-01T21:57:00Z"
+      },
+      {
         "id": "TASK-108",
         "ticket": "KP-219",
         "agent": "antigravity",

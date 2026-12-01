@@ -24,23 +24,22 @@ report.setResourceBundle("com/openbravo/reports/sales_taxcatsales_messages");
 
 report.setSentence("SELECT " + 
        "closedcash.DATEEND, " +
-       "taxes.NAME AS TAXNAME, " +
-       "categories.NAME, " +
+       "COALESCE(ticketlines.TAX_NAME, taxes.NAME) AS TAXNAME, " +
+       "COALESCE(ticketlines.PRODUCT_CATEGORY_NAME, categories.NAME) AS NAME, " +
        "SUM(ticketlines.UNITS) AS QTY, " +
-       "SUM(ticketlines.PRICE * ticketlines.UNITS) AS CATPRICE, " +
-       "SUM((ticketlines.PRICE * taxes.RATE) * ticketlines.UNITS) AS CATTAX, " +
-       "SUM((ticketlines.PRICE + (ticketlines.PRICE * taxes.RATE)) * ticketlines.UNITS) AS CATTOTAL " +
+       "SUM(COALESCE(ticketlines.LINE_SUBTOTAL, ticketlines.PRICE * ticketlines.UNITS)) AS CATPRICE, " +
+       "SUM(COALESCE(ticketlines.LINE_TAX, (ticketlines.PRICE * COALESCE(ticketlines.TAX_RATE, taxes.RATE)) * ticketlines.UNITS)) AS CATTAX, " +
+       "SUM(COALESCE(ticketlines.LINE_TOTAL, (ticketlines.PRICE + (ticketlines.PRICE * COALESCE(ticketlines.TAX_RATE, taxes.RATE))) * ticketlines.UNITS)) AS CATTOTAL " +
     "FROM receipts receipts " +
        "INNER JOIN closedcash closedcash ON closedcash.MONEY = receipts.MONEY " +
        "INNER JOIN tickets tickets ON receipts.ID = tickets.ID " +
        "INNER JOIN ticketlines ticketlines ON tickets.ID = ticketlines.TICKET " +
-       "INNER JOIN taxes taxes ON ticketlines.TAXID = taxes.ID " +
+       "LEFT OUTER JOIN taxes taxes ON ticketlines.TAXID = taxes.ID " +
        "LEFT OUTER JOIN products products ON ticketlines.PRODUCT = products.ID " +
        "LEFT OUTER JOIN categories categories ON products.CATEGORY = categories.ID " +
-       "LEFT OUTER JOIN products_cat products_cat ON products_cat.PRODUCT = products.ID " +
     "WHERE ?(QBF_FILTER) " +
-    "GROUP BY closedcash.DATEEND, taxes.NAME, categories.NAME " +
-    "ORDER BY TAXNAME ASC, categories.NAME ASC");
+    "GROUP BY closedcash.DATEEND, COALESCE(ticketlines.TAX_NAME, taxes.NAME), COALESCE(ticketlines.PRODUCT_CATEGORY_NAME, categories.NAME) " +
+    "ORDER BY TAXNAME ASC, NAME ASC");
 
 report.addParameter("receipts.DATENEW");
 report.addParameter("receipts.DATENEW");

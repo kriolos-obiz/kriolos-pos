@@ -31,30 +31,26 @@ report.setResourceBundle("com/openbravo/reports/sales_productsalesprofit_message
 // Amend: JG uniCenta July 2014
 
 report.setSentence("SELECT " +
-    "products.NAME, " +
-    "IFNULL((SELECT CODE FROM products WHERE id = ticketlines.PRODUCT),'-') AS CODE, " +
-        " tickets.TICKETID,  " +
-        "receipts.datenew AS DATE, " +
-    "IFNULL(CAST((SELECT NAME FROM products WHERE id = ticketlines.PRODUCT) AS CHAR(10000) CHARACTER SET utf8), " +
-        "CAST(CONCAT(SUBSTR(ticketlines.attributes, " +
-        "LOCATE('product.name', ticketlines.attributes) + 14, " +
-        "(LOCATE('%</entry>', ticketlines.attributes)-LOCATE('product.name', ticketlines.attributes)-14)),'%') AS CHAR(10000) CHARACTER SET utf8)) AS NAME, " +
-    "IFNULL((SELECT PRICEBUY FROM products WHERE id = ticketlines.PRODUCT),0) AS PRICEBUY, " +
-        "ticketlines.PRICE AS PRICESELL, " +
-        "(ticketlines.units) AS UNITSSOLD, " +
-        "(ticketlines.UNITS*ticketlines.PRICE) AS TOTAL, " +
-        "(ticketlines.UNITS*(ticketlines.PRICE-IFNULL((SELECT PRICEBUY FROM products WHERE id = ticketlines.PRODUCT),0))) AS PROFITLOSS " +
-    "FROM products, ticketlines " +
-        "LEFT JOIN tickets ON tickets.id = ticketlines.TICKET " +
-        "LEFT JOIN receipts ON receipts.ID = tickets.id " +
+    "COALESCE(ticketlines.PRODUCT_CODE, products.CODE, '-') AS CODE, " +
+    "tickets.TICKETID, " +
+    "receipts.DATENEW AS DATE, " +
+    "COALESCE(ticketlines.PRODUCT_NAME, products.NAME) AS NAME, " +
+    "COALESCE(ticketlines.PRODUCT_PRICEBUY, products.PRICEBUY, 0) AS PRICEBUY, " +
+    "ticketlines.PRICE AS PRICESELL, " +
+    "ticketlines.UNITS AS UNITSSOLD, " +
+    "COALESCE(ticketlines.LINE_SUBTOTAL, ticketlines.UNITS * ticketlines.PRICE) AS TOTAL, " +
+    "(ticketlines.UNITS * (ticketlines.PRICE - COALESCE(ticketlines.PRODUCT_PRICEBUY, products.PRICEBUY, 0))) AS PROFITLOSS " +
+    "FROM ticketlines " +
+    "INNER JOIN tickets ON tickets.ID = ticketlines.TICKET " +
+    "INNER JOIN receipts ON receipts.ID = tickets.ID " +
+    "LEFT OUTER JOIN products ON products.ID = ticketlines.PRODUCT " +
     "WHERE ?(QBF_FILTER) " +
-    "ORDER BY products.NAME, receipts.DATENEW DESC");
+    "ORDER BY NAME, receipts.DATENEW DESC");
 
 report.addParameter("receipts.DATENEW");
 report.addParameter("receipts.DATENEW");
 paramdates = new com.openbravo.pos.reports.JParamsDatesInterval();
 paramdates.setStartDate(com.openbravo.beans.DateUtils.getToday());
-// JG - 8 Jan 14 paramdates.setEndDate(com.openbravo.beans.DateUtils.getToday());
 paramdates.setEndDate(com.openbravo.beans.DateUtils.getTodayMinutes());
 report.addQBFFilter(paramdates);
 

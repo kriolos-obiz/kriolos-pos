@@ -23,13 +23,15 @@ report.setReport("/com/openbravo/reports/sales_taxes");
 report.setResourceBundle("com/openbravo/reports/sales_taxes_messages");
 
 report.setSentence(
-                "SELECT taxcategories.ID AS TAXID, taxcategories.NAME AS TAXNAME, " +
-                    "SUM(taxlines.AMOUNT) AS TOTALTAXES, " +
-                    "SUM(taxlines.BASE) AS TOTALBASE " +
-                "FROM receipts, taxlines, taxes, taxcategories " + 
-                "WHERE receipts.ID = taxlines.RECEIPT AND taxlines.TAXID = taxes.ID AND taxes.CATEGORY = taxcategories.ID " +
-                "AND ?(QBF_FILTER) " +
-                "GROUP BY taxcategories.ID,  taxcategories.NAME");
+                "SELECT COALESCE(tickettaxes.TAX_CATEGORY_ID, tickettaxes.TAXID) AS TAXID, " +
+                    "COALESCE(tickettaxes.TAX_CATEGORY_NAME, tickettaxes.TAX_NAME) AS TAXNAME, " +
+                    "SUM(tickettaxes.AMOUNT) AS TOTALTAXES, " +
+                    "SUM(tickettaxes.BASE) AS TOTALBASE " +
+                "FROM receipts " +
+                "INNER JOIN tickettaxes ON receipts.ID = tickettaxes.TICKET " +
+                "WHERE ?(QBF_FILTER) " +
+                "GROUP BY COALESCE(tickettaxes.TAX_CATEGORY_ID, tickettaxes.TAXID), " +
+                    "COALESCE(tickettaxes.TAX_CATEGORY_NAME, tickettaxes.TAX_NAME)");
 
 report.addParameter("receipts.DATENEW");
 report.addParameter("receipts.DATENEW");
@@ -37,9 +39,7 @@ report.addParameter("receipts.DATENEW");
 paramdates = new com.openbravo.pos.reports.JParamsDatesInterval();
 
 paramdates.setStartDate(com.openbravo.beans.DateUtils.getToday());
-// JG - 8 Jan 14 paramdates.setEndDate(com.openbravo.beans.DateUtils.getToday());
 paramdates.setEndDate(com.openbravo.beans.DateUtils.getTodayMinutes());
-
 
 report.addQBFFilter(paramdates);
 

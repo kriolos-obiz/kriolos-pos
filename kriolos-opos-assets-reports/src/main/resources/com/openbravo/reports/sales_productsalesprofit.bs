@@ -28,22 +28,25 @@ report.setReport("/com/openbravo/reports/sales_productsalesprofit");
 report.setResourceBundle("com/openbravo/reports/sales_productsalesprofit_messages");
 
 report.setSentence("SELECT " +
-       "products.REFERENCE, " +
-       "products.NAME, " +
-       "products.PRICEBUY, " +
-       "products.PRICESELL, " +
+       "COALESCE(ticketlines.PRODUCT_REFERENCE, products.REFERENCE) AS REFERENCE, " +
+       "COALESCE(ticketlines.PRODUCT_NAME, products.NAME) AS NAME, " +
+       "COALESCE(ticketlines.PRODUCT_PRICEBUY, products.PRICEBUY) AS PRICEBUY, " +
+       "COALESCE(products.PRICESELL, ticketlines.PRICE) AS PRICESELL, " +
        "SUM(ticketlines.UNITS) AS SOLD_UNITS, " +
-       "SUM(ticketlines.UNITS * products.PRICEBUY) AS COST_VALUE, " +
-       "SUM(ticketlines.UNITS * products.PRICESELL) AS EXPECTED_SALES_VALUE, " +
+       "SUM(ticketlines.UNITS * COALESCE(ticketlines.PRODUCT_PRICEBUY, products.PRICEBUY)) AS COST_VALUE, " +
+       "SUM(ticketlines.UNITS * COALESCE(products.PRICESELL, ticketlines.PRICE)) AS EXPECTED_SALES_VALUE, " +
        "SUM(ticketlines.UNITS * ticketlines.PRICE) AS ACTUAL_SALES_VALUE, " +
-       "SUM(ticketlines.UNITS * products.PRICESELL) - SUM(ticketlines.UNITS * products.PRICEBUY) AS EXPECTED_PROFIT, " +
-       "SUM(ticketlines.UNITS * ticketlines.PRICE) - SUM(ticketlines.UNITS * products.PRICEBUY) AS ACTUAL_PROFIT " +
+       "SUM(ticketlines.UNITS * COALESCE(products.PRICESELL, ticketlines.PRICE)) - SUM(ticketlines.UNITS * COALESCE(ticketlines.PRODUCT_PRICEBUY, products.PRICEBUY)) AS EXPECTED_PROFIT, " +
+       "SUM(ticketlines.UNITS * ticketlines.PRICE) - SUM(ticketlines.UNITS * COALESCE(ticketlines.PRODUCT_PRICEBUY, products.PRICEBUY)) AS ACTUAL_PROFIT " +
   "FROM ticketlines ticketlines " +
        "INNER JOIN receipts receipts ON ticketlines.TICKET = receipts.ID " +
-       "INNER JOIN products products ON ticketlines.PRODUCT = products.ID " +
+       "LEFT OUTER JOIN products products ON ticketlines.PRODUCT = products.ID " +
     "WHERE ?(QBF_FILTER) " +
-    "GROUP BY products.REFERENCE, products.NAME, products.PRICEBUY, products.PRICESELL " +
-    "ORDER BY products.REFERENCE ASC");
+    "GROUP BY COALESCE(ticketlines.PRODUCT_REFERENCE, products.REFERENCE), " +
+       "COALESCE(ticketlines.PRODUCT_NAME, products.NAME), " +
+       "COALESCE(ticketlines.PRODUCT_PRICEBUY, products.PRICEBUY), " +
+       "COALESCE(products.PRICESELL, ticketlines.PRICE) " +
+    "ORDER BY REFERENCE ASC");
 
 report.addParameter("RECEIPTS.DATENEW");
 report.addParameter("RECEIPTS.DATENEW");
