@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-098",
+        "ticket": "KP-209",
+        "agent": "antigravity",
+        "branch": "feature/KP-209-ticket-filters-modernization",
+        "title": "Modernize ticket/ filter panels",
+        "description": "Removed NetBeans guard comments across 8 ticket/ filter panels, anchored Rule 7.2 kriolos:ticket:* URNs, added package getters, and added TicketFilterPanelsTest suite (1/1 passing).",
+        "completed_at": "2026-12-01T12:33:15Z"
+      },
+      {
         "id": "TASK-097",
         "ticket": "KP-208",
         "agent": "antigravity",
