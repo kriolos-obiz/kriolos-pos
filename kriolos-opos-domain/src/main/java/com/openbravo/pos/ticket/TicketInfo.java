@@ -28,8 +28,10 @@ import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.payment.PaymentInfo;
 import com.openbravo.pos.payment.PaymentInfoMagcard;
 import com.openbravo.pos.payment.PaymentInfoTicket;
+import com.openbravo.pos.ticket.security.TicketSecurityRecord;
 import com.openbravo.util.StringUtils;
 import java.io.*;
+import java.time.Instant;
 import java.util.*;
 
 /**
@@ -92,6 +94,14 @@ public final class TicketInfo implements SerializableRead, Externalizable {
     private boolean isProcessed;
     private final String locked;
     private int ticketStatus;
+    private double discountTotal;
+    private String currencyCode;
+    private String docSeriesId;
+    private String docType;
+    private String docNumber;
+    private String parentTicketId;
+    private Instant finalizedAt;
+    private List<TicketSecurityRecord> securityRecords = new ArrayList<>();
 
     /**
      * Creates new TicketModel
@@ -210,6 +220,14 @@ public final class TicketInfo implements SerializableRead, Externalizable {
 
     public String getId() {
         return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public void setHost(String host) {
+        this.host = host;
     }
 
     public int getTicketType() {
@@ -755,6 +773,74 @@ public final class TicketInfo implements SerializableRead, Externalizable {
     public static String formatDocumentNumber(String prefix, int number, String suffix, int leadingZeros) {
         String numberString = String.format("%0" + leadingZeros + "d", number);
         return (prefix != null ? prefix : "") + numberString + (suffix != null ? suffix : "");
+    }
+
+    public double getDiscountTotal() {
+        return discountTotal;
+    }
+
+    public void setDiscountTotal(double discountTotal) {
+        this.discountTotal = discountTotal;
+    }
+
+    public String getCurrencyCode() {
+        return currencyCode;
+    }
+
+    public void setCurrencyCode(String currencyCode) {
+        this.currencyCode = currencyCode;
+    }
+
+    public String getDocSeriesId() {
+        return docSeriesId;
+    }
+
+    public void setDocSeriesId(String docSeriesId) {
+        this.docSeriesId = docSeriesId;
+    }
+
+    public String getDocType() {
+        return docType;
+    }
+
+    public void setDocType(String docType) {
+        this.docType = docType;
+    }
+
+    public String getDocNumber() {
+        return docNumber;
+    }
+
+    public void setDocNumber(String docNumber) {
+        this.docNumber = docNumber;
+    }
+
+    public String printDocNumber() {
+        return (docNumber != null && !docNumber.isBlank()) ? docNumber : printId();
+    }
+
+    public String getParentTicketId() {
+        return parentTicketId;
+    }
+
+    public void setParentTicketId(String parentTicketId) {
+        this.parentTicketId = parentTicketId;
+    }
+
+    public Instant getFinalizedAt() {
+        return finalizedAt;
+    }
+
+    public void setFinalizedAt(Instant finalizedAt) {
+        this.finalizedAt = finalizedAt;
+    }
+
+    public List<TicketSecurityRecord> getSecurityRecords() {
+        return securityRecords == null ? List.of() : Collections.unmodifiableList(securityRecords);
+    }
+
+    public void setSecurityRecords(List<TicketSecurityRecord> securityRecords) {
+        this.securityRecords = securityRecords == null ? new ArrayList<>() : new ArrayList<>(securityRecords);
     }
 
 }

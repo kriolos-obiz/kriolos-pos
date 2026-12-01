@@ -678,4 +678,40 @@ public class TicketLineInfo implements SerializableWrite, SerializableRead, Seri
         setPropertyWithValidation("product.warranty", String.valueOf(value));
     }
 
+    public String getProductReference() {
+        return attributes.getProperty("product.reference");
+    }
+
+    public String getProductCode() {
+        return attributes.getProperty("product.code");
+    }
+
+    public Double getProductPriceBuy() {
+        String raw = attributes.getProperty("product.price.buy");
+        if (raw == null || raw.isBlank()) {
+            return null;
+        }
+        try {
+            return Double.valueOf(raw);
+        } catch (NumberFormatException ex) {
+            return null;
+        }
+    }
+
+    public String getProductCategoryName() {
+        return attributes.getProperty("product.categoryname");
+    }
+
+    public void setProductCategoryName(String value) {
+        setPropertyWithValidation("product.categoryname", value);
+    }
+
+    public String getTaxCategoryName() {
+        return attributes.getProperty("tax.categoryname");
+    }
+
+    public void setTaxCategoryName(String value) {
+        setPropertyWithValidation("tax.categoryname", value);
+    }
+
 }

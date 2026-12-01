@@ -29,16 +29,29 @@ import com.openbravo.pos.domain.utils.AmountCalculatorUtil;
 public class TicketTaxInfo {
     
     private TaxInfo tax;
-    
+    private String taxCategoryName;
+    private int lineCount;
+
     private double subtotal;
     private double taxtotal;
-            
 
     public TicketTaxInfo(TaxInfo tax) {
         this.tax = tax;
-        
+        this.taxCategoryName = null;
+        this.lineCount = 0;
         subtotal = 0.0;
         taxtotal = 0.0;
+    }
+
+    /**
+     * Hydrates an immutable precomputed tax summary (e.g., from {@code tickettaxes}).
+     */
+    public TicketTaxInfo(TaxInfo tax, String taxCategoryName, int lineCount, double subtotal, double taxtotal) {
+        this.tax = tax;
+        this.taxCategoryName = taxCategoryName;
+        this.lineCount = lineCount;
+        this.subtotal = subtotal;
+        this.taxtotal = taxtotal;
     }
 
     public TaxInfo getTaxInfo() {
@@ -46,8 +59,29 @@ public class TicketTaxInfo {
     }
 
     public void add(double dValue) {
+        lineCount++;
         subtotal += dValue;
         taxtotal = AmountCalculatorUtil.calcTaxAmount(subtotal, tax);
+    }
+
+    public int getLineCount() {
+        return lineCount;
+    }
+
+    public String getTaxCategoryName() {
+        return taxCategoryName;
+    }
+
+    public void setTaxCategoryName(String taxCategoryName) {
+        this.taxCategoryName = taxCategoryName;
+    }
+
+    public double getTaxRate() {
+        return tax != null ? tax.getRate() : 0.0;
+    }
+
+    public String printTaxRate() {
+        return Formats.PERCENT.formatValue(getTaxRate());
     }
     
     public String getTaxName() {       

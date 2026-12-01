@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-106",
+        "ticket": "KP-217",
+        "agent": "antigravity",
+        "branch": "feature/KP-217-immutable-ticket-domain-security-spi",
+        "title": "Implement Immutable Ticket domain snapshots and pluggable TicketSecurityProvider SPI",
+        "description": "Added Java 17 snapshot records (TicketSnapshot, TicketLineSnapshot, TicketTaxSnapshot, TicketCustomerSnapshot, TicketFinalizedEvent, TicketSnapshotFactory), pluggable TicketSecurityProvider SPI (TicketSecurityRecord, TicketSecurityContext, WormSha256SecurityProvider, TicketSecurityRegistry), enhanced TicketInfo/TicketLineInfo/TicketTaxInfo, exported & opened packages in module-info.java, and verified with TicketSnapshotFactoryTest and TicketSecuritySpiTest (225/225 passing in kriolos-opos-domain).",
+        "completed_at": "2026-12-01T20:44:00Z"
+      },
+      {
         "id": "TASK-105",
         "ticket": "KP-216",
         "agent": "antigravity",

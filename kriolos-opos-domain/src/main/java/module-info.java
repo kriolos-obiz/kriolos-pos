@@ -53,7 +53,11 @@ module kriolos.opos.domain {
     exports com.openbravo.pos.scripting;
     exports com.openbravo.pos.suppliers;
     exports com.openbravo.pos.ticket;
+    exports com.openbravo.pos.ticket.immutable;
+    exports com.openbravo.pos.ticket.security;
     exports com.openbravo.pos.voucher;
 
     opens com.openbravo.pos.domain.audit to com.fasterxml.jackson.databind;
+    opens com.openbravo.pos.ticket.immutable to com.fasterxml.jackson.databind;
+    opens com.openbravo.pos.ticket.security to com.fasterxml.jackson.databind;
 }
