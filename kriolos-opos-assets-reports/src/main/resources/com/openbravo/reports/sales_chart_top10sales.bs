@@ -16,7 +16,6 @@ package com.openbravo.reports;
 //    You should have received a copy of the GNU General Public License
 //    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-
 report = new com.openbravo.pos.reports.PanelReportBean();
 
 report.setTitleKey("Menu.Top10Sales");
@@ -25,31 +24,30 @@ report.setResourceBundle("com/openbravo/reports/sales_chart_top10sales_messages"
 
 report.setSentence(
             "SELECT " +
-			"products.NAME,ROUND(SUM(ticketlines.UNITS)) AS UNITS, " +
-			"products.PRICEBUY,products.PRICESELL, " +
-                        "ROUND(SUM(ticketlines.PRICE * ticketlines.UNITS)) AS SUBTOTAL, " +
-                        "ROUND(SUM((ticketlines.PRICE * ticketlines.UNITS) * taxes.RATE)) AS TAXES, " +
-                        "ROUND(SUM(ticketlines.PRICE * ticketlines.UNITS) + SUM((ticketlines.PRICE * ticketlines.UNITS) * taxes.RATE)) AS GROSSTOTAL " +
-			"FROM ticketlines " +
-			"LEFT OUTER JOIN products ON ticketlines.PRODUCT = products.ID " +
-			"LEFT OUTER JOIN tickets ON tickets.ID = ticketlines.TICKET " +
-                        "LEFT OUTER JOIN receipts ON receipts.ID = tickets.ID, taxes " +
-			"WHERE receipts.ID = tickets.ID " +
-                        "AND tickets.ID = ticketlines.TICKET " +
-                        "AND ticketlines.PRODUCT = products.ID " +
-                        "AND ticketlines.TAXID = taxes.ID " +
-                        "AND ?(QBF_FILTER) " +
-			"GROUP BY products.NAME,products.PRICEBUY,products.PRICESELL " +
-			"ORDER BY GROSSTOTAL DESC " +
-			"LIMIT 10");
-			
+            "COALESCE(ticketlines.PRODUCT_NAME, products.NAME) AS NAME, " +
+            "ROUND(SUM(ticketlines.UNITS)) AS UNITS, " +
+            "COALESCE(ticketlines.PRODUCT_PRICEBUY, products.PRICEBUY) AS PRICEBUY, " +
+            "ticketlines.PRICE AS PRICESELL, " +
+            "ROUND(SUM(COALESCE(ticketlines.LINE_SUBTOTAL, ticketlines.PRICE * ticketlines.UNITS))) AS SUBTOTAL, " +
+            "ROUND(SUM(COALESCE(ticketlines.LINE_TAX, (ticketlines.PRICE * ticketlines.UNITS) * COALESCE(ticketlines.TAX_RATE, taxes.RATE)))) AS TAXES, " +
+            "ROUND(SUM(COALESCE(ticketlines.LINE_TOTAL, (ticketlines.PRICE * ticketlines.UNITS) + ((ticketlines.PRICE * ticketlines.UNITS) * COALESCE(ticketlines.TAX_RATE, taxes.RATE))))) AS GROSSTOTAL " +
+            "FROM ticketlines " +
+            "INNER JOIN tickets ON tickets.ID = ticketlines.TICKET " +
+            "INNER JOIN receipts ON receipts.ID = tickets.ID " +
+            "LEFT OUTER JOIN products ON ticketlines.PRODUCT = products.ID " +
+            "LEFT OUTER JOIN taxes ON ticketlines.TAXID = taxes.ID " +
+            "WHERE ?(QBF_FILTER) " +
+            "GROUP BY COALESCE(ticketlines.PRODUCT_NAME, products.NAME), " +
+            "COALESCE(ticketlines.PRODUCT_PRICEBUY, products.PRICEBUY), ticketlines.PRICE " +
+            "ORDER BY GROSSTOTAL DESC " +
+            "LIMIT 10");
+
 report.addParameter("receipts.DATENEW");
 report.addParameter("receipts.DATENEW");
 
 paramdates = new com.openbravo.pos.reports.JParamsDatesInterval();
 
 paramdates.setStartDate(com.openbravo.beans.DateUtils.getToday());
-// JG - 8 Jan 14 paramdates.setEndDate(com.openbravo.beans.DateUtils.getToday());
 paramdates.setEndDate(com.openbravo.beans.DateUtils.getTodayMinutes());
 
 report.addQBFFilter(paramdates);

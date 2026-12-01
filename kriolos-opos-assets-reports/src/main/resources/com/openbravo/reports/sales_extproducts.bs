@@ -25,35 +25,39 @@ report.setReport("/com/openbravo/reports/sales_extproducts");
 report.setResourceBundle("com/openbravo/reports/sales_extproducts_messages");
 
 report.setSentence("SELECT " +
-        "customers.NAME AS CUSTname, " +
-        "categories.NAME AS CATname, " +
-        "products.REFERENCE AS PRODref, " +
-        "products.NAME AS PRODname, " +
+        "COALESCE(ticketcustomers.NAME, customers.NAME) AS CUSTname, " +
+        "COALESCE(ticketlines.PRODUCT_CATEGORY_NAME, categories.NAME) AS CATname, " +
+        "COALESCE(ticketlines.PRODUCT_REFERENCE, products.REFERENCE) AS PRODref, " +
+        "COALESCE(ticketlines.PRODUCT_NAME, products.NAME) AS PRODname, " +
         "SUM(ticketlines.UNITS) AS TOTALunits, " +
-        "SUM(ticketlines.UNITS * ticketlines.PRICE) AS TOTALnet, " +
-        "SUM((ticketlines.PRICE * taxes.RATE) * ticketlines.UNITS) AS TOTALtax, " +
-        "SUM((ticketlines.PRICE * ticketlines.UNITS) + ((ticketlines.PRICE * taxes.RATE) * ticketlines.UNITS)) AS TOTALgross " +
+        "SUM(COALESCE(ticketlines.LINE_SUBTOTAL, ticketlines.UNITS * ticketlines.PRICE)) AS TOTALnet, " +
+        "SUM(COALESCE(ticketlines.LINE_TAX, (ticketlines.PRICE * COALESCE(ticketlines.TAX_RATE, taxes.RATE)) * ticketlines.UNITS)) AS TOTALtax, " +
+        "SUM(COALESCE(ticketlines.LINE_TOTAL, (ticketlines.PRICE * ticketlines.UNITS) + ((ticketlines.PRICE * COALESCE(ticketlines.TAX_RATE, taxes.RATE)) * ticketlines.UNITS))) AS TOTALgross " +
     "FROM ticketlines ticketlines " +
-        "INNER JOIN products products ON ticketlines.PRODUCT = products.ID " +
-        "INNER JOIN categories categories ON products.CATEGORY = categories.ID " +
         "INNER JOIN tickets tickets ON ticketlines.TICKET = tickets.ID " +
-        "INNER JOIN customers customers ON tickets.CUSTOMER = customers.ID " +
         "INNER JOIN receipts receipts ON tickets.ID = receipts.ID " +
-        "INNER JOIN taxes taxes ON ticketlines.TAXID = taxes.ID " +
-    "WHERE ?(QBF_FILTER) " +
-    "GROUP BY customers.NAME, categories.NAME, products.REFERENCE, products.NAME " +
+        "LEFT OUTER JOIN ticketcustomers ticketcustomers ON ticketcustomers.TICKET = tickets.ID " +
+        "LEFT OUTER JOIN customers customers ON tickets.CUSTOMER = customers.ID " +
+        "LEFT OUTER JOIN products products ON ticketlines.PRODUCT = products.ID " +
+        "LEFT OUTER JOIN categories categories ON products.CATEGORY = categories.ID " +
+        "LEFT OUTER JOIN taxes taxes ON ticketlines.TAXID = taxes.ID " +
+    "WHERE COALESCE(ticketcustomers.NAME, customers.NAME) IS NOT NULL AND ?(QBF_FILTER) " +
+    "GROUP BY COALESCE(ticketcustomers.NAME, customers.NAME), " +
+        "COALESCE(ticketlines.PRODUCT_CATEGORY_NAME, categories.NAME), " +
+        "COALESCE(ticketlines.PRODUCT_REFERENCE, products.REFERENCE), " +
+        "COALESCE(ticketlines.PRODUCT_NAME, products.NAME) " +
     "ORDER BY CUSTname ASC, CATname ASC, PRODname ASC");
 
 report.addParameter("customers.ID");
- report.addParameter("customers.NAME");
- report.addQBFFilter(new com.openbravo.pos.reports.JParamsCustomer());
+report.addParameter("customers.NAME");
+report.addQBFFilter(new com.openbravo.pos.reports.JParamsCustomer());
 
- report.addParameter("receipts.DATENEW");
- report.addParameter("receipts.DATENEW");
- paramdates = new com.openbravo.pos.reports.JParamsDatesInterval();
- paramdates.setStartDate(com.openbravo.beans.DateUtils.getToday());
- paramdates.setEndDate(com.openbravo.beans.DateUtils.getTodayMinutes());
- report.addQBFFilter(paramdates);
+report.addParameter("receipts.DATENEW");
+report.addParameter("receipts.DATENEW");
+paramdates = new com.openbravo.pos.reports.JParamsDatesInterval();
+paramdates.setStartDate(com.openbravo.beans.DateUtils.getToday());
+paramdates.setEndDate(com.openbravo.beans.DateUtils.getTodayMinutes());
+report.addQBFFilter(paramdates);
 
 report.addParameter("products.NAME");
 report.addParameter("products.PRICEBUY");

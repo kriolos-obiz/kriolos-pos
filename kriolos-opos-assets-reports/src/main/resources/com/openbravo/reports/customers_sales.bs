@@ -23,17 +23,23 @@ report.setReport("/com/openbravo/reports/customers_sales");
 report.setResourceBundle("com/openbravo/reports/customers_messages");
 
 report.setSentence("SELECT " +
-                "customers.NAME AS CNAME, " +
+                "COALESCE(ticketcustomers.NAME, customers.NAME) AS CNAME, " +
                 "receipts.DATENEW, " +
                 "tickets.TICKETID, " +
-                "products.NAME AS PNAME, " +                
+                "COALESCE(ticketlines.PRODUCT_NAME, products.NAME) AS PNAME, " +
                 "tickets.TICKETTYPE, " +
                 "SUM(ticketlines.UNITS) AS UNITS, " +
-                "SUM(ticketlines.UNITS * ticketlines.PRICE) AS TOTAL " +
-                "FROM receipts, customers, tickets, ticketlines LEFT OUTER JOIN products ON ticketlines.PRODUCT = products.ID " +
-                "WHERE customers.ID = tickets.CUSTOMER AND ticketlines.PRODUCT = products.ID AND receipts.ID = tickets.ID AND tickets.ID = ticketlines.TICKET AND ?(QBF_FILTER) " +
-                "GROUP BY customers.NAME, receipts.DATENEW, tickets.TICKETID, products.NAME, tickets.TICKETTYPE " +
-                "ORDER BY customers.NAME, products.NAME, receipts.DATENEW");
+                "SUM(COALESCE(ticketlines.LINE_SUBTOTAL, ticketlines.UNITS * ticketlines.PRICE)) AS TOTAL " +
+                "FROM receipts " +
+                "INNER JOIN tickets ON receipts.ID = tickets.ID " +
+                "INNER JOIN ticketlines ON tickets.ID = ticketlines.TICKET " +
+                "LEFT OUTER JOIN ticketcustomers ON ticketcustomers.TICKET = tickets.ID " +
+                "LEFT OUTER JOIN customers ON customers.ID = tickets.CUSTOMER " +
+                "LEFT OUTER JOIN products ON ticketlines.PRODUCT = products.ID " +
+                "WHERE COALESCE(ticketcustomers.NAME, customers.NAME) IS NOT NULL AND ?(QBF_FILTER) " +
+                "GROUP BY COALESCE(ticketcustomers.NAME, customers.NAME), receipts.DATENEW, tickets.TICKETID, " +
+                "COALESCE(ticketlines.PRODUCT_NAME, products.NAME), tickets.TICKETTYPE " +
+                "ORDER BY CNAME, PNAME, receipts.DATENEW");
 
 report.addParameter("receipts.DATENEW");
 report.addParameter("receipts.DATENEW");
@@ -41,7 +47,6 @@ report.addParameter("receipts.DATENEW");
 paramdates = new com.openbravo.pos.reports.JParamsDatesInterval();
 
 paramdates.setStartDate(com.openbravo.beans.DateUtils.getToday());
-// JG - 8 Jan 14 paramdates.setEndDate(com.openbravo.beans.DateUtils.getToday());
 paramdates.setEndDate(com.openbravo.beans.DateUtils.getTodayMinutes());
 
 report.addQBFFilter(paramdates);

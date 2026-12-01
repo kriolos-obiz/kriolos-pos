@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-110",
+        "ticket": "KP-221",
+        "agent": "antigravity",
+        "branch": "feature/KP-221-remaining-reports-immutability",
+        "title": "Migrate remaining 15 sales/customer/chart reports to immutable ticket* snapshots",
+        "description": "Migrated all 15 remaining sales, customer, employee, supplier, category, closed-products, and chart report scripts to read from ticketlines, ticketcustomers, and tickets snapshots with COALESCE legacy fallback; added RemainingReportsImmutabilityTest on H2 and verified full 34/34-module ./mvnw clean test BUILD SUCCESS.",
+        "completed_at": "2026-12-01T22:13:00Z"
+      },
+      {
         "id": "TASK-109",
         "ticket": "KP-220",
         "agent": "antigravity",

@@ -22,16 +22,23 @@ report.setTitleKey("Menu.EPM.PerformanceReport");
 report.setReport("/com/openbravo/reports/epm_performance");
 report.setResourceBundle("com/openbravo/reports/epm_performance_messages");
 
-report.setSentence("SELECT people.NAME, MIN(receipts.DATENEW) AS STARTDATE, MAX(receipts.DATENEW) AS ENDDATE, SUM(ticketlines.UNITS * ticketlines.PRICE) AS TOTAL " +
-                "FROM people, receipts, tickets, ticketlines WHERE people.ID = tickets.PERSON AND receipts.ID = tickets.ID AND tickets.ID = ticketlines.TICKET AND ?(QBF_FILTER) " +
-                "GROUP BY people.NAME ORDER BY people.NAME");
+report.setSentence("SELECT COALESCE(tickets.PERSON_NAME, people.NAME) AS NAME, " +
+                "MIN(receipts.DATENEW) AS STARTDATE, " +
+                "MAX(receipts.DATENEW) AS ENDDATE, " +
+                "SUM(COALESCE(ticketlines.LINE_SUBTOTAL, ticketlines.UNITS * ticketlines.PRICE)) AS TOTAL " +
+                "FROM receipts " +
+                "INNER JOIN tickets ON receipts.ID = tickets.ID " +
+                "INNER JOIN ticketlines ON tickets.ID = ticketlines.TICKET " +
+                "LEFT OUTER JOIN people ON people.ID = tickets.PERSON " +
+                "WHERE ?(QBF_FILTER) " +
+                "GROUP BY COALESCE(tickets.PERSON_NAME, people.NAME) " +
+                "ORDER BY NAME");
 
 report.addParameter("receipts.DATENEW");
 report.addParameter("receipts.DATENEW");
 
 paramdates = new com.openbravo.pos.reports.JParamsDatesInterval();
 paramdates.setStartDate(com.openbravo.beans.DateUtils.getToday());
-// JG - 8 Jan 14 paramdates.setEndDate(com.openbravo.beans.DateUtils.getToday());
 paramdates.setEndDate(com.openbravo.beans.DateUtils.getTodayMinutes());
 
 report.addQBFFilter(paramdates);
