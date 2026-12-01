@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-097",
+        "ticket": "KP-208",
+        "agent": "antigravity",
+        "branch": "feature/KP-208-reports-params-modernization",
+        "title": "Modernize reports/ JParams* parameter panels",
+        "description": "Removed NetBeans guard comments across 8 JParams* report parameter panels, anchored Rule 7.2 kriolos:reports:* URNs, added package getters, and added ReportsParamsPanelsTest suite (1/1 passing).",
+        "completed_at": "2026-12-01T12:15:00Z"
+      },
+      {
         "id": "TASK-096",
         "ticket": "KP-207",
         "agent": "antigravity",
