@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-107",
+        "ticket": "KP-218",
+        "agent": "antigravity",
+        "branch": "feature/KP-218-immutable-ticket-persistence",
+        "title": "Persist and load Immutable Ticket snapshots and ticketsecurity in DataLogicSales",
+        "description": "Upgraded DataLogicSales.saveTicket to atomically persist v5.1.0 snapshots across tickets, ticketlines, tickettaxes (+ dual-write taxlines), ticketcustomers, and ticketsecurity with SHA-256 prev_hash chaining; fixed swapped STATUS update params; upgraded loadTicket/loadLastTicket/setTicketData for zero live joins with legacy COALESCE fallback; updated deleteTicket for FK-safe cleanup; verified with ImmutableTicketPersistenceTest on H2 and full kriolos-opos-domain test suite (225/225 passing).",
+        "completed_at": "2026-12-01T21:05:30Z"
+      },
+      {
         "id": "TASK-106",
         "ticket": "KP-217",
         "agent": "antigravity",

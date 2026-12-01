@@ -35,8 +35,18 @@ import com.openbravo.data.loader.*;
 import com.openbravo.data.model.Field;
 import com.openbravo.data.model.Row;
 import com.openbravo.format.Formats;
+import com.openbravo.pos.customers.CustomerInfoExt;
 import com.openbravo.pos.customers.CustomerTransaction;
 import com.openbravo.pos.customers.DataLogicCustomers;
+import com.openbravo.pos.ticket.immutable.TicketCustomerSnapshot;
+import com.openbravo.pos.ticket.immutable.TicketLineSnapshot;
+import com.openbravo.pos.ticket.immutable.TicketSnapshot;
+import com.openbravo.pos.ticket.immutable.TicketSnapshotFactory;
+import com.openbravo.pos.ticket.immutable.TicketTaxSnapshot;
+import com.openbravo.pos.ticket.security.TicketSecurityContext;
+import com.openbravo.pos.ticket.security.TicketSecurityRecord;
+import com.openbravo.pos.ticket.security.TicketSecurityRegistry;
+import com.openbravo.pos.ticket.security.WormSha256SecurityProvider;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.container.BeanFactoryDataSingle;
 import com.openbravo.pos.inventory.*;
@@ -60,8 +70,12 @@ import com.openbravo.pos.voucher.VoucherService;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.logging.Level;
@@ -87,6 +101,16 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
     private static final String PAYMENT_METHOD_DEBTPAID = "debtpaid";
     private static final String PREPAY = "prepay";
     private static final Logger LOGGER = Logger.getLogger("com.openbravo.pos.forms.DataLogicSales");
+    private TicketSecurityRegistry ticketSecurityRegistry = TicketSecurityRegistry.defaultRegistry();
+
+    public TicketSecurityRegistry getTicketSecurityRegistry() {
+        return ticketSecurityRegistry;
+    }
+
+    public void setTicketSecurityRegistry(TicketSecurityRegistry ticketSecurityRegistry) {
+        this.ticketSecurityRegistry = Objects.requireNonNull(
+                ticketSecurityRegistry, "ticketSecurityRegistry must not be null");
+    }
 
     /**
      * @deprecated Use {@link DataLogicInventory#SQL_BUNDLE_LIST} instead.
@@ -557,18 +581,18 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                 + "T.ID, "
                 + "T.TICKETTYPE, "
                 + "T.TICKETID, "
-                + "R.DATENEW, "
-                + "R.MONEY, "
+                + "COALESCE(T.DATENEW, R.DATENEW), "
+                + "COALESCE(T.MONEY, R.MONEY), "
                 + "R.ATTRIBUTES, "
-                + "P.ID, "
-                + "P.NAME, "
+                + "T.PERSON, "
+                + "COALESCE(T.PERSON_NAME, P.NAME), "
                 + "T.CUSTOMER, "
                 + "T.STATUS "
-                + "FROM receipts R "
-                + "JOIN tickets T ON R.ID = T.ID "
+                + "FROM tickets T "
+                + "LEFT OUTER JOIN receipts R ON R.ID = T.ID "
                 + "LEFT OUTER JOIN people P ON T.PERSON = P.ID "
                 + "WHERE T.TICKETTYPE = ? AND T.TICKETID = ? "
-                + "ORDER BY R.DATENEW DESC",
+                + "ORDER BY COALESCE(T.DATENEW, R.DATENEW) DESC",
                 sw,
                 new SerializerReadClass(TicketInfo.class))
                 .find(params);
@@ -594,18 +618,18 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                 + "T.ID, "
                 + "T.TICKETTYPE, "
                 + "T.TICKETID, "
-                + "R.DATENEW, "
-                + "R.MONEY, "
+                + "COALESCE(T.DATENEW, R.DATENEW), "
+                + "COALESCE(T.MONEY, R.MONEY), "
                 + "R.ATTRIBUTES, "
-                + "P.ID, "
-                + "P.NAME, "
+                + "T.PERSON, "
+                + "COALESCE(T.PERSON_NAME, P.NAME), "
                 + "T.CUSTOMER, "
                 + "T.STATUS "
-                + "FROM receipts R "
-                + "JOIN tickets T ON R.ID = T.ID "
+                + "FROM tickets T "
+                + "LEFT OUTER JOIN receipts R ON R.ID = T.ID "
                 + "LEFT OUTER JOIN people P ON T.PERSON = P.ID "
                 + "WHERE T.TICKETTYPE = ?  "
-                + "ORDER BY R.DATENEW DESC LIMIT 1",
+                + "ORDER BY COALESCE(T.DATENEW, R.DATENEW) DESC LIMIT 1",
                 serialWriter,
                 new SerializerReadClass(TicketInfo.class))
                 .find(params);
@@ -633,26 +657,56 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
 
     private void setTicketData(TicketInfo ticket) throws BasicException {
         if (ticket != null) {
+            loadTicketHeaderMetadata(ticket);
 
-            String customerid = ticket.getCustomerId();
-
-            if (customerid != null) {
-                ticket.setCustomer(getCustomerDataLogic().findCustomerInfoExtById(customerid));
+            // 1. Hydrate immutable customer snapshot from ticketcustomers (zero live join),
+            //    with fallback to live customers table for legacy pre-v5.1.0 tickets.
+            CustomerInfoExt customerSnapshot = loadTicketCustomerSnapshot(ticket.getId());
+            if (customerSnapshot != null) {
+                ticket.setCustomer(customerSnapshot);
+            } else {
+                String customerid = ticket.getCustomerId();
+                if (customerid != null) {
+                    ticket.setCustomer(getCustomerDataLogic().findCustomerInfoExtById(customerid));
+                }
             }
 
+            // 2. Hydrate ticket lines using frozen v5.1.0 snapshot columns via COALESCE,
+            //    falling back to live taxes only when legacy rows have NULL snapshot columns.
             ticket.setLines(new PreparedSentence(sessionDB,
                     "SELECT L.TICKET, L.LINE, L.PRODUCT, L.ATTRIBUTESETINSTANCE_ID, "
-                    + "L.UNITS, L.PRICE, T.ID, T.NAME, T.CATEGORY, T.CUSTCATEGORY, "
-                    + "T.PARENTID, T.RATE, T.RATECASCADE, T.RATEORDER, L.ATTRIBUTES "
-                    + "FROM ticketlines L, taxes T "
-                    + "WHERE L.TAXID = T.ID AND L.TICKET = ? ORDER BY L.LINE",
+                    + "L.UNITS, L.PRICE, L.TAXID, "
+                    + "COALESCE(L.TAX_NAME, T.NAME), "
+                    + "COALESCE(L.TAX_CATEGORY_ID, T.CATEGORY), "
+                    + "T.CUSTCATEGORY, "
+                    + "T.PARENTID, "
+                    + "COALESCE(L.TAX_RATE, T.RATE), "
+                    + "COALESCE(L.TAX_RATE_CASCADE, T.RATECASCADE), "
+                    + "COALESCE(L.TAX_RATE_ORDER, T.RATEORDER), "
+                    + "L.ATTRIBUTES "
+                    + "FROM ticketlines L "
+                    + "LEFT OUTER JOIN taxes T ON L.TAXID = T.ID "
+                    + "WHERE L.TICKET = ? ORDER BY L.LINE",
                     SerializerWriteString.INSTANCE,
                     new SerializerReadClass(TicketLineInfo.class)).list(ticket.getId()));
 
+            // 3. Hydrate payments
             ticket.setPayments(new PreparedSentence(sessionDB,
                     "SELECT PAYMENT, TOTAL, TRANSID, TENDERED, CARDNAME FROM payments WHERE RECEIPT = ?",
                     SerializerWriteString.INSTANCE,
                     new SerializerReadClass(PaymentInfoTicket.class)).list(ticket.getId()));
+
+            // 4. Hydrate precomputed immutable tax summaries from tickettaxes
+            List<TicketTaxInfo> taxSummaries = loadTicketTaxSummaries(ticket.getId());
+            if (!taxSummaries.isEmpty()) {
+                ticket.setTaxes(taxSummaries);
+            }
+
+            // 5. Hydrate cryptographic/regional security proofs from ticketsecurity
+            List<TicketSecurityRecord> securityRecords = loadTicketSecurityRecords(ticket.getId());
+            if (!securityRecords.isEmpty()) {
+                ticket.setSecurityRecords(securityRecords);
+            }
         }
     }
 
@@ -694,6 +748,22 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                     }
                 }
 
+                // Ensure finalized timestamp is populated prior to snapshot generation
+                if (ticket.getFinalizedAt() == null) {
+                    ticket.setFinalizedAt(ticket.getDate() != null ? ticket.getDate().toInstant() : Instant.now());
+                }
+
+                // Resolve optional human-readable category names (best-effort)
+                Map<String, String> productCategoryNames = loadCategoryNameMap();
+                Map<String, String> taxCategoryNames = loadTaxCategoryNameMap();
+                String customerTaxCategoryName = ticket.getCustomer() != null
+                        ? loadCustomerTaxCategoryName(ticket.getCustomer().getTaxCustCategoryID())
+                        : null;
+
+                // Build canonical WORM TicketSnapshot
+                TicketSnapshot snapshot = TicketSnapshotFactory.fromTicket(
+                        ticket, productCategoryNames, taxCategoryNames, customerTaxCategoryName);
+
                 // Ticket Properties
                 byte[] properties = null;
                 try {
@@ -705,7 +775,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                     LOGGER.log(Level.WARNING, "Cannot convert ticket properties to XML ", e);
                 }
 
-                // Receipt Writer
+                // Receipt Writer (legacy compatibility)
                 SerializerWrite<Object[]> sw = new SerializerWriteBasicExt(
                         new Datas[]{Datas.STRING, Datas.STRING, Datas.TIMESTAMP, Datas.BYTES,
                             Datas.STRING},
@@ -717,55 +787,108 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                     properties,
                     ticket.getProperty("person")};
 
-                // Receipt Prepared
                 new PreparedSentence(sessionDB,
                         "INSERT INTO receipts (ID, MONEY, DATENEW, ATTRIBUTES, PERSON) VALUES (?, ?, ?, ?, ?)",
                         sw)
                         .exec(params);
 
-                // new ticket
-                sw = new SerializerWriteBasicExt(
-                        new Datas[]{Datas.STRING, Datas.INT, Datas.INT, Datas.STRING,
-                            Datas.STRING, Datas.INT},
-                        new int[]{0, 1, 2, 3, 4, 5});
-                params = new Object[]{
-                    ticket.getId(),
-                    ticket.getTicketType(),
-                    ticket.getTicketId(),
-                    ticket.getUser().getId(),
-                    ticket.getCustomerId(),
-                    ticket.getTicketStatus()
-                };
+                // Immutable Ticket Header (legacy 6 + v5.1.0 snapshot & Document Series #87 columns)
                 new PreparedSentence(sessionDB,
-                        "INSERT INTO tickets (ID, TICKETTYPE, TICKETID, PERSON, CUSTOMER, STATUS) "
-                        + "VALUES (?, ?, ?, ?, ?, ?)",
-                        sw)
-                        .exec(params);
-
-                // Ticket: Update status (This is Receipt or TicketType: 0)
-                new PreparedSentence(sessionDB,
-                        "UPDATE tickets SET STATUS = ? "
-                        + "WHERE TICKETTYPE = 0 AND TICKETID = ?",
+                        "INSERT INTO tickets ("
+                        + "ID, TICKETTYPE, TICKETID, PERSON, CUSTOMER, STATUS, "
+                        + "MONEY, DATENEW, HOST, PERSON_NAME, "
+                        + "SUBTOTAL, TAX_TOTAL, DISCOUNT_TOTAL, TOTAL, ARTICLES_COUNT, CURRENCY_CODE, "
+                        + "DOC_SERIES_ID, DOC_TYPE, DOC_NUMBER, PARENT_TICKET_ID, FINALIZED_AT"
+                        + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                         SerializerWriteParams.INSTANCE)
                         .exec(new DataParams() {
-
                             @Override
                             public void writeValues() throws BasicException {
-                                setInt(1, ticket.getTicketId());
-                                setInt(2, ticket.getTicketStatus());
+                                setString(1, snapshot.id());
+                                setInt(2, snapshot.ticketType());
+                                setInt(3, snapshot.ticketId());
+                                setString(4, snapshot.personId());
+                                setString(5, ticket.getCustomerId());
+                                setInt(6, snapshot.status());
+                                setString(7, snapshot.money());
+                                setTimestamp(8, snapshot.dateNew() != null ? Date.from(snapshot.dateNew()) : null);
+                                setString(9, snapshot.host());
+                                setString(10, snapshot.personName());
+                                setDouble(11, toDouble(snapshot.subtotal()));
+                                setDouble(12, toDouble(snapshot.taxTotal()));
+                                setDouble(13, toDouble(snapshot.discountTotal()));
+                                setDouble(14, toDouble(snapshot.total()));
+                                setDouble(15, toDouble(snapshot.articlesCount()));
+                                setString(16, snapshot.currencyCode());
+                                setString(17, snapshot.docSeriesId());
+                                setString(18, snapshot.docType());
+                                setString(19, snapshot.docNumber());
+                                setString(20, snapshot.parentTicketId());
+                                setTimestamp(21, snapshot.finalizedAt() != null ? Date.from(snapshot.finalizedAt()) : null);
                             }
                         });
 
-                // Ticket Lines
-                SentenceExec ticketlineinsert = new PreparedSentenceExec(sessionDB,
-                        "INSERT INTO ticketlines (TICKET, LINE, "
-                        + "PRODUCT, ATTRIBUTESETINSTANCE_ID, "
-                        + "UNITS, PRICE, TAXID, ATTRIBUTES) "
-                        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                        SerializerWriteBuilder.INSTANCE);
+                // Ticket: Update status on original sale ticket (fixed parameter order: STATUS, TICKETID)
+                if (ticket.getTicketType() == TicketInfo.RECEIPT_REFUND && ticket.getTicketStatus() > 0) {
+                    new PreparedSentence(sessionDB,
+                            "UPDATE tickets SET STATUS = ? "
+                            + "WHERE TICKETTYPE = 0 AND TICKETID = ?",
+                            SerializerWriteParams.INSTANCE)
+                            .exec(new DataParams() {
+                                @Override
+                                public void writeValues() throws BasicException {
+                                    setInt(1, ticket.getTicketStatus());
+                                    setInt(2, ticket.getTicketId());
+                                }
+                            });
+                }
 
-                for (TicketLineInfo l : ticket.getLines()) {
-                    ticketlineinsert.exec(l);
+                // Immutable Ticket Lines (legacy 8 + v5.1.0 frozen product, cost, category, tax & line totals)
+                SentenceExec ticketlineinsert = new PreparedSentence(sessionDB,
+                        "INSERT INTO ticketlines ("
+                        + "TICKET, LINE, PRODUCT, ATTRIBUTESETINSTANCE_ID, UNITS, PRICE, TAXID, ATTRIBUTES, "
+                        + "PRODUCT_REFERENCE, PRODUCT_CODE, PRODUCT_NAME, PRODUCT_CATEGORY_ID, PRODUCT_CATEGORY_NAME, "
+                        + "PRODUCT_PRICEBUY, PRODUCT_IS_SERVICE, "
+                        + "TAX_NAME, TAX_CATEGORY_ID, TAX_CATEGORY_NAME, TAX_RATE, TAX_RATE_CASCADE, TAX_RATE_ORDER, "
+                        + "LINE_SUBTOTAL, LINE_TAX, LINE_TOTAL"
+                        + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                        SerializerWriteParams.INSTANCE);
+
+                List<TicketLineInfo> sourceLines = ticket.getLines();
+                List<TicketLineSnapshot> lineSnapshots = snapshot.lines();
+                for (int i = 0; i < sourceLines.size(); i++) {
+                    final TicketLineInfo l = sourceLines.get(i);
+                    final TicketLineSnapshot ls = lineSnapshots.get(i);
+                    final byte[] lineAttributes = serializeLineAttributes(l);
+                    ticketlineinsert.exec(new DataParams() {
+                        @Override
+                        public void writeValues() throws BasicException {
+                            setString(1, ls.ticketId());
+                            setInt(2, ls.lineNumber());
+                            setString(3, ls.productId());
+                            setString(4, ls.attributeSetInstanceId());
+                            setDouble(5, toDouble(ls.units()));
+                            setDouble(6, toDouble(ls.unitPrice()));
+                            setString(7, ls.taxId());
+                            setBytes(8, lineAttributes);
+                            setString(9, ls.productReference());
+                            setString(10, ls.productCode());
+                            setString(11, ls.productName());
+                            setString(12, ls.productCategoryId());
+                            setString(13, ls.productCategoryName());
+                            setDouble(14, toDouble(ls.productPriceBuy()));
+                            setBoolean(15, ls.productIsService());
+                            setString(16, ls.taxName());
+                            setString(17, ls.taxCategoryId());
+                            setString(18, ls.taxCategoryName());
+                            setDouble(19, toDouble(ls.taxRate()));
+                            setBoolean(20, ls.taxRateCascade());
+                            setInt(21, ls.taxRateOrder());
+                            setDouble(22, toDouble(ls.lineSubtotal()));
+                            setDouble(23, toDouble(ls.lineTax()));
+                            setDouble(24, toDouble(ls.lineTotal()));
+                        }
+                    });
 
                     if (l.getProductID() != null && l.isProductService() != true) {
                         getStockService().recordStockMovement(RecordStockMovementCommand.of(
@@ -832,11 +955,32 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                     }
                 }
 
-                if (ticket.getTaxes() != null) {
-                    for (final TicketTaxInfo tickettax : ticket.getTaxes()) {
-                        insertTicketTaxLine(ticket.getId(), tickettax.getTaxInfo().getId(), tickettax.getSubTotal(), tickettax.getTax());
-                    }
+                // Immutable per-tax breakdown (tickettaxes) + dual-write to legacy taxlines
+                for (TicketTaxSnapshot taxSnap : snapshot.taxes()) {
+                    insertTicketTaxSnapshot(taxSnap);
+                    insertTicketTaxLine(
+                            taxSnap.ticketId(),
+                            taxSnap.taxId(),
+                            toDouble(taxSnap.base()),
+                            toDouble(taxSnap.amount())
+                    );
                 }
+
+                // Immutable 1:0..1 customer snapshot (ticketcustomers)
+                if (snapshot.customer() != null) {
+                    insertTicketCustomerSnapshot(snapshot.customer());
+                }
+
+                // Pluggable security proofs (ticketsecurity) with hash chaining
+                String previousHash = findLatestWormHash();
+                List<TicketSecurityRecord> securityRecords = ticketSecurityRegistry.signAll(
+                        TicketSecurityContext.of(snapshot, previousHash)
+                );
+                for (TicketSecurityRecord secRecord : securityRecords) {
+                    insertTicketSecurityRecord(secRecord);
+                }
+                ticket.setSecurityRecords(securityRecords);
+
                 return null;
             }
         };
@@ -866,6 +1010,305 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                 setDouble(5, taxAmount);
             }
         });
+    }
+
+    private void insertTicketTaxSnapshot(final TicketTaxSnapshot taxSnap) throws BasicException {
+        new PreparedSentence(sessionDB,
+                "INSERT INTO tickettaxes ("
+                + "ID, TICKET, TAXID, TAX_NAME, TAX_CATEGORY_ID, TAX_CATEGORY_NAME, "
+                + "TAX_RATE, RATE_CASCADE, RATE_ORDER, LINE_COUNT, BASE, AMOUNT, TOTAL"
+                + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                SerializerWriteParams.INSTANCE)
+                .exec(new DataParams() {
+                    @Override
+                    public void writeValues() throws BasicException {
+                        setString(1, taxSnap.id());
+                        setString(2, taxSnap.ticketId());
+                        setString(3, taxSnap.taxId());
+                        setString(4, taxSnap.taxName());
+                        setString(5, taxSnap.taxCategoryId());
+                        setString(6, taxSnap.taxCategoryName());
+                        setDouble(7, toDouble(taxSnap.taxRate()));
+                        setBoolean(8, taxSnap.rateCascade());
+                        setInt(9, taxSnap.rateOrder());
+                        setInt(10, taxSnap.lineCount());
+                        setDouble(11, toDouble(taxSnap.base()));
+                        setDouble(12, toDouble(taxSnap.amount()));
+                        setDouble(13, toDouble(taxSnap.total()));
+                    }
+                });
+    }
+
+    private void insertTicketCustomerSnapshot(final TicketCustomerSnapshot custSnap) throws BasicException {
+        new PreparedSentence(sessionDB,
+                "INSERT INTO ticketcustomers ("
+                + "TICKET, CUSTOMER_ID, SEARCHKEY, TAXID, NAME, TAXCATEGORY_ID, TAXCATEGORY_NAME, "
+                + "CARD, ADDRESS, ADDRESS2, POSTAL, CITY, REGION, COUNTRY, EMAIL, PHONE, IS_VIP, DISCOUNT"
+                + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                SerializerWriteParams.INSTANCE)
+                .exec(new DataParams() {
+                    @Override
+                    public void writeValues() throws BasicException {
+                        setString(1, custSnap.ticketId());
+                        setString(2, custSnap.customerId());
+                        setString(3, custSnap.searchKey());
+                        setString(4, custSnap.taxId());
+                        setString(5, custSnap.name());
+                        setString(6, custSnap.taxCategoryId());
+                        setString(7, custSnap.taxCategoryName());
+                        setString(8, custSnap.card());
+                        setString(9, custSnap.address());
+                        setString(10, custSnap.address2());
+                        setString(11, custSnap.postal());
+                        setString(12, custSnap.city());
+                        setString(13, custSnap.region());
+                        setString(14, custSnap.country());
+                        setString(15, custSnap.email());
+                        setString(16, custSnap.phone());
+                        setBoolean(17, custSnap.vip());
+                        setDouble(18, toDouble(custSnap.discount()));
+                    }
+                });
+    }
+
+    private void insertTicketSecurityRecord(final TicketSecurityRecord sec) throws BasicException {
+        new PreparedSentence(sessionDB,
+                "INSERT INTO ticketsecurity ("
+                + "ID, TICKET, REGION_CODE, SCHEME, ALGORITHM, HASH_VALUE, PREV_HASH, "
+                + "KEY_VERSION, SIGNED_PAYLOAD, METADATA_JSON, CREATED_AT"
+                + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                SerializerWriteParams.INSTANCE)
+                .exec(new DataParams() {
+                    @Override
+                    public void writeValues() throws BasicException {
+                        setString(1, sec.id());
+                        setString(2, sec.ticketId());
+                        setString(3, sec.regionCode());
+                        setString(4, sec.scheme());
+                        setString(5, sec.algorithm());
+                        setString(6, sec.hashValue());
+                        setString(7, sec.prevHash());
+                        setString(8, sec.keyVersion());
+                        setString(9, sec.signedPayload());
+                        setString(10, sec.metadataJson());
+                        setTimestamp(11, Date.from(sec.createdAt()));
+                    }
+                });
+    }
+
+    private String findLatestWormHash() {
+        try {
+            Object hash = new PreparedSentence(sessionDB,
+                    "SELECT HASH_VALUE FROM ticketsecurity "
+                    + "WHERE REGION_CODE = ? AND SCHEME = ? "
+                    + "ORDER BY CREATED_AT DESC LIMIT 1",
+                    new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING}),
+                    SerializerReadString.INSTANCE)
+                    .find(WormSha256SecurityProvider.REGION_GLOBAL, WormSha256SecurityProvider.SCHEME_WORM_SHA256);
+            return hash instanceof String s ? s : null;
+        } catch (BasicException e) {
+            LOGGER.log(Level.FINE, "Could not query latest WORM hash; defaulting to GENESIS", e);
+            return null;
+        }
+    }
+
+    private void loadTicketHeaderMetadata(final TicketInfo ticket) throws BasicException {
+        Object[] row = (Object[]) new PreparedSentence(sessionDB,
+                "SELECT HOST, CURRENCY_CODE, DOC_SERIES_ID, DOC_TYPE, DOC_NUMBER, "
+                + "PARENT_TICKET_ID, FINALIZED_AT, DISCOUNT_TOTAL "
+                + "FROM tickets WHERE ID = ?",
+                SerializerWriteString.INSTANCE,
+                new SerializerReadBasic(new Datas[]{
+                    Datas.STRING, Datas.STRING, Datas.STRING, Datas.STRING,
+                    Datas.STRING, Datas.STRING, Datas.TIMESTAMP, Datas.DOUBLE
+                }))
+                .find(ticket.getId());
+        if (row != null) {
+            if (row[0] instanceof String host && !host.isBlank()) {
+                ticket.setHost(host);
+            }
+            if (row[1] instanceof String currency) {
+                ticket.setCurrencyCode(currency);
+            }
+            if (row[2] instanceof String seriesId) {
+                ticket.setDocSeriesId(seriesId);
+            }
+            if (row[3] instanceof String docType) {
+                ticket.setDocType(docType);
+            }
+            if (row[4] instanceof String docNumber) {
+                ticket.setDocNumber(docNumber);
+            }
+            if (row[5] instanceof String parentId) {
+                ticket.setParentTicketId(parentId);
+            }
+            if (row[6] instanceof Date finalizedAt) {
+                ticket.setFinalizedAt(finalizedAt.toInstant());
+            }
+            if (row[7] instanceof Double discount) {
+                ticket.setDiscountTotal(discount);
+            }
+        }
+    }
+
+    private CustomerInfoExt loadTicketCustomerSnapshot(final String ticketId) throws BasicException {
+        return (CustomerInfoExt) new PreparedSentence(sessionDB,
+                "SELECT CUSTOMER_ID, SEARCHKEY, TAXID, NAME, TAXCATEGORY_ID, CARD, "
+                + "ADDRESS, ADDRESS2, POSTAL, CITY, REGION, COUNTRY, EMAIL, PHONE, IS_VIP, DISCOUNT "
+                + "FROM ticketcustomers WHERE TICKET = ?",
+                SerializerWriteString.INSTANCE,
+                (DataRead dr) -> {
+                    CustomerInfoExt c = new CustomerInfoExt(dr.getString(1));
+                    c.setSearchkey(dr.getString(2));
+                    c.setTaxid(dr.getString(3));
+                    c.setName(dr.getString(4));
+                    c.setTaxCustCategoryID(dr.getString(5));
+                    c.setCard(dr.getString(6));
+                    c.setAddress(dr.getString(7));
+                    c.setAddress2(dr.getString(8));
+                    c.setPostal(dr.getString(9));
+                    c.setCity(dr.getString(10));
+                    c.setRegion(dr.getString(11));
+                    c.setCountry(dr.getString(12));
+                    c.setEmail(dr.getString(13));
+                    c.setPhone(dr.getString(14));
+                    Boolean vip = dr.getBoolean(15);
+                    c.setisVIP(vip != null && vip);
+                    c.setDiscount(dr.getDouble(16));
+                    return c;
+                })
+                .find(ticketId);
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<TicketTaxInfo> loadTicketTaxSummaries(final String ticketId) throws BasicException {
+        return new PreparedSentence(sessionDB,
+                "SELECT TAXID, TAX_NAME, TAX_CATEGORY_ID, TAX_CATEGORY_NAME, "
+                + "TAX_RATE, RATE_CASCADE, RATE_ORDER, LINE_COUNT, BASE, AMOUNT "
+                + "FROM tickettaxes WHERE TICKET = ? ORDER BY TAXID",
+                SerializerWriteString.INSTANCE,
+                (DataRead dr) -> {
+                    Boolean cascade = dr.getBoolean(6);
+                    Double rate = dr.getDouble(5);
+                    TaxInfo tax = new TaxInfo(
+                            dr.getString(1),
+                            dr.getString(2),
+                            dr.getString(3),
+                            null,
+                            null,
+                            rate != null ? rate : 0.0,
+                            cascade != null && cascade,
+                            dr.getInt(7)
+                    );
+                    Integer lineCount = dr.getInt(8);
+                    Double base = dr.getDouble(9);
+                    Double amount = dr.getDouble(10);
+                    return new TicketTaxInfo(
+                            tax,
+                            dr.getString(4),
+                            lineCount != null ? lineCount : 0,
+                            base != null ? base : 0.0,
+                            amount != null ? amount : 0.0
+                    );
+                })
+                .list(ticketId);
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<TicketSecurityRecord> loadTicketSecurityRecords(final String ticketId) throws BasicException {
+        return new PreparedSentence(sessionDB,
+                "SELECT ID, TICKET, REGION_CODE, SCHEME, ALGORITHM, HASH_VALUE, PREV_HASH, "
+                + "KEY_VERSION, SIGNED_PAYLOAD, METADATA_JSON, CREATED_AT "
+                + "FROM ticketsecurity WHERE TICKET = ? ORDER BY CREATED_AT ASC",
+                SerializerWriteString.INSTANCE,
+                (DataRead dr) -> {
+                    Date created = dr.getTimestamp(11);
+                    return new TicketSecurityRecord(
+                            dr.getString(1),
+                            dr.getString(2),
+                            dr.getString(3),
+                            dr.getString(4),
+                            dr.getString(5),
+                            dr.getString(6),
+                            dr.getString(7),
+                            dr.getString(8),
+                            dr.getString(9),
+                            dr.getString(10),
+                            created != null ? created.toInstant() : Instant.EPOCH
+                    );
+                })
+                .list(ticketId);
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, String> loadCategoryNameMap() {
+        Map<String, String> map = new HashMap<>();
+        try {
+            List<Object[]> rows = new StaticSentence(sessionDB,
+                    "SELECT ID, NAME FROM categories",
+                    null,
+                    new SerializerReadBasic(new Datas[]{Datas.STRING, Datas.STRING}))
+                    .list();
+            for (Object[] row : rows) {
+                if (row[0] instanceof String id && row[1] instanceof String name) {
+                    map.put(id, name);
+                }
+            }
+        } catch (BasicException e) {
+            LOGGER.log(Level.FINE, "Could not resolve category names for ticket snapshot", e);
+        }
+        return map;
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, String> loadTaxCategoryNameMap() {
+        Map<String, String> map = new HashMap<>();
+        try {
+            List<Object[]> rows = new StaticSentence(sessionDB,
+                    "SELECT ID, NAME FROM taxcategories",
+                    null,
+                    new SerializerReadBasic(new Datas[]{Datas.STRING, Datas.STRING}))
+                    .list();
+            for (Object[] row : rows) {
+                if (row[0] instanceof String id && row[1] instanceof String name) {
+                    map.put(id, name);
+                }
+            }
+        } catch (BasicException e) {
+            LOGGER.log(Level.FINE, "Could not resolve tax category names for ticket snapshot", e);
+        }
+        return map;
+    }
+
+    private String loadCustomerTaxCategoryName(String taxCustCatId) {
+        if (taxCustCatId == null || taxCustCatId.isBlank()) {
+            return null;
+        }
+        try {
+            Object name = new PreparedSentence(sessionDB,
+                    "SELECT NAME FROM taxcustcategories WHERE ID = ?",
+                    SerializerWriteString.INSTANCE,
+                    SerializerReadString.INSTANCE)
+                    .find(taxCustCatId);
+            return name instanceof String s ? s : null;
+        } catch (BasicException e) {
+            LOGGER.log(Level.FINE, "Could not resolve customer tax category name for ticket snapshot", e);
+            return null;
+        }
+    }
+
+    private static byte[] serializeLineAttributes(TicketLineInfo line) throws BasicException {
+        try {
+            ByteArrayOutputStream o = new ByteArrayOutputStream();
+            line.getProperties().storeToXML(o, AppLocal.APP_NAME, "UTF-8");
+            return o.toByteArray();
+        } catch (IOException e) {
+            throw new BasicException(e);
+        }
+    }
+
+    private static Double toDouble(BigDecimal value) {
+        return value != null ? value.doubleValue() : null;
     }
 
     private int updateVoucherNonActive(String voucherNumber) throws BasicException {
@@ -958,7 +1401,16 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                     }
                 }
 
-                // and delete the receipt
+                // and delete the receipt and immutable child rows (respecting ON DELETE RESTRICT FKs)
+                new StaticSentence(sessionDB,
+                        "DELETE FROM ticketsecurity WHERE TICKET = ?",
+                        SerializerWriteString.INSTANCE).exec(ticket.getId());
+                new StaticSentence(sessionDB,
+                        "DELETE FROM ticketcustomers WHERE TICKET = ?",
+                        SerializerWriteString.INSTANCE).exec(ticket.getId());
+                new StaticSentence(sessionDB,
+                        "DELETE FROM tickettaxes WHERE TICKET = ?",
+                        SerializerWriteString.INSTANCE).exec(ticket.getId());
                 new StaticSentence(sessionDB,
                         "DELETE FROM taxlines WHERE RECEIPT = ?",
                         SerializerWriteString.INSTANCE).exec(ticket.getId());
