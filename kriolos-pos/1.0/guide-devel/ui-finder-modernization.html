@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Programmatic Finder Dialog Modernization (Epic A) :: KriolOS POS Documentation</title>
+    <meta name="generator" content="Antora 3.2.3">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="../../..">KriolOS POS Documentation</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="kriolos-pos" data-version="1.0">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../index.html">KriolOS POS Documentation</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <span class="nav-text">Home
+.Guides</span>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">Developer Guide</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guide-user/index.html">User Guide</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guide-comercial/index.html">Commercial Guide</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guide-migration/index.html">Migration Guide</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../notes/index.html">Architecture Notes</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Developer Guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="product-vision.html">Product Vision</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="contributors.html">Contributors</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Architecture &amp; Modeling</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="arch-principles.html">Architecture Principles</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="arch-dev-environment.html">Development Environment &amp; QA</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="arch-domain-modeling.html">Domain Modeling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="spec-navigation-flow.html">Specification: Navigation History Flow</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="spec-database-configuration.html">Specification: Tiered Configuration (Bootstrap vs. DB)</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">User Interface</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ui-guidelines.html">UI Guidelines</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="spec-iconography.html">Specification: Iconography &amp; Agnostic Vector Assets</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ui-modal-migration.html">Modal Architecture (PosUIModal)</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="ui-finder-modernization.html">Finder Dialog Modernization (Epic A)</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ui-panel-modernization.html">Panel &amp; Dialog Modernization (Epic B)</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ui-custom-buttons.html">Custom Buttons &amp; Events</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Tickets &amp; Sales</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sales-layout-migration.html">Sales Layout Architecture Migration</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sales-ticket-lifecycle.html">Ticket Lifecycle &amp; Taxes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="spec-sales-integrity-immutability.html">Specification: Sales Integrity, Pre-Calculated Immutability (WORM)</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sales-backoffice-tickets.html">Back Office Tickets</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sales-next-gen-architecture.html">Next-Generation Sales &amp; Catalog Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="spec-document-series.html">Specification: Document Number Series Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="spec-audit-journal.html">Specification: Audit Journal &amp; Event Log</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Database &amp; Persistence</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="data-schema-overview.html">Database Schema Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="data-access-layer.html">Database Access Layer</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="transaction-performance-strategy.html">Transaction Performance &amp; Pooling Strategy</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Peripherals &amp; Hardware</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="hardware-peripherals.html">Peripheral &amp; Scales Overview</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="hardware-printers.html">Printers &amp; ESC/POS</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="hardware-barcodes.html">Barcode Support</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Reporting &amp; Printing</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="report-jasper-overview.html">Reporting Overview (JasperReports)</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="report-pdf-export.html">PDF Export</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="spec-cash-reporting-standards.html">Specification: Standard Cash Reports (X/Z Reports &amp; PosLog)</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="resources-assets.html">Resources &amp; Assets Overview</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Testing &amp; Automation</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="parameterized-testing.html">Parameterized Testing as a First-Class Practice</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="automation-multilingual-audio-narration.html">Automated Video Showcase &amp; Multi-Language Audio Narration</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Troubleshooting</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="troubleshooting-known-issues.html">Known Issues</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">User Guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guide-user/index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guide-user/user-setup-guide.html">Setup &amp; Installation</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Commercial Guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guide-comercial/index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guide-comercial/commercial-product-vision.html">Product Vision</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Migration Guide</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guide-migration/index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guide-migration/quarkus-desktop-migration.html">Quarkus Desktop Migration Plan</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../guide-migration/migration-implementation-plan.html">Deep Analysis &amp; Implementation Plan</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Legacy Architecture</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../legacy/index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../legacy/legacy-datalogic-architecture.html">DataLogic Scope &amp; Monolith Analysis</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Architecture Notes</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../notes/index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../notes/notes-taxes-rounding.html">Taxes &amp; Rounding</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">KriolOS POS Documentation</span>
+    <span class="version">1.0</span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="../index.html">KriolOS POS Documentation</a></div>
+      <ul class="versions">
+        <li class="version is-current is-latest">
+          <a href="../index.html">1.0</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">KriolOS POS Documentation</a></li>
+    <li>Developer Guide</li>
+    <li>User Interface</li>
+    <li><a href="ui-finder-modernization.html">Finder Dialog Modernization (Epic A)</a></li>
+  </ul>
+</nav>
+<div class="edit-this-page"><a href="https://github.com/kriolos-obiz/kriolos-pos/edit/main/docs/modules/guide-devel/pages/ui-finder-modernization.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Programmatic Finder Dialog Modernization (Epic A)</h1>
+<div id="toc" class="toc">
+<div id="toctitle">Table of Contents</div>
+<ul class="sectlevel1">
+<li><a href="#1-architectural-blueprint">1. 1. Architectural Blueprint</a>
+<ul class="sectlevel2">
+<li><a href="#key-design-principles">1.1. Key Design Principles</a></li>
+</ul>
+</li>
+<li><a href="#2-modernized-finder-inventory">2. 2. Modernized Finder Inventory</a></li>
+<li><a href="#3-rule-7-2-component-urn-registry">3. 3. Rule 7.2 Component URN Registry</a>
+<ul class="sectlevel2">
+<li><a href="#customers-krioloscustomers">3.1. Customers (<code>kriolos:customers:*</code>)</a></li>
+<li><a href="#suppliers-kriolossuppliers">3.2. Suppliers (<code>kriolos:suppliers:*</code>)</a></li>
+<li><a href="#products-kriolosproducts">3.3. Products (<code>kriolos:products:*</code>)</a></li>
+<li><a href="#tickets-kriolostickets">3.4. Tickets (<code>kriolos:tickets:*</code>)</a></li>
+<li><a href="#people-users-kriolosadmin">3.5. People / Users (<code>kriolos:admin:*</code>)</a></li>
+<li><a href="#employees-kriolosepm">3.6. Employees (<code>kriolos:epm:*</code>)</a></li>
+<li><a href="#business-partners-kriolosbp">3.7. Business Partners (<code>kriolos:bp:*</code>)</a></li>
+</ul>
+</li>
+<li><a href="#4-headless-unit-testing-standard">4. 4. Headless Unit Testing Standard</a></li>
+</ul>
+</div>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This document records the architectural blueprint, Rule 7.2 URN registry, and headless testing standard established by <strong>Epic A: Finder &amp; Filter Dialog Form Elimination &amp; Programmatic UI Modernization</strong> (<code>KP-179</code> through <code>KP-185</code>).</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="1-architectural-blueprint"><a class="anchor" href="#1-architectural-blueprint"></a>1. 1. Architectural Blueprint</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>All seven legacy NetBeans <code>.form</code> finder dialogs in <code>kriolos-opos-app</code> have been converted to pure programmatic Java 17 Swing panels extending <code>javax.swing.JPanel</code> and orchestrated by <code>PosUIModal</code>.</p>
+</div>
+<div class="sect2">
+<h3 id="key-design-principles"><a class="anchor" href="#key-design-principles"></a>1.1. Key Design Principles</h3>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>Zero <code>.form</code> XML Dependencies</strong>: Eliminated NetBeans <code>GroupLayout</code> generated code blocks (<code>//GEN-BEGIN:initComponents</code>) and <code>.form</code> metadata files, preventing XML/code drift and enabling standard IDE refactoring.</p>
+</li>
+<li>
+<p><strong>Programmatic Layout Composition</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Root</strong>: <code>BorderLayout</code> separating filter/results (<code>BorderLayout.CENTER</code>) from keypad/preview/modal actions (<code>BorderLayout.LINE_END</code>).</p>
+</li>
+<li>
+<p><strong>Filter Forms</strong>: <code>GridBagLayout</code> for multi-field search forms (<code>JCustomerFinderPanel</code>, <code>JSupplierFinderPanel</code>, <code>JTicketsFinderPanel</code>, <code>JBusinessPartnerFinderPanel</code>) and <code>FlowLayout</code> for single-field search headers (<code>JPeopleFinderPanel</code>, <code>JEmployeeFinderPanel</code>).</p>
+</li>
+<li>
+<p><strong>Action Bars</strong>: <code>FlowLayout(FlowLayout.CENTER)</code> for filter execution (<code>Reset</code> / <code>Execute</code>) and <code>FlowLayout(FlowLayout.RIGHT)</code> for modal confirmation (<code>Cancel</code> / <code>OK</code>).</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Type-Safe Collections &amp; Java 17</strong>: Replaced raw <code>JList</code> and <code>AbstractListModel</code> usages with parameterized <code>JList&lt;T&gt;</code> and <code>AbstractListModel&lt;T&gt;</code> implementations, method-reference listeners (<code>this::&#8230;&#8203;</code>), and local variable type inference (<code>var</code>).</p>
+</li>
+<li>
+<p><strong>Domain Service Decoupling</strong>: Constructors accept domain port interfaces (<code>CustomerService</code>, <code>SupplierService</code>, <code>TicketLifecycleService</code>, <code>TaxService</code>, <code>PeopleService</code>, <code>ShiftService</code>) while preserving <code>@Deprecated</code> legacy <code>DataLogic*</code> overloads for backward compatibility.</p>
+</li>
+<li>
+<p><strong>Testability Accessors</strong>: Every modernized finder exposes typed package/public getters (<code>getBtnExecute()</code>, <code>getBtnReset()</code>, <code>getCmdOK()</code>, <code>getCmdCancel()</code>, list and input accessors) for deterministic headless Swing testing.</p>
+</li>
+</ol>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="2-modernized-finder-inventory"><a class="anchor" href="#2-modernized-finder-inventory"></a>2. 2. Modernized Finder Inventory</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 11.1111%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 22.2223%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Ticket</th>
+<th class="tableblock halign-left valign-top">Finder Panel</th>
+<th class="tableblock halign-left valign-top">Unit Test Suite</th>
+<th class="tableblock halign-left valign-top">Commit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KP-179</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>com.openbravo.pos.customers.JCustomerFinderPanel</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JCustomerFinderPanelTest</code> (8 tests)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>73e1bd2f</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KP-180</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>com.openbravo.pos.suppliers.JSupplierFinderPanel</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JSupplierFinderPanelTest</code> (8 tests)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>9ec977a7</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KP-181</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>com.openbravo.pos.panels.JProductFinderPanel</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JProductFinderPanelTest</code> (5 tests)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1df114bc</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KP-182</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>com.openbravo.pos.panels.JTicketsFinderPanel</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JTicketsFinderPanelTest</code> (7 tests)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>d6e48c63</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KP-183</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>com.openbravo.pos.admin.JPeopleFinderPanel</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JPeopleFinderPanelTest</code> (8 tests)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>c8436d22</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KP-184</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>com.openbravo.pos.epm.JEmployeeFinderPanel</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JEmployeeFinderPanelTest</code> (8 tests)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>d5740008</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KP-185</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>com.openbravo.pos.businesspartner.JBusinessPartnerFinderPanel</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JBusinessPartnerFinderPanelTest</code> (8 tests)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>54105988</code></p></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</div>
+</div>
+<div class="sect1">
+<h2 id="3-rule-7-2-component-urn-registry"><a class="anchor" href="#3-rule-7-2-component-urn-registry"></a>3. 3. Rule 7.2 Component URN Registry</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Each finder panel anchors its interactive components in <code>initDomainAdapters()</code> using the canonical <code>kriolos:&lt;domain&gt;:&lt;component-id&gt;</code> format defined in <a href="ui-guidelines.html" class="xref page">UI Guidelines</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="customers-krioloscustomers"><a class="anchor" href="#customers-krioloscustomers"></a>3.1. Customers (<code>kriolos:customers:*</code>)</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><code>kriolos:customers:finder-panel</code> — Root panel</p>
+</li>
+<li>
+<p><code>kriolos:customers:input-taxid</code>, <code>kriolos:customers:input-searchkey</code>, <code>kriolos:customers:input-postal</code>, <code>kriolos:customers:input-name</code>, <code>kriolos:customers:input-phone</code>, <code>kriolos:customers:input-email</code> — QBF filter inputs</p>
+</li>
+<li>
+<p><code>kriolos:customers:btn-reset</code>, <code>kriolos:customers:btn-execute</code> — Filter action buttons</p>
+</li>
+<li>
+<p><code>kriolos:customers:list-customers</code> — Results <code>JList</code></p>
+</li>
+<li>
+<p><code>kriolos:customers:image-viewer</code> — Customer image preview</p>
+</li>
+<li>
+<p><code>kriolos:customers:keys</code> — On-screen <code>JEditorKeys</code> keypad</p>
+</li>
+<li>
+<p><code>kriolos:customers:btn-ok</code>, <code>kriolos:customers:btn-cancel</code> — Modal confirmation buttons</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="suppliers-kriolossuppliers"><a class="anchor" href="#suppliers-kriolossuppliers"></a>3.2. Suppliers (<code>kriolos:suppliers:*</code>)</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><code>kriolos:suppliers:finder-panel</code> — Root panel</p>
+</li>
+<li>
+<p><code>kriolos:suppliers:input-taxid</code>, <code>kriolos:suppliers:input-searchkey</code>, <code>kriolos:suppliers:input-postal</code>, <code>kriolos:suppliers:input-name</code>, <code>kriolos:suppliers:input-phone</code>, <code>kriolos:suppliers:input-email</code> — QBF filter inputs</p>
+</li>
+<li>
+<p><code>kriolos:suppliers:btn-reset</code>, <code>kriolos:suppliers:btn-execute</code> — Filter action buttons</p>
+</li>
+<li>
+<p><code>kriolos:suppliers:list-suppliers</code> — Results <code>JList</code></p>
+</li>
+<li>
+<p><code>kriolos:suppliers:image-viewer</code> — Supplier image preview</p>
+</li>
+<li>
+<p><code>kriolos:suppliers:keys</code> — On-screen <code>JEditorKeys</code> keypad</p>
+</li>
+<li>
+<p><code>kriolos:suppliers:btn-ok</code>, <code>kriolos:suppliers:btn-cancel</code> — Modal confirmation buttons</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="products-kriolosproducts"><a class="anchor" href="#products-kriolosproducts"></a>3.3. Products (<code>kriolos:products:*</code>)</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><code>kriolos:products:finder-panel</code> — Root panel</p>
+</li>
+<li>
+<p><code>kriolos:products:filter-container</code> — Embedded <code>JProductFilter</code> criteria container</p>
+</li>
+<li>
+<p><code>kriolos:products:btn-execute</code> — Filter execution button</p>
+</li>
+<li>
+<p><code>kriolos:products:list-products</code> — Results <code>JList</code></p>
+</li>
+<li>
+<p><code>kriolos:products:image-viewer</code> — Product image preview</p>
+</li>
+<li>
+<p><code>kriolos:products:keys</code> — On-screen <code>JEditorKeys</code> keypad</p>
+</li>
+<li>
+<p><code>kriolos:products:btn-ok</code>, <code>kriolos:products:btn-cancel</code> — Modal confirmation buttons</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="tickets-kriolostickets"><a class="anchor" href="#tickets-kriolostickets"></a>3.4. Tickets (<code>kriolos:tickets:*</code>)</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><code>kriolos:tickets:finder-panel</code> — Root panel</p>
+</li>
+<li>
+<p><code>kriolos:tickets:input-ticketid</code>, <code>kriolos:tickets:combo-ticket-type</code> — Ticket ID &amp; type filter</p>
+</li>
+<li>
+<p><code>kriolos:tickets:input-start-date</code>, <code>kriolos:tickets:btn-start-date</code>, <code>kriolos:tickets:input-end-date</code>, <code>kriolos:tickets:btn-end-date</code> — Date range inputs and calendar triggers</p>
+</li>
+<li>
+<p><code>kriolos:tickets:input-customer</code>, <code>kriolos:tickets:btn-customer</code> — Customer filter &amp; picker trigger</p>
+</li>
+<li>
+<p><code>kriolos:tickets:combo-user</code>, <code>kriolos:tickets:combo-money</code>, <code>kriolos:tickets:input-money</code> — Tax/user and total amount filters</p>
+</li>
+<li>
+<p><code>kriolos:tickets:btn-reset</code>, <code>kriolos:tickets:btn-execute</code> — Filter action buttons</p>
+</li>
+<li>
+<p><code>kriolos:tickets:list-tickets</code> — Results <code>JList</code></p>
+</li>
+<li>
+<p><code>kriolos:tickets:lbl-count</code>, <code>kriolos:tickets:lbl-return-count</code> — Result counter labels</p>
+</li>
+<li>
+<p><code>kriolos:tickets:keys</code> — On-screen <code>JEditorKeys</code> keypad</p>
+</li>
+<li>
+<p><code>kriolos:tickets:btn-ok</code>, <code>kriolos:tickets:btn-cancel</code> — Modal confirmation buttons</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="people-users-kriolosadmin"><a class="anchor" href="#people-users-kriolosadmin"></a>3.5. People / Users (<code>kriolos:admin:*</code>)</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><code>kriolos:admin:people-finder-panel</code> — Root panel</p>
+</li>
+<li>
+<p><code>kriolos:admin:input-name</code> — Name filter input</p>
+</li>
+<li>
+<p><code>kriolos:admin:btn-reset</code>, <code>kriolos:admin:btn-execute</code> — Filter action buttons</p>
+</li>
+<li>
+<p><code>kriolos:admin:list-people</code> — Results <code>JList&lt;PeopleInfo&gt;</code></p>
+</li>
+<li>
+<p><code>kriolos:admin:keys</code> — On-screen <code>JEditorKeys</code> keypad</p>
+</li>
+<li>
+<p><code>kriolos:admin:btn-ok</code>, <code>kriolos:admin:btn-cancel</code> — Modal confirmation buttons</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="employees-kriolosepm"><a class="anchor" href="#employees-kriolosepm"></a>3.6. Employees (<code>kriolos:epm:*</code>)</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><code>kriolos:epm:employee-finder-panel</code> — Root panel</p>
+</li>
+<li>
+<p><code>kriolos:epm:input-name</code> — Name filter input</p>
+</li>
+<li>
+<p><code>kriolos:epm:btn-reset</code>, <code>kriolos:epm:btn-execute</code> — Filter action buttons</p>
+</li>
+<li>
+<p><code>kriolos:epm:list-employees</code> — Results <code>JList&lt;EmployeeInfoExt&gt;</code></p>
+</li>
+<li>
+<p><code>kriolos:epm:keys</code> — On-screen <code>JEditorKeys</code> keypad</p>
+</li>
+<li>
+<p><code>kriolos:epm:btn-ok</code>, <code>kriolos:epm:btn-cancel</code> — Modal confirmation buttons</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="business-partners-kriolosbp"><a class="anchor" href="#business-partners-kriolosbp"></a>3.7. Business Partners (<code>kriolos:bp:*</code>)</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><code>kriolos:bp:finder-panel</code> — Root panel</p>
+</li>
+<li>
+<p><code>kriolos:bp:input-taxid</code>, <code>kriolos:bp:input-searchkey</code>, <code>kriolos:bp:input-name</code>, <code>kriolos:bp:input-postal</code>, <code>kriolos:bp:input-phone</code>, <code>kriolos:bp:input-email</code> — QBF filter inputs</p>
+</li>
+<li>
+<p><code>kriolos:bp:btn-reset</code>, <code>kriolos:bp:btn-execute</code> — Filter action buttons</p>
+</li>
+<li>
+<p><code>kriolos:bp:list-partners</code> — Results <code>JList&lt;CustomerInfo&gt;</code></p>
+</li>
+<li>
+<p><code>kriolos:bp:keys</code> — On-screen <code>JEditorKeys</code> keypad</p>
+</li>
+<li>
+<p><code>kriolos:bp:btn-ok</code>, <code>kriolos:bp:btn-cancel</code> — Modal confirmation buttons</p>
+</li>
+</ul>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="4-headless-unit-testing-standard"><a class="anchor" href="#4-headless-unit-testing-standard"></a>4. 4. Headless Unit Testing Standard</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Every finder panel is verified without spawning OS windows by testing the panel directly in JUnit 5 with Mockito:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><strong>URN Anchoring Contract</strong>: Verify <code>panel.getName()</code> and all interactive component <code>getName()</code> values match the Rule 7.2 URN registry, and verify <code>cmdOK</code> starts disabled.</p>
+</li>
+<li>
+<p><strong>QBF Filter Array Generation (<code>createValue()</code>)</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Default/empty state produces <code>QBFCompareEnum.COMP_NONE</code> with <code>null</code> values.</p>
+</li>
+<li>
+<p>Populated fields produce <code>QBFCompareEnum.COMP_RE</code> (<code>"%value%"</code>) or <code>QBFCompareEnum.COMP_EQUALS</code> for exact/numeric selectors.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Selection &amp; OK Enablement</strong>: Populating the <code>JList</code> model and selecting index <code>0</code> updates <code>getSelected*()</code> and enables <code>getCmdOK()</code>.</p>
+</li>
+<li>
+<p><strong>Search Execution (<code>executeSearch()</code>)</strong>: Mocking <code>ListProvider.loadData()</code> verifies list population, auto-selection of the first match, and <code>loadData()</code> invocation count.</p>
+</li>
+<li>
+<p><strong>Modal Lifecycle (<code>PosUIModal</code>)</strong>: Clicking <code>getCmdOK().doClick()</code> invokes <code>modalContext.setResult(&#8230;&#8203;)</code> and <code>modalContext.close()</code>; clicking <code>getCmdCancel().doClick()</code> clears selection and invokes <code>modalContext.close()</code>.</p>
+</li>
+</ol>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>When refactoring a Swing class that previously used NetBeans <code>.form</code> anonymous inner classes (<code>ClassName$1</code>, <code>ClassName$2</code>) to lambdas/method references, always clean stale <code>.class</code> artifacts in <code>target/classes</code> (or run <code>./mvnw clean test</code>) so <code>maven-compiler-plugin</code> incremental builds do not leave stale bytecode references.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+  </body>
+</html>

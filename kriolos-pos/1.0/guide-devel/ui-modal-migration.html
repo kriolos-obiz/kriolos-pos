@@ -128,6 +128,12 @@
     <a class="nav-link" href="ui-modal-migration.html">Modal Architecture (PosUIModal)</a>
   </li>
   <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ui-finder-modernization.html">Finder Dialog Modernization (Epic A)</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="ui-panel-modernization.html">Panel &amp; Dialog Modernization (Epic B)</a>
+  </li>
+  <li class="nav-item" data-depth="3">
     <a class="nav-link" href="ui-custom-buttons.html">Custom Buttons &amp; Events</a>
   </li>
 </ul>
@@ -950,6 +956,18 @@ BeanShell (<code>.bs</code>) template files <strong>MUST NOT BE MODIFIED</strong
 <div class="paragraph">
 <p>This convention guarantees pixel-perfect visual fidelity and effortless side-by-side inspection by developers.</p>
 </div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="8-programmatic-finder-dialog-modernization-epic-a"><a class="anchor" href="#8-programmatic-finder-dialog-modernization-epic-a"></a>8. Programmatic Finder Dialog Modernization (Epic A)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>All legacy NetBeans <code>.form</code> finder dialogs (<code>JCustomerFinderPanel</code>, <code>JSupplierFinderPanel</code>, <code>JProductFinderPanel</code>, <code>JTicketsFinderPanel</code>, <code>JPeopleFinderPanel</code>, <code>JEmployeeFinderPanel</code>, and <code>JBusinessPartnerFinderPanel</code>) have been migrated to pure programmatic Swing layouts with Rule 7.2 URN anchoring and headless JUnit 5 test suites. See <a href="ui-finder-modernization.html" class="xref page">Finder Dialog Modernization (Epic A)</a> for the complete inventory, URN registry, and testing pattern.</p>
+</div>
+<div class="paragraph">
+<p>Additional programmatic dialog, container, and base panel modernizations (<code>JNewCustomerPanel</code>, <code>JNewSupplierPanel</code>, <code>JChangePasswordPanel</code>, <code>OrderCustomerList</code>, <code>OrderSupplierList</code>, <code>JPanelCSVCleardb</code>, <code>JPanelCloseMoneyReprint</code>, <code>JPanelEmployeePresence</code>, <code>JPanelMenu</code>, <code>JPanelTable</code>, and <code>JPanelReport</code>) are documented in <a href="ui-panel-modernization.html" class="xref page">Panel &amp; Dialog Modernization (Epic B)</a>.</p>
 </div>
 </div>
 </div>
