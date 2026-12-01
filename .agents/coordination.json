@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-112",
+        "ticket": "KP-223",
+        "agent": "antigravity",
+        "branch": "feature/KP-223-doc-series-schema",
+        "title": "Add Liquibase v5.2.0 Document Number Series (doc_series) and ticket_references schema",
+        "description": "Added db-changelog-v5_2_0.xml (changesets 20261201-07 and 20261201-08) creating doc_series (multi-scope sentinel defaults, locale_code, registration_status, fiscal_certification_code, reset_policy DEFAULT 'NEVER', active BOOLEAN DEFAULT TRUE, unique scope+code constraint) and ticket_references (linking invoices to originating Ticket Previews, Proformas, and Credit/Debit parent documents); registered in db-changelog-master.xml and verified all 187 Liquibase changesets with DocumentSeriesSchemaMigrationTest (3/3 passing in kriolos-opos-db-migration).",
+        "completed_at": "2026-12-01T23:54:30Z"
+      },
+      {
         "id": "TASK-111",
         "ticket": "KP-222",
         "agent": "antigravity",

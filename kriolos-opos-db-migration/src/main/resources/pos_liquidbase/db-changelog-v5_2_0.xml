@@ -1,0 +1,150 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+                   xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext
+                    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                    http://www.liquibase.org/xml/ns/pro
+                    http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.9.xsd
+                    http://www.liquibase.org/xml/ns/dbchangelog
+                    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
+
+    <!-- ====================================================================== -->
+    <!-- KP-223 (Phase 1): Document Number Series (#87) & Ticket References     -->
+    <!-- ====================================================================== -->
+
+    <changeSet id="20261201-07" author="antigravity (KP-223)">
+        <comment>Create doc_series table supporting multi-scope, multi-locale, gapless fiscal document numbering</comment>
+        <createTable tableName="doc_series">
+            <column name="id" type="VARCHAR(64)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_doc_series"/>
+            </column>
+            <column name="company_id" type="VARCHAR(64)" defaultValue="DEFAULT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="store_id" type="VARCHAR(64)" defaultValue="ALL">
+                <constraints nullable="false"/>
+            </column>
+            <column name="terminal_id" type="VARCHAR(64)" defaultValue="ALL">
+                <constraints nullable="false"/>
+            </column>
+            <column name="locale_code" type="VARCHAR(16)" defaultValue="default">
+                <constraints nullable="false"/>
+            </column>
+            <column name="doc_type" type="VARCHAR(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="code" type="VARCHAR(16)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(64)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="prefix_template" type="VARCHAR(64)"/>
+            <column name="suffix_template" type="VARCHAR(32)"/>
+            <column name="separator_char" type="VARCHAR(4)" defaultValue="/">
+                <constraints nullable="false"/>
+            </column>
+            <column name="padding_digits" type="INT" defaultValueNumeric="6">
+                <constraints nullable="false"/>
+            </column>
+            <column name="start_number" type="BIGINT" defaultValueNumeric="1">
+                <constraints nullable="false"/>
+            </column>
+            <column name="end_number" type="BIGINT"/>
+            <column name="current_index" type="BIGINT" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="increment_by" type="INT" defaultValueNumeric="1">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reset_policy" type="VARCHAR(20)" defaultValue="NEVER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_reset_date" type="datetime"/>
+            <column name="fiscal_certification_code" type="VARCHAR(64)"/>
+            <column name="registration_status" type="VARCHAR(24)" defaultValue="NOT_REQUIRED">
+                <constraints nullable="false"/>
+            </column>
+            <column name="registered_at" type="datetime"/>
+            <column name="is_gapless_mandatory" type="BOOLEAN" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="requires_crypto_hash" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+            <column name="start_date" type="datetime"/>
+            <column name="end_date" type="datetime"/>
+            <column name="active" type="BOOLEAN" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addUniqueConstraint tableName="doc_series"
+                             columnNames="company_id, store_id, terminal_id, doc_type, code"
+                             constraintName="uq_doc_series_scope_code"/>
+        <createIndex indexName="idx_doc_series_resolve" tableName="doc_series">
+            <column name="company_id"/>
+            <column name="doc_type"/>
+            <column name="active"/>
+            <column name="store_id"/>
+            <column name="terminal_id"/>
+        </createIndex>
+        <createIndex indexName="idx_doc_series_locale" tableName="doc_series">
+            <column name="locale_code"/>
+            <column name="registration_status"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="20261201-08" author="antigravity (KP-223)">
+        <comment>Create ticket_references table linking invoices to originating Ticket Previews (CM/TP), Proformas, and Credit/Debit parent documents</comment>
+        <createTable tableName="ticket_references">
+            <column name="id" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_ticket_references"/>
+            </column>
+            <column name="ticket_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ref_ticket_id" type="VARCHAR(255)"/>
+            <column name="ref_doc_type" type="VARCHAR(32)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ref_doc_number" type="VARCHAR(64)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="ref_doc_date" type="datetime"/>
+            <column name="relation_type" type="VARCHAR(32)" defaultValue="ORIGINATING_DOC">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint baseColumnNames="ticket_id"
+                                 baseTableName="ticket_references"
+                                 constraintName="fk_ticket_refs_ticket"
+                                 deferrable="false"
+                                 initiallyDeferred="false"
+                                 onDelete="RESTRICT"
+                                 onUpdate="RESTRICT"
+                                 referencedColumnNames="id"
+                                 referencedTableName="tickets"/>
+        <createIndex indexName="idx_ticket_refs_ticket" tableName="ticket_references">
+            <column name="ticket_id"/>
+        </createIndex>
+        <createIndex indexName="idx_ticket_refs_ref_ticket" tableName="ticket_references">
+            <column name="ref_ticket_id"/>
+        </createIndex>
+        <createIndex indexName="idx_ticket_refs_ref_doc" tableName="ticket_references">
+            <column name="ref_doc_type"/>
+            <column name="ref_doc_number"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>
