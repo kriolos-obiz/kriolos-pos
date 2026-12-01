@@ -202,7 +202,6 @@ public class JProductLineEditPanel extends JPanel {
     }
 
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         jPanel5 = new JPanel();
@@ -454,17 +453,17 @@ public class JProductLineEditPanel extends JPanel {
         jPanel3.add(jPanel1, BorderLayout.SOUTH);
 
         add(jPanel3, BorderLayout.EAST);
-    }// </editor-fold>//GEN-END:initComponents
+    }
 
-    private void m_jButtonCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_m_jButtonCancelActionPerformed
+    private void m_jButtonCancelActionPerformed(java.awt.event.ActionEvent evt) {
         accepted = false;
         returnLine = null;
         if (modalContext != null) {
             modalContext.close();
         }
-    }//GEN-LAST:event_m_jButtonCancelActionPerformed
+    }
 
-    private void m_jButtonOKActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_m_jButtonOKActionPerformed
+    private void m_jButtonOKActionPerformed(java.awt.event.ActionEvent evt) {
         if (m_bunitsok && m_bpriceok) {
             returnLine = new TicketLineInfo(m_oLine);
             accepted = true;
@@ -473,12 +472,12 @@ public class JProductLineEditPanel extends JPanel {
                 modalContext.close();
             }
         }
-    }//GEN-LAST:event_m_jButtonOKActionPerformed
+    }
 
-    private void m_jKeysActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_m_jKeysActionPerformed
-    }//GEN-LAST:event_m_jKeysActionPerformed
+    private void m_jKeysActionPerformed(java.awt.event.ActionEvent evt) {
+    }
 
-    private void m_jBtnPriceUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_m_jBtnPriceUpdateActionPerformed
+    private void m_jBtnPriceUpdateActionPerformed(java.awt.event.ActionEvent evt) {
         try {
             CatalogService catalogService = appView.getBean(CatalogService.class); 
             catalogService.updateProductPrice(productID, m_jPrice.getValue());
@@ -490,9 +489,8 @@ public class JProductLineEditPanel extends JPanel {
         }
 
         m_oLine.setUpdated(true);
-    }//GEN-LAST:event_m_jBtnPriceUpdateActionPerformed
+    }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
     private JLabel jLabel1;
     private JLabel jLabel2;
     private JLabel jLabel3;
@@ -517,5 +515,4 @@ public class JProductLineEditPanel extends JPanel {
     private JLabel m_jTaxrate;
     private JLabel m_jTotal;
     private com.openbravo.editor.JEditorDoublePositive m_jUnits;
-    // End of variables declaration//GEN-END:variables
 }

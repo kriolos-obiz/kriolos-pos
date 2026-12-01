@@ -1,0 +1,88 @@
+= Programmatic Panel & Dialog Modernization (Epic B)
+:navtitle: Panel & Dialog Modernization (Epic B)
+:toc: left
+:toclevels: 3
+:sectnums:
+:source-highlighter: rouge
+
+This document records the programmatic Swing modernizations, Rule 7.2 URN registry, headless unit tests, and concurrency fixes delivered across **Epic B** (`KP-187` through `KP-194`).
+
+== 1. Modernized Panel & Dialog Inventory
+
+[cols="1,3,3,2",options="header"]
+|===
+| Ticket | Panel / Class | Unit Test Suite | Commit
+
+| `KP-187`
+| `com.openbravo.pos.customers.JNewCustomerPanel`
+| `JNewCustomerPanelTest` (4 tests)
+| `fbde3827`
+
+| `KP-188`
+| `com.openbravo.pos.suppliers.JNewSupplierPanel`
+| `JNewSupplierPanelTest` (4 tests)
+| `ec14375f`
+
+| `KP-189`
+| `com.openbravo.pos.admin.JChangePasswordPanel`
+| `JChangePasswordPanelTest` (3 tests)
+| `f9f27b31`
+
+| `KP-190`
+| `com.openbravo.pos.customers.OrderCustomerList` & `com.openbravo.pos.suppliers.OrderSupplierList`
+| `OrderCustomerListTest` (3 tests), `OrderSupplierListTest` (3 tests)
+| `a0800728`
+
+| `KP-191`
+| `com.openbravo.pos.imports.JPanelCSVCleardb` & `com.openbravo.pos.panels.JPanelCloseMoneyReprint`
+| `JPanelCSVCleardbTest` (3 tests), `JPanelCloseMoneyReprintTest` (2 tests)
+| `58b85e28`
+
+| `KP-192`
+| `com.openbravo.format.Formats` (`NumberFormat` thread-safety synchronization)
+| `FormatsConcurrencyTest` (8-thread stress test)
+| `fb9bd3a9`
+
+| `KP-193`
+| `com.openbravo.pos.epm.JPanelEmployeePresence` & `com.openbravo.pos.menu.JPanelMenu`
+| `JPanelEmployeePresenceTest` (2 tests), `JPanelMenuTest` (3 tests)
+| `f479b129`
+
+| `KP-194`
+| `com.openbravo.pos.panels.JPanelTable` & `com.openbravo.pos.reports.JPanelReport`
+| `JPanelTableTest` (2 tests), `JPanelReportTest` (2 tests)
+| `e3cc8489`
+|===
+
+---
+
+== 2. Rule 7.2 Component URN Registry
+
+=== Quick-Create Partner Dialogs
+* `JNewCustomerPanel`: `kriolos:customers:new-customer-panel`, `kriolos:customers:new-customer-form-container`, `kriolos:customers:btn-ok`, `kriolos:customers:btn-cancel`
+* `JNewSupplierPanel`: `kriolos:suppliers:new-supplier-panel`, `kriolos:suppliers:new-supplier-form-container`, `kriolos:suppliers:btn-ok`, `kriolos:suppliers:btn-cancel`
+
+=== Admin & Password Dialog
+* `JChangePasswordPanel`: `kriolos:admin:change-password-panel`, `kriolos:admin:txt-password-old`, `kriolos:admin:txt-password-new`, `kriolos:admin:txt-password-repeat`, `kriolos:admin:btn-ok`, `kriolos:admin:btn-cancel`
+
+=== Shared-Ticket Order Selectors
+* `OrderCustomerList`: `kriolos:customers:order-list-panel`, `kriolos:customers:order-list-container`
+* `OrderSupplierList`: `kriolos:suppliers:order-list-panel`, `kriolos:suppliers:order-list-container`
+
+=== CSV Staging & Cash Reprint
+* `JPanelCSVCleardb`: `kriolos:imports:csv-cleardb-panel`, `kriolos:imports:txt-message`, `kriolos:imports:chk-enable-clear`, `kriolos:imports:btn-clear-db`
+* `JPanelCloseMoneyReprint`: `kriolos:panels:close-money-reprint-panel`, `kriolos:panels:input-sequence`, `kriolos:panels:btn-find-sequence`, `kriolos:panels:input-min-date`, `kriolos:panels:input-max-date`, `kriolos:panels:table-tickets`, `kriolos:panels:table-sales`, `kriolos:panels:btn-print`
+
+=== Employee Presence & Menu Containers
+* `JPanelEmployeePresence`: `kriolos:epm:presence-panel`, `kriolos:epm:lbl-message`, `kriolos:epm:btn-checkin`, `kriolos:epm:btn-checkout`, `kriolos:epm:scroll-breaks`
+* `JPanelMenu`: `kriolos:menu:panel-menu`, `kriolos:menu:container`
+
+=== Base Table & Report Views
+* `JPanelTable`: `kriolos:panels:table-panel`, `kriolos:panels:table-container`, `kriolos:panels:table-toolbar`
+* `JPanelReport`: `kriolos:reports:report-panel`, `kriolos:reports:filter-panel`, `kriolos:reports:btn-run`, `kriolos:reports:btn-toggle-filter`
+
+---
+
+== 3. Thread-Safe Formatting (`KP-192`)
+
+`java.text.NumberFormat` / `DecimalFormat` instances hold mutable internal `DigitList` state and are not thread-safe. In `com.openbravo.format.Formats`, all `NumberFormat` reads, writes, and pattern updates (`INT`, `DOUBLE`, `CURRENCY`, `PERCENT`) are guarded by dedicated lock objects (`INTEGER_LOCK`, `DOUBLE_LOCK`, `CURRENCY_LOCK`, `PERCENT_LOCK`), preventing concurrent corruption across the Swing EDT and background/test threads.

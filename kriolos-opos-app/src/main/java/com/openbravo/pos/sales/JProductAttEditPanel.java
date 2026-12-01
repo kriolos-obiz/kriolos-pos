@@ -187,7 +187,6 @@ public class JProductAttEditPanel extends JPanel {
     }
 
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         jPanel5 = new JPanel();
@@ -252,9 +251,9 @@ public class JProductAttEditPanel extends JPanel {
         jPanel3.add(jPanel1, BorderLayout.PAGE_END);
 
         add(jPanel3, BorderLayout.EAST);
-    }// </editor-fold>//GEN-END:initComponents
+    }
 
-    private void m_jButtonOKActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_m_jButtonOKActionPerformed
+    private void m_jButtonOKActionPerformed(java.awt.event.ActionEvent evt) {
         StringBuilder description = new StringBuilder();
 
         for (JProductAttEditI item : itemslist) {
@@ -289,16 +288,15 @@ public class JProductAttEditPanel extends JPanel {
             modalContext.setResult(Boolean.TRUE);
             modalContext.close();
         }
-    }//GEN-LAST:event_m_jButtonOKActionPerformed
+    }
 
-    private void m_jButtonCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_m_jButtonCancelActionPerformed
+    private void m_jButtonCancelActionPerformed(java.awt.event.ActionEvent evt) {
         ok = false;
         if (modalContext != null) {
             modalContext.close();
         }
-    }//GEN-LAST:event_m_jButtonCancelActionPerformed
+    }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
     private JPanel jPanel1;
     private JPanel jPanel2;
     private JPanel jPanel3;
@@ -307,5 +305,4 @@ public class JProductAttEditPanel extends JPanel {
     private JButton m_jButtonCancel;
     private JButton m_jButtonOK;
     private com.openbravo.editor.JEditorKeys m_jKeys;
-    // End of variables declaration//GEN-END:variables
 }

@@ -236,14 +236,12 @@ public class JClockPanel extends javax.swing.JPanel {
         g2.setPaint(oldPainter);
     }   
     
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        setName("kriolos:base:clock-panel");
 
         setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-    }// </editor-fold>//GEN-END:initComponents
+    }
     
     
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    // End of variables declaration//GEN-END:variables
     
 }

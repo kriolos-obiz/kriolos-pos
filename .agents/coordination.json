@@ -29,6 +29,330 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-103",
+        "ticket": "KP-214",
+        "agent": "antigravity",
+        "branch": "feature/KP-214-inventory-ui-modernization",
+        "title": "Modernize 21 inventory/ UI classes",
+        "description": "Removed NetBeans guard comments across the final 21 UI classes in com.openbravo.pos.inventory, anchored Rule 7.2 kriolos:inventory:* URNs, and added InventoryUiPanelsTest (1/1 passing), achieving 0 NetBeans GEN-BEGIN:initComponents files repository-wide.",
+        "completed_at": "2026-12-01T18:54:00Z"
+      },
+      {
+        "id": "TASK-102",
+        "ticket": "KP-213",
+        "agent": "antigravity",
+        "branch": "feature/KP-213-sales-ui-modernization",
+        "title": "Modernize 20 sales/ UI classes",
+        "description": "Removed NetBeans guard comments across all 20 UI classes in com.openbravo.pos.sales (sales/, restaurant/, shared/), anchored Rule 7.2 kriolos:sales:* URNs, and added SalesUiPanelsTest (1/1 passing).",
+        "completed_at": "2026-12-01T18:40:00Z"
+      },
+      {
+        "id": "TASK-101",
+        "ticket": "KP-212",
+        "agent": "antigravity",
+        "branch": "feature/KP-212-base-ui-modernization",
+        "title": "Modernize 17 kriolos-opos-base UI classes",
+        "description": "Removed NetBeans guard comments across all 17 UI classes in kriolos-opos-base (beans/, data/gui/, editor/), anchored Rule 7.2 kriolos:base:* URNs, and added BaseUiComponentsTest (1/1 passing; kriolos-opos-base 84 tests, 0 failures).",
+        "completed_at": "2026-12-01T13:53:00Z"
+      },
+      {
+        "id": "TASK-100",
+        "ticket": "KP-211",
+        "agent": "antigravity",
+        "branch": "feature/KP-211-config-panels-modernization",
+        "title": "Modernize 11 config/ panels",
+        "description": "Removed NetBeans guard comments across 11 config/ UI classes (JFrmConfig, JPanelConfig*, JPanelConfiguration, JPanelTicketSetup, ParametersPrinter), anchored Rule 7.2 kriolos:config:* URNs, and added ConfigPanelsTest suite (1/1 passing).",
+        "completed_at": "2026-12-01T13:12:30Z"
+      },
+      {
+        "id": "TASK-099",
+        "ticket": "KP-210",
+        "agent": "antigravity",
+        "branch": "feature/KP-210-hardware-report-misc-modernization",
+        "title": "Modernize hardware, lib-report, PaymentPanelEMV, and RolesView UI panels",
+        "description": "Removed NetBeans guard comments across DeviceFiscalPrinterJavaPOS, DeviceDisplayPanel, DeviceDisplayWindow, JRViewer400, PaymentPanelEMV, and RolesView, anchored Rule 7.2 URNs, and added HardwareUiPanelsTest and PaymentPanelEMVTest (all passing).",
+        "completed_at": "2026-12-01T13:00:30Z"
+      },
+      {
+        "id": "TASK-098",
+        "ticket": "KP-209",
+        "agent": "antigravity",
+        "branch": "feature/KP-209-ticket-filters-modernization",
+        "title": "Modernize ticket/ filter panels",
+        "description": "Removed NetBeans guard comments across 8 ticket/ filter panels, anchored Rule 7.2 kriolos:ticket:* URNs, added package getters, and added TicketFilterPanelsTest suite (1/1 passing).",
+        "completed_at": "2026-12-01T12:33:15Z"
+      },
+      {
+        "id": "TASK-097",
+        "ticket": "KP-208",
+        "agent": "antigravity",
+        "branch": "feature/KP-208-reports-params-modernization",
+        "title": "Modernize reports/ JParams* parameter panels",
+        "description": "Removed NetBeans guard comments across 8 JParams* report parameter panels, anchored Rule 7.2 kriolos:reports:* URNs, added package getters, and added ReportsParamsPanelsTest suite (1/1 passing).",
+        "completed_at": "2026-12-01T12:15:00Z"
+      },
+      {
+        "id": "TASK-096",
+        "ticket": "KP-207",
+        "agent": "antigravity",
+        "branch": "feature/KP-207-forms-shell-modernization",
+        "title": "Modernize ApplicationShell, WindowShell, WordspacePanel, AuthenticationPanel, and ErrorPanel",
+        "description": "Removed NetBeans guard comments, anchored Rule 7.2 URNs, added headless getters, and added FormsShellAndComponentsTest suite (4/4 passing).",
+        "completed_at": "2026-11-30T20:39:15Z"
+      },
+      {
+        "id": "TASK-095",
+        "ticket": "KP-206",
+        "agent": "antigravity",
+        "branch": "feature/KP-206-imports-views-modernization",
+        "title": "Modernize CustomerCSVImport, JPanelCSV, JPanelCSVImport, and StockQtyImport",
+        "description": "Removed NetBeans guard comments, anchored Rule 7.2 URNs, added headless getters and null-session guard in StockQtyImport, and added ImportsViewsTest suite.",
+        "completed_at": "2026-11-30T20:18:15Z"
+      },
+      {
+        "id": "TASK-094",
+        "ticket": "KP-205",
+        "agent": "antigravity",
+        "branch": "feature/KP-205-remove-base-hardware-report-forms",
+        "title": "Remove Remaining 21 Legacy NetBeans .form Files Across Base, Hardware, and Lib-Report",
+        "description": "Removed all 21 remaining legacy NetBeans .form files across kriolos-opos-base, kriolos-opos-hardware, and kriolos-opos-lib-report, achieving 0 .form files repository-wide, and verified full 33-module ./mvnw clean test pass.",
+        "completed_at": "2026-11-30T19:35:05Z"
+      },
+      {
+        "id": "TASK-093",
+        "ticket": "KP-204",
+        "agent": "antigravity",
+        "branch": "feature/KP-204-remove-remaining-netbeans-forms",
+        "title": "Bulk Removal of Remaining 77 Legacy NetBeans .form Metadata Files",
+        "description": "Removed all 77 remaining legacy NetBeans .form files from kriolos-opos-app and verified full 33-module Maven reactor test pass.",
+        "completed_at": "2026-11-30T19:21:30Z"
+      },
+      {
+        "id": "TASK-092",
+        "ticket": "KP-203",
+        "agent": "antigravity",
+        "branch": "feature/KP-203-customers-suppliers-voucher-form-elimination",
+        "title": "Eliminate NetBeans Forms and Implement Programmatic Layout for CustomersPayment, CustomersView, SuppliersView, and VoucherEditor",
+        "description": "Eliminated NetBeans form files and generated code for CustomersPayment, CustomersView, SuppliersView, and VoucherEditor, implemented programmatic Swing layout, anchored Rule 7.2 URNs, and added unit test suite.",
+        "completed_at": "2026-11-30T19:10:05Z"
+      },
+      {
+        "id": "TASK-091",
+        "ticket": "KP-202",
+        "agent": "antigravity",
+        "branch": "feature/KP-202-admin-epm-views-form-elimination",
+        "title": "Eliminate NetBeans Forms and Implement Programmatic Layout for PeopleView, ResourcesView, BreaksView, and LeavesView",
+        "description": "Eliminated NetBeans form files and generated code for PeopleView, ResourcesView, BreaksView, and LeavesView, implemented programmatic Swing layout, anchored Rule 7.2 URNs, and added unit test suite.",
+        "completed_at": "2026-11-30T18:59:15Z"
+      },
+      {
+        "id": "TASK-090",
+        "ticket": "KP-201",
+        "agent": "antigravity",
+        "branch": "feature/KP-201-panels-filter-payments-form-elimination",
+        "title": "Eliminate NetBeans Forms and Implement Programmatic Layout for AuxiliarFilter, BundleFilter, and PaymentsEditor",
+        "description": "Eliminated NetBeans form files and generated code for AuxiliarFilter, BundleFilter, and PaymentsEditor, implemented programmatic Swing layout, anchored Rule 7.2 URNs, and added unit test suite.",
+        "completed_at": "2026-11-30T18:45:30Z"
+      },
+      {
+        "id": "TASK-089",
+        "ticket": "KP-199",
+        "agent": "antigravity",
+        "branch": "feature/KP-199-payment-voucher-card-magcard-form-elimination",
+        "title": "Eliminate NetBeans Forms and Implement Programmatic Layout for JPaymentVoucher, JPaymentCard, and JPaymentMagcard",
+        "description": "Eliminated NetBeans form files and generated code for JPaymentVoucher, JPaymentCard, and JPaymentMagcard, fixed totalToPay shadowing in JPaymentCard, implemented programmatic Swing layout, anchored Rule 7.2 URNs, and added unit test suite.",
+        "completed_at": "2026-11-30T17:58:00Z"
+      },
+      {
+        "id": "TASK-088",
+        "ticket": "KP-200",
+        "agent": "antigravity",
+        "branch": "feature/KP-200-payment-subpanels-config-form-elimination",
+        "title": "Eliminate NetBeans Forms and Implement Programmatic Layout for PaymentPanelKeyboard, PaymentPanelMagCard, ConfigPaymentPanelEmpty, and ConfigPaymentPanelGeneric",
+        "description": "Eliminated NetBeans form files and generated code for PaymentPanelKeyboard, PaymentPanelMagCard, ConfigPaymentPanelEmpty, and ConfigPaymentPanelGeneric, implemented programmatic Swing layout, anchored Rule 7.2 URNs, and added unit test suite.",
+        "completed_at": "2026-11-30T17:34:00Z"
+      },
+      {
+        "id": "TASK-087",
+        "ticket": "KP-198",
+        "agent": "antigravity",
+        "branch": "feature/KP-198-payment-bank-slip-debt-form-elimination",
+        "title": "Eliminate NetBeans Forms and Implement Programmatic Layout for JPaymentBank, JPaymentSlip, and JPaymentDebt",
+        "description": "Eliminated NetBeans form files and generated code for JPaymentBank, JPaymentSlip, and JPaymentDebt, implemented programmatic Swing layout, anchored Rule 7.2 URNs, and added unit test suite.",
+        "completed_at": "2026-11-30T16:56:25Z"
+      },
+      {
+        "id": "TASK-086",
+        "ticket": "KP-197",
+        "agent": "antigravity",
+        "branch": "feature/KP-197-payment-cash-cheque-paper-form-elimination",
+        "title": "Eliminate NetBeans Forms and Implement Programmatic Layout for JPaymentCashPos, JPaymentCheque, and JPaymentPaper",
+        "description": "Eliminated NetBeans form files and generated code for JPaymentCashPos, JPaymentCheque, and JPaymentPaper, implemented programmatic Swing layout, anchored Rule 7.2 URNs, and added unit test suite.",
+        "completed_at": "2026-11-30T16:30:15Z"
+      },
+      {
+        "id": "TASK-085",
+        "ticket": "KP-196",
+        "agent": "antigravity",
+        "branch": "feature/KP-196-payment-simple-panels-form-elimination",
+        "title": "Eliminate NetBeans Forms and Implement Programmatic Layout for JPaymentFree, JPaymentRefund, and PaymentPanelBasic",
+        "description": "Eliminated NetBeans form files and generated code for JPaymentFree, JPaymentRefund, and PaymentPanelBasic, implemented programmatic Swing layout, anchored Rule 7.2 URNs, and added unit test suite.",
+        "completed_at": "2026-11-30T16:19:30Z"
+      },
+      {
+        "id": "TASK-084",
+        "ticket": "KP-195",
+        "agent": "antigravity",
+        "branch": "docs/KP-195-epic-b-panel-modernization-docs",
+        "title": "Document Epic B Programmatic Panel Modernizations and URN Registry",
+        "description": "Authored AsciiDoc documentation in docs/modules/guide-devel/ covering Epic B programmatic Swing panel modernizations (KP-187 through KP-194), Rule 7.2 URN registry, and Formats thread-safety fix (KP-192).",
+        "completed_at": "2026-11-30T16:10:00Z"
+      },
+      {
+        "id": "TASK-083",
+        "ticket": "KP-194",
+        "agent": "antigravity",
+        "branch": "feature/KP-194-table-and-report-base-form-elimination",
+        "title": "Eliminate NetBeans Forms and Implement Programmatic Layout for JPanelTable and JPanelReport",
+        "description": "Eliminated NetBeans form files and generated code for JPanelTable and JPanelReport, implemented programmatic Swing layout, anchored Rule 7.2 URNs, and added unit test suites.",
+        "completed_at": "2026-11-30T16:02:00Z"
+      },
+      {
+        "id": "TASK-082",
+        "ticket": "KP-193",
+        "agent": "antigravity",
+        "branch": "feature/KP-193-presence-and-menu-form-elimination",
+        "title": "Eliminate NetBeans Forms and Implement Programmatic Layout for JPanelEmployeePresence and JPanelMenu",
+        "description": "Eliminated NetBeans form files and generated code for JPanelEmployeePresence and JPanelMenu, implemented programmatic Swing layout, anchored Rule 7.2 URNs, and added unit test suites.",
+        "completed_at": "2026-11-30T15:56:30Z"
+      },
+      {
+        "id": "TASK-081",
+        "ticket": "KP-192",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-192-formats-numberformat-thread-safety",
+        "title": "Synchronize NumberFormat access in Formats for thread safety",
+        "description": "Synchronized NumberFormat instances (INT, DOUBLE, CURRENCY, PERCENT) in Formats.java to prevent DecimalFormat DigitList corruption across concurrent threads, and added FormatsConcurrencyTest.",
+        "completed_at": "2026-11-30T15:52:00Z"
+      },
+      {
+        "id": "TASK-080",
+        "ticket": "KP-191",
+        "agent": "antigravity",
+        "branch": "feature/KP-191-cleardb-and-reprint-form-elimination",
+        "title": "Eliminate NetBeans Forms and Implement Programmatic Layout for JPanelCSVCleardb and JPanelCloseMoneyReprint",
+        "description": "Eliminated NetBeans form files and generated code for JPanelCSVCleardb and JPanelCloseMoneyReprint, implemented programmatic Swing layout, anchored Rule 7.2 URNs, and added unit test suites.",
+        "completed_at": "2026-11-30T15:39:30Z"
+      },
+      {
+        "id": "TASK-079",
+        "ticket": "KP-190",
+        "agent": "antigravity",
+        "branch": "feature/KP-190-order-list-panels-form-elimination",
+        "title": "Eliminate NetBeans Forms and Implement Programmatic Layout for OrderCustomerList and OrderSupplierList",
+        "description": "Eliminated NetBeans form files and generated code for OrderCustomerList and OrderSupplierList, fixed OrderCustomerList default thumbnail resource path, implemented programmatic Swing layout, anchored Rule 7.2 URNs, and added unit test suites.",
+        "completed_at": "2026-11-30T15:11:00Z"
+      },
+      {
+        "id": "TASK-078",
+        "ticket": "KP-189",
+        "agent": "antigravity",
+        "branch": "feature/KP-189-change-password-panel-form-elimination",
+        "title": "Eliminate NetBeans Form and Implement Programmatic Layout for JChangePasswordPanel",
+        "description": "Eliminated NetBeans form file and generated code for JChangePasswordPanel, implemented clean modern programmatic Swing layout, removed deprecated setLabel usage, anchored Rule 7.2 component URNs, and added unit test suite.",
+        "completed_at": "2026-11-29T08:52:00Z"
+      },
+      {
+        "id": "TASK-077",
+        "ticket": "KP-188",
+        "agent": "antigravity",
+        "branch": "feature/KP-188-new-supplier-panel-form-elimination",
+        "title": "Eliminate NetBeans Form and Implement Programmatic Layout for JNewSupplierPanel",
+        "description": "Eliminated NetBeans form file and generated code for JNewSupplierPanel, implemented clean modern programmatic Swing layout, anchored Rule 7.2 component URNs, and added unit test suite.",
+        "completed_at": "2026-11-28T04:36:00Z"
+      },
+      {
+        "id": "TASK-076",
+        "ticket": "KP-187",
+        "agent": "antigravity",
+        "branch": "feature/KP-187-new-customer-panel-form-elimination",
+        "title": "Eliminate NetBeans Form and Implement Programmatic Layout for JNewCustomerPanel",
+        "description": "Eliminated NetBeans form file and generated code for JNewCustomerPanel, implemented clean modern programmatic Swing layout, anchored Rule 7.2 component URNs, and added unit test suite.",
+        "completed_at": "2026-11-28T04:17:00Z"
+      },
+      {
+        "id": "TASK-075",
+        "ticket": "KP-186",
+        "agent": "antigravity",
+        "branch": "docs/KP-186-epic-a-finder-modernization-docs",
+        "title": "Document Epic A Programmatic Finder Dialog Modernization and URN Registry",
+        "description": "Authored AsciiDoc documentation in docs/modules/guide-devel/ covering Epic A programmatic Swing finder layouts, Rule 7.2 URN registry, and headless testing patterns.",
+        "completed_at": "2026-11-27T02:20:00Z"
+      },
+      {
+        "id": "TASK-074",
+        "ticket": "KP-185",
+        "agent": "antigravity",
+        "branch": "feature/KP-185-business-partner-finder-form-elimination",
+        "title": "Eliminate NetBeans Form and Implement Programmatic Layout for JBusinessPartnerFinderPanel",
+        "description": "Eliminated NetBeans form file and generated code for JBusinessPartnerFinderPanel, implemented clean modern programmatic Swing layout, anchored Rule 7.2 component URNs, and added comprehensive unit test suite.",
+        "completed_at": "2026-11-24T16:45:00Z"
+      },
+      {
+        "id": "TASK-073",
+        "ticket": "KP-184",
+        "agent": "antigravity",
+        "branch": "feature/KP-184-employee-finder-form-elimination",
+        "title": "Eliminate NetBeans Form and Implement Programmatic Layout for JEmployeeFinderPanel",
+        "description": "Eliminated NetBeans form file and generated code for JEmployeeFinderPanel, implemented clean modern programmatic Swing layout, anchored Rule 7.2 component URNs, and added comprehensive unit test suite.",
+        "completed_at": "2026-11-24T13:55:00Z"
+      },
+      {
+        "id": "TASK-072",
+        "ticket": "KP-183",
+        "agent": "antigravity",
+        "branch": "feature/KP-183-people-finder-form-elimination",
+        "title": "Eliminate NetBeans Form and Implement Programmatic Layout for JPeopleFinderPanel",
+        "description": "Eliminated NetBeans form file and generated code for JPeopleFinderPanel, implemented clean modern programmatic Swing layout, anchored Rule 7.2 component URNs, and added comprehensive unit test suite.",
+        "completed_at": "2026-11-24T03:12:00Z"
+      },
+      {
+        "id": "TASK-071",
+        "ticket": "KP-182",
+        "agent": "antigravity",
+        "branch": "feature/KP-182-tickets-finder-form-elimination",
+        "title": "Eliminate NetBeans Form and Implement Programmatic Layout for JTicketsFinderPanel",
+        "description": "Eliminated NetBeans form file and generated code for JTicketsFinderPanel, implemented clean modern programmatic Swing layout, anchored Rule 7.2 component URNs, and added comprehensive unit test suite.",
+        "completed_at": "2026-11-24T03:01:00Z"
+      },
+      {
+        "id": "TASK-070",
+        "ticket": "KP-181",
+        "agent": "antigravity",
+        "branch": "feature/KP-181-product-finder-form-elimination",
+        "title": "Eliminate NetBeans Form and Implement Programmatic Layout for JProductFinderPanel",
+        "description": "Eliminated NetBeans form file and generated code for JProductFinderPanel, implemented clean modern programmatic Swing layout, anchored Rule 7.2 component URNs, and added comprehensive unit test suite.",
+        "completed_at": "2026-11-24T01:50:00Z"
+      },
+      {
+        "id": "TASK-069",
+        "ticket": "KP-180",
+        "agent": "antigravity",
+        "branch": "feature/KP-180-supplier-finder-form-elimination",
+        "title": "Eliminate NetBeans Form and Implement Programmatic Layout for JSupplierFinderPanel",
+        "description": "Eliminated NetBeans form file and generated code for JSupplierFinderPanel, implemented clean modern programmatic Swing layout, anchored Rule 7.2 component URNs, and added comprehensive unit test suite.",
+        "completed_at": "2026-11-24T01:09:00Z"
+      },
+      {
+        "id": "TASK-068",
+        "ticket": "KP-179",
+        "agent": "antigravity",
+        "branch": "feature/KP-179-customer-finder-form-elimination",
+        "title": "Eliminate NetBeans Form and Implement Programmatic Layout for JCustomerFinderPanel",
+        "description": "Eliminated NetBeans form file and generated code for JCustomerFinderPanel, implemented clean modern programmatic Swing layout, anchored Rule 7.2 component URNs, and added comprehensive unit test suite.",
+        "completed_at": "2026-11-24T00:32:00Z"
+      },
+      {
         "id": "TASK-067",
         "ticket": "KP-178",
         "agent": "antigravity",

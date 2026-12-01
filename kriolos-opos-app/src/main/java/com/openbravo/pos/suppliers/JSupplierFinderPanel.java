@@ -13,29 +13,40 @@
 //
 //    You should have received a copy of the GNU General Public License
 //    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
 package com.openbravo.pos.suppliers;
 
 import com.openbravo.basic.BasicException;
 import com.openbravo.data.gui.modal.PosUIModal;
+import com.openbravo.data.gui.JImageViewer;
 import com.openbravo.data.loader.QBFCompareEnum;
 import com.openbravo.data.user.EditorCreator;
 import com.openbravo.data.user.ListProvider;
 import com.openbravo.data.user.ListProviderCreator;
+import com.openbravo.editor.JEditorKeys;
+import com.openbravo.editor.JEditorString;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.panels.AppView;
+
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.io.Serial;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.AbstractListModel;
 import javax.swing.BorderFactory;
-import javax.swing.GroupLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -43,17 +54,48 @@ import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.LayoutStyle;
+import javax.swing.event.ListSelectionEvent;
 
+/**
+ * Panel-First modal for searching and selecting suppliers, managed via {@link PosUIModal}.
+ * Modernized with pure programmatic Swing layout (zero NetBeans form coupling).
+ *
+ * @author KriolOS
+ */
 public class JSupplierFinderPanel extends JPanel implements EditorCreator {
 
+    @Serial
     private static final long serialVersionUID = 1L;
     private static final Logger LOGGER = Logger.getLogger(JSupplierFinderPanel.class.getName());
 
     private SupplierInfo m_ReturnSupplier;
-    private ListProvider lpr;
+    private ListProvider<SupplierInfo> lpr;
     private AppView appView;
     private PosUIModal modalContext;
+
+    // Visual Controls
+    private JEditorKeys m_jKeys;
+    private JImageViewer jImageViewerSupplier;
+    private JEditorString m_jtxtTaxID;
+    private JEditorString m_jtxtSearchKey;
+    private JEditorString m_jtxtPostal;
+    private JEditorString m_jtxtName;
+    private JEditorString m_jtxtPhone;
+    private JEditorString m_jtxtName2; // Email input
+
+    private JLabel jLblTaxID;
+    private JLabel jLblSearchKey;
+    private JLabel jLblPostal;
+    private JLabel jLblName;
+    private JLabel jLblPhone;
+    private JLabel jLblEmail;
+
+    private JList<SupplierInfo> jListSuppliers;
+    private JScrollPane jScrollPane1;
+    private JButton jbtnReset;
+    private JButton jbtnExecute;
+    private JButton jcmdCancel;
+    private JButton jcmdOK;
 
     public JSupplierFinderPanel() {
         initComponents();
@@ -61,8 +103,10 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator {
     }
 
     public JSupplierFinderPanel(SupplierService supplierService) {
+        initComponents();
         init(supplierService);
         initDomainAdapters();
+        cleanSearch();
     }
 
     /**
@@ -80,6 +124,15 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator {
         jcmdOK.setName("kriolos:suppliers:btn-ok");
         jcmdCancel.setName("kriolos:suppliers:btn-cancel");
         jListSuppliers.setName("kriolos:suppliers:list-suppliers");
+
+        m_jtxtTaxID.setName("kriolos:suppliers:input-taxid");
+        m_jtxtSearchKey.setName("kriolos:suppliers:input-searchkey");
+        m_jtxtPostal.setName("kriolos:suppliers:input-postal");
+        m_jtxtName.setName("kriolos:suppliers:input-name");
+        m_jtxtPhone.setName("kriolos:suppliers:input-phone");
+        m_jtxtName2.setName("kriolos:suppliers:input-email");
+        jImageViewerSupplier.setName("kriolos:suppliers:image-viewer");
+        m_jKeys.setName("kriolos:suppliers:keys");
     }
 
     public void setModalContext(PosUIModal modalContext) {
@@ -96,7 +149,8 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator {
             panel.search(initialSupplier);
         }
         PosUIModal modal = PosUIModal.create(parent, panel)
-                .setTitle(AppLocal.getIntString("form.customertitle"))
+                .setTitle(AppLocal.getIntString("form.supplierstitle"))
+                .setPreferredSize(new Dimension(758, 634))
                 .setModal(true)
                 .setResizable(true);
         panel.setModalContext(modal);
@@ -133,7 +187,6 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator {
         m_jtxtPostal.reset();
         m_jtxtPhone.reset();
         m_jtxtName2.reset();
-
         m_jtxtTaxID.activate();
 
         cleanSearch();
@@ -148,11 +201,7 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator {
     }
 
     private void init(SupplierService dlSuppliers) {
-        initComponents();
-
         jImageViewerSupplier.setVisible(false);
-
-        jScrollPane1.getVerticalScrollBar().setPreferredSize(new Dimension(35, 35));
 
         m_jtxtTaxID.addEditorKeys(m_jKeys);
         m_jtxtSearchKey.addEditorKeys(m_jKeys);
@@ -170,7 +219,9 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator {
 
         m_jtxtTaxID.activate();
 
-        lpr = new ListProviderCreator(dlSuppliers.getSupplierList(), this);
+        if (dlSuppliers != null) {
+            lpr = new ListProviderCreator<>(dlSuppliers.getSupplierList(), this);
+        }
 
         jListSuppliers.setCellRenderer(new SupplierRenderer());
 
@@ -182,7 +233,7 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator {
     }
 
     public void search(SupplierInfo supplier) {
-        if (supplier == null || supplier.getName() == null || supplier.getName().equals("")) {
+        if (supplier == null || supplier.getName() == null || supplier.getName().isEmpty()) {
             m_jtxtTaxID.reset();
             m_jtxtSearchKey.reset();
             m_jtxtName.reset();
@@ -215,16 +266,20 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator {
         m_jtxtPhone.setText("");
         m_jtxtName2.setText("");
 
-        jListSuppliers.setModel(new MyListData(new ArrayList()));
+        jListSuppliers.setModel(new MyListData(new ArrayList<>()));
     }
 
     public void executeSearch() {
+        if (lpr == null) {
+            return;
+        }
+
         try {
             jListSuppliers.setModel(new MyListData(lpr.loadData()));
             if (jListSuppliers.getModel().getSize() > 0) {
                 jListSuppliers.setSelectedIndex(0);
             } else {
-                if (!m_jtxtName.getText().equals("")) {
+                if (!m_jtxtName.getText().isEmpty()) {
                     int n = JOptionPane.showConfirmDialog(
                             null,
                             AppLocal.getIntString("message.suppliernotfound"),
@@ -245,8 +300,7 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator {
                     }
                 }
             }
-        }
-        catch (BasicException ex) {
+        } catch (BasicException ex) {
             LOGGER.log(Level.WARNING, "Exception search: ", ex);
         }
     }
@@ -256,7 +310,7 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator {
         Object[] afilter = new Object[12];
 
         // TaxID
-        if (m_jtxtTaxID.getText() == null || m_jtxtTaxID.getText().equals("")) {
+        if (m_jtxtTaxID.getText() == null || m_jtxtTaxID.getText().isEmpty()) {
             afilter[0] = QBFCompareEnum.COMP_NONE;
             afilter[1] = null;
         } else {
@@ -265,7 +319,7 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator {
         }
 
         // SearchKey
-        if (m_jtxtSearchKey.getText() == null || m_jtxtSearchKey.getText().equals("")) {
+        if (m_jtxtSearchKey.getText() == null || m_jtxtSearchKey.getText().isEmpty()) {
             afilter[2] = QBFCompareEnum.COMP_NONE;
             afilter[3] = null;
         } else {
@@ -274,7 +328,7 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator {
         }
 
         // Name
-        if (m_jtxtName.getText() == null || m_jtxtName.getText().equals("")) {
+        if (m_jtxtName.getText() == null || m_jtxtName.getText().isEmpty()) {
             afilter[4] = QBFCompareEnum.COMP_NONE;
             afilter[5] = null;
         } else {
@@ -283,7 +337,7 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator {
         }
 
         // Postal
-        if (m_jtxtPostal.getText() == null || m_jtxtPostal.getText().equals("")) {
+        if (m_jtxtPostal.getText() == null || m_jtxtPostal.getText().isEmpty()) {
             afilter[6] = QBFCompareEnum.COMP_NONE;
             afilter[7] = null;
         } else {
@@ -292,7 +346,7 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator {
         }
 
         // Phone
-        if (m_jtxtPhone.getText() == null || m_jtxtPhone.getText().equals("")) {
+        if (m_jtxtPhone.getText() == null || m_jtxtPhone.getText().isEmpty()) {
             afilter[8] = QBFCompareEnum.COMP_NONE;
             afilter[9] = null;
         } else {
@@ -300,8 +354,8 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator {
             afilter[9] = "%" + m_jtxtPhone.getText() + "%";
         }
 
-        // Email
-        if (m_jtxtName2.getText() == null || m_jtxtName2.getText().equals("")) {
+        // Email (m_jtxtName2)
+        if (m_jtxtName2.getText() == null || m_jtxtName2.getText().isEmpty()) {
             afilter[10] = QBFCompareEnum.COMP_NONE;
             afilter[11] = null;
         } else {
@@ -312,16 +366,19 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator {
         return afilter;
     }
 
-    private static class MyListData extends AbstractListModel {
+    private static class MyListData extends AbstractListModel<SupplierInfo> {
 
-        private final List m_data;
+        @Serial
+        private static final long serialVersionUID = 1L;
 
-        public MyListData(List data) {
-            m_data = data;
+        private final List<SupplierInfo> m_data;
+
+        public MyListData(List<SupplierInfo> data) {
+            m_data = data != null ? data : new ArrayList<>();
         }
 
         @Override
-        public Object getElementAt(int index) {
+        public SupplierInfo getElementAt(int index) {
             return m_data.get(index);
         }
 
@@ -331,288 +388,264 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator {
         }
     }
 
-    @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-
-        jPanel2 = new JPanel();
-        m_jKeys = new com.openbravo.editor.JEditorKeys();
-        jPanel8 = new JPanel();
-        jPanel1 = new JPanel();
-        jcmdCancel = new JButton();
-        jcmdOK = new JButton();
-        jImageViewerSupplier = new com.openbravo.data.gui.JImageViewer();
-        jPanel3 = new JPanel();
-        jPanel5 = new JPanel();
-        jPanel7 = new JPanel();
-        jLblTaxID = new JLabel();
-        m_jtxtTaxID = new com.openbravo.editor.JEditorString();
-        jLblSearchKey = new JLabel();
-        m_jtxtSearchKey = new com.openbravo.editor.JEditorString();
-        jLblPostal = new JLabel();
-        m_jtxtPostal = new com.openbravo.editor.JEditorString();
-        jLblName = new JLabel();
-        m_jtxtName = new com.openbravo.editor.JEditorString();
-        jLblPhone = new JLabel();
-        jLblEmail = new JLabel();
-        m_jtxtName2 = new com.openbravo.editor.JEditorString();
-        m_jtxtPhone = new com.openbravo.editor.JEditorString();
-        jPanel4 = new JPanel();
-        jScrollPane1 = new JScrollPane();
-        jListSuppliers = new JList();
-        jPanel6 = new JPanel();
-        jbtnReset = new JButton();
-        jbtnExecute = new JButton();
-
         setLayout(new BorderLayout());
 
-        jPanel2.setLayout(new BorderLayout());
-        jPanel2.add(m_jKeys, BorderLayout.NORTH);
+        // Right side panel (East / LINE_END): Touch Keypad + Image Viewer + OK/Cancel Buttons
+        var rightPanel = new JPanel(new BorderLayout());
 
-        jPanel8.setLayout(new BorderLayout());
+        m_jKeys = new JEditorKeys();
+        rightPanel.add(m_jKeys, BorderLayout.NORTH);
 
-        jcmdCancel.setFont(new Font("Arial", 0, 12)); // NOI18N
-        jcmdCancel.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/cancel.png"))); // NOI18N
-        jcmdCancel.setText(AppLocal.getIntString("button.cancel")); // NOI18N
+        jImageViewerSupplier = new JImageViewer();
+        rightPanel.add(jImageViewerSupplier, BorderLayout.CENTER);
+
+        var actionButtonsPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 5));
+
+        jcmdCancel = new JButton();
+        jcmdCancel.setFont(new Font("Arial", Font.PLAIN, 12));
+        var cancelIcon = getClass().getResource("/com/openbravo/images/cancel.png");
+        if (cancelIcon != null) {
+            jcmdCancel.setIcon(new ImageIcon(cancelIcon));
+        }
+        jcmdCancel.setText(AppLocal.getIntString("button.cancel"));
         jcmdCancel.setFocusPainted(false);
         jcmdCancel.setFocusable(false);
         jcmdCancel.setMargin(new Insets(8, 16, 8, 16));
         jcmdCancel.setPreferredSize(new Dimension(110, 45));
         jcmdCancel.setRequestFocusEnabled(false);
-        jcmdCancel.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdCancelActionPerformed(evt);
-            }
-        });
-        jPanel1.add(jcmdCancel);
+        jcmdCancel.addActionListener(this::jcmdCancelActionPerformed);
+        actionButtonsPanel.add(jcmdCancel);
 
-        jcmdOK.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/ok.png"))); // NOI18N
-        jcmdOK.setText(AppLocal.getIntString("button.ok")); // NOI18N
+        jcmdOK = new JButton();
+        jcmdOK.setFont(new Font("Arial", Font.PLAIN, 12));
+        var okIcon = getClass().getResource("/com/openbravo/images/ok.png");
+        if (okIcon != null) {
+            jcmdOK.setIcon(new ImageIcon(okIcon));
+        }
+        jcmdOK.setText(AppLocal.getIntString("button.ok"));
         jcmdOK.setEnabled(false);
         jcmdOK.setFocusPainted(false);
         jcmdOK.setFocusable(false);
         jcmdOK.setMargin(new Insets(8, 16, 8, 16));
-        jcmdOK.setMaximumSize(new Dimension(103, 44));
-        jcmdOK.setMinimumSize(new Dimension(103, 44));
         jcmdOK.setPreferredSize(new Dimension(110, 45));
         jcmdOK.setRequestFocusEnabled(false);
-        jcmdOK.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdOKActionPerformed(evt);
-            }
-        });
-        jPanel1.add(jcmdOK);
+        jcmdOK.addActionListener(this::jcmdOKActionPerformed);
+        actionButtonsPanel.add(jcmdOK);
 
-        jPanel8.add(jPanel1, BorderLayout.LINE_END);
+        var rightFooterPanel = new JPanel(new BorderLayout());
+        rightFooterPanel.add(actionButtonsPanel, BorderLayout.LINE_END);
+        rightPanel.add(rightFooterPanel, BorderLayout.PAGE_END);
 
-        jPanel2.add(jPanel8, BorderLayout.PAGE_END);
-        jPanel2.add(jImageViewerSupplier, BorderLayout.CENTER);
+        add(rightPanel, BorderLayout.LINE_END);
 
-        add(jPanel2, BorderLayout.LINE_END);
+        // Center panel (Filter inputs + Results list)
+        var centerContainer = new JPanel(new BorderLayout());
+        centerContainer.setPreferredSize(new Dimension(450, 0));
 
-        jPanel3.setPreferredSize(new Dimension(450, 0));
-        jPanel3.setLayout(new BorderLayout());
+        // Filter fields grid
+        var filtersPanel = new JPanel(new GridBagLayout());
+        filtersPanel.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
 
-        jPanel5.setLayout(new BorderLayout());
+        var gbc = new GridBagConstraints();
+        gbc.insets = new Insets(3, 4, 3, 4);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        jLblTaxID.setFont(new Font("Arial", 0, 14)); // NOI18N
-        jLblTaxID.setText(AppLocal.getIntString("label.taxid")); // NOI18N
+        Font labelFont = new Font("Arial", Font.PLAIN, 14);
+        Font editorFont = new Font("Arial", Font.PLAIN, 14);
+
+        // Row 0: TaxID
+        jLblTaxID = new JLabel(AppLocal.getIntString("label.taxid"));
+        jLblTaxID.setFont(labelFont);
         jLblTaxID.setPreferredSize(new Dimension(100, 30));
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.weightx = 0.0;
+        filtersPanel.add(jLblTaxID, gbc);
 
-        m_jtxtTaxID.setFont(new Font("Arial", 0, 14)); // NOI18N
-        m_jtxtTaxID.setPreferredSize(new Dimension(300, 30));
+        m_jtxtTaxID = new JEditorString();
+        m_jtxtTaxID.setFont(editorFont);
+        m_jtxtTaxID.setPreferredSize(new Dimension(250, 30));
+        gbc.gridx = 1;
+        gbc.gridy = 0;
+        gbc.weightx = 1.0;
+        filtersPanel.add(m_jtxtTaxID, gbc);
 
-        jLblSearchKey.setFont(new Font("Arial", 0, 14)); // NOI18N
-        jLblSearchKey.setText(AppLocal.getIntString("label.searchkey")); // NOI18N
+        // Row 1: Search Key
+        jLblSearchKey = new JLabel(AppLocal.getIntString("label.searchkey"));
+        jLblSearchKey.setFont(labelFont);
         jLblSearchKey.setPreferredSize(new Dimension(100, 30));
+        gbc.gridx = 0;
+        gbc.gridy = 1;
+        gbc.weightx = 0.0;
+        filtersPanel.add(jLblSearchKey, gbc);
 
-        m_jtxtSearchKey.setFont(new Font("Arial", 0, 14)); // NOI18N
-        m_jtxtSearchKey.setPreferredSize(new Dimension(300, 30));
+        m_jtxtSearchKey = new JEditorString();
+        m_jtxtSearchKey.setFont(editorFont);
+        m_jtxtSearchKey.setPreferredSize(new Dimension(250, 30));
+        gbc.gridx = 1;
+        gbc.gridy = 1;
+        gbc.weightx = 1.0;
+        filtersPanel.add(m_jtxtSearchKey, gbc);
 
-        jLblPostal.setFont(new Font("Arial", 0, 14)); // NOI18N
-        jLblPostal.setText(AppLocal.getIntString("label.postal")); // NOI18N
+        // Row 2: Postal
+        jLblPostal = new JLabel(AppLocal.getIntString("label.postal"));
+        jLblPostal.setFont(labelFont);
         jLblPostal.setPreferredSize(new Dimension(100, 30));
+        gbc.gridx = 0;
+        gbc.gridy = 2;
+        gbc.weightx = 0.0;
+        filtersPanel.add(jLblPostal, gbc);
 
-        m_jtxtPostal.setFont(new Font("Arial", 0, 14)); // NOI18N
-        m_jtxtPostal.setPreferredSize(new Dimension(300, 30));
+        m_jtxtPostal = new JEditorString();
+        m_jtxtPostal.setFont(editorFont);
+        m_jtxtPostal.setPreferredSize(new Dimension(250, 30));
+        gbc.gridx = 1;
+        gbc.gridy = 2;
+        gbc.weightx = 1.0;
+        filtersPanel.add(m_jtxtPostal, gbc);
 
-        jLblName.setFont(new Font("Arial", 0, 14)); // NOI18N
-        jLblName.setText(AppLocal.getIntString("label.name")); // NOI18N
+        // Row 3: Name
+        jLblName = new JLabel(AppLocal.getIntString("label.name"));
+        jLblName.setFont(labelFont);
         jLblName.setPreferredSize(new Dimension(100, 30));
+        gbc.gridx = 0;
+        gbc.gridy = 3;
+        gbc.weightx = 0.0;
+        filtersPanel.add(jLblName, gbc);
 
-        m_jtxtName.setFont(new Font("Arial", 0, 14)); // NOI18N
-        m_jtxtName.setPreferredSize(new Dimension(300, 30));
+        m_jtxtName = new JEditorString();
+        m_jtxtName.setFont(editorFont);
+        m_jtxtName.setPreferredSize(new Dimension(250, 30));
+        gbc.gridx = 1;
+        gbc.gridy = 3;
+        gbc.weightx = 1.0;
+        filtersPanel.add(m_jtxtName, gbc);
 
-        jLblPhone.setFont(new Font("Arial", 0, 14)); // NOI18N
-        jLblPhone.setText(AppLocal.getIntString("label.phone")); // NOI18N
+        // Row 4: Phone
+        jLblPhone = new JLabel(AppLocal.getIntString("label.phone"));
+        jLblPhone.setFont(labelFont);
         jLblPhone.setPreferredSize(new Dimension(100, 30));
+        gbc.gridx = 0;
+        gbc.gridy = 4;
+        gbc.weightx = 0.0;
+        filtersPanel.add(jLblPhone, gbc);
 
-        jLblEmail.setFont(new Font("Arial", 0, 14)); // NOI18N
-        jLblEmail.setText(AppLocal.getIntString("label.email")); // NOI18N
+        m_jtxtPhone = new JEditorString();
+        m_jtxtPhone.setFont(editorFont);
+        m_jtxtPhone.setPreferredSize(new Dimension(250, 30));
+        gbc.gridx = 1;
+        gbc.gridy = 4;
+        gbc.weightx = 1.0;
+        filtersPanel.add(m_jtxtPhone, gbc);
+
+        // Row 5: Email
+        jLblEmail = new JLabel(AppLocal.getIntString("label.email"));
+        jLblEmail.setFont(labelFont);
         jLblEmail.setPreferredSize(new Dimension(100, 30));
+        gbc.gridx = 0;
+        gbc.gridy = 5;
+        gbc.weightx = 0.0;
+        filtersPanel.add(jLblEmail, gbc);
 
-        m_jtxtName2.setFont(new Font("Arial", 0, 14)); // NOI18N
-        m_jtxtName2.setPreferredSize(new Dimension(300, 30));
+        m_jtxtName2 = new JEditorString();
+        m_jtxtName2.setFont(editorFont);
+        m_jtxtName2.setPreferredSize(new Dimension(250, 30));
+        gbc.gridx = 1;
+        gbc.gridy = 5;
+        gbc.weightx = 1.0;
+        filtersPanel.add(m_jtxtName2, gbc);
 
-        m_jtxtPhone.setFont(new Font("Arial", 0, 14)); // NOI18N
-        m_jtxtPhone.setPreferredSize(new Dimension(300, 30));
+        centerContainer.add(filtersPanel, BorderLayout.PAGE_START);
 
-        GroupLayout jPanel7Layout = new GroupLayout(jPanel7);
-        jPanel7.setLayout(jPanel7Layout);
-        jPanel7Layout.setHorizontalGroup(
-            jPanel7Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel7Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel7Layout.createSequentialGroup()
-                        .addComponent(jLblTaxID, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(m_jtxtTaxID, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel7Layout.createSequentialGroup()
-                        .addComponent(jLblSearchKey, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(m_jtxtSearchKey, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel7Layout.createSequentialGroup()
-                        .addComponent(jLblPostal, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(m_jtxtPostal, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel7Layout.createSequentialGroup()
-                        .addComponent(jLblName, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(m_jtxtName, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel7Layout.createSequentialGroup()
-                        .addComponent(jLblPhone, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(m_jtxtPhone, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel7Layout.createSequentialGroup()
-                        .addComponent(jLblEmail, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(m_jtxtName2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap())
-        );
-        jPanel7Layout.setVerticalGroup(
-            jPanel7Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel7Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
-                    .addComponent(jLblTaxID, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-                    .addComponent(m_jtxtTaxID, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel7Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
-                    .addComponent(jLblSearchKey, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-                    .addComponent(m_jtxtSearchKey, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel7Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
-                    .addComponent(jLblPostal, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-                    .addComponent(m_jtxtPostal, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel7Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
-                    .addComponent(m_jtxtName, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLblName, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel7Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
-                    .addComponent(m_jtxtPhone, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLblPhone, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel7Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
-                    .addComponent(jLblEmail, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-                    .addComponent(m_jtxtName2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-                .addContainerGap())
-        );
+        // Results area panel (Buttons on North, JList on Center)
+        var resultsPanel = new JPanel(new BorderLayout());
+        resultsPanel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
 
-        jPanel5.add(jPanel7, BorderLayout.CENTER);
+        var filterButtonsPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 5));
 
-        jPanel3.add(jPanel5, BorderLayout.PAGE_START);
-
-        jPanel4.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
-        jPanel4.setPreferredSize(new Dimension(450, 140));
-        jPanel4.setLayout(new BorderLayout());
-
-        jScrollPane1.setPreferredSize(new Dimension(400, 147));
-
-        jListSuppliers.setFont(new Font("Arial", 0, 14)); // NOI18N
-        jListSuppliers.setFocusable(false);
-        jListSuppliers.setRequestFocusEnabled(false);
-        jListSuppliers.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jListSuppliersMouseClicked(evt);
-            }
-        });
-        jListSuppliers.addListSelectionListener(new javax.swing.event.ListSelectionListener() {
-            public void valueChanged(javax.swing.event.ListSelectionEvent evt) {
-                jListSuppliersValueChanged(evt);
-            }
-        });
-        jScrollPane1.setViewportView(jListSuppliers);
-
-        jPanel4.add(jScrollPane1, BorderLayout.CENTER);
-
-        jbtnReset.setFont(new Font("Arial", 0, 12)); // NOI18N
-        jbtnReset.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/reload.png"))); // NOI18N
-        jbtnReset.setText(AppLocal.getIntString("button.reset")); // NOI18N
+        jbtnReset = new JButton();
+        jbtnReset.setFont(new Font("Arial", Font.PLAIN, 12));
+        var reloadIcon = getClass().getResource("/com/openbravo/images/reload.png");
+        if (reloadIcon != null) {
+            jbtnReset.setIcon(new ImageIcon(reloadIcon));
+        }
+        jbtnReset.setText(AppLocal.getIntString("button.reset"));
         jbtnReset.setToolTipText("Clear Filter");
         jbtnReset.setActionCommand("Reset ");
         jbtnReset.setFocusable(false);
         jbtnReset.setPreferredSize(new Dimension(110, 45));
-        jbtnReset.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jbtnResetActionPerformed(evt);
-            }
-        });
-        jPanel6.add(jbtnReset);
+        jbtnReset.addActionListener(this::jbtnResetActionPerformed);
+        filterButtonsPanel.add(jbtnReset);
 
-        jbtnExecute.setFont(new Font("Arial", 0, 12)); // NOI18N
-        jbtnExecute.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/ok.png"))); // NOI18N
-        jbtnExecute.setText(AppLocal.getIntString("button.executefilter")); // NOI18N
+        jbtnExecute = new JButton();
+        jbtnExecute.setFont(new Font("Arial", Font.PLAIN, 12));
+        if (okIcon != null) {
+            jbtnExecute.setIcon(new ImageIcon(okIcon));
+        }
+        jbtnExecute.setText(AppLocal.getIntString("button.executefilter"));
         jbtnExecute.setToolTipText("Execute Filter");
         jbtnExecute.setFocusPainted(false);
         jbtnExecute.setPreferredSize(new Dimension(110, 45));
-        jbtnExecute.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jbtnExecuteActionPerformed(evt);
+        jbtnExecute.addActionListener(this::jbtnExecuteActionPerformed);
+        filterButtonsPanel.add(jbtnExecute);
+
+        resultsPanel.add(filterButtonsPanel, BorderLayout.PAGE_START);
+
+        jListSuppliers = new JList<>();
+        jListSuppliers.setFont(new Font("Arial", Font.PLAIN, 14));
+        jListSuppliers.setFocusable(false);
+        jListSuppliers.setRequestFocusEnabled(false);
+        jListSuppliers.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent evt) {
+                jListSuppliersMouseClicked(evt);
             }
         });
-        jPanel6.add(jbtnExecute);
+        jListSuppliers.addListSelectionListener(this::jListSuppliersValueChanged);
 
-        jPanel4.add(jPanel6, BorderLayout.PAGE_START);
+        jScrollPane1 = new JScrollPane(jListSuppliers);
+        jScrollPane1.setPreferredSize(new Dimension(400, 147));
+        jScrollPane1.getVerticalScrollBar().setPreferredSize(new Dimension(35, 35));
+        resultsPanel.add(jScrollPane1, BorderLayout.CENTER);
 
-        jPanel3.add(jPanel4, BorderLayout.CENTER);
+        centerContainer.add(resultsPanel, BorderLayout.CENTER);
 
-        add(jPanel3, BorderLayout.CENTER);
-    }// </editor-fold>//GEN-END:initComponents
+        add(centerContainer, BorderLayout.CENTER);
+    }
 
-    private void jcmdOKActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcmdOKActionPerformed
-        m_ReturnSupplier = (SupplierInfo) jListSuppliers.getSelectedValue();
+    private void jcmdOKActionPerformed(ActionEvent evt) {
+        m_ReturnSupplier = jListSuppliers.getSelectedValue();
         if (modalContext != null) {
             modalContext.setResult(m_ReturnSupplier);
             modalContext.close();
         }
-    }//GEN-LAST:event_jcmdOKActionPerformed
+    }
 
-    private void jcmdCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcmdCancelActionPerformed
+    private void jcmdCancelActionPerformed(ActionEvent evt) {
         m_ReturnSupplier = null;
         if (modalContext != null) {
             modalContext.close();
         }
-    }//GEN-LAST:event_jcmdCancelActionPerformed
+    }
 
-    private void jbtnExecuteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbtnExecuteActionPerformed
+    private void jbtnExecuteActionPerformed(ActionEvent evt) {
         m_ReturnSupplier = null;
         executeSearch();
-    }//GEN-LAST:event_jbtnExecuteActionPerformed
+    }
 
-    private void jListSuppliersValueChanged(javax.swing.event.ListSelectionEvent evt) {//GEN-FIRST:event_jListSuppliersValueChanged
-        m_ReturnSupplier = (SupplierInfo) jListSuppliers.getSelectedValue();
+    private void jListSuppliersValueChanged(ListSelectionEvent evt) {
+        m_ReturnSupplier = jListSuppliers.getSelectedValue();
 
         if (m_ReturnSupplier != null) {
             jImageViewerSupplier.setImage(m_ReturnSupplier.getImage());
         }
 
         jcmdOK.setEnabled(jListSuppliers.getSelectedValue() != null);
-    }//GEN-LAST:event_jListSuppliersValueChanged
+    }
 
-    private void jListSuppliersMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jListSuppliersMouseClicked
-        m_ReturnSupplier = (SupplierInfo) jListSuppliers.getSelectedValue();
+    private void jListSuppliersMouseClicked(MouseEvent evt) {
+        m_ReturnSupplier = jListSuppliers.getSelectedValue();
 
         if (m_ReturnSupplier != null) {
             jImageViewerSupplier.setImage(m_ReturnSupplier.getImage());
@@ -621,49 +654,66 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator {
         if (evt.getClickCount() == 2 && jListSuppliers.getSelectedValue() != null) {
             jcmdOKActionPerformed(null);
         }
-    }//GEN-LAST:event_jListSuppliersMouseClicked
+    }
 
-    private void jbtnResetActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbtnResetActionPerformed
-        m_jtxtTaxID.reset();
-        m_jtxtSearchKey.reset();
-        m_jtxtName.reset();
-        m_jtxtPostal.reset();
-        m_jtxtPhone.reset();
-        m_jtxtName2.reset();
+    private void jbtnResetActionPerformed(ActionEvent evt) {
+        resetKey();
+    }
 
-        m_jtxtTaxID.activate();
+    // Component Getters for Verification & Automation
+    public JButton getBtnExecute() {
+        return jbtnExecute;
+    }
 
-        cleanSearch();
-    }//GEN-LAST:event_jbtnResetActionPerformed
+    public JButton getBtnReset() {
+        return jbtnReset;
+    }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private com.openbravo.data.gui.JImageViewer jImageViewerSupplier;
-    private JLabel jLblEmail;
-    private JLabel jLblName;
-    private JLabel jLblPhone;
-    private JLabel jLblPostal;
-    private JLabel jLblSearchKey;
-    private JLabel jLblTaxID;
-    private JList jListSuppliers;
-    private JPanel jPanel1;
-    private JPanel jPanel2;
-    private JPanel jPanel3;
-    private JPanel jPanel4;
-    private JPanel jPanel5;
-    private JPanel jPanel6;
-    private JPanel jPanel7;
-    private JPanel jPanel8;
-    private JScrollPane jScrollPane1;
-    private JButton jbtnExecute;
-    private JButton jbtnReset;
-    private JButton jcmdCancel;
-    private JButton jcmdOK;
-    private com.openbravo.editor.JEditorKeys m_jKeys;
-    private com.openbravo.editor.JEditorString m_jtxtName;
-    private com.openbravo.editor.JEditorString m_jtxtName2;
-    private com.openbravo.editor.JEditorString m_jtxtPhone;
-    private com.openbravo.editor.JEditorString m_jtxtPostal;
-    private com.openbravo.editor.JEditorString m_jtxtSearchKey;
-    private com.openbravo.editor.JEditorString m_jtxtTaxID;
-    // End of variables declaration//GEN-END:variables
+    public JButton getCmdOK() {
+        return jcmdOK;
+    }
+
+    public JButton getCmdCancel() {
+        return jcmdCancel;
+    }
+
+    public JList<SupplierInfo> getSupplierList() {
+        return jListSuppliers;
+    }
+
+    public JEditorString getTxtTaxID() {
+        return m_jtxtTaxID;
+    }
+
+    public JEditorString getTxtSearchKey() {
+        return m_jtxtSearchKey;
+    }
+
+    public JEditorString getTxtPostal() {
+        return m_jtxtPostal;
+    }
+
+    public JEditorString getTxtName() {
+        return m_jtxtName;
+    }
+
+    public JEditorString getTxtPhone() {
+        return m_jtxtPhone;
+    }
+
+    public JEditorString getTxtEmail() {
+        return m_jtxtName2;
+    }
+
+    public JEditorString getTxtName2() {
+        return m_jtxtName2;
+    }
+
+    public JEditorKeys getEditorKeys() {
+        return m_jKeys;
+    }
+
+    public JImageViewer getImageViewer() {
+        return jImageViewerSupplier;
+    }
 }

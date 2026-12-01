@@ -74,7 +74,6 @@ public class JUploadProductsPanel extends JPanel {
     }
 
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         jPanel2 = new JPanel();
@@ -121,15 +120,15 @@ public class JUploadProductsPanel extends JPanel {
         jLabel1.setBounds(0, 20, 460, 30);
 
         add(jPanel1, BorderLayout.CENTER);
-    }// </editor-fold>//GEN-END:initComponents
+    }
 
-    private void jcmdCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcmdCancelActionPerformed
+    private void jcmdCancelActionPerformed(java.awt.event.ActionEvent evt) {
         if (modalContext != null) {
             modalContext.close();
         }
-    }//GEN-LAST:event_jcmdCancelActionPerformed
+    }
 
-    private void jcmdOKActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcmdOKActionPerformed
+    private void jcmdOKActionPerformed(java.awt.event.ActionEvent evt) {
         String stext = jLabel1.getText();
         jLabel1.setText(AppLocal.getIntString("label.uploadingproducts"));
         jcmdOK.setEnabled(false);
@@ -150,13 +149,11 @@ public class JUploadProductsPanel extends JPanel {
         if (modalContext != null) {
             modalContext.close();
         }
-    }//GEN-LAST:event_jcmdOKActionPerformed
+    }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
     private JLabel jLabel1;
     private JPanel jPanel1;
     private JPanel jPanel2;
     private JButton jcmdCancel;
     private JButton jcmdOK;
-    // End of variables declaration//GEN-END:variables
 }

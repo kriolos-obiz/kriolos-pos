@@ -1,5 +1,5 @@
 //    KriolOS POS
-//    Copyright (c) 2019-2023 KriolOS
+//    Copyright (c) 2019-2026 KriolOS
 //
 //    This program is free software: you can redistribute it and/or modify
 //    it under the terms of the GNU General Public License as published by
@@ -15,37 +15,49 @@
 //    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 package com.openbravo.pos.customers;
 
-import com.openbravo.pos.businesspartner.TicketSelector;
+import com.openbravo.basic.AppLocal;
 import com.openbravo.basic.BasicException;
 import com.openbravo.data.gui.MessageInf;
+import com.openbravo.pos.businesspartner.TicketSelector;
 import com.openbravo.pos.catalog.JCatalogTab;
-import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.panels.AppView;
 import com.openbravo.pos.sales.SharedTicketInfo;
 import com.openbravo.pos.sales.SharedTicketService;
 import com.openbravo.pos.sales.TicketsEditor;
 import com.openbravo.pos.ticket.TicketInfo;
 import com.openbravo.util.ThumbNailBuilder;
-import java.awt.Component;
-import java.awt.Image;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.image.BufferedImage;
-import java.util.*;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.event.EventListenerList;
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Image;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.image.BufferedImage;
+import java.io.Serial;
+import java.util.Comparator;
+import java.util.EventListener;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
- *
- * @author JG uniCenta - outline/prep for eCommerce connector
+ * Programmatic Swing panel displaying shared-ticket customer orders for selection.
  */
 public class OrderCustomerList extends JPanel implements TicketSelector {
 
     protected static final Logger LOGGER = Logger.getLogger("com.openbravo.pos.customers.OrderCustomerList");
+
+    @Serial
     private static final long serialVersionUID = 1L;
 
     protected AppView application;
@@ -56,6 +68,8 @@ public class OrderCustomerList extends JPanel implements TicketSelector {
     private final SharedTicketService sharedTicketService;
     private final ThumbNailBuilder thumbNailBuilderWithDefault;
 
+    private JPanel jPanelCustomers;
+
     public OrderCustomerList(CustomerService customerService, AppView app, TicketsEditor panelticket) {
         this(customerService, app, panelticket, app != null ? app.getBean(SharedTicketService.class) : null);
     }
@@ -64,9 +78,12 @@ public class OrderCustomerList extends JPanel implements TicketSelector {
         this.application = app;
         this.panelticket = panelticket;
         this.customerService = customerService;
-        this.sharedTicketService = sharedTicketService != null ? sharedTicketService : (app != null ? app.getBean(SharedTicketService.class) : null);
-        this.thumbNailBuilderWithDefault = new ThumbNailBuilder(90, 98, "/com/openbravo/images/no_image.png");
+        this.sharedTicketService = sharedTicketService != null
+                ? sharedTicketService
+                : (app != null ? app.getBean(SharedTicketService.class) : null);
+        this.thumbNailBuilderWithDefault = new ThumbNailBuilder(90, 98, "com/openbravo/images/customer.png");
         initComponents();
+        initDomainAdapters();
     }
 
     @Deprecated
@@ -74,9 +91,18 @@ public class OrderCustomerList extends JPanel implements TicketSelector {
         this((CustomerService) dlCustomers, app, panelticket);
     }
 
+    private void initDomainAdapters() {
+        setName("kriolos:customers:order-list-panel");
+        jPanelCustomers.setName("kriolos:customers:order-list-container");
+    }
+
     @Override
     public Component getComponent() {
         return this;
+    }
+
+    public JPanel getCustomersPanel() {
+        return jPanelCustomers;
     }
 
     public void reloadCustomers() throws BasicException {
@@ -85,91 +111,78 @@ public class OrderCustomerList extends JPanel implements TicketSelector {
 
     @Override
     public void loadPartners() throws BasicException {
+        SwingUtilities.invokeLater(() -> {
+            final var flowTab = new JCatalogTab();
 
-        SwingUtilities.invokeLater(new Runnable() {
+            jPanelCustomers.removeAll();
+            jPanelCustomers.add(flowTab);
 
-            @Override
-            public void run() {
-                final JCatalogTab flowTab = new JCatalogTab();
+            List<CustomerInfoExt> customers = null;
+            List<SharedTicketInfo> ticketList = null;
 
-                jPanelCustomers.removeAll();
-                jPanelCustomers.add(flowTab);
-
-                List<CustomerInfoExt> customers = null;
-                List<SharedTicketInfo> ticketList = null;
-
-                long currentTime = System.currentTimeMillis();
-                try {
-                    LOGGER.log(Level.INFO, "Time of getCustomersWithOutImage {0}", (System.currentTimeMillis() - currentTime));
-                    currentTime = System.currentTimeMillis();
-
-                    ticketList = sharedTicketService.getSharedTicketList();
-                    LOGGER.log(Level.INFO, "Time of getSharedTicketList {0}", (System.currentTimeMillis() - currentTime));
-                    currentTime = System.currentTimeMillis();
-
-                }
-                catch (BasicException ex) {
-                    LOGGER.log(Level.SEVERE, null, ex);
-                }
-                HashMap<SharedTicketInfo, CustomerInfoExt> orderMap  = 
-                        mapSharedTicket(ticketList, customers);
-
-                //
-                // sort
-                CustomerComparator bvc = new CustomerComparator(orderMap);
-                TreeMap<SharedTicketInfo, CustomerInfoExt> sortedMap = new TreeMap<>(bvc);
-                sortedMap.putAll(orderMap);
-
+            long currentTime = System.currentTimeMillis();
+            try {
+                LOGGER.log(Level.INFO, "Time of getCustomersWithOutImage {0}", (System.currentTimeMillis() - currentTime));
                 currentTime = System.currentTimeMillis();
 
-                // set button list
-                for (Map.Entry<SharedTicketInfo, CustomerInfoExt> entry : sortedMap.entrySet()) {
-                    SharedTicketInfo ticket = entry.getKey();
-                    CustomerInfoExt customer = entry.getValue();
+                if (sharedTicketService != null) {
+                    ticketList = sharedTicketService.getSharedTicketList();
+                }
+                LOGGER.log(Level.INFO, "Time of getSharedTicketList {0}", (System.currentTimeMillis() - currentTime));
+                currentTime = System.currentTimeMillis();
+            } catch (BasicException ex) {
+                LOGGER.log(Level.SEVERE, null, ex);
+            }
 
-                    if (customer != null) {
+            Map<SharedTicketInfo, CustomerInfoExt> orderMap = mapSharedTicket(ticketList, customers);
 
-                        String ticketName = ticket.getName();
-                        Image thumbImage = thumbNailBuilderWithDefault.getThumbNail();
-                        try {
-                            BufferedImage image = customerService.getCustomerInfo(customer.getId()).getImage();
-                            if (image != null) {
-                                thumbImage = thumbNailBuilderWithDefault.getThumbNail(image);
-                            }
+            var bvc = new CustomerComparator(orderMap);
+            var sortedMap = new TreeMap<SharedTicketInfo, CustomerInfoExt>(bvc);
+            sortedMap.putAll(orderMap);
+
+            currentTime = System.currentTimeMillis();
+
+            for (Map.Entry<SharedTicketInfo, CustomerInfoExt> entry : sortedMap.entrySet()) {
+                SharedTicketInfo ticket = entry.getKey();
+                CustomerInfoExt customer = entry.getValue();
+
+                if (customer != null && customerService != null) {
+                    String ticketName = ticket.getName();
+                    Image thumbImage = thumbNailBuilderWithDefault.getThumbNail();
+                    try {
+                        BufferedImage image = customerService.getCustomerInfo(customer.getId()).getImage();
+                        if (image != null) {
+                            thumbImage = thumbNailBuilderWithDefault.getThumbNail(image);
                         }
-                        catch (BasicException ex) {
-                            LOGGER.log(Level.WARNING, "Exception on getting entity image", ex);
-                        }
-
-                        ImageIcon icon = new ImageIcon(thumbImage);
-                        flowTab.addButton(
-                                icon,
-                                new SelectedCustomerAction(ticket.getId()),
-                                ticketName,
-                                ticketName);
+                    } catch (BasicException ex) {
+                        LOGGER.log(Level.WARNING, "Exception on getting entity image", ex);
                     }
 
+                    var icon = new ImageIcon(thumbImage);
+                    flowTab.addButton(
+                            icon,
+                            new SelectedCustomerAction(ticket.getId()),
+                            ticketName,
+                            ticketName);
                 }
-                LOGGER.log(Level.INFO, "Time of finished loadCustomerOrders {0}", (System.currentTimeMillis() - currentTime));
             }
+            LOGGER.log(Level.INFO, "Time of finished loadCustomerOrders {0}", (System.currentTimeMillis() - currentTime));
         });
     }
 
-    private HashMap<SharedTicketInfo, CustomerInfoExt> mapSharedTicket(List<SharedTicketInfo> ticketList, List<CustomerInfoExt> customers) {
-        HashMap<SharedTicketInfo, CustomerInfoExt> orderMap = new HashMap<>();
+    private Map<SharedTicketInfo, CustomerInfoExt> mapSharedTicket(List<SharedTicketInfo> ticketList, List<CustomerInfoExt> customers) {
+        var orderMap = new HashMap<SharedTicketInfo, CustomerInfoExt>();
+        if (ticketList == null) {
+            return orderMap;
+        }
 
         for (SharedTicketInfo sharedTicketInfo : ticketList) {
-
             String ticketName = sharedTicketInfo.getName().trim();
 
             if (ticketName.contains("[") && ticketName.contains("]")) {
-
-                // found order
                 if (ticketName.startsWith("[")) {
-                    // order without customer
                     orderMap.put(sharedTicketInfo, null);
                 } else if (customers != null && !customers.isEmpty()) {
-                    // find customer to ticket
                     for (CustomerInfoExt customer : customers) {
                         if (customer != null) {
                             String name = customer.getName().trim();
@@ -186,10 +199,6 @@ public class OrderCustomerList extends JPanel implements TicketSelector {
         return orderMap;
     }
 
-    /**
-     *
-     * @param value
-     */
     @Override
     public void setComponentEnabled(boolean value) {
         jPanelCustomers.setEnabled(value);
@@ -203,32 +212,21 @@ public class OrderCustomerList extends JPanel implements TicketSelector {
         this.setEnabled(value);
     }
 
-    /**
-     *
-     * @param l
-     */
     @Override
     public void addActionListener(ActionListener l) {
         listeners.add(ActionListener.class, l);
     }
 
-    /**
-     *
-     * @param l
-     */
     @Override
     public void removeActionListener(ActionListener l) {
         listeners.remove(ActionListener.class, l);
     }
 
     private void setActiveTicket(String id) throws BasicException {
-
         currentTicket = panelticket.getActiveTicket().getId();
 
-        // BEGIN TRANSACTION
         TicketInfo ticket = sharedTicketService.getSharedTicket(id);
         if (ticket == null) {
-            // Does not exists ???
             throw new BasicException(AppLocal.getIntString("message.noticket"));
         } else {
             sharedTicketService.deleteSharedTicket(id);
@@ -236,7 +234,6 @@ public class OrderCustomerList extends JPanel implements TicketSelector {
             panelticket.setActiveTicket(ticket, null);
             fireTicketSelectionChanged(ticket.getId());
         }
-        // END TRANSACTION                 
     }
 
     private void fireTicketSelectionChanged(String ticketId) {
@@ -264,55 +261,38 @@ public class OrderCustomerList extends JPanel implements TicketSelector {
                 if (ticketId != null) {
                     setActiveTicket(ticketId);
                 }
-            }
-            catch (BasicException ex) {
+            } catch (BasicException ex) {
                 new MessageInf(ex).show(OrderCustomerList.this);
             }
         }
     }
 
-    class CustomerComparator implements Comparator<SharedTicketInfo> {
+    static class CustomerComparator implements Comparator<SharedTicketInfo> {
 
-        Map<SharedTicketInfo, CustomerInfoExt> base;
+        private final Map<SharedTicketInfo, CustomerInfoExt> base;
 
         public CustomerComparator(Map<SharedTicketInfo, CustomerInfoExt> base) {
             this.base = base;
         }
 
-        // Note: this comparator imposes orderings that are inconsistent with equals.    
         @Override
         public int compare(SharedTicketInfo a, SharedTicketInfo b) {
-            String nameA = base.get(a).getName();
-            String nameB = base.get(b).getName();
+            CustomerInfoExt custA = base.get(a);
+            CustomerInfoExt custB = base.get(b);
+            String nameA = custA != null && custA.getName() != null ? custA.getName() : "";
+            String nameB = custB != null && custB.getName() != null ? custB.getName() : "";
 
-            if (nameA.compareToIgnoreCase(nameB) < 0) {
-                return -1;
-            } else {
-                return 1;
-            }
+            return nameA.compareToIgnoreCase(nameB) < 0 ? -1 : 1;
         }
     }
 
-    /**
-     * This method is called from within the constructor to initialize the form.
-     * WARNING: Do NOT modify this code. The content of this method is always
-     * regenerated by the Form Editor.
-     */
-    @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        setMinimumSize(new Dimension(256, 560));
+        setPreferredSize(new Dimension(256, 560));
+        setLayout(new BorderLayout());
 
-        jPanelCustomers = new javax.swing.JPanel();
-
-        setMinimumSize(new java.awt.Dimension(256, 560));
-        setPreferredSize(new java.awt.Dimension(256, 560));
-        setLayout(new java.awt.BorderLayout());
-
-        jPanelCustomers.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        jPanelCustomers.setLayout(new java.awt.CardLayout());
-        add(jPanelCustomers, java.awt.BorderLayout.CENTER);
-    }// </editor-fold>//GEN-END:initComponents
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JPanel jPanelCustomers;
-    // End of variables declaration//GEN-END:variables
+        jPanelCustomers = new JPanel(new CardLayout());
+        jPanelCustomers.setFont(new Font("Arial", Font.PLAIN, 14));
+        add(jPanelCustomers, BorderLayout.CENTER);
+    }
 }

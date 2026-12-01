@@ -16,37 +16,63 @@
 
 package com.openbravo.pos.epm;
 
+import com.openbravo.basic.AppLocal;
 import com.openbravo.basic.BasicException;
 import com.openbravo.data.gui.modal.PosUIModal;
 import com.openbravo.data.loader.QBFCompareEnum;
 import com.openbravo.data.user.EditorCreator;
 import com.openbravo.data.user.ListProvider;
-import com.openbravo.data.user.ListProviderCreator;
-import com.openbravo.basic.AppLocal;
-import java.awt.BorderLayout;
-import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.Insets;
-import java.util.ArrayList;
-import java.util.List;
+import com.openbravo.editor.JEditorKeys;
+import com.openbravo.editor.JEditorString;
+
 import javax.swing.AbstractListModel;
-import javax.swing.GroupLayout;
+import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.LayoutStyle;
+import javax.swing.event.ListSelectionEvent;
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.Insets;
+import java.awt.event.ActionEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.io.Serial;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
+/**
+ * Programmatic Swing dialog panel for searching and selecting {@link EmployeeInfo} records.
+ */
 public class JEmployeeFinderPanel extends JPanel implements EditorCreator {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
-    private EmployeeInfo selectedEmployee;
-    private ListProvider lpr;
+    private static final Logger LOGGER = Logger.getLogger(JEmployeeFinderPanel.class.getName());
+
+    private EmployeeInfoExt selectedEmployee;
+    private ListProvider<EmployeeInfoExt> lpr;
     private PosUIModal modalContext;
+
+    // UI Components
+    private JLabel jLabel5;
+    private JEditorString m_jtxtName;
+    private JButton jbtnReset;
+    private JButton jbtnExecute;
+    private JList<EmployeeInfoExt> jListEmployees;
+    private JScrollPane jScrollPane1;
+    private JEditorKeys m_jKeys;
+    private JButton jcmdCancel;
+    private JButton jcmdOK;
 
     public JEmployeeFinderPanel() {
         initComponents();
@@ -54,6 +80,7 @@ public class JEmployeeFinderPanel extends JPanel implements EditorCreator {
     }
 
     public JEmployeeFinderPanel(ShiftService shiftService) {
+        initComponents();
         init(shiftService);
         initDomainAdapters();
     }
@@ -65,11 +92,13 @@ public class JEmployeeFinderPanel extends JPanel implements EditorCreator {
 
     private void initDomainAdapters() {
         setName("kriolos:epm:employee-finder-panel");
-        jButton3.setName("kriolos:epm:btn-execute");
-        jButton1.setName("kriolos:epm:btn-reset");
+        jbtnExecute.setName("kriolos:epm:btn-execute");
+        jbtnReset.setName("kriolos:epm:btn-reset");
         jcmdOK.setName("kriolos:epm:btn-ok");
         jcmdCancel.setName("kriolos:epm:btn-cancel");
         jListEmployees.setName("kriolos:epm:list-employees");
+        m_jtxtName.setName("kriolos:epm:input-name");
+        m_jKeys.setName("kriolos:epm:keys");
     }
 
     public void setModalContext(PosUIModal modalContext) {
@@ -81,7 +110,7 @@ public class JEmployeeFinderPanel extends JPanel implements EditorCreator {
     }
 
     public static EmployeeInfo show(Component parent, ShiftService shiftService, EmployeeInfo initialEmployee) {
-        JEmployeeFinderPanel panel = new JEmployeeFinderPanel(shiftService);
+        var panel = new JEmployeeFinderPanel(shiftService);
         if (initialEmployee != null) {
             panel.search(initialEmployee);
         }
@@ -104,17 +133,15 @@ public class JEmployeeFinderPanel extends JPanel implements EditorCreator {
         return show(parent, (ShiftService) dlPresenceManagement, initialEmployee);
     }
 
-    public EmployeeInfo getSelectedEmployee() {
+    public EmployeeInfoExt getSelectedEmployee() {
         return selectedEmployee;
     }
 
-    private void init(ShiftService shiftService) {
-        initComponents();
-
+    public void init(ShiftService shiftService) {
         jScrollPane1.getVerticalScrollBar().setPreferredSize(new Dimension(35, 35));
         m_jtxtName.addEditorKeys(m_jKeys);
         m_jtxtName.reset();
-        lpr = shiftService.getEmployeeListProvider(this);
+        lpr = shiftService != null ? shiftService.getEmployeeListProvider(this) : null;
         jListEmployees.setCellRenderer(new EmployeeRenderer());
 
         if (getRootPane() != null) {
@@ -125,7 +152,7 @@ public class JEmployeeFinderPanel extends JPanel implements EditorCreator {
     }
 
     public void search(EmployeeInfo employee) {
-        if (employee == null || employee.getName() == null || employee.getName().equals("")) {
+        if (employee == null || employee.getName() == null || employee.getName().isEmpty()) {
             m_jtxtName.reset();
             cleanSearch();
         } else {
@@ -134,24 +161,37 @@ public class JEmployeeFinderPanel extends JPanel implements EditorCreator {
         }
     }
 
-    private void cleanSearch() {
-        jListEmployees.setModel(new MyListData(new ArrayList()));
+    public void cleanSearch() {
+        jListEmployees.setModel(new EmployeeListModel(new ArrayList<>()));
+        selectedEmployee = null;
+        jcmdOK.setEnabled(false);
     }
 
     public void executeSearch() {
+        if (lpr == null) {
+            return;
+        }
+
         try {
-            jListEmployees.setModel(new MyListData(lpr.loadData()));
+            List<EmployeeInfoExt> data = lpr.loadData();
+            jListEmployees.setModel(new EmployeeListModel(data != null ? data : new ArrayList<>()));
             if (jListEmployees.getModel().getSize() > 0) {
                 jListEmployees.setSelectedIndex(0);
+                selectedEmployee = jListEmployees.getSelectedValue();
+                jcmdOK.setEnabled(true);
+            } else {
+                selectedEmployee = null;
+                jcmdOK.setEnabled(false);
             }
         } catch (BasicException e) {
+            LOGGER.log(Level.WARNING, "Exception executing employee search", e);
         }
     }
 
     @Override
     public Object createValue() throws BasicException {
         Object[] afilter = new Object[2];
-        if (m_jtxtName.getText() == null || m_jtxtName.getText().equals("")) {
+        if (m_jtxtName.getText() == null || m_jtxtName.getText().isEmpty()) {
             afilter[0] = QBFCompareEnum.COMP_NONE;
             afilter[1] = null;
         } else {
@@ -161,15 +201,19 @@ public class JEmployeeFinderPanel extends JPanel implements EditorCreator {
         return afilter;
     }
 
-    private static class MyListData extends AbstractListModel {
-        private final List m_data;
+    private static class EmployeeListModel extends AbstractListModel<EmployeeInfoExt> {
 
-        public MyListData(List data) {
-            m_data = data;
+        @Serial
+        private static final long serialVersionUID = 1L;
+
+        private final List<EmployeeInfoExt> m_data;
+
+        public EmployeeListModel(List<EmployeeInfoExt> data) {
+            m_data = data != null ? data : new ArrayList<>();
         }
 
         @Override
-        public Object getElementAt(int index) {
+        public EmployeeInfoExt getElementAt(int index) {
             return m_data.get(index);
         }
 
@@ -179,214 +223,194 @@ public class JEmployeeFinderPanel extends JPanel implements EditorCreator {
         }
     }
 
-    @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-
-        jPanel2 = new JPanel();
-        m_jKeys = new com.openbravo.editor.JEditorKeys();
-        jPanel1 = new JPanel();
-        jcmdCancel = new JButton();
-        jcmdOK = new JButton();
-        jPanel3 = new JPanel();
-        jPanel5 = new JPanel();
-        jPanel7 = new JPanel();
-        jLabel5 = new JLabel();
-        m_jtxtName = new com.openbravo.editor.JEditorString();
-        jPanel6 = new JPanel();
-        jButton1 = new JButton();
-        jButton3 = new JButton();
-        jPanel4 = new JPanel();
-        jScrollPane1 = new JScrollPane();
-        jListEmployees = new JList();
-        jPanel8 = new JPanel();
-
         setLayout(new BorderLayout());
 
-        jPanel2.setLayout(new BorderLayout());
-        jPanel2.add(m_jKeys, BorderLayout.NORTH);
+        // Center Area: Filter inputs on North, Results in Center
+        var centerContainer = new JPanel(new BorderLayout());
 
-        jcmdCancel.setFont(new Font("Arial", 0, 12)); // NOI18N
-        jcmdCancel.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/cancel.png"))); // NOI18N
-        jcmdCancel.setText(AppLocal.getIntString("button.cancel")); // NOI18N
+        // Search Filter Input Row
+        var filterInputPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 8));
+        jLabel5 = new JLabel(AppLocal.getIntString("label.name"));
+        jLabel5.setFont(new Font("Arial", Font.PLAIN, 14));
+        jLabel5.setPreferredSize(new Dimension(90, 25));
+        filterInputPanel.add(jLabel5);
+
+        m_jtxtName = new JEditorString();
+        m_jtxtName.setFont(new Font("Arial", Font.PLAIN, 14));
+        m_jtxtName.setPreferredSize(new Dimension(221, 25));
+        filterInputPanel.add(m_jtxtName);
+
+        centerContainer.add(filterInputPanel, BorderLayout.PAGE_START);
+
+        // Results Section: Action Buttons at Top, JList in Center
+        var resultsPanel = new JPanel(new BorderLayout());
+        resultsPanel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+
+        var filterButtonsPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 5));
+
+        jbtnReset = new JButton();
+        jbtnReset.setFont(new Font("Arial", Font.PLAIN, 12));
+        var reloadIcon = getClass().getResource("/com/openbravo/images/reload.png");
+        if (reloadIcon != null) {
+            jbtnReset.setIcon(new ImageIcon(reloadIcon));
+        }
+        jbtnReset.setText(AppLocal.getIntString("button.clean"));
+        jbtnReset.setToolTipText("Clear Filter");
+        jbtnReset.setFocusable(false);
+        jbtnReset.setPreferredSize(new Dimension(110, 45));
+        jbtnReset.addActionListener(this::jbtnResetActionPerformed);
+        filterButtonsPanel.add(jbtnReset);
+
+        jbtnExecute = new JButton();
+        jbtnExecute.setFont(new Font("Arial", Font.PLAIN, 12));
+        var okIcon = getClass().getResource("/com/openbravo/images/ok.png");
+        if (okIcon != null) {
+            jbtnExecute.setIcon(new ImageIcon(okIcon));
+        }
+        jbtnExecute.setText(AppLocal.getIntString("button.executefilter"));
+        jbtnExecute.setToolTipText("Execute Filter");
+        jbtnExecute.setFocusPainted(false);
+        jbtnExecute.setPreferredSize(new Dimension(110, 45));
+        jbtnExecute.addActionListener(this::jbtnExecuteActionPerformed);
+        filterButtonsPanel.add(jbtnExecute);
+
+        resultsPanel.add(filterButtonsPanel, BorderLayout.PAGE_START);
+
+        jListEmployees = new JList<>();
+        jListEmployees.setFont(new Font("Arial", Font.PLAIN, 14));
+        jListEmployees.setFocusable(false);
+        jListEmployees.setRequestFocusEnabled(false);
+        jListEmployees.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent evt) {
+                jListEmployeesMouseClicked(evt);
+            }
+        });
+        jListEmployees.addListSelectionListener(this::jListEmployeesValueChanged);
+
+        jScrollPane1 = new JScrollPane(jListEmployees);
+        jScrollPane1.setPreferredSize(new Dimension(400, 147));
+        resultsPanel.add(jScrollPane1, BorderLayout.CENTER);
+
+        centerContainer.add(resultsPanel, BorderLayout.CENTER);
+        add(centerContainer, BorderLayout.CENTER);
+
+        // East Area: Keypad on North, Cancel/OK buttons on South
+        var eastContainer = new JPanel(new BorderLayout());
+
+        m_jKeys = new JEditorKeys();
+        eastContainer.add(m_jKeys, BorderLayout.NORTH);
+
+        var modalActionsPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 5));
+
+        jcmdCancel = new JButton();
+        jcmdCancel.setFont(new Font("Arial", Font.PLAIN, 12));
+        var cancelIcon = getClass().getResource("/com/openbravo/images/cancel.png");
+        if (cancelIcon != null) {
+            jcmdCancel.setIcon(new ImageIcon(cancelIcon));
+        }
+        jcmdCancel.setText(AppLocal.getIntString("button.cancel"));
         jcmdCancel.setFocusPainted(false);
         jcmdCancel.setFocusable(false);
         jcmdCancel.setMargin(new Insets(8, 16, 8, 16));
         jcmdCancel.setPreferredSize(new Dimension(110, 45));
         jcmdCancel.setRequestFocusEnabled(false);
-        jcmdCancel.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdCancelActionPerformed(evt);
-            }
-        });
-        jPanel1.add(jcmdCancel);
+        jcmdCancel.addActionListener(this::jcmdCancelActionPerformed);
+        modalActionsPanel.add(jcmdCancel);
 
-        jcmdOK.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/ok.png"))); // NOI18N
-        jcmdOK.setText(AppLocal.getIntString("button.ok")); // NOI18N
+        jcmdOK = new JButton();
+        jcmdOK.setFont(new Font("Arial", Font.PLAIN, 12));
+        if (okIcon != null) {
+            jcmdOK.setIcon(new ImageIcon(okIcon));
+        }
+        jcmdOK.setText(AppLocal.getIntString("button.ok"));
         jcmdOK.setEnabled(false);
         jcmdOK.setFocusPainted(false);
         jcmdOK.setFocusable(false);
         jcmdOK.setMargin(new Insets(8, 16, 8, 16));
-        jcmdOK.setMaximumSize(new Dimension(103, 44));
-        jcmdOK.setMinimumSize(new Dimension(103, 44));
         jcmdOK.setPreferredSize(new Dimension(110, 45));
         jcmdOK.setRequestFocusEnabled(false);
-        jcmdOK.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdOKActionPerformed(evt);
-            }
-        });
-        jPanel1.add(jcmdOK);
+        jcmdOK.addActionListener(this::jcmdOKActionPerformed);
+        modalActionsPanel.add(jcmdOK);
 
-        jPanel2.add(jPanel1, BorderLayout.SOUTH);
+        eastContainer.add(modalActionsPanel, BorderLayout.SOUTH);
+        add(eastContainer, BorderLayout.LINE_END);
+    }
 
-        add(jPanel2, BorderLayout.LINE_END);
-
-        jPanel3.setLayout(new BorderLayout());
-
-        jPanel5.setLayout(new BorderLayout());
-
-        jLabel5.setFont(new Font("Arial", 0, 14)); // NOI18N
-        jLabel5.setText(AppLocal.getIntString("label.name")); // NOI18N
-
-        m_jtxtName.setFont(new Font("Arial", 0, 14)); // NOI18N
-
-        GroupLayout jPanel7Layout = new GroupLayout(jPanel7);
-        jPanel7.setLayout(jPanel7Layout);
-        jPanel7Layout.setHorizontalGroup(
-            jPanel7Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addComponent(jLabel5, GroupLayout.PREFERRED_SIZE, 90, GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(m_jtxtName, GroupLayout.PREFERRED_SIZE, 221, GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(219, Short.MAX_VALUE))
-        );
-        jPanel7Layout.setVerticalGroup(
-            jPanel7Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel7Layout.createParallelGroup(GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel5, GroupLayout.PREFERRED_SIZE, 25, GroupLayout.PREFERRED_SIZE)
-                    .addComponent(m_jtxtName, GroupLayout.PREFERRED_SIZE, 25, GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        jPanel5.add(jPanel7, BorderLayout.CENTER);
-
-        jButton1.setFont(new Font("Arial", 0, 12)); // NOI18N
-        jButton1.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/reload.png"))); // NOI18N
-        jButton1.setText(AppLocal.getIntString("button.reset")); // NOI18N
-        jButton1.setToolTipText("Clear Filter");
-        jButton1.setActionCommand("Reset ");
-        jButton1.setFocusable(false);
-        jButton1.setPreferredSize(new Dimension(110, 45));
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
-            }
-        });
-        jPanel6.add(jButton1);
-
-        jButton3.setFont(new Font("Arial", 0, 12)); // NOI18N
-        jButton3.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/ok.png"))); // NOI18N
-        jButton3.setText(AppLocal.getIntString("button.executefilter")); // NOI18N
-        jButton3.setToolTipText("Execute Filter");
-        jButton3.setFocusPainted(false);
-        jButton3.setPreferredSize(new Dimension(110, 45));
-        jButton3.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton3ActionPerformed(evt);
-            }
-        });
-        jPanel6.add(jButton3);
-
-        jPanel5.add(jPanel6, BorderLayout.PAGE_END);
-
-        jPanel3.add(jPanel5, BorderLayout.PAGE_START);
-
-        jPanel4.setLayout(new BorderLayout());
-
-        jListEmployees.setFont(new Font("Arial", 0, 14)); // NOI18N
-        jListEmployees.setFocusable(false);
-        jListEmployees.setRequestFocusEnabled(false);
-        jListEmployees.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jListEmployeesMouseClicked(evt);
-            }
-        });
-        jListEmployees.addListSelectionListener(new javax.swing.event.ListSelectionListener() {
-            public void valueChanged(javax.swing.event.ListSelectionEvent evt) {
-                jListEmployeesValueChanged(evt);
-            }
-        });
-        jScrollPane1.setViewportView(jListEmployees);
-
-        jPanel4.add(jScrollPane1, BorderLayout.CENTER);
-
-        jPanel3.add(jPanel4, BorderLayout.CENTER);
-
-        jPanel8.setLayout(new BorderLayout());
-        jPanel3.add(jPanel8, BorderLayout.SOUTH);
-
-        add(jPanel3, BorderLayout.CENTER);
-    }// </editor-fold>//GEN-END:initComponents
-
-    private void jcmdOKActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcmdOKActionPerformed
-        selectedEmployee = (EmployeeInfo) jListEmployees.getSelectedValue();
+    private void jcmdOKActionPerformed(ActionEvent evt) {
+        selectedEmployee = jListEmployees.getSelectedValue();
         if (modalContext != null) {
             modalContext.setResult(selectedEmployee);
             modalContext.close();
         }
-    }//GEN-LAST:event_jcmdOKActionPerformed
+    }
 
-    private void jcmdCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcmdCancelActionPerformed
+    private void jcmdCancelActionPerformed(ActionEvent evt) {
         selectedEmployee = null;
         if (modalContext != null) {
             modalContext.close();
         }
-    }//GEN-LAST:event_jcmdCancelActionPerformed
+    }
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+    private void jbtnExecuteActionPerformed(ActionEvent evt) {
         executeSearch();
-    }//GEN-LAST:event_jButton3ActionPerformed
+    }
 
-    private void jListEmployeesValueChanged(javax.swing.event.ListSelectionEvent evt) {//GEN-FIRST:event_jListEmployeesValueChanged
-        jcmdOK.setEnabled(jListEmployees.getSelectedValue() != null);
-    }//GEN-LAST:event_jListEmployeesValueChanged
+    private void jListEmployeesValueChanged(ListSelectionEvent evt) {
+        selectedEmployee = jListEmployees.getSelectedValue();
+        jcmdOK.setEnabled(selectedEmployee != null);
+    }
 
-    private void jListEmployeesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jListEmployeesMouseClicked
+    private void jListEmployeesMouseClicked(MouseEvent evt) {
         if (evt.getClickCount() == 2 && jListEmployees.getSelectedValue() != null) {
-            selectedEmployee = (EmployeeInfo) jListEmployees.getSelectedValue();
+            selectedEmployee = jListEmployees.getSelectedValue();
             if (modalContext != null) {
                 modalContext.setResult(selectedEmployee);
                 modalContext.close();
             }
         }
-    }//GEN-LAST:event_jListEmployeesMouseClicked
+    }
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void jbtnResetActionPerformed(ActionEvent evt) {
         m_jtxtName.reset();
         cleanSearch();
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private JButton jButton1;
-    private JButton jButton3;
-    private JLabel jLabel5;
-    private JList jListEmployees;
-    private JPanel jPanel1;
-    private JPanel jPanel2;
-    private JPanel jPanel3;
-    private JPanel jPanel4;
-    private JPanel jPanel5;
-    private JPanel jPanel6;
-    private JPanel jPanel7;
-    private JPanel jPanel8;
-    private JScrollPane jScrollPane1;
-    private JButton jcmdCancel;
-    private JButton jcmdOK;
-    private com.openbravo.editor.JEditorKeys m_jKeys;
-    private com.openbravo.editor.JEditorString m_jtxtName;
-    // End of variables declaration//GEN-END:variables
+    // Component Getters for Automation & Testing
+    public JButton getBtnExecute() {
+        return jbtnExecute;
+    }
+
+    public JButton getBtnReset() {
+        return jbtnReset;
+    }
+
+    public JButton getCmdOK() {
+        return jcmdOK;
+    }
+
+    public JButton getCmdCancel() {
+        return jcmdCancel;
+    }
+
+    public JList<EmployeeInfoExt> getEmployeeList() {
+        return jListEmployees;
+    }
+
+    public JEditorString getTxtName() {
+        return m_jtxtName;
+    }
+
+    public JEditorKeys getEditorKeys() {
+        return m_jKeys;
+    }
+
+    public ListProvider<EmployeeInfoExt> getListProvider() {
+        return lpr;
+    }
+
+    public void setListProvider(ListProvider<EmployeeInfoExt> lpr) {
+        this.lpr = lpr;
+    }
 }
