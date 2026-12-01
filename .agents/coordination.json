@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-101",
+        "ticket": "KP-212",
+        "agent": "antigravity",
+        "branch": "feature/KP-212-base-ui-modernization",
+        "title": "Modernize 17 kriolos-opos-base UI classes",
+        "description": "Removed NetBeans guard comments across all 17 UI classes in kriolos-opos-base (beans/, data/gui/, editor/), anchored Rule 7.2 kriolos:base:* URNs, and added BaseUiComponentsTest (1/1 passing; kriolos-opos-base 84 tests, 0 failures).",
+        "completed_at": "2026-12-01T13:53:00Z"
+      },
+      {
         "id": "TASK-100",
         "ticket": "KP-211",
         "agent": "antigravity",
