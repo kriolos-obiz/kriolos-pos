@@ -18,18 +18,18 @@ package com.openbravo.pos.inventory;
 
 import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.Session;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("InventoryService Port & Stock Commands Contract Test Suite")
-class InventoryServiceTest {
+class InventoryServiceTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("CreateStockCommand should validate invariants and trim inputs")
@@ -139,18 +139,18 @@ class InventoryServiceTest {
     }
 
     @Test
-    @DisplayName("InventoryServiceImpl should execute CreateStockCommand and UpdateStockCommand against HSQLDB")
+    @DisplayName("InventoryServiceImpl should execute CreateStockCommand and UpdateStockCommand against Liquibase schema")
     void shouldExecuteCommandsAgainstDatabase() throws Exception {
-        String dbName = "inv_db_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
-        try (Statement stmt = session.getConnection().createStatement()) {
-            stmt.executeUpdate("CREATE TABLE stockcurrent ("
-                    + "LOCATION VARCHAR(255) NOT NULL, "
-                    + "PRODUCT VARCHAR(255) NOT NULL, "
-                    + "ATTRIBUTESETINSTANCE_ID VARCHAR(255), "
-                    + "UNITS DOUBLE NOT NULL)");
-        }
+        Session session = session();
+        execSql("INSERT INTO locations (id, name) VALUES ('loc-store', 'Store')");
+        execSql("INSERT INTO categories (id, name) VALUES ('cat-1', 'Fruit')");
+        execSql("INSERT INTO taxcategories (id, name) VALUES ('tcat-1', 'Std')");
+        execSql("INSERT INTO products (id, reference, code, name, pricebuy, pricesell, category, taxcat) "
+                + "VALUES ('prod-apple', 'REF-A', 'CODE-A', 'Apple', 1.0, 2.0, 'cat-1', 'tcat-1')");
+        execSql("INSERT INTO products (id, reference, code, name, pricebuy, pricesell, category, taxcat) "
+                + "VALUES ('prod-banana', 'REF-B', 'CODE-B', 'Banana', 1.0, 2.0, 'cat-1', 'tcat-1')");
+        execSql("INSERT INTO attributeset (id, name) VALUES ('aset-1', 'Lot')");
+        execSql("INSERT INTO attributesetinstance (id, attributeset_id, description) VALUES ('lot-001', 'aset-1', 'Lot 001')");
 
         InventoryService service = new InventoryServiceImpl((DataLogicInventory) null, session);
 

@@ -18,17 +18,17 @@ package com.openbravo.pos.resources;
 
 import com.openbravo.data.loader.Session;
 import com.openbravo.pos.admin.DataLogicSystem;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import java.nio.charset.StandardCharsets;
 import java.sql.ResultSet;
 import java.sql.Statement;
-import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("ResourceService Port & SetResourceCommand Contract Test Suite")
-class ResourceServiceTest {
+class ResourceServiceTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("SetResourceCommand should validate invariants and defensively copy data")
@@ -67,24 +67,10 @@ class ResourceServiceTest {
     }
 
     @Test
-    @DisplayName("DataLogicSystem should persist and retrieve resources via SetResourceCommand in HSQLDB")
+    @DisplayName("DataLogicSystem should persist and retrieve resources via SetResourceCommand in Liquibase schema")
     void shouldPersistAndRetrieveResources() throws Exception {
-        String dbName = "res_db_" + UUID.randomUUID().toString().replace("-", "");
-        String url = "jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true";
-
-        Session session = new Session(url, "SA", "");
+        Session session = session();
         try {
-            try (Statement stmt = session.getConnection().createStatement()) {
-                stmt.execute("""
-                    CREATE TABLE resources (
-                        ID VARCHAR(255) PRIMARY KEY,
-                        NAME VARCHAR(255) NOT NULL,
-                        RESTYPE INTEGER NOT NULL,
-                        CONTENT BLOB
-                    )
-                """);
-            }
-
             DataLogicSystem dataLogic = new DataLogicSystem();
             dataLogic.init(session);
 

@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-111",
+        "ticket": "KP-222",
+        "agent": "antigravity",
+        "branch": "feature/KP-222-liquibase-base-test",
+        "title": "Add AbstractLiquibaseDatabaseTest and migrate all 27 manual CREATE TABLE tests to Liquibase",
+        "description": "Published AbstractLiquibaseDatabaseTest as a test-jar from kriolos-opos-db-migration (with JVM-cached Liquibase H2 DDL replay), wired test-only scope in kriolos-opos-domain and kriolos-opos-app, migrated all 27 manual CREATE TABLE test files (plus 3 Immutable Ticket H2 tests) to extend AbstractLiquibaseDatabaseTest (0 manual CREATE TABLE statements remaining in src/test/), fixed PlaceServiceImpl TABLEMOVED boolean SQL literals discovered against real Liquibase DDL, aligned commons-lang3:3.20.0 in root pom.xml, and verified full 34/34-module ./mvnw clean test BUILD SUCCESS.",
+        "completed_at": "2026-12-01T23:30:30Z"
+      },
+      {
         "id": "TASK-110",
         "ticket": "KP-221",
         "agent": "antigravity",

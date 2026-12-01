@@ -16,9 +16,8 @@
  */
 package com.openbravo.pos.sales;
 
-import com.openbravo.data.loader.Session;
 import com.openbravo.pos.customers.CustomerInfoExt;
-import com.openbravo.pos.data.DBMigrator;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import com.openbravo.pos.payment.PaymentInfoCash;
 import com.openbravo.pos.ticket.TaxInfo;
 import com.openbravo.pos.ticket.TicketInfo;
@@ -45,31 +44,24 @@ import static org.junit.jupiter.api.Assertions.*;
  * End-to-end H2 persistence & master-data mutation-resistance test for KP-218.
  */
 @DisplayName("Immutable Ticket Persistence & Mutation-Resistance Tests (KP-218)")
-class ImmutableTicketPersistenceTest {
+class ImmutableTicketPersistenceTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Saved ticket remains 100% immutable after mutating products, taxes, customers, and people; chains prev_hash; supports legacy fallback")
     void savedTicketResistsMasterDataMutationsAndChainsHashes() throws Exception {
-        String url = "jdbc:h2:mem:kp218_test_" + System.nanoTime()
-                + ";MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1";
-
-        // 1. Apply full Liquibase master changelog via kriolos-opos-db-migration (DBMigrator)
-        try (Connection migConn = DriverManager.getConnection(url, "sa", "")) {
-            DBMigrator.execDBMigration(migConn);
-        }
+        String url = jdbcUrl();
 
         Instant t1Time = Instant.parse("2026-12-01T20:00:00Z");
         Instant t2Time = Instant.parse("2026-12-01T20:05:00Z");
 
-        // 2. Seed master tables
-        try (Connection conn = DriverManager.getConnection(url, "sa", "")) {
+        // 1. Seed master tables
+        try (Connection conn = openConnection()) {
             seedMasterData(conn, t1Time);
         }
 
-        // 3. Initialize DataLogicSales against H2 Session
-        Session session = new Session(url, "sa", "");
+        // 2. Initialize DataLogicSales against Liquibase-migrated H2 Session
         DataLogicSales dlSales = new DataLogicSales();
-        dlSales.init(session);
+        dlSales.init(session());
 
         TaxInfo taxStd15 = new TaxInfo("tax-std-15", "IVA Standard 15%", "tcat-std", null, null, 0.15, false, 1);
         TaxInfo taxExempt0 = new TaxInfo("tax-exempt-0", "IVA Exempt 0%", "tcat-exempt", null, null, 0.00, false, 2);
@@ -260,8 +252,6 @@ class ImmutableTicketPersistenceTest {
                 "Legacy ticket without ticketcustomers row must fall back to customers");
         assertEquals(0.25, legacyReloaded.getLines().get(0).getTaxInfo().getRate(), 0.000001,
                 "Legacy line with NULL tax_rate must fall back to live taxes.rate");
-
-        session.close();
     }
 
     private static void seedMasterData(Connection conn, Instant now) throws Exception {

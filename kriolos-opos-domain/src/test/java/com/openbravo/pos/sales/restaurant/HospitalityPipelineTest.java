@@ -4,10 +4,9 @@ import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.Session;
 import com.openbravo.data.loader.TableDefinition;
 import com.openbravo.data.user.DefaultSaveProvider;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import java.awt.image.BufferedImage;
-import java.sql.Statement;
 import java.util.List;
-import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -19,23 +18,13 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author KriolOS
  */
 @DisplayName("Hospitality Floors & Places Type-Safe Persistence Pipeline Test Suite")
-class HospitalityPipelineTest {
+class HospitalityPipelineTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Should execute type-safe CRUD operations for FloorsInfo including floor image")
     void shouldExecuteTypeSafeCrudForFloors() throws Exception {
-        String dbName = "floors_test_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
-        try {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.executeUpdate("CREATE TABLE floors ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "name VARCHAR(255) NOT NULL, "
-                        + "image VARBINARY(16777215))");
-            }
-
-            DataLogicRestaurant dataLogic = new DataLogicRestaurant();
+        Session session = session();
+        DataLogicRestaurant dataLogic = new DataLogicRestaurant();
             dataLogic.init(session);
 
             TableDefinition<FloorsInfo> tableFloors = dataLogic.getTableFloors();
@@ -74,33 +63,14 @@ class HospitalityPipelineTest {
             // 4. Delete
             assertEquals(1, saveProvider.deleteData(floor));
             assertTrue(tableFloors.getListSentence().list().isEmpty());
-
-        } finally {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.execute("SHUTDOWN");
-            } catch (Exception ignored) {
-            }
-        }
     }
 
     @Test
     @DisplayName("Should execute type-safe CRUD operations for Place")
     void shouldExecuteTypeSafeCrudForPlaces() throws Exception {
-        String dbName = "places_test_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
-        try {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.executeUpdate("CREATE TABLE places ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "name VARCHAR(255) NOT NULL, "
-                        + "seats VARCHAR(10), "
-                        + "x INT, "
-                        + "y INT, "
-                        + "floor VARCHAR(36))");
-            }
-
-            DataLogicRestaurant dataLogic = new DataLogicRestaurant();
+        Session session = session();
+        execSql("INSERT INTO floors (id, name) VALUES ('floor-1', 'Ground Floor')");
+        DataLogicRestaurant dataLogic = new DataLogicRestaurant();
             dataLogic.init(session);
 
             TableDefinition<Place> tablePlaces = dataLogic.getTablePlaces();
@@ -145,13 +115,6 @@ class HospitalityPipelineTest {
             // 4. Delete
             assertEquals(1, saveProvider.deleteData(place));
             assertTrue(tablePlaces.getListSentence().list().isEmpty());
-
-        } finally {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.execute("SHUTDOWN");
-            } catch (Exception ignored) {
-            }
-        }
     }
 }
 

@@ -20,6 +20,7 @@ import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.Session;
 import com.openbravo.pos.panels.AppView;
 import com.openbravo.pos.container.BeanContainer;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import java.lang.reflect.Proxy;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -34,7 +35,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("StockService & InventoryService Port Test Suite")
-class StockServiceTest {
+class StockServiceTest extends AbstractLiquibaseDatabaseTest {
 
     private static class MockStockService implements StockService {
         final List<StockEntry> addedEntries = new ArrayList<>();
@@ -217,39 +218,15 @@ class StockServiceTest {
     }
 
     @Test
-    @DisplayName("DataLogicInventory persists RecordStockMovementCommand and RevertStockMovementCommand in HSQLDB")
+    @DisplayName("DataLogicInventory persists RecordStockMovementCommand and RevertStockMovementCommand in Liquibase schema")
     void testStockServiceHsqldbPersistence() throws Exception {
-        String databaseName = "stock_db_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + databaseName + ";sql.syntax_mys=true", "SA", "");
+        Session session = session();
+        execSql("INSERT INTO locations (id, name) VALUES ('loc-main', 'Main')");
+        execSql("INSERT INTO categories (id, name) VALUES ('cat-1', 'Cat')");
+        execSql("INSERT INTO taxcategories (id, name) VALUES ('tcat-1', 'Tax')");
+        execSql("INSERT INTO products (id, reference, code, name, pricebuy, pricesell, category, taxcat, iscom) "
+                + "VALUES ('p-100', 'REF-100', 'CODE-100', 'Prod 100', 8.0, 10.5, 'cat-1', 'tcat-1', FALSE)");
         try {
-            try (Statement statement = session.getConnection().createStatement()) {
-                statement.executeUpdate("CREATE TABLE products ("
-                        + "ID VARCHAR(36) PRIMARY KEY, "
-                        + "ISCOM BOOLEAN NOT NULL)");
-                statement.executeUpdate("CREATE TABLE products_bundle ("
-                        + "ID VARCHAR(36) PRIMARY KEY, "
-                        + "PRODUCT VARCHAR(36) NOT NULL, "
-                        + "PRODUCT_BUNDLE VARCHAR(36) NOT NULL, "
-                        + "QUANTITY DOUBLE NOT NULL)");
-                statement.executeUpdate("CREATE TABLE stockcurrent ("
-                        + "LOCATION VARCHAR(36) NOT NULL, "
-                        + "PRODUCT VARCHAR(36) NOT NULL, "
-                        + "ATTRIBUTESETINSTANCE_ID VARCHAR(36), "
-                        + "UNITS DOUBLE NOT NULL)");
-                statement.executeUpdate("CREATE TABLE stockdiary ("
-                        + "ID VARCHAR(36) PRIMARY KEY, "
-                        + "DATENEW TIMESTAMP NOT NULL, "
-                        + "REASON INTEGER NOT NULL, "
-                        + "LOCATION VARCHAR(36) NOT NULL, "
-                        + "PRODUCT VARCHAR(36) NOT NULL, "
-                        + "ATTRIBUTESETINSTANCE_ID VARCHAR(36), "
-                        + "UNITS DOUBLE NOT NULL, "
-                        + "PRICE DOUBLE NOT NULL, "
-                        + "AppUser VARCHAR(255) NOT NULL)");
-
-                statement.executeUpdate("INSERT INTO products (ID, ISCOM) VALUES ('p-100', FALSE)");
-            }
-
             DataLogicInventory dlInventory = new DataLogicInventory();
             dlInventory.init(session);
 

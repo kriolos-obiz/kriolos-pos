@@ -68,6 +68,23 @@
             <scope>test</scope>
         </dependency>
         <dependency>
+            <groupId>io.github.kriolos.opos</groupId>
+            <artifactId>kriolos-opos-db-migration</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.github.kriolos.opos</groupId>
+            <artifactId>kriolos-opos-db-migration</artifactId>
+            <type>test-jar</type>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>2.5.252</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
             <groupId>org.hsqldb</groupId>
             <artifactId>hsqldb</artifactId>
             <version>2.7.4</version>

@@ -3,10 +3,9 @@ package com.openbravo.pos.admin;
 import com.openbravo.data.loader.Session;
 import com.openbravo.data.loader.TableDefinition;
 import com.openbravo.data.user.SaveProvider;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import java.nio.charset.StandardCharsets;
-import java.sql.Statement;
 import java.util.List;
-import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -18,24 +17,13 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author KriolOS
  */
 @DisplayName("Resources Type-Safe Persistence Pipeline Test Suite")
-class ResourcesPipelineTest {
+class ResourcesPipelineTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Should execute type-safe CRUD operations for ResourceInfo via TableDefinition and DefaultSaveProvider")
     void shouldExecuteTypeSafeCrudForResources() throws Exception {
-        String dbName = "res_test_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
-        try {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.executeUpdate("CREATE TABLE resources ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "name VARCHAR(255) NOT NULL, "
-                        + "restype INT NOT NULL, "
-                        + "content VARBINARY(16777215))");
-            }
-
-            DataLogicSystem dataLogic = new DataLogicSystem();
+        Session session = session();
+        DataLogicSystem dataLogic = new DataLogicSystem();
             dataLogic.init(session);
 
             TableDefinition<ResourceInfo> tableResources = dataLogic.getTableResources();
@@ -81,12 +69,5 @@ class ResourcesPipelineTest {
             // 4. Delete
             assertEquals(1, saveProvider.deleteData(resText));
             assertTrue(tableResources.getListSentence().list().isEmpty());
-
-        } finally {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.execute("SHUTDOWN");
-            } catch (Exception ignored) {
-            }
-        }
     }
 }

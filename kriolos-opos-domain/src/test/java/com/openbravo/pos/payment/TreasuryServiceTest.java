@@ -21,6 +21,7 @@ import com.openbravo.data.loader.Session;
 import com.openbravo.data.user.SaveProvider;
 import com.openbravo.pos.panels.AppView;
 import com.openbravo.pos.container.BeanContainer;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import java.lang.reflect.Proxy;
 import java.sql.ResultSet;
 import java.sql.Statement;
@@ -34,7 +35,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("TreasuryService Port & Payment Movement Commands Contract Test Suite")
-class TreasuryServiceTest {
+class TreasuryServiceTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("RecordPaymentMovementCommand should enforce invariants and defensive copying")
@@ -164,24 +165,11 @@ class TreasuryServiceTest {
     }
 
     @Test
-    @DisplayName("DataLogicPayments should record and delete movements atomically on HSQLDB")
+    @DisplayName("DataLogicPayments should record and delete movements atomically on Liquibase schema")
     void shouldRecordAndDeleteMovementsOnDatabase() throws Exception {
-        String dbName = "treasury_db_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
-        try (Statement stmt = session.getConnection().createStatement()) {
-            stmt.executeUpdate("CREATE TABLE receipts ("
-                    + "ID VARCHAR(255) PRIMARY KEY, "
-                    + "MONEY VARCHAR(255) NOT NULL, "
-                    + "DATENEW TIMESTAMP NOT NULL)");
-
-            stmt.executeUpdate("CREATE TABLE payments ("
-                    + "ID VARCHAR(255) PRIMARY KEY, "
-                    + "RECEIPT VARCHAR(255) NOT NULL, "
-                    + "PAYMENT VARCHAR(255) NOT NULL, "
-                    + "TOTAL DOUBLE NOT NULL, "
-                    + "NOTES VARCHAR(255))");
-        }
+        Session session = session();
+        execSql("INSERT INTO closedcash (money, host, hostsequence, datestart) "
+                + "VALUES ('session-1', 'POS-01', 1, CURRENT_TIMESTAMP)");
 
         DataLogicPayments dlPayments = new DataLogicPayments();
         dlPayments.init(session);

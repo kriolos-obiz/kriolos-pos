@@ -3,10 +3,9 @@ package com.openbravo.pos.customers;
 import com.openbravo.data.loader.Session;
 import com.openbravo.data.loader.TableDefinition;
 import com.openbravo.data.user.SaveProvider;
-import java.sql.Statement;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import java.util.Date;
 import java.util.List;
-import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -18,47 +17,14 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author KriolOS
  */
 @DisplayName("Customer Type-Safe Persistence Pipeline Test Suite")
-class CustomerPipelineTest {
+class CustomerPipelineTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Should execute type-safe CRUD operations for CustomerInfoExt via TableDefinition and DefaultSaveProvider")
     void shouldExecuteTypeSafeCrudForCustomers() throws Exception {
-        String dbName = "cust_test_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
-        try {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.executeUpdate("CREATE TABLE customers ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "searchkey VARCHAR(255), "
-                        + "taxid VARCHAR(255), "
-                        + "name VARCHAR(255) NOT NULL, "
-                        + "taxcategory VARCHAR(36), "
-                        + "card VARCHAR(255), "
-                        + "maxdebt DOUBLE, "
-                        + "address VARCHAR(255), "
-                        + "address2 VARCHAR(255), "
-                        + "postal VARCHAR(255), "
-                        + "city VARCHAR(255), "
-                        + "region VARCHAR(255), "
-                        + "country VARCHAR(255), "
-                        + "firstname VARCHAR(255), "
-                        + "lastname VARCHAR(255), "
-                        + "email VARCHAR(255), "
-                        + "phone VARCHAR(255), "
-                        + "phone2 VARCHAR(255), "
-                        + "fax VARCHAR(255), "
-                        + "notes VARCHAR(1000), "
-                        + "visible BOOLEAN NOT NULL, "
-                        + "curdate TIMESTAMP, "
-                        + "curdebt DOUBLE, "
-                        + "image VARBINARY(16777215), "
-                        + "isvip BOOLEAN NOT NULL, "
-                        + "discount DOUBLE, "
-                        + "memodate TIMESTAMP)");
-            }
-
-            DataLogicCustomers dataLogic = new DataLogicCustomers();
+        Session session = session();
+        execSql("INSERT INTO taxcustcategories (id, name) VALUES ('tc-retail', 'Retail')");
+        DataLogicCustomers dataLogic = new DataLogicCustomers();
             dataLogic.init(session);
 
             TableDefinition<CustomerInfoExt> tableCustomers = dataLogic.getTableCustomers();
@@ -151,12 +117,5 @@ class CustomerPipelineTest {
             // 4. Delete
             assertEquals(1, saveProvider.deleteData(cust));
             assertTrue(tableCustomers.getListSentence().list().isEmpty());
-
-        } finally {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.execute("SHUTDOWN");
-            } catch (Exception ignored) {
-            }
-        }
     }
 }

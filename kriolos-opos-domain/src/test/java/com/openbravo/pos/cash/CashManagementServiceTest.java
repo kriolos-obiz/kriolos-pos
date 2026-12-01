@@ -18,16 +18,15 @@ package com.openbravo.pos.cash;
 
 import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.Session;
-import java.sql.Statement;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import java.util.Date;
-import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("CashManagementService Port Test Suite")
-class CashManagementServiceTest {
+class CashManagementServiceTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("CloseCashCommand should enforce invariants and defensive copying")
@@ -83,19 +82,7 @@ class CashManagementServiceTest {
     @Test
     @DisplayName("CashManagementServiceImpl should execute closeCash command and contract methods on database")
     void testCashManagementServiceDatabaseOperations() throws Exception {
-        String dbName = "cash_mgmt_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
-        try (Statement stmt = session.getConnection().createStatement()) {
-            stmt.executeUpdate("CREATE TABLE closedcash ("
-                    + "MONEY VARCHAR(255) PRIMARY KEY, "
-                    + "HOST VARCHAR(255) NOT NULL, "
-                    + "HOSTSEQUENCE INT NOT NULL, "
-                    + "DATESTART TIMESTAMP NOT NULL, "
-                    + "DATEEND TIMESTAMP, "
-                    + "NOSALES INT DEFAULT 0)");
-        }
-
+        Session session = session();
         CashManagementService service = new CashManagementServiceImpl(session);
 
         Date startDate = new Date(System.currentTimeMillis() - 3600000);

@@ -346,7 +346,7 @@ public class PlaceServiceImpl implements PlaceService {
     public void setTableMovedFlag(String tableID) {
         try {
             new PreparedSentence(dbSession,
-                    "UPDATE places SET TABLEMOVED = 'true' WHERE ID = ?",
+                    "UPDATE places SET TABLEMOVED = TRUE WHERE ID = ?",
                     SerializerWriteString.INSTANCE)
                     .exec(tableID);
         } catch (BasicException e) {
@@ -358,7 +358,7 @@ public class PlaceServiceImpl implements PlaceService {
     public String getTableMovedName(String ticketID) {
         try {
             return (String) new PreparedSentence(dbSession,
-                    "SELECT NAME FROM places WHERE TICKETID = ? AND TABLEMOVED = 'true'",
+                    "SELECT NAME FROM places WHERE TICKETID = ? AND TABLEMOVED = TRUE",
                     SerializerWriteString.INSTANCE,
                     SerializerReadString.INSTANCE)
                     .find(ticketID);
@@ -387,7 +387,7 @@ public class PlaceServiceImpl implements PlaceService {
     public void clearTableMovedFlag(String tableID) {
         try {
             new PreparedSentence(dbSession,
-                    "UPDATE places SET TABLEMOVED = 'false' WHERE NAME = ?",
+                    "UPDATE places SET TABLEMOVED = FALSE WHERE NAME = ?",
                     SerializerWriteString.INSTANCE)
                     .exec(tableID);
         } catch (BasicException e) {

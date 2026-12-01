@@ -22,6 +22,7 @@ import com.openbravo.data.loader.SentenceList;
 import com.openbravo.data.loader.TableDefinition;
 import com.openbravo.pos.panels.AppView;
 import com.openbravo.pos.container.BeanContainer;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import java.lang.reflect.Proxy;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -35,7 +36,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("SupplierService Port Test Suite")
-class SupplierServiceTest {
+class SupplierServiceTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Should resolve SupplierService in BeanContainer to DataLogicSuppliers")
@@ -122,17 +123,8 @@ class SupplierServiceTest {
     @DisplayName("Typed supplier creation persists the supplied fields without positional mapping")
     @SuppressWarnings("deprecation")
     void testTypedSupplierCreationPersistsFields() throws Exception {
-        String databaseName = "supplier_create_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + databaseName + ";sql.syntax_mys=true", "SA", "");
+        Session session = session();
         try {
-            try (Statement statement = session.getConnection().createStatement()) {
-                statement.executeUpdate("CREATE TABLE suppliers ("
-                        + "ID VARCHAR(36) PRIMARY KEY, "
-                        + "NAME VARCHAR(255) NOT NULL, "
-                        + "SEARCHKEY VARCHAR(255) NOT NULL, "
-                        + "VISIBLE BOOLEAN NOT NULL)");
-            }
-
             DataLogicSuppliers service = new DataLogicSuppliers();
             service.init(session);
             service.createSupplier(new SupplierCreateCommand(
@@ -204,20 +196,10 @@ class SupplierServiceTest {
     @DisplayName("updateSupplierNotes persists notes update and returns affected rows count")
     @SuppressWarnings("deprecation")
     void testUpdateSupplierNotesPersistsNotesAndReturnsCount() throws Exception {
-        String databaseName = "supplier_notes_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + databaseName + ";sql.syntax_mys=true", "SA", "");
+        Session session = session();
+        execSql("INSERT INTO suppliers (ID, NAME, SEARCHKEY, VISIBLE, NOTES) "
+                + "VALUES ('s-1', 'Local Dairy', 'DAIRY-01', TRUE, NULL)");
         try {
-            try (Statement statement = session.getConnection().createStatement()) {
-                statement.executeUpdate("CREATE TABLE suppliers ("
-                        + "ID VARCHAR(36) PRIMARY KEY, "
-                        + "NAME VARCHAR(255) NOT NULL, "
-                        + "SEARCHKEY VARCHAR(255) NOT NULL, "
-                        + "VISIBLE BOOLEAN NOT NULL, "
-                        + "NOTES VARCHAR(255))");
-                statement.executeUpdate("INSERT INTO suppliers (ID, NAME, SEARCHKEY, VISIBLE, NOTES) "
-                        + "VALUES ('s-1', 'Local Dairy', 'DAIRY-01', TRUE, NULL)");
-            }
-
             DataLogicSuppliers service = new DataLogicSuppliers();
             service.init(session);
 

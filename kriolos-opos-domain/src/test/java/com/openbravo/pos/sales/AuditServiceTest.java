@@ -18,6 +18,7 @@ package com.openbravo.pos.sales;
 
 import com.openbravo.data.loader.Session;
 import com.openbravo.pos.container.BeanContainer;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import com.openbravo.pos.panels.AppView;
 import java.lang.reflect.Proxy;
 import java.sql.ResultSet;
@@ -30,7 +31,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("AuditService Port & Audit Commands Contract Test Suite")
-class AuditServiceTest {
+class AuditServiceTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Should resolve AuditService in BeanContainer to DataLogicAudit")
@@ -130,24 +131,9 @@ class AuditServiceTest {
     }
 
     @Test
-    @DisplayName("DataLogicAudit should persist line removal and ticket deletion events in HSQLDB")
+    @DisplayName("DataLogicAudit should persist line removal and ticket deletion events in Liquibase schema")
     void shouldPersistAuditEventsInDatabase() throws Exception {
-        String dbName = "audit_db_" + UUID.randomUUID().toString().replace("-", "");
-        String url = "jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true";
-
-        Session session = new Session(url, "SA", "");
-        try (Statement stmt = session.getConnection().createStatement()) {
-            stmt.execute("""
-                CREATE TABLE lineremoved (
-                    NAME VARCHAR(255) NOT NULL,
-                    TICKETID VARCHAR(255),
-                    PRODUCTID VARCHAR(255),
-                    PRODUCTNAME VARCHAR(255),
-                    UNITS DOUBLE,
-                    REMOVEDDATE TIMESTAMP NOT NULL
-                )
-            """);
-        }
+        Session session = session();
 
         DataLogicAudit dataLogicAudit = new DataLogicAudit();
         dataLogicAudit.init(session);

@@ -3,10 +3,9 @@ package com.openbravo.pos.sales;
 import com.openbravo.data.loader.Session;
 import com.openbravo.data.loader.TableDefinition;
 import com.openbravo.data.user.SaveProvider;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import com.openbravo.pos.ticket.TaxInfo;
-import java.sql.Statement;
 import java.util.List;
-import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -18,36 +17,14 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author KriolOS
  */
 @DisplayName("Taxes Type-Safe Persistence Pipeline Test Suite")
-class TaxPipelineTest {
+class TaxPipelineTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Should execute type-safe CRUD operations for TaxInfo via TableDefinition and DefaultSaveProvider")
     void shouldExecuteTypeSafeCrudForTaxes() throws Exception {
-        String dbName = "tax_test_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
-        try {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.executeUpdate("CREATE TABLE taxcategories ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "name VARCHAR(255) NOT NULL)");
-
-                st.executeUpdate("CREATE TABLE taxcustcategories ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "name VARCHAR(255) NOT NULL)");
-
-                st.executeUpdate("CREATE TABLE taxes ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "name VARCHAR(255) NOT NULL, "
-                        + "category VARCHAR(36) NOT NULL, "
-                        + "custcategory VARCHAR(36), "
-                        + "parentid VARCHAR(36), "
-                        + "rate DOUBLE NOT NULL, "
-                        + "ratecascade BOOLEAN NOT NULL, "
-                        + "rateorder INT)");
-            }
-
-            DataLogicTax dataLogic = new DataLogicTax();
+        Session session = session();
+        execSql("INSERT INTO taxcategories (id, name) VALUES ('tc-001', 'Standard')");
+        DataLogicTax dataLogic = new DataLogicTax();
             dataLogic.init(session);
 
             TableDefinition<TaxInfo> tableTaxes = dataLogic.getTableTaxes();
@@ -103,12 +80,5 @@ class TaxPipelineTest {
             // 4. Delete
             assertEquals(1, saveProvider.deleteData(tax1));
             assertTrue(tableTaxes.getListSentence().list().isEmpty());
-
-        } finally {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.execute("SHUTDOWN");
-            } catch (Exception ignored) {
-            }
-        }
     }
 }

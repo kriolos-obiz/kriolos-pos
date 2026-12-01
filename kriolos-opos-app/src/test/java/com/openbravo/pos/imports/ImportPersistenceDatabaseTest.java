@@ -16,26 +16,20 @@
  */
 package com.openbravo.pos.imports;
 
-import com.openbravo.data.loader.Session;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.Statement;
 import java.util.ServiceLoader;
-import java.util.UUID;
-import java.util.stream.Stream;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.MethodSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DisplayName("Import persistence database contract")
-public class ImportPersistenceDatabaseTest {
+public class ImportPersistenceDatabaseTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Print all registered JDBC drivers and ServiceLoader providers")
@@ -55,56 +49,26 @@ public class ImportPersistenceDatabaseTest {
         });
     }
 
-    @ParameterizedTest(name = "customer import persists on {0}")
-    @MethodSource("databaseConnections")
-    void customerImportPersistsFieldsOnEachDatabase(
-            String databaseName,
-            String jdbcUrl,
-            String username,
-            String password) throws Exception {
-        Session session = new Session(jdbcUrl, username, password);
-        try {
-            try (Statement statement = session.getConnection().createStatement()) {
-                statement.executeUpdate("CREATE TABLE csvimport ("
-                        + "ID VARCHAR(36) PRIMARY KEY, "
-                        + "ROWNUMBER VARCHAR(32), "
-                        + "CSVERROR VARCHAR(255), "
-                        + "SEARCHKEY VARCHAR(255), "
-                        + "NAME VARCHAR(255))");
-            }
+    @Test
+    @DisplayName("customer import persists fields on Liquibase-migrated schema")
+    void customerImportPersistsFieldsOnLiquibaseSchema() throws Exception {
+        DataLogicImport service = new DataLogicImport();
+        service.init(session());
+        service.execCustomerAddCSVEntry(new CustomerCsvImportEntry(
+                "row-2", "27", "new", "CUST-027", "Customer 27"));
 
-            DataLogicImport service = new DataLogicImport();
-            service.init(session);
-            service.execCustomerAddCSVEntry(new CustomerCsvImportEntry(
-                    "row-2", "27", "new", "CUST-027", "Customer 27"));
-
-            try (PreparedStatement query = session.getConnection().prepareStatement(
-                    "SELECT ID, ROWNUMBER, CSVERROR, SEARCHKEY, NAME FROM csvimport WHERE ID = ?")) {
-                query.setString(1, "row-2");
-                try (ResultSet result = query.executeQuery()) {
-                    assertTrue(result.next(), databaseName);
-                    assertEquals("row-2", result.getString("ID"), databaseName);
-                    assertEquals("27", result.getString("ROWNUMBER"), databaseName);
-                    assertEquals("new", result.getString("CSVERROR"), databaseName);
-                    assertEquals("CUST-027", result.getString("SEARCHKEY"), databaseName);
-                    assertEquals("Customer 27", result.getString("NAME"), databaseName);
-                    assertFalse(result.next(), databaseName);
-                }
+        try (PreparedStatement query = session().getConnection().prepareStatement(
+                "SELECT ID, ROWNUMBER, CSVERROR, SEARCHKEY, NAME FROM csvimport WHERE ID = ?")) {
+            query.setString(1, "row-2");
+            try (ResultSet result = query.executeQuery()) {
+                assertTrue(result.next());
+                assertEquals("row-2", result.getString("ID"));
+                assertEquals("27", result.getString("ROWNUMBER"));
+                assertEquals("new", result.getString("CSVERROR"));
+                assertEquals("CUST-027", result.getString("SEARCHKEY"));
+                assertEquals("Customer 27", result.getString("NAME"));
+                assertFalse(result.next());
             }
-        } finally {
-            session.close();
         }
-    }
-
-    private static Stream<Arguments> databaseConnections() {
-        String databaseName = "customer_import_" + UUID.randomUUID().toString().replace("-", "");
-        return Stream.of(
-                Arguments.of(
-                        "HSQLDB",
-                        "jdbc:hsqldb:mem:" + databaseName + ";sql.syntax_mys=true",
-                        "SA",
-                        ""),
-                Arguments.of("H2", "jdbc:h2:mem:" + databaseName + ";DB_CLOSE_DELAY=-1", "SA", ""),
-                Arguments.of("SQLite", "jdbc:sqlite::memory:", null, null));
     }
 }

@@ -16,8 +16,7 @@
  */
 package com.openbravo.pos.sales;
 
-import com.openbravo.data.loader.Session;
-import com.openbravo.pos.data.DBMigrator;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import com.openbravo.pos.payment.PaymentInfoCash;
 import com.openbravo.pos.reports.CategorySalesLine;
 import com.openbravo.pos.reports.FinancialReport;
@@ -49,17 +48,12 @@ import static org.junit.jupiter.api.Assertions.*;
  * remain 100% immutable after live master tables are edited.
  */
 @DisplayName("Close Cash & Priority 1 Reports Immutability Tests (KP-220)")
-class FinancialReportImmutabilityTest {
+class FinancialReportImmutabilityTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Close Cash and Priority 1 tax/sales/profit reports resist master-data mutations")
     void closeCashAndPriority1ReportsRemainImmutableAfterMasterEdits() throws Exception {
-        String url = "jdbc:h2:mem:kp220_test_" + System.nanoTime()
-                + ";MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1";
-
-        try (Connection migConn = DriverManager.getConnection(url, "sa", "")) {
-            DBMigrator.execDBMigration(migConn);
-        }
+        String url = jdbcUrl();
 
         Instant shiftStart = Instant.parse("2026-12-01T19:00:00Z");
         Instant saleTime = Instant.parse("2026-12-01T20:00:00Z");
@@ -86,9 +80,8 @@ class FinancialReportImmutabilityTest {
             }
         }
 
-        Session session = new Session(url, "sa", "");
         DataLogicSales dlSales = new DataLogicSales();
-        dlSales.init(session);
+        dlSales.init(session());
 
         TaxInfo taxStd15 = new TaxInfo("tax-std-15", "IVA Standard 15%", "tcat-std", null, null, 0.15, false, 1);
         TicketInfo ticket = new TicketInfo();
@@ -126,7 +119,7 @@ class FinancialReportImmutabilityTest {
         }
 
         // 1. Verify FinancialReportServiceImpl (Close Cash)
-        FinancialReportServiceImpl reportService = new FinancialReportServiceImpl(session);
+        FinancialReportServiceImpl reportService = new FinancialReportServiceImpl(session());
         FinancialReport report = reportService.getFinancialReport("cash-1", Date.from(shiftStart), Date.from(shiftEnd));
 
         assertEquals(115.00, report.getCategorySalesTotal(), 0.0001);
@@ -231,8 +224,6 @@ class FinancialReportImmutabilityTest {
                 assertEquals(50.00, rs.getDouble("ACTUAL_PROFIT"), 0.0001);
             }
         }
-
-        session.close();
     }
 
     private static void exec(Connection conn, String sql) throws Exception {

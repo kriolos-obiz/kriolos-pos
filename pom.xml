@@ -186,6 +186,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
+                <artifactId>kriolos-opos-db-migration</artifactId>
+                <version>${project.version}</version>
+                <type>test-jar</type>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
                 <artifactId>kriolos-opos-config</artifactId>
                 <version>${project.version}</version>
             </dependency>
@@ -362,6 +369,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                 <scope>test</scope>
             </dependency>
             
+            <!-- Apache Commons Lang (aligned with Liquibase 4.x / kriolos-opos-app) -->
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-lang3</artifactId>
+                <version>3.20.0</version>
+            </dependency>
+
             <!-- Migration Library -->
             <dependency>
                 <groupId>org.liquibase</groupId>

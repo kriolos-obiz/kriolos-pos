@@ -3,9 +3,8 @@ package com.openbravo.pos.pim;
 import com.openbravo.data.loader.Session;
 import com.openbravo.data.loader.TableDefinition;
 import com.openbravo.data.user.DefaultSaveProvider;
-import java.sql.Statement;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import java.util.List;
-import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -17,29 +16,13 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author KriolOS
  */
 @DisplayName("Categories Type-Safe Persistence Pipeline Test Suite")
-class CategoriesPipelineTest {
+class CategoriesPipelineTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Should execute type-safe CRUD operations for CategoryInfo via TableDefinition and DefaultSaveProvider")
     void shouldExecuteTypeSafeCrudForCategories() throws Exception {
-        String dbName = "categories_test_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
-        try {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.executeUpdate("CREATE TABLE categories ("
-                        + "ID VARCHAR(36) PRIMARY KEY, "
-                        + "NAME VARCHAR(255) NOT NULL, "
-                        + "IMAGE VARBINARY(16777215), "
-                        + "TEXTTIP VARCHAR(255), "
-                        + "CATSHOWNAME BOOLEAN, "
-                        + "CATORDER VARCHAR(255), "
-                        + "CATALOGCOLOR VARCHAR(255), "
-                        + "CATALOGENABLED BOOLEAN, "
-                        + "PARENTID VARCHAR(36))");
-            }
-
-            DataLogicCategories dlCategories = new DataLogicCategories();
+        Session session = session();
+        DataLogicCategories dlCategories = new DataLogicCategories();
             dlCategories.init(session);
 
             TableDefinition<CategoryInfo> tableCategories = dlCategories.getTableCategories();
@@ -102,13 +85,6 @@ class CategoriesPipelineTest {
             assertEquals(1, saveProvider.deleteData(juices));
             assertEquals(1, saveProvider.deleteData(beverages));
             assertTrue(tableCategories.getListSentence().list().isEmpty());
-
-        } finally {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.execute("SHUTDOWN");
-            } catch (Exception ignored) {
-            }
-        }
     }
 }
 

@@ -3,10 +3,9 @@ package com.openbravo.pos.epm;
 import com.openbravo.data.loader.Session;
 import com.openbravo.data.loader.TableDefinition;
 import com.openbravo.data.user.DefaultSaveProvider;
-import java.sql.Statement;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import java.util.Date;
 import java.util.List;
-import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -18,49 +17,13 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author KriolOS
  */
 @DisplayName("EPM Breaks and Leaves Type-Safe Persistence Pipeline Test Suite")
-class EpmPipelineTest {
+class EpmPipelineTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Should execute type-safe CRUD operations for BreaksInfo via TableDefinition and DefaultSaveProvider")
     void shouldExecuteTypeSafeCrudForBreaks() throws Exception {
-        String dbName = "epm_breaks_test_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
-        try {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.executeUpdate("CREATE TABLE breaks ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "name VARCHAR(255) NOT NULL, "
-                        + "notes VARCHAR(255), "
-                        + "visible BOOLEAN DEFAULT TRUE NOT NULL)");
-                st.executeUpdate("CREATE TABLE leaves ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "pplid VARCHAR(36), "
-                        + "name VARCHAR(255), "
-                        + "startdate TIMESTAMP, "
-                        + "enddate TIMESTAMP, "
-                        + "notes VARCHAR(255))");
-                st.executeUpdate("CREATE TABLE shifts ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "startshift TIMESTAMP, "
-                        + "endshift TIMESTAMP, "
-                        + "pplid VARCHAR(36))");
-                st.executeUpdate("CREATE TABLE shift_breaks ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "shiftid VARCHAR(36), "
-                        + "breakid VARCHAR(36), "
-                        + "starttime TIMESTAMP, "
-                        + "endtime TIMESTAMP)");
-                st.executeUpdate("CREATE TABLE people ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "name VARCHAR(255), "
-                        + "apppassword VARCHAR(255), "
-                        + "card VARCHAR(255), "
-                        + "role VARCHAR(36), "
-                        + "visible BOOLEAN)");
-            }
-
-            DataLogicPresenceManagement dlPresence = new DataLogicPresenceManagement();
+        Session session = session();
+        DataLogicPresenceManagement dlPresence = new DataLogicPresenceManagement();
             dlPresence.init(session);
 
             TableDefinition<BreaksInfo> tableBreaks = dlPresence.getTableBreaks();
@@ -97,56 +60,15 @@ class EpmPipelineTest {
             // 4. Delete
             assertEquals(1, saveProvider.deleteData(breakItem));
             assertTrue(tableBreaks.getListSentence().list().isEmpty());
-
-        } finally {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.execute("SHUTDOWN");
-            } catch (Exception ignored) {
-            }
-        }
     }
 
     @Test
     @DisplayName("Should execute type-safe CRUD operations for LeavesInfo via TableDefinition and DefaultSaveProvider")
     void shouldExecuteTypeSafeCrudForLeaves() throws Exception {
-        String dbName = "epm_leaves_test_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
-        try {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.executeUpdate("CREATE TABLE breaks ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "name VARCHAR(255) NOT NULL, "
-                        + "notes VARCHAR(255), "
-                        + "visible BOOLEAN DEFAULT TRUE NOT NULL)");
-                st.executeUpdate("CREATE TABLE leaves ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "pplid VARCHAR(36), "
-                        + "name VARCHAR(255), "
-                        + "startdate TIMESTAMP, "
-                        + "enddate TIMESTAMP, "
-                        + "notes VARCHAR(255))");
-                st.executeUpdate("CREATE TABLE shifts ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "startshift TIMESTAMP, "
-                        + "endshift TIMESTAMP, "
-                        + "pplid VARCHAR(36))");
-                st.executeUpdate("CREATE TABLE shift_breaks ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "shiftid VARCHAR(36), "
-                        + "breakid VARCHAR(36), "
-                        + "starttime TIMESTAMP, "
-                        + "endtime TIMESTAMP)");
-                st.executeUpdate("CREATE TABLE people ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "name VARCHAR(255), "
-                        + "apppassword VARCHAR(255), "
-                        + "card VARCHAR(255), "
-                        + "role VARCHAR(36), "
-                        + "visible BOOLEAN)");
-            }
-
-            DataLogicPresenceManagement dlPresence = new DataLogicPresenceManagement();
+        Session session = session();
+        execSql("INSERT INTO roles (id, name, permissions) VALUES ('role-1', 'Staff', X'')");
+        execSql("INSERT INTO people (id, name, role, visible) VALUES ('emp-100', 'John Doe', 'role-1', TRUE)");
+        DataLogicPresenceManagement dlPresence = new DataLogicPresenceManagement();
             dlPresence.init(session);
 
             TableDefinition<LeavesInfo> tableLeaves = dlPresence.getTableLeaves();
@@ -184,13 +106,6 @@ class EpmPipelineTest {
             // 4. Delete
             assertEquals(1, saveProvider.deleteData(leave));
             assertTrue(tableLeaves.getListSentence().list().isEmpty());
-
-        } finally {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.execute("SHUTDOWN");
-            } catch (Exception ignored) {
-            }
-        }
     }
 }
 

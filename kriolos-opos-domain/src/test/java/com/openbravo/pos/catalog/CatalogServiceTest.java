@@ -3,6 +3,7 @@ package com.openbravo.pos.catalog;
 import com.openbravo.basic.BasicException;
 import com.openbravo.pos.panels.AppView;
 import com.openbravo.pos.container.BeanContainer;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import com.openbravo.pos.pim.CategoryInfo;
 import com.openbravo.pos.pim.DataLogicCategories;
 import com.openbravo.pos.pim.DataLogicProducts;
@@ -27,7 +28,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author KriolOS
  */
 @DisplayName("CatalogService Port Test Suite")
-class CatalogServiceTest {
+class CatalogServiceTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Should resolve CatalogService in BeanContainer to DataLogicProducts")
@@ -112,49 +113,37 @@ class CatalogServiceTest {
     @Test
     @DisplayName("Typed category creation persists the supplied fields without positional mapping")
     void testTypedCategoryCreationPersistsFields() throws Exception {
-        String databaseName = "catalog_category_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + databaseName + ";sql.syntax_mys=true", "SA", "");
-        try {
-            try (Statement statement = session.getConnection().createStatement()) {
-                statement.executeUpdate("CREATE TABLE categories ("
-                        + "ID VARCHAR(36) PRIMARY KEY, "
-                        + "NAME VARCHAR(255) NOT NULL, "
-                        + "CATSHOWNAME BOOLEAN NOT NULL)");
+        Session session = session();
+        CatalogServiceImpl service = new CatalogServiceImpl(
+                new DataLogicProducts(), new DataLogicCategories(), new DataLogicUom());
+        service.init(session);
+
+        // 1. Test creation via CreateCategoryCommand
+        service.createCategory(CreateCategoryCommand.of("cmd-cat-1", "Pastries", false));
+        try (PreparedStatement query = session.getConnection().prepareStatement(
+                "SELECT ID, NAME, CATSHOWNAME FROM categories WHERE ID = ?")) {
+            query.setString(1, "cmd-cat-1");
+            try (ResultSet result = query.executeQuery()) {
+                assertTrue(result.next());
+                assertEquals("cmd-cat-1", result.getString("ID"));
+                assertEquals("Pastries", result.getString("NAME"));
+                assertFalse(result.getBoolean("CATSHOWNAME"));
             }
+        }
 
-            CatalogServiceImpl service = new CatalogServiceImpl(
-                    new DataLogicProducts(), new DataLogicCategories(), new DataLogicUom());
-            service.init(session);
+        // 2. Test legacy adapter method
+        service.createCategory("category-1", "Beverages", true);
 
-            // 1. Test creation via CreateCategoryCommand
-            service.createCategory(CreateCategoryCommand.of("cmd-cat-1", "Pastries", false));
-            try (PreparedStatement query = session.getConnection().prepareStatement(
-                    "SELECT ID, NAME, CATSHOWNAME FROM categories WHERE ID = ?")) {
-                query.setString(1, "cmd-cat-1");
-                try (ResultSet result = query.executeQuery()) {
-                    assertTrue(result.next());
-                    assertEquals("cmd-cat-1", result.getString("ID"));
-                    assertEquals("Pastries", result.getString("NAME"));
-                    assertFalse(result.getBoolean("CATSHOWNAME"));
-                }
+        try (PreparedStatement query = session.getConnection().prepareStatement(
+                "SELECT ID, NAME, CATSHOWNAME FROM categories WHERE ID = ?")) {
+            query.setString(1, "category-1");
+            try (ResultSet result = query.executeQuery()) {
+                assertTrue(result.next());
+                assertEquals("category-1", result.getString("ID"));
+                assertEquals("Beverages", result.getString("NAME"));
+                assertTrue(result.getBoolean("CATSHOWNAME"));
+                assertFalse(result.next());
             }
-
-            // 2. Test legacy adapter method
-            service.createCategory("category-1", "Beverages", true);
-
-            try (PreparedStatement query = session.getConnection().prepareStatement(
-                    "SELECT ID, NAME, CATSHOWNAME FROM categories WHERE ID = ?")) {
-                query.setString(1, "category-1");
-                try (ResultSet result = query.executeQuery()) {
-                    assertTrue(result.next());
-                    assertEquals("category-1", result.getString("ID"));
-                    assertEquals("Beverages", result.getString("NAME"));
-                    assertTrue(result.getBoolean("CATSHOWNAME"));
-                    assertFalse(result.next());
-                }
-            }
-        } finally {
-            session.close();
         }
     }
 }

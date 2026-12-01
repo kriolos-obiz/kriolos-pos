@@ -22,6 +22,7 @@ import com.openbravo.data.loader.Session;
 import com.openbravo.data.loader.TableDefinition;
 import com.openbravo.pos.panels.AppView;
 import com.openbravo.pos.container.BeanContainer;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import com.openbravo.pos.inventory.TaxCategoryInfo;
 import com.openbravo.pos.inventory.TaxCustCategoryInfo;
 import com.openbravo.pos.ticket.TaxInfo;
@@ -36,7 +37,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("TaxService Port Test Suite")
-class TaxServiceTest {
+class TaxServiceTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Should resolve TaxService in BeanContainer to DataLogicTax")
@@ -192,29 +193,10 @@ class TaxServiceTest {
     }
 
     @Test
-    @DisplayName("DataLogicTax persists categories and taxes in HSQLDB and returns typed list")
+    @DisplayName("DataLogicTax persists categories and taxes in Liquibase schema and returns typed list")
     void testTaxServicePersistenceWithHsqldb() throws Exception {
-        String databaseName = "tax_db_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + databaseName + ";sql.syntax_mys=true", "SA", "");
+        Session session = session();
         try {
-            try (Statement statement = session.getConnection().createStatement()) {
-                statement.executeUpdate("CREATE TABLE taxcategories ("
-                        + "ID VARCHAR(36) PRIMARY KEY, "
-                        + "NAME VARCHAR(255) NOT NULL)");
-                statement.executeUpdate("CREATE TABLE taxcustcategories ("
-                        + "ID VARCHAR(36) PRIMARY KEY, "
-                        + "NAME VARCHAR(255) NOT NULL)");
-                statement.executeUpdate("CREATE TABLE taxes ("
-                        + "ID VARCHAR(36) PRIMARY KEY, "
-                        + "NAME VARCHAR(255) NOT NULL, "
-                        + "CATEGORY VARCHAR(36) NOT NULL, "
-                        + "CUSTCATEGORY VARCHAR(36), "
-                        + "PARENTID VARCHAR(36), "
-                        + "RATE DOUBLE NOT NULL, "
-                        + "RATECASCADE BOOLEAN NOT NULL, "
-                        + "RATEORDER INTEGER)");
-            }
-
             DataLogicTax dataLogicTax = new DataLogicTax();
             dataLogicTax.init(session);
 

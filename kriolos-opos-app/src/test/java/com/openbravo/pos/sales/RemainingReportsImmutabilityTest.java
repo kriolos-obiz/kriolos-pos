@@ -16,9 +16,8 @@
  */
 package com.openbravo.pos.sales;
 
-import com.openbravo.data.loader.Session;
 import com.openbravo.pos.customers.CustomerInfoExt;
-import com.openbravo.pos.data.DBMigrator;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import com.openbravo.pos.payment.PaymentInfoCash;
 import com.openbravo.pos.ticket.TaxInfo;
 import com.openbravo.pos.ticket.TicketInfo;
@@ -45,17 +44,12 @@ import static org.junit.jupiter.api.Assertions.*;
  * resist master-data mutations across products, categories, taxes, customers, and people.
  */
 @DisplayName("Remaining Sales/Customer/Chart Reports Immutability Tests (KP-221)")
-class RemainingReportsImmutabilityTest {
+class RemainingReportsImmutabilityTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Customer, employee, category, closed-products, and chart reports remain immutable after master edits")
     void remainingReportsResistAllMasterDataMutations() throws Exception {
-        String url = "jdbc:h2:mem:kp221_test_" + System.nanoTime()
-                + ";MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1";
-
-        try (Connection migConn = DriverManager.getConnection(url, "sa", "")) {
-            DBMigrator.execDBMigration(migConn);
-        }
+        String url = jdbcUrl();
 
         Instant shiftStart = Instant.parse("2026-12-01T19:00:00Z");
         Instant saleTime = Instant.parse("2026-12-01T20:00:00Z");
@@ -84,9 +78,8 @@ class RemainingReportsImmutabilityTest {
             }
         }
 
-        Session session = new Session(url, "sa", "");
         DataLogicSales dlSales = new DataLogicSales();
-        dlSales.init(session);
+        dlSales.init(session());
 
         CustomerInfoExt customer = new CustomerInfoExt("cust-1");
         customer.setSearchkey("C001");
@@ -205,8 +198,6 @@ class RemainingReportsImmutabilityTest {
                 assertEquals(115.00, rs.getDouble("GROSSTOTAL"), 0.0001);
             }
         }
-
-        session.close();
     }
 
     private static void exec(Connection conn, String sql) throws Exception {

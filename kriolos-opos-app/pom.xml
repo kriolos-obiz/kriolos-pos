@@ -54,6 +54,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
+            <artifactId>kriolos-opos-db-migration</artifactId>
+            <type>test-jar</type>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>${project.groupId}</groupId>
             <artifactId>kriolos-opos-config</artifactId>
         </dependency>
         <dependency>
