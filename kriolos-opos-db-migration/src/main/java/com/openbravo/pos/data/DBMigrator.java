@@ -36,31 +36,22 @@ import liquibase.resource.ClassLoaderResourceAccessor;
  */
 public class DBMigrator {
 
-    private final static Logger LOGGER = Logger.getLogger(DBMigrator.class.getName());
-    
+    public static final String MASTER_CHANGELOG = "pos_liquidbase/db-changelog-master.xml";
+    public static final String DEFAULT_CONTEXT = "pos-database-update";
+
+    private static final Logger LOGGER = Logger.getLogger(DBMigrator.class.getName());
+
     public static void main(String[] args) throws SQLException {
-        //execDBMigration();
+        // Standalone entrypoint reserved for future CLI migration tooling
     }
 
     public static void execDBMigration(com.openbravo.data.loader.Session dbSession) throws BasicException {
-        boolean res = false;
         LOGGER.info("Database Migration init");
         Connection conn = null;
         try {
             conn = dbSession.getConnection();
-            //Liquibase
-            JdbcConnection connliquibase = new JdbcConnection(conn);
-            
-            Database databse = DatabaseFactory.getInstance().findCorrectDatabaseImplementation(connliquibase);
-            Liquibase liquibase = new Liquibase("/pos_liquidbase/db-changelog-master.xml", new ClassLoaderResourceAccessor(), databse);
-
-            //Run basebase
-            liquibase.update("pos-database-update");
-            res = true;
-        } catch (DatabaseException ex) {
-            LOGGER.log(Level.SEVERE,"DB Migration Exception: " , ex);
-            throw new BasicException("DB Migration Exception: ", ex);
-        } catch (LiquibaseException | SQLException ex) {
+            execDBMigration(conn);
+        } catch (SQLException ex) {
             LOGGER.log(Level.SEVERE, "DB Migration Exception: ", ex);
             throw new BasicException("DB Migration Exception: ", ex);
         } finally {
@@ -74,6 +65,28 @@ public class DBMigrator {
                     LOGGER.log(Level.WARNING, "Exception restoring connection autoCommit after migration: ", ex);
                 }
             }
+        }
+    }
+
+    /**
+     * Executes the master Liquibase changelog against an open JDBC {@link Connection}.
+     * Does not close the caller's connection.
+     */
+    public static void execDBMigration(Connection conn) throws BasicException {
+        try {
+            JdbcConnection connLiquibase = new JdbcConnection(conn);
+            Database database = DatabaseFactory.getInstance().findCorrectDatabaseImplementation(connLiquibase);
+            Liquibase liquibase = new Liquibase(
+                    MASTER_CHANGELOG,
+                    new ClassLoaderResourceAccessor(DBMigrator.class.getClassLoader()),
+                    database);
+            liquibase.update(DEFAULT_CONTEXT);
+        } catch (DatabaseException ex) {
+            LOGGER.log(Level.SEVERE, "DB Migration Exception: ", ex);
+            throw new BasicException("DB Migration Exception: ", ex);
+        } catch (LiquibaseException ex) {
+            LOGGER.log(Level.SEVERE, "DB Migration Exception: ", ex);
+            throw new BasicException("DB Migration Exception: ", ex);
         }
     }
 }

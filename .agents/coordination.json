@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-108",
+        "ticket": "KP-219",
+        "agent": "antigravity",
+        "branch": "feature/KP-219-extract-db-migration-module",
+        "title": "Extract Liquibase changelogs and DBMigrator into kriolos-opos-db-migration module",
+        "description": "Created dedicated Maven artifact kriolos-opos-db-migration owning pos_liquidbase/* changelogs, com/openbravo/pos/templates/* seed resources, DBMigrator (with execDBMigration(Session) and execDBMigration(Connection)), liquibase-core dependency, and ImmutableTicketSchemaMigrationTest; wired kriolos-opos-app to depend on kriolos-opos-db-migration and verified full 34/34-module ./mvnw clean test BUILD SUCCESS.",
+        "completed_at": "2026-12-01T21:37:30Z"
+      },
+      {
         "id": "TASK-107",
         "ticket": "KP-218",
         "agent": "antigravity",

@@ -1,4 +1,4 @@
-package com.openbravo.pos.sales;
+package com.openbravo.pos.data;
 
 import java.math.BigDecimal;
 import java.sql.Connection;
@@ -10,11 +10,6 @@ import java.sql.Timestamp;
 import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
-import liquibase.Liquibase;
-import liquibase.database.Database;
-import liquibase.database.DatabaseFactory;
-import liquibase.database.jvm.JdbcConnection;
-import liquibase.resource.ClassLoaderResourceAccessor;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -23,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Liquibase migration contract test for KP-216 ({@code db-changelog-v5_1_0.xml}).
+ * Liquibase migration contract test for KP-216 / KP-219 ({@code db-changelog-v5_1_0.xml} via {@link DBMigrator}).
  */
 @DisplayName("Immutable Ticket Liquibase v5.1.0 Migration Contract Tests (KP-216)")
 class ImmutableTicketSchemaMigrationTest {
@@ -33,14 +28,7 @@ class ImmutableTicketSchemaMigrationTest {
     void liquibaseMasterAppliesV510AndSupportsImmutableTicketGraph() throws Exception {
         String url = "jdbc:h2:mem:kp216_test_" + System.nanoTime() + ";MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1";
         try (Connection migConn = DriverManager.getConnection(url, "sa", "")) {
-            Database database = DatabaseFactory.getInstance()
-                    .findCorrectDatabaseImplementation(new JdbcConnection(migConn));
-            try (Liquibase liquibase = new Liquibase(
-                    "pos_liquidbase/db-changelog-master.xml",
-                    new ClassLoaderResourceAccessor(),
-                    database)) {
-                liquibase.update("pos-database-update");
-            }
+            DBMigrator.execDBMigration(migConn);
         }
 
         try (Connection conn = DriverManager.getConnection(url, "sa", "")) {

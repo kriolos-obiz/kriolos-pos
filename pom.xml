@@ -145,6 +145,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         <module>kriolos-opos-assets-svg</module>
         <module>kriolos-opos-thirdparty</module>
         <module>kriolos-opos-base</module>
+        <module>kriolos-opos-db-migration</module>
         <module>kriolos-opos-config</module>
         <module>kriolos-opos-hardware</module>
         <module>kriolos-opos-domain</module>
@@ -176,6 +177,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             <dependency>
                 <groupId>${project.groupId}</groupId>
                 <artifactId>kriolos-opos-base</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>kriolos-opos-db-migration</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

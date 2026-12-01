@@ -50,6 +50,10 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
+            <artifactId>kriolos-opos-db-migration</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>${project.groupId}</groupId>
             <artifactId>kriolos-opos-config</artifactId>
         </dependency>
         <dependency>
@@ -214,11 +218,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             <groupId>net.coobird</groupId>
             <artifactId>thumbnailator</artifactId>
             <version>0.4.21</version>
-        </dependency>
-
-        <dependency>
-            <groupId>org.liquibase</groupId>
-            <artifactId>liquibase-core</artifactId>
         </dependency>
         
         <!-- JAX XML-->

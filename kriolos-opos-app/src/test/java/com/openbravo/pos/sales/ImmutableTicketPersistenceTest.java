@@ -18,6 +18,7 @@ package com.openbravo.pos.sales;
 
 import com.openbravo.data.loader.Session;
 import com.openbravo.pos.customers.CustomerInfoExt;
+import com.openbravo.pos.data.DBMigrator;
 import com.openbravo.pos.payment.PaymentInfoCash;
 import com.openbravo.pos.ticket.TaxInfo;
 import com.openbravo.pos.ticket.TicketInfo;
@@ -35,11 +36,6 @@ import java.time.Instant;
 import java.util.Date;
 import java.util.List;
 import java.util.Properties;
-import liquibase.Liquibase;
-import liquibase.database.Database;
-import liquibase.database.DatabaseFactory;
-import liquibase.database.jvm.JdbcConnection;
-import liquibase.resource.ClassLoaderResourceAccessor;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -57,16 +53,9 @@ class ImmutableTicketPersistenceTest {
         String url = "jdbc:h2:mem:kp218_test_" + System.nanoTime()
                 + ";MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1";
 
-        // 1. Apply full Liquibase master changelog (including v5.1.0)
+        // 1. Apply full Liquibase master changelog via kriolos-opos-db-migration (DBMigrator)
         try (Connection migConn = DriverManager.getConnection(url, "sa", "")) {
-            Database database = DatabaseFactory.getInstance()
-                    .findCorrectDatabaseImplementation(new JdbcConnection(migConn));
-            try (Liquibase liquibase = new Liquibase(
-                    "pos_liquidbase/db-changelog-master.xml",
-                    new ClassLoaderResourceAccessor(),
-                    database)) {
-                liquibase.update("pos-database-update");
-            }
+            DBMigrator.execDBMigration(migConn);
         }
 
         Instant t1Time = Instant.parse("2026-12-01T20:00:00Z");
