@@ -1,4 +1,4 @@
-= RFC: Sales Document Integrity, Pre-Calculated Immutability (WORM) & Audit Trail
+= Specification: Immutable Ticket (WORM), Pre-Calculated Tax Summaries & Pluggable Regional Security
 :toc: left
 :toc-title: Table of Contents
 :toclevels: 3
@@ -6,110 +6,297 @@
 :source-highlighter: rouge
 :rouge-style: github
 :sectnums:
-:sectnumlevels: 2
+:sectnumlevels: 3
 
 [.lead]
-Architectural RFC & Roadmap Specification for Sales Document Integrity, Pre-Calculated Denormalization, Immutable Storage (WORM), and Regression Verification Protocol.
+Authoritative architectural and functional specification for **Immutable Ticket (Write-Once, Read-Many)** in KriolOS POS. Defines the `ticket*` aggregate schema (`tickets`, `ticketlines`, `tickettaxes`, `ticketcustomers`, `ticketsecurity`), zero-recalculation reporting, pluggable regional security (`TicketSecurityProvider` SPI), and forward-compatible hooks for xref:spec-document-series.adoc[Document Number Series (#87)] and xref:spec-audit-journal.adoc[Audit Journal (#86)].
 
 '''
 
-== 1. Current State & Problem Statement
+== 1. Problem Statement & Verified Current-State Audit
 
-Currently in legacy Openbravo POS / KriolOS POS:
-1. **Dynamic Recalculation on the Fly**:
-   - Finalized tickets/receipts do not persistently store all pre-calculated line amounts (e.g., price with tax inclusive, total taxes, breakdown per individual tax rate, discount subtotals).
-   - In multiple critical flows—such as analytical SQL queries, JasperReports execution, and receipt reprinting—totals and tax lines are recalculated dynamically from raw or current tax tables.
-2. **Historical Vulnerability & Audit Drift**:
-   - If an administrator changes a tax percentage, product tax category, or customer exemption rate later, running a historical sales report or reprinting an archived receipt can yield different financial totals than those originally charged to the consumer.
-3. **Missing Audit Snapshots**:
-   - The system lacks an immutable snapshot capturing the full state of related entities at the moment of checkout (e.g., `ticket`, `ticketline`, `tickettaxes`, `ticketcustomers`).
+In legacy Openbravo POS / KriolOS POS (`db-changelog-v4_5.xml`), finalized sales tickets are **not self-contained or immutable**. Historical reads, receipt reprints, Close Cash, and JasperReports rely on live `JOIN`s against mutable master tables (`products`, `categories`, `taxes`, `taxcategories`, `customers`, `people`).
+
+=== 1.1 Verified Database Gaps (`db-changelog-v4_5.xml`)
+
+[cols="1,2,3", options="header"]
+|===
+| Table | Current Columns | Immutability Gaps
+
+| `receipts`
+| `id`, `money`, `datenew`, `attributes` (`BLOB`), `person`
+| Splits header metadata from `tickets`; stores no totals or terminal `host`.
+
+| `tickets`
+| `id`, `tickettype`, `ticketid`, `person`, `customer`, `status`
+| Missing `subtotal`, `tax_total`, `discount_total`, `total`, `articles_count`, `person_name`, `finalized_at`, and Document Series hooks (`doc_series_id`, `doc_type`, `doc_number`, `parent_ticket_id`).
+
+| `ticketlines`
+| `ticket`, `line`, `product`, `attributesetinstance_id`, `units`, `price`, `taxid`, `attributes` (`BLOB`)
+| Missing queryable product snapshot (`product_reference`, `product_code`, `product_name`, `product_category_id`, `product_category_name`, `product_pricebuy`, `product_is_service`), tax rule snapshot (`tax_name`, `tax_rate`, `tax_rate_cascade`, `tax_rate_order`), and pre-calculated amounts (`line_subtotal`, `line_tax`, `line_total`). Product name is buried inside XML `attributes` BLOB.
+
+| `taxlines`
+| `id`, `receipt`, `taxid`, `base`, `amount`
+| Does not follow `ticket*` naming; missing `tax_name`, `tax_category_id`, `tax_category_name`, `tax_rate`, `rate_cascade`, `rate_order`, `line_count`, and `total` (`base + amount`).
+
+| `payments`
+| `id`, `receipt`, `payment`, `total`, `tip`, `transid`, `isprocessed`, `returnmsg`, `notes`, `tendered`, `cardname`, `voucher`
+| Already persists payment snapshot fields (kept as-is to avoid cash-drawer/voucher churn).
+|===
+
+=== 1.2 Verified Persistence & Reporting Gaps
+
+* **`DataLogicSales.java`**:
+  ** `loadTicket()` / `loadLastTicket()` joins live `people.NAME`.
+  ** `setTicketData()` loads live `customers` via `findCustomerInfoExtById()` and joins live `taxes` (`FROM ticketlines L, taxes T WHERE L.TAXID = T.ID`), recalculating taxes on load instead of loading persisted tax summaries.
+  ** `saveTicket()` contains a legacy parameter-order defect in `UPDATE tickets SET STATUS = ? WHERE TICKETTYPE = 0 AND TICKETID = ?` (passing `ticketId` as param 1 and `ticketStatus` as param 2).
+* **`FinancialReportServiceImpl.java` (Close Cash)**:
+  ** 5 of 11 SQL queries join live `taxes`, `products`, `categories`, or `taxcategories` and recompute `(ticketlines.PRICE + ticketlines.PRICE * taxes.RATE) * ticketlines.UNITS`.
+* **`kriolos-opos-assets-reports/` (25+ `.bs` / `.jrxml` files)**:
+  ** Priority 1 (live tax rate / cost multiplication): `sales_closedproducts*`, `sales_categorysales*`, `sales_productsalesprofit*`, `sales_extproducts*`.
+  ** Priority 2 (live tax/customer/supplier/user names): `sales_taxes`, `sales_saletaxes`, `sales_taxcatsales`, `customers_sales`, `customers_diary`, `suppliers_sales`, `usersales`, `epm_performance`.
+  ** Priority 3 (charts): `sales_chart_*`.
 
 '''
 
-== 2. Target Architecture: Write Once, Read Many (WORM)
+== 2. Core Architectural Principles & Invariants
 
-1. **Pre-Calculated Line & Header Persisted Values**:
-   - Every line item (`ticketline`) and ticket header (`ticket`) must persistently store exact pre-calculated monetary values using `DECIMAL(19,4)` / `BigDecimal`:
-     * Net Price, Tax Amount, Gross Price, Applied Discount, and Applied Tax Rate.
-2. **Immutable Document Snapshot & Hash Chaining**:
-   - Each completed sale transaction produces an immutable JSON snapshot payload.
-   - Computes a cryptographic checksum (SHA-256) over the canonical payload.
-   - Supports forward-integration with Document Series (`spec-document-series.adoc`) and Audit Journal (`spec-audit-journal.adoc`).
-3. **Zero Recalculation on Reporting & Reprinting**:
-   - Reports and receipt reprints query the pre-calculated persisted columns and snapshot payload directly, eliminating any dependence on dynamic tax master tables.
+1. **Write-Once, Read-Many (WORM) Fiscal Snapshot**:
+   Once finalized, every ticket freezes all calculated monetary amounts and all referenced master-data attributes (`product`, `category`, `tax`, `customer`, `cashier`) within the `ticket*` aggregate tables.
+2. **Zero Dependency on Mutable Master Tables for Historical Reads**:
+   Ticket loading, receipt reprinting, refunds, Close Cash, and historical reports **must never** depend on current values in `products`, `categories`, `taxes`, `taxcategories`, `customers`, or `people`. Reference IDs remain solely for traceability.
+3. **`ticket*` Aggregate Table Family**:
+   All ticket-owned tables follow the `ticket*` naming standard:
+   * `tickets` — Commercial & financial header (Aggregate Root)
+   * `ticketlines` — Immutable line items with product, cost, tax, and line totals
+   * `tickettaxes` — Immutable tax summary per tax applied to the ticket (supersedes `taxlines`)
+   * `ticketcustomers` — Immutable 1:0..1 customer snapshot at checkout
+   * `ticketsecurity` — Pluggable integrity hashes, hash chains, and regional fiscal signatures (`1:N`)
+4. **Decimal Precision**:
+   All new monetary columns use `DECIMAL(19,4)` and tax rates use `DECIMAL(10,6)` to prevent floating-point drift across H2, MariaDB/MySQL, PostgreSQL, and Derby.
+5. **Backward Compatibility & Legacy Fallback**:
+   * `tickettaxes` is the primary tax summary table; `saveTicket()` dual-writes to legacy `taxlines` during migration so third-party custom reports do not break abruptly.
+   * Pre-migration rows (`NULL` snapshot columns) fall back gracefully via `COALESCE` in SQL and null-checks in `DataLogicSales`, supplemented by a Liquibase backfill changeset.
 
 '''
 
-== 3. Migration & Verification Protocol (MANDATORY REQUIREMENT)
-
-[CAUTION]
-====
-This is a **HIGH-IMPACT ARCHITECTURAL CHANGE** requiring strict regression validation before and after schema/code alterations.
-====
-
-The verification workflow must adhere to the following deterministic cycle:
+== 3. Target `ticket*` Data Model
 
 [plantuml, format=svg]
 ....
 @startuml
-start
-:1. Initial Database State;
-:2. Execute Pre-Test Suite;
-:3. Capture Financial Totals & Report Outputs into JSON Artifacts;
-:4. Apply Database & Code Changes (WORM, Pre-Calculated Fields);
-:5. Execute Post-Test Suite;
-:6. Deterministic JSON Diff Comparison (Pre-Test vs Post-Test);
-if (Discrepancy Detected?) then (yes)
-  :Fail Validation & Rollback;
-  stop
-else (no)
-  :Approve Migration;
-  stop
-endif
+entity "tickets" as tickets {
+  * id : VARCHAR(255) <<PK>>
+  --
+  * tickettype : INT
+  * ticketid : INT
+  money : VARCHAR(255)
+  datenew : TIMESTAMP
+  host : VARCHAR(255)
+  person : VARCHAR(255)
+  person_name : VARCHAR(255)
+  customer : VARCHAR(255)
+  * status : INT
+  -- Financial Totals --
+  subtotal : DECIMAL(19,4)
+  tax_total : DECIMAL(19,4)
+  discount_total : DECIMAL(19,4)
+  total : DECIMAL(19,4)
+  articles_count : DECIMAL(19,4)
+  currency_code : VARCHAR(8)
+  -- Document Series Hooks (#87) --
+  doc_series_id : VARCHAR(64)
+  doc_type : VARCHAR(32)
+  doc_number : VARCHAR(64)
+  parent_ticket_id : VARCHAR(255)
+  finalized_at : TIMESTAMP
+}
+
+entity "ticketlines" as ticketlines {
+  * ticket : VARCHAR(255) <<PK,FK>>
+  * line : INT <<PK>>
+  -- Product Snapshot --
+  product : VARCHAR(255)
+  product_reference : VARCHAR(255)
+  product_code : VARCHAR(255)
+  product_name : VARCHAR(255)
+  product_category_id : VARCHAR(255)
+  product_category_name : VARCHAR(255)
+  product_pricebuy : DECIMAL(19,4)
+  product_is_service : BOOLEAN
+  attributesetinstance_id : VARCHAR(255)
+  -- Pricing & Tax Snapshot --
+  * units : DOUBLE
+  * price : DOUBLE
+  * taxid : VARCHAR(255)
+  tax_name : VARCHAR(255)
+  tax_category_id : VARCHAR(255)
+  tax_category_name : VARCHAR(255)
+  tax_rate : DECIMAL(10,6)
+  tax_rate_cascade : BOOLEAN
+  tax_rate_order : INT
+  line_subtotal : DECIMAL(19,4)
+  line_tax : DECIMAL(19,4)
+  line_total : DECIMAL(19,4)
+  attributes : BLOB
+}
+
+entity "tickettaxes" as tickettaxes {
+  * id : VARCHAR(255) <<PK>>
+  * ticket : VARCHAR(255) <<FK>>
+  --
+  * taxid : VARCHAR(255)
+  * tax_name : VARCHAR(255)
+  tax_category_id : VARCHAR(255)
+  tax_category_name : VARCHAR(255)
+  * tax_rate : DECIMAL(10,6)
+  * rate_cascade : BOOLEAN
+  rate_order : INT
+  * line_count : INT
+  * base : DECIMAL(19,4)
+  * amount : DECIMAL(19,4)
+  * total : DECIMAL(19,4)
+}
+
+entity "ticketcustomers" as ticketcustomers {
+  * ticket : VARCHAR(255) <<PK,FK>>
+  --
+  customer_id : VARCHAR(255)
+  searchkey : VARCHAR(255)
+  taxid : VARCHAR(255)
+  name : VARCHAR(255)
+  taxcategory_id : VARCHAR(255)
+  taxcategory_name : VARCHAR(255)
+  card : VARCHAR(255)
+  address : VARCHAR(255)
+  address2 : VARCHAR(255)
+  postal : VARCHAR(255)
+  city : VARCHAR(255)
+  region : VARCHAR(255)
+  country : VARCHAR(255)
+  email : VARCHAR(255)
+  phone : VARCHAR(255)
+  is_vip : BOOLEAN
+  discount : DECIMAL(10,6)
+}
+
+entity "ticketsecurity" as ticketsecurity {
+  * id : VARCHAR(255) <<PK>>
+  * ticket : VARCHAR(255) <<FK>>
+  --
+  * region_code : VARCHAR(16)
+  * scheme : VARCHAR(64)
+  * algorithm : VARCHAR(32)
+  * hash_value : VARCHAR(512)
+  prev_hash : VARCHAR(512)
+  key_version : VARCHAR(32)
+  signed_payload : TEXT
+  metadata_json : TEXT
+  * created_at : TIMESTAMP
+}
+
+tickets ||--o{ ticketlines
+tickets ||--o{ tickettaxes
+tickets ||--o| ticketcustomers
+tickets ||--o{ ticketsecurity
+tickets }o--o| tickets : parent_ticket_id
 @enduml
 ....
 
-=== Step 1: Initial Database Data Baseline
-* Establish a standardized regression dataset containing complex sales scenarios:
-  - Multi-tax orders (e.g., Standard VAT + Reduced VAT + Zero Rate).
-  - Mixed customer profiles (retail consumer, B2B tax-exempt, discounted).
-  - Split tenders (Cash, Card, Voucher) and partial returns/credit notes.
+=== 3.1 `tickettaxes` — Immutable Tax Summary Contract
 
-=== Step 2: Pre-Test Execution & Snapshot Extraction
-* Run end-to-end sales reconciliation queries and JasperReports generation against the baseline.
-* Serialize and export all resulting numbers into a structured JSON file:
-+
-[source,json]
-----
-{
-  "test_run_timestamp": "2026-11-02T02:00:00Z",
-  "ticket_id": "c8a41234-...",
-  "expected_totals": {
-    "gross_total": 125.5000,
-    "net_total": 105.4600,
-    "tax_total": 20.0400
-  },
-  "tax_breakdown": [
-    { "tax_id": "001", "rate": 0.19, "base": 105.4600, "amount": 20.0400 }
-  ]
-}
-----
+For **every tax** applied to a ticket, `tickettaxes` persists one immutable summary row that directly answers all fiscal and accounting questions without joining `taxes` or recomputing:
 
-=== Step 3: Execute Schema & Engine Modifications
-* Implement the pre-calculated columns, entities, and migration changesets.
-* Introduce the WORM snapshot persistence engine.
+* **What was the rate**: `tax_rate` (`DECIMAL(10,6)`, e.g., `0.150000` for 15%).
+* **How much this tax was applied to**: `base` (`DECIMAL(19,4)` taxable net base) and `line_count` (`INT` count of ticket lines where this tax applied).
+* **Calculated tax amount**: `amount` (`DECIMAL(19,4)` exact tax charged).
+* **Total for this tax**: `total` (`DECIMAL(19,4)` = `base + amount`, gross total attributable to this tax).
 
-=== Step 4: Post-Test Execution & JSON Comparison
-* Execute the exact same scenarios on the updated engine.
-* Compare the resulting JSON output against the pre-test JSON baseline:
-  - Every net, tax, gross, and payment breakdown must match down to the exact decimal scale.
-  - Zero regression tolerance.
+.Example `tickettaxes` breakdown for a multi-tax ticket
+[cols="2,1,1,1,1,1", options="header"]
+|===
+| `tax_name` | `tax_rate` | `line_count` | `base` (Applied To) | `amount` (Tax) | `total` (Gross)
+
+| `IVA Standard 15%` | `0.150000` | `3` | `100.0000` | `15.0000` | `115.0000`
+| `IVA Reduced 6%` | `0.060000` | `1` | `50.0000` | `3.0000` | `53.0000`
+| `Exempt 0%` | `0.000000` | `1` | `20.0000` | `0.0000` | `20.0000`
+|===
+
+Header consistency invariant:
+`tickets.subtotal = SUM(tickettaxes.base) = 170.0000`, `tickets.tax_total = SUM(tickettaxes.amount) = 18.0000`, `tickets.total = tickets.subtotal + tickets.tax_total = 188.0000`.
+
+=== 3.2 `ticketsecurity` — Pluggable Regional Security & Integrity
+
+All cryptographic hashes, hash chains, and country/region-specific fiscal signatures live in `ticketsecurity` (`1:N` with `tickets.id`, unique constraint on `(ticket, scheme)`), keeping `tickets` free of regional compliance bloat:
+
+* Core ships with a default `TicketSecurityProvider` implementation (`WormSha256SecurityProvider`, `region_code = "GLOBAL"`, `scheme = "WORM_SHA256"`, `algorithm = "SHA-256"`) reusing `com.openbravo.pos.domain.audit.DocumentIntegrityService` for canonical JSON serialization and deterministic SHA-256 hashing.
+* Regional localization plugins (e.g., `kriolos-pos-l10n-pt-cv`) can register additional `TicketSecurityProvider` implementations via `ServiceLoader` for schemes such as `PT_SAFT_RSA`, `CV_EFATURA`, `FR_NF525`, `ES_VERIFACTU`, or `DE_TSE`, storing regional attributes (e.g., ATCUD, QR payload, authority receipt token) in `metadata_json`.
 
 '''
 
-== 4. Integration with Document Series and Audit Journal
+== 4. Integration with Document Series (`#87`) & Audit Journal (`#86`)
 
-As specified in:
-* `spec-document-series.adoc`: Every finalized ticket binds to an official legal document number (e.g., `FT 2026/000142`).
-* `spec-audit-journal.adoc`: The immutable ticket creation event is logged into `pos_journal` with its canonical SHA-256 payload checksum.
+[plantuml, format=svg]
+....
+@startuml
+actor Cashier
+participant "TicketFinalizationService" as Svc
+participant "DocumentSeriesPort (#87)" as Series
+participant "TicketSnapshotBuilder" as Calc
+participant "TicketSecurityProvider SPI" as Sec
+participant "DataLogicSales (ACID TX)" as DB
+participant "AuditJournalPort (#86)" as Journal
 
+Cashier -> Svc : finalizeTicket(command)
+Svc -> Series : nextNumber(docType, terminalId)
+Series --> Svc : DocumentNumberResult (optional until #87)
+Svc -> Calc : buildImmutableSnapshot(ticket)
+Calc --> Svc : TicketSnapshot (header, customer, lines, taxes)
+Svc -> Sec : secure(snapshot)
+Sec --> Svc : List<TicketSecurityRecord> (WORM_SHA256 + regional)
+Svc -> DB : saveTicket(snapshot, securityRecords)
+note right of DB
+  Single ACID Transaction:
+  INSERT receipts, tickets, ticketcustomers,
+  ticketlines, tickettaxes, ticketsecurity,
+  payments (+ dual-write legacy taxlines)
+end note
+DB --> Svc : COMMIT OK
+Svc -> Journal : publish(TicketFinalizedEvent)
+@enduml
+....
+
+* **Document Number Series (xref:spec-document-series.adoc[])**:
+  `tickets` reserves `doc_series_id`, `doc_type`, `doc_number`, and `parent_ticket_id` (linking refunds/credit notes to the original ticket). Until `#87` is active, these columns remain nullable and `ticketsnum` continues uninterrupted.
+* **Audit Journal (xref:spec-audit-journal.adoc[])**:
+  After `saveTicket` commits, an immutable Java 17 `record` (`TicketFinalizedEvent`) is published through a `TicketEventPublisher` SPI port (no-op default). When `#86` (`pos_journal`) is enabled, it subscribes and logs `Sales.TicketFinalized` / `Sales.TicketRefunded` referencing the `WORM_SHA256` hash stored in `ticketsecurity`.
+
+'''
+
+== 5. Mandatory Regression & Mutation-Resistance Verification Protocol
+
+[CAUTION]
+====
+This is a **HIGH-IMPACT ARCHITECTURAL CHANGE**. Every implementation phase must pass deterministic pre/post-migration validation with zero monetary drift.
+====
+
+1. **Golden Baseline (`ImmutableTicketBaselineTest`)**:
+   Establishes deterministic expected totals (`subtotal`, `tax_total`, `total`), per-tax breakdown (`tax_rate`, `line_count`, `base`, `amount`, `total`), and canonical SHA-256 output for multi-tax retail tickets before schema/DAO changes.
+2. **Mutation-Resistance Contract Suite (Phase 5)**:
+   After `saveTicket()`, tests mutate `products.NAME`, `products.PRICEBUY`, `products.PRICESELL`, `products.CATEGORY`, `taxes.RATE`, `taxes.NAME`, `customers.NAME`, `customers.TAXID`, and `people.NAME`, then verify that `loadTicket()`, `FinancialReportServiceImpl`, and report SQL return **100% unchanged** original values.
+
+'''
+
+== 6. Phased Scrum Implementation Roadmap
+
+[cols="1,1,2,4", options="header"]
+|===
+| Phase | Ticket | Scope | Deliverables
+
+| **Phase 0** | `KP-215` | Specification & Baseline | Finalize this AsciiDoc specification and add `ImmutableTicketBaselineTest`.
+| **Phase 1** | `KP-216` | Liquibase Schema & Backfill | Add `db-changelog-v5_1_0.xml` extending `tickets` & `ticketlines`, creating `tickettaxes`, `ticketcustomers`, `ticketsecurity`, and backfilling legacy rows.
+| **Phase 2** | `KP-217` | Domain & Security SPI | Add Java 17 snapshot records, `TicketSecurityProvider` SPI + `WormSha256SecurityProvider`, `TicketFinalizedEvent`, and domain accessors.
+| **Phase 3** | `KP-218` | Persistence & WORM Loading | Update `DataLogicSales` (`saveTicket` with dual-write `taxlines` & L754 fix; `loadTicket` / `setTicketData` with zero live joins + legacy fallback).
+| **Phase 4** | `KP-219` | Close Cash & Core Reports | Migrate `FinancialReportServiceImpl` and Priority 1 tax/sales/profit reports to `tickets`, `ticketlines`, `tickettaxes`.
+| **Phase 5** | `KP-220` | Remaining Reports & Verification | Migrate remaining reports and execute full Mutation-Resistance & Golden Baseline verification suite.
+|===

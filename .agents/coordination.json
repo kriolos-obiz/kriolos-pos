@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-104",
+        "ticket": "KP-215",
+        "agent": "antigravity",
+        "branch": "feature/KP-215-immutable-ticket-spec-and-baseline",
+        "title": "Document Immutable Ticket specification and add Golden Baseline Regression Test",
+        "description": "Expanded spec-sales-integrity-immutability.adoc with full ticket* data model (tickets, ticketlines, tickettaxes, ticketcustomers, ticketsecurity), Document Series (#87) & Audit Journal (#86) contracts, and added ImmutableTicketBaselineTest (3/3 passing).",
+        "completed_at": "2026-12-01T19:52:00Z"
+      },
+      {
         "id": "TASK-103",
         "ticket": "KP-214",
         "agent": "antigravity",
