@@ -36,7 +36,9 @@ import javax.swing.JButton;
  * Created on 1 de marzo de 2007, 22:15
  *
  */
+@SuppressWarnings("removal")
 public class PriceImportPanel extends JPanelTable2 implements EditorListener {
+    private static final long serialVersionUID = 1L;
 
     private ProductsEditor jeditor;
     private ProductFilter jproductfilter;    
@@ -75,7 +77,7 @@ public class PriceImportPanel extends JPanelTable2 implements EditorListener {
      * @return
      */
     @Override
-    public EditorRecord getEditor() {
+    public EditorRecord<?> getEditor() {
         return jeditor;
     }
     

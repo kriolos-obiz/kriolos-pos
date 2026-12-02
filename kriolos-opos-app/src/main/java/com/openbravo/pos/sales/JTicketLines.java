@@ -52,7 +52,9 @@ import org.xml.sax.helpers.DefaultHandler;
  *
  * @author JG uniCenta
  */
+@SuppressWarnings({"rawtypes", "unchecked"})
 public class JTicketLines extends javax.swing.JPanel {
+    private static final long serialVersionUID = 1L;
 
     private static final Logger logger = Logger.getLogger("com.openbravo.pos.sales.JTicketLines");
 
@@ -318,6 +320,7 @@ public class JTicketLines extends javax.swing.JPanel {
     }
 
     private static class TicketTableModel extends AbstractTableModel {
+        private static final long serialVersionUID = 1L;
 
         private final ColumnTicket[] m_acolumns;
         private final ArrayList m_rows = new ArrayList();

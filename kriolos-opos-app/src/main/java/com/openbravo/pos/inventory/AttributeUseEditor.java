@@ -36,12 +36,12 @@ import java.util.UUID;
  * @author adrianromero
  * @author KriolOS
  */
-public class AttributeUseEditor extends javax.swing.JPanel implements EditorRecord {
+public class AttributeUseEditor extends javax.swing.JPanel implements EditorRecord<Object> {
 
     private static final long serialVersionUID = 1L;
 
     private AttributeService attributeService;
-    private ComboBoxValModel attributemodel;
+    private ComboBoxValModel<Object> attributemodel;
 
     private String id;
     private String attuseid;
@@ -126,7 +126,7 @@ public class AttributeUseEditor extends javax.swing.JPanel implements EditorReco
                 attributeService = app.getBean(DataLogicAttribute.class);
             }
         }
-        attributemodel = new ComboBoxValModel();
+        attributemodel = new ComboBoxValModel<>();
 
         initComponents();
 
@@ -149,7 +149,7 @@ public class AttributeUseEditor extends javax.swing.JPanel implements EditorReco
                         return false;
                     }
                     try {
-                        Integer val = (Integer) Formats.INT.parseValue(s.trim());
+                        Integer val = Formats.INT.parseValue(s.trim());
                         return val != null && val >= 0;
                     } catch (Exception e) {
                         return false;
@@ -176,7 +176,7 @@ public class AttributeUseEditor extends javax.swing.JPanel implements EditorReco
         return jLineno;
     }
 
-    javax.swing.JComboBox getAttributeCombo() {
+    javax.swing.JComboBox<Object> getAttributeCombo() {
         return jAttribute;
     }
 
@@ -194,7 +194,7 @@ public class AttributeUseEditor extends javax.swing.JPanel implements EditorReco
      */
     public void activate() throws BasicException {
         List<AttributeInfo> list = attributeService != null ? attributeService.getAttributeList() : Collections.emptyList();
-        attributemodel = new ComboBoxValModel(list);
+        attributemodel = new ComboBoxValModel<>(list);
         jAttribute.setModel(attributemodel);
     }
 
@@ -231,7 +231,7 @@ public class AttributeUseEditor extends javax.swing.JPanel implements EditorReco
             binder.clear();
         }
         id = UUID.randomUUID().toString();
-        attuseid = (String) insertid;
+        attuseid = insertid;
         attributemodel.setSelectedKey(null);
         jLineno.setText(null);
 
@@ -349,7 +349,7 @@ public class AttributeUseEditor extends javax.swing.JPanel implements EditorReco
         jLabel3 = new javax.swing.JLabel();
         jLineno = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
-        jAttribute = new javax.swing.JComboBox();
+        jAttribute = new javax.swing.JComboBox<>();
 
         setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
 
@@ -411,7 +411,7 @@ public class AttributeUseEditor extends javax.swing.JPanel implements EditorReco
                                 .addContainerGap()));
     }
 
-    private javax.swing.JComboBox jAttribute;
+    private javax.swing.JComboBox<Object> jAttribute;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JTextField jLineno;

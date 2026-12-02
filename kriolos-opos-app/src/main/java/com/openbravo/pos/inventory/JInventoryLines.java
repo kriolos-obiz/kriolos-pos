@@ -36,6 +36,7 @@ import javax.swing.table.TableModel;
  * @author adrianromero
  */
 public class JInventoryLines extends javax.swing.JPanel {
+    private static final long serialVersionUID = 1L;
 
     private InventoryTableModel m_inventorylines;
     
@@ -215,6 +216,7 @@ public class JInventoryLines extends javax.swing.JPanel {
     }
     
     private static class InventoryTableModel extends AbstractTableModel {
+        private static final long serialVersionUID = 1L;
 // JG 16 May 2013 use diamond inference        
         private final ArrayList<InventoryLine> m_rows = new ArrayList<>();
         
@@ -292,6 +294,7 @@ public class JInventoryLines extends javax.swing.JPanel {
         }        
     }
     private static class DataCellRenderer extends DefaultTableCellRenderer {
+        private static final long serialVersionUID = 1L;
 
         private int m_iAlignment;
         

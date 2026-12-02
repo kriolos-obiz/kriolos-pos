@@ -36,6 +36,7 @@ import java.awt.event.ActionListener;
  * @author adrianromero
  */
 public class AuxiliarPanel extends JPanelTable2 {
+    private static final long serialVersionUID = 1L;
 
     private AuxiliarEditor editor;
     private AuxiliarFilter filter;
@@ -95,7 +96,7 @@ public class AuxiliarPanel extends JPanelTable2 {
      * @return
      */
     @Override
-    public EditorRecord getEditor() {
+    public EditorRecord<?> getEditor() {
         return editor;
     }
 

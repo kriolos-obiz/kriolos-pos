@@ -62,7 +62,7 @@ import javax.swing.event.ListSelectionEvent;
  *
  * @author KriolOS
  */
-public class JSupplierFinderPanel extends JPanel implements EditorCreator {
+public class JSupplierFinderPanel extends JPanel implements EditorCreator<Object> {
 
     @Serial
     private static final long serialVersionUID = 1L;

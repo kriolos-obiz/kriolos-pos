@@ -35,7 +35,7 @@ import javax.swing.JTextField;
  * @author adrianromero
  * @author KriolOS
  */
-public class ProductsWarehouseEditor extends javax.swing.JPanel implements EditorRecord {
+public class ProductsWarehouseEditor extends javax.swing.JPanel implements EditorRecord<Object> {
 
     private static final long serialVersionUID = 1L;
 
@@ -233,7 +233,7 @@ public class ProductsWarehouseEditor extends javax.swing.JPanel implements Edito
         }
         String trimmed = text.trim();
         try {
-            return (Double) Formats.DOUBLE.parseValue(trimmed);
+            return Formats.DOUBLE.parseValue(trimmed);
         } catch (Exception e) {
             try {
                 return Double.parseDouble(trimmed.replace(',', '.'));

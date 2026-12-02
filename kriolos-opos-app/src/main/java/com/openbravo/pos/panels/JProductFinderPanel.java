@@ -59,6 +59,7 @@ import javax.swing.event.ListSelectionEvent;
  *
  * @author KriolOS
  */
+@SuppressWarnings({"deprecation", "rawtypes", "removal", "unchecked"})
 public class JProductFinderPanel extends JPanel {
 
     @Serial
@@ -391,7 +392,7 @@ public class JProductFinderPanel extends JPanel {
         return m_jProductSelect;
     }
 
-    public ListProvider getListProvider() {
+    public ListProvider<?> getListProvider() {
         return lpr;
     }
 

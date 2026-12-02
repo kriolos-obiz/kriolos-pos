@@ -13,7 +13,9 @@ import java.sql.ResultSet;
 /**
  * Inventory Report Bean that delegates to ReportService.
  */
+@SuppressWarnings("rawtypes")
 public class InventoryReportBean extends PanelReportBean {
+    private static final long serialVersionUID = 1L;
 
     private ReportService reportService;
 

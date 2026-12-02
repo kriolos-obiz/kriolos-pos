@@ -30,7 +30,9 @@ import java.util.List;
  *
  * @author JG uniCenta
  */
+@SuppressWarnings("deprecation")
 public class JTicketCatalogLines extends javax.swing.JPanel {
+    private static final long serialVersionUID = 1L;
     
     private JRefundLines refoundLines;
     private CatalogSelector catalogExplorer;

@@ -24,6 +24,7 @@ import javax.swing.SwingConstants;
  * Presentation component representing a table place in the floor map view.
  */
 public class PlaceButton extends JButton {
+    private static final long serialVersionUID = 1L;
 
     private final Place place;
     private int diffX = 0;

@@ -22,6 +22,7 @@ import javax.swing.GroupLayout;
 import javax.swing.JPanel;
 
 public class JPanelCSV extends JPanel {
+    private static final long serialVersionUID = 1L;
 
     public JPanelCSV() {
         initComponents();

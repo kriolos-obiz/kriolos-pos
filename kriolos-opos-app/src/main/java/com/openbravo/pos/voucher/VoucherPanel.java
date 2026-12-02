@@ -26,6 +26,7 @@ import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.panels.JPanelTable2;
 
 public class VoucherPanel extends JPanelTable2 {
+    private static final long serialVersionUID = 1L;
 
     private TableDefinition<VoucherInfo> tableDefinition;
     private VoucherEditor editor;    
@@ -60,7 +61,7 @@ public class VoucherPanel extends JPanelTable2 {
 
    
     @Override
-    public EditorRecord getEditor() {
+    public EditorRecord<?> getEditor() {
         return editor;
     }  
     

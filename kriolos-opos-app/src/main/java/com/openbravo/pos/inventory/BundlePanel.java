@@ -35,6 +35,7 @@ import java.awt.event.ActionListener;
  * @author Jack
  */
 public class BundlePanel extends JPanelTable2 {
+    private static final long serialVersionUID = 1L;
 
     private BundleEditor editor;
     private BundleFilter filter;
@@ -81,7 +82,7 @@ public class BundlePanel extends JPanelTable2 {
     }
 
     @Override
-    public EditorRecord getEditor() {
+    public EditorRecord<?> getEditor() {
         return editor;
     }
 

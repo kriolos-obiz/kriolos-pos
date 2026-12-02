@@ -33,7 +33,9 @@ import java.util.Date;
  *
  * @author JG uniCenta
  */
+@SuppressWarnings("rawtypes")
 public class JCalendarItemRenderer extends javax.swing.JPanel implements ListCellRenderer, Serializable {
+    private static final long serialVersionUID = 1L;
 
     /**
      *

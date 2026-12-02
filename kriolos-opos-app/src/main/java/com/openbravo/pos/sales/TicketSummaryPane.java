@@ -37,6 +37,7 @@ import javax.swing.border.LineBorder;
  * Designed in pure Java Swing with Look &amp; Feel agnostic tokens and zero NetBeans Matisse form dependencies.
  */
 public class TicketSummaryPane extends JPanel {
+    private static final long serialVersionUID = 1L;
 
     private final JLabel ticketIdLabel;
     private final JLabel subtotalHeaderLabel;

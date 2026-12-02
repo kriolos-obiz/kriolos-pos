@@ -55,7 +55,9 @@ import java.util.logging.Logger;
  * User Interface and code for CSV type data import to update Products
  * Current Stock quantity levels in table: stockcurrent
  */
+@SuppressWarnings("removal")
 public class StockQtyImport extends JPanel implements JPanelView {
+    private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER = Logger.getLogger(StockQtyImport.class.getName());
   // the workspace
@@ -560,7 +562,7 @@ public class StockQtyImport extends JPanel implements JPanelView {
         jFileName = new javax.swing.JTextField();
         jLabel18 = new javax.swing.JLabel();
         jbtnFileChoose = new javax.swing.JButton();
-        jComboSeparator = new javax.swing.JComboBox();
+        jComboSeparator = new javax.swing.JComboBox<>();
         webPBar = new javax.swing.JProgressBar();
         jPanel2 = new javax.swing.JPanel();
         jLabel9 = new javax.swing.JLabel();
@@ -891,7 +893,7 @@ public class StockQtyImport extends JPanel implements JPanelView {
         return webPBar;
     }
 
-    private javax.swing.JComboBox jComboSeparator;
+    private javax.swing.JComboBox<Object> jComboSeparator;
     private javax.swing.JPanel jFileChooserPanel;
     private javax.swing.JTextField jFileName;
     private javax.swing.JButton jFileRead;

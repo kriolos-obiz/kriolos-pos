@@ -39,6 +39,7 @@ import javax.swing.JSeparator;
  * without HTML string concatenation.
  */
 public class CustomerDiscountInfoPanel extends JPanel {
+    private static final long serialVersionUID = 1L;
 
     private final CustomerInfoExt customer;
     private PosUIModal modalContext;

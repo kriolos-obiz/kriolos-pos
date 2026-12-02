@@ -354,13 +354,13 @@ public class TaxEditor extends JPanel implements EditorRecord<TaxInfo> {
     public TaxInfo createValue() throws BasicException {
         Double rate = null;
         try {
-            rate = (Double) Formats.PERCENT.parseValue(m_jRate.getText());
+            rate = Formats.PERCENT.parseValue(m_jRate.getText());
         } catch (BasicException ex) {
             // fallback
         }
         Integer order = null;
         try {
-            order = (Integer) Formats.INT.parseValue(jOrder.getText());
+            order = Formats.INT.parseValue(jOrder.getText());
         } catch (BasicException ex) {
             // fallback
         }
@@ -412,9 +412,9 @@ public class TaxEditor extends JPanel implements EditorRecord<TaxInfo> {
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jCascade = new javax.swing.JCheckBox();
-        m_jTaxCategory = new javax.swing.JComboBox();
-        m_jTaxParent = new javax.swing.JComboBox();
-        m_jCustTaxCategory = new javax.swing.JComboBox();
+        m_jTaxCategory = new javax.swing.JComboBox<>();
+        m_jTaxParent = new javax.swing.JComboBox<>();
+        m_jCustTaxCategory = new javax.swing.JComboBox<>();
         jLabel6 = new javax.swing.JLabel();
         jOrder = new javax.swing.JTextField();
 
@@ -560,10 +560,10 @@ public class TaxEditor extends JPanel implements EditorRecord<TaxInfo> {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JTextField jOrder;
-    private javax.swing.JComboBox m_jCustTaxCategory;
+    private javax.swing.JComboBox<TaxCustCategoryInfo> m_jCustTaxCategory;
     private javax.swing.JTextField m_jName;
     private javax.swing.JTextField m_jRate;
-    private javax.swing.JComboBox m_jTaxCategory;
-    private javax.swing.JComboBox m_jTaxParent;
+    private javax.swing.JComboBox<TaxCategoryInfo> m_jTaxCategory;
+    private javax.swing.JComboBox<TaxInfo> m_jTaxParent;
     
 }

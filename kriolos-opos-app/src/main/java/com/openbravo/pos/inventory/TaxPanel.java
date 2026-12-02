@@ -121,7 +121,7 @@ public class TaxPanel extends JPanelTable {
      * @return
      */
     @Override
-    public ComparatorCreator getComparatorCreator() {
+    public ComparatorCreator<?> getComparatorCreator() {
         return ttaxes.getComparatorCreator(new int[] {1, 5, 7});
     }
     

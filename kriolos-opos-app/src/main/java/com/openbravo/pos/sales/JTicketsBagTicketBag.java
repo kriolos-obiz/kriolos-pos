@@ -25,6 +25,7 @@ import javax.swing.JOptionPane;
  * @author JG uniCenta
  */
 public class JTicketsBagTicketBag extends javax.swing.JPanel {
+    private static final long serialVersionUID = 1L;
     
     private final JTicketsBagTicket m_ticketsbagticket;
 

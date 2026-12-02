@@ -21,6 +21,7 @@ import com.openbravo.basic.AppLocal;
 import javax.swing.*;
 
 public class PaymentPanelEMV extends javax.swing.JPanel implements PaymentPanel {
+    private static final long serialVersionUID = 1L;
 
     private double m_dTotal;
     private String m_sTransactionID;

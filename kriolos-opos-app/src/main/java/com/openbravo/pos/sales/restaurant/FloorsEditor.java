@@ -161,7 +161,7 @@ public final class FloorsEditor extends JPanel implements EditorRecord<FloorsInf
         FloorsInfo floor = new FloorsInfo(
                 m_sID,
                 m_jName.getText(),
-                (BufferedImage) m_jImage.getImage()
+                m_jImage.getImage()
         );
 
         if (binder != null) {
@@ -176,7 +176,7 @@ public final class FloorsEditor extends JPanel implements EditorRecord<FloorsInf
             floor.setName(m_jName.getText());
         }
         if (floor.getImage() == null && m_jImage.getImage() != null) {
-            floor.setImage((BufferedImage) m_jImage.getImage());
+            floor.setImage(m_jImage.getImage());
         }
 
         return floor;

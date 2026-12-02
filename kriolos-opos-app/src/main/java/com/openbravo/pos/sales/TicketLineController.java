@@ -39,6 +39,7 @@ import java.util.function.Predicate;
  * Controller encapsulating ticket line modifications, line deletion with audit,
  * multiplier adjustment with override PIN checks, attribute editing, and ticket splitting.
  */
+@SuppressWarnings("deprecation")
 public class TicketLineController {
 
     private static final System.Logger LOGGER = System.getLogger(TicketLineController.class.getName());

@@ -51,6 +51,7 @@ import java.util.logging.Logger;
 /**
  * Abstract programmatic Swing base panel for JasperReports views with collapsible filter headers.
  */
+@SuppressWarnings("rawtypes")
 public abstract class JPanelReport extends JPanel implements JPanelView, BeanFactoryApp {
 
     @Serial

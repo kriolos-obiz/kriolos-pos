@@ -44,6 +44,7 @@ import javax.swing.*;
  * @author JG uniCenta
  */
 public class JTicketsBagRestaurant extends javax.swing.JPanel {
+    private static final long serialVersionUID = 1L;
 
     private static final Logger LOGGER = Logger.getLogger(JTicketsBagRestaurant.class.getName());
     private final AppView appView;

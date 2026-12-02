@@ -92,6 +92,7 @@ import javax.swing.UIManager;
  *
  * @author KriolOS Team
  */
+@SuppressWarnings("removal")
 public class ModernTwo extends JPanel implements JPanelView, TicketsEditor {
 
     private static final long serialVersionUID = 1L;

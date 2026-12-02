@@ -51,13 +51,14 @@ import javax.swing.UIManager;
  * @author JG uniCenta
  */
 public class JPaymentPaper extends javax.swing.JPanel implements JPaymentInterface {
+    private static final long serialVersionUID = 1L;
     
     private static final Logger LOGGER = Logger.getLogger(JPaymentPaper.class.getName());
 
     private final JPaymentNotifier paymentNotifier;
 
     private VoucherService voucherService;
-    private ComboBoxValModel voucherComboBoxValModel;
+    private ComboBoxValModel<Object> voucherComboBoxValModel;
 
     private double totalPayed;
     private double totalToPay;
@@ -92,11 +93,11 @@ public class JPaymentPaper extends javax.swing.JPanel implements JPaymentInterfa
         try {
             initComponents();
 
-            voucherComboBoxValModel = new ComboBoxValModel();
+            voucherComboBoxValModel = new ComboBoxValModel<>();
             List<VoucherInfo> voucherList = voucherService.getVoucherList();
             voucherList.add(0, null);
 
-            voucherComboBoxValModel = new ComboBoxValModel(voucherList);
+            voucherComboBoxValModel = new ComboBoxValModel<>(voucherList);
             m_jVoucher.setModel(voucherComboBoxValModel);
 
             webLblcustomerName.setText(null);

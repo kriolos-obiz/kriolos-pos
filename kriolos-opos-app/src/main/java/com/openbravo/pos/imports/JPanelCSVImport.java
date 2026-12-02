@@ -62,7 +62,9 @@ import java.util.logging.Logger;
  * Allow to add or update many products quickly and easily.
  *
  */
+@SuppressWarnings({"rawtypes", "removal", "unchecked"})
 public class JPanelCSVImport extends JPanel implements JPanelView {
+    private static final long serialVersionUID = 1L;
 
     private static final Logger LOGGER = Logger.getLogger(JPanelCSVImport.class.getName());
 
@@ -103,7 +105,7 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
     private String categoryParentid;
     private Integer categoryCatorder;
     private List<TaxCategoryInfo> taxCategoryInfos;
-    private ComboBoxValModel m_CategoryModel;
+    private ComboBoxValModel<Object> m_CategoryModel;
     private HashMap cat_list = new HashMap();
     private ArrayList badCategories = new ArrayList();
 
@@ -118,12 +120,12 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
     private String Supplier;
     private String supplierName;
     private SentenceList m_sentsupp;
-    private ComboBoxValModel m_SupplierModel;
+    private ComboBoxValModel<Object> m_SupplierModel;
     private HashMap supp_list = new HashMap();
     private ArrayList badSuppliers = new ArrayList();
 
     private SentenceList taxcatsent;
-    private ComboBoxValModel taxcatmodel;
+    private ComboBoxValModel<Object> taxcatmodel;
     private SentenceList taxsent;
     private TaxesLogic taxeslogic;
 
@@ -722,11 +724,11 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
         taxsent = taxService.getTaxList();
         taxeslogic = new TaxesLogic(taxsent.list());
         taxcatsent = taxService.getTaxCategoriesList();
-        taxcatmodel = new ComboBoxValModel(taxcatsent.list());
+        taxcatmodel = new ComboBoxValModel<>(taxcatsent.list());
 
         // Get categories list
         taxCategoryInfos = taxService.getTaxCategoriesListAll();
-        m_CategoryModel = new ComboBoxValModel(taxCategoryInfos);
+        m_CategoryModel = new ComboBoxValModel<>(taxCategoryInfos);
         m_CategoryModel.add(reject_bad_category);
         jComboDefaultCategory.setModel(m_CategoryModel);
 
@@ -739,7 +741,7 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
 
         // Get suppliers list
         m_sentsupp = supplierDataLogic.getSuppList();
-        m_SupplierModel = new ComboBoxValModel(m_sentsupp.list());
+        m_SupplierModel = new ComboBoxValModel<>(m_sentsupp.list());
         m_SupplierModel.add(reject_bad_supplier);
         jComboDefaultSupplier.setModel(m_SupplierModel);
 
@@ -1037,13 +1039,13 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
         jFileName = new javax.swing.JTextField();
         jbtnFileChoose = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
-        jComboReference = new javax.swing.JComboBox();
-        jComboBarcode = new javax.swing.JComboBox();
-        jComboName = new javax.swing.JComboBox();
-        jComboBuy = new javax.swing.JComboBox();
-        jComboSell = new javax.swing.JComboBox();
-        jComboDefaultCategory = new javax.swing.JComboBox();
-        jComboTax = new javax.swing.JComboBox();
+        jComboReference = new javax.swing.JComboBox<>();
+        jComboBarcode = new javax.swing.JComboBox<>();
+        jComboName = new javax.swing.JComboBox<>();
+        jComboBuy = new javax.swing.JComboBox<>();
+        jComboSell = new javax.swing.JComboBox<>();
+        jComboDefaultCategory = new javax.swing.JComboBox<>();
+        jComboTax = new javax.swing.JComboBox<>();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
@@ -1054,15 +1056,15 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
         jLabel8 = new javax.swing.JLabel();
         jCheckSellIncTax = new javax.swing.JCheckBox();
         jLabel12 = new javax.swing.JLabel();
-        jComboCategory = new javax.swing.JComboBox();
+        jComboCategory = new javax.swing.JComboBox<>();
         jLabel20 = new javax.swing.JLabel();
         jImport = new javax.swing.JButton();
         jLabel6 = new javax.swing.JLabel();
         jbtnReset = new javax.swing.JButton();
-        jComboSupplier = new javax.swing.JComboBox();
+        jComboSupplier = new javax.swing.JComboBox<>();
         jLabel21 = new javax.swing.JLabel();
         jLabel22 = new javax.swing.JLabel();
-        jComboDefaultSupplier = new javax.swing.JComboBox();
+        jComboDefaultSupplier = new javax.swing.JComboBox<>();
         jLabel17 = new javax.swing.JLabel();
         jLabel18 = new javax.swing.JLabel();
         jHeaderRead = new javax.swing.JButton();
@@ -1083,7 +1085,7 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
         jTextNoChange = new javax.swing.JTextField();
         jLabel19 = new javax.swing.JLabel();
         jTextBadCats = new javax.swing.JTextField();
-        jComboSeparator = new javax.swing.JComboBox();
+        jComboSeparator = new javax.swing.JComboBox<>();
         importProgressBar = new javax.swing.JProgressBar();
         jLblImportNotice = new javax.swing.JLabel();
         jCBiso = new javax.swing.JComboBox<>();
@@ -1192,7 +1194,7 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
         });
 
         jComboBuy.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        jComboBuy.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "" }));
+        jComboBuy.setModel(new javax.swing.DefaultComboBoxModel<Object>(new String[] { "" }));
         jComboBuy.setSelectedIndex(-1);
         jComboBuy.setEnabled(false);
         jComboBuy.setMinimumSize(new java.awt.Dimension(32, 25));
@@ -1847,10 +1849,10 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
     private void jComboCategoryItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jComboCategoryItemStateChanged
 
         if (jComboCategory.getSelectedItem() == "[ USE DEFAULT CATEGORY ]") {
-            m_CategoryModel = new ComboBoxValModel(taxCategoryInfos);
+            m_CategoryModel = new ComboBoxValModel<>(taxCategoryInfos);
             jComboDefaultCategory.setModel(m_CategoryModel);
         } else {
-            m_CategoryModel = new ComboBoxValModel(taxCategoryInfos);
+            m_CategoryModel = new ComboBoxValModel<>(taxCategoryInfos);
             m_CategoryModel.add(reject_bad_category);
             jComboDefaultCategory.setModel(m_CategoryModel);
         }
@@ -2008,10 +2010,10 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
 
         try {
             if (jComboSupplier.getSelectedItem() == "[ USE DEFAULT SUPPLIER ]") {
-                m_SupplierModel = new ComboBoxValModel(m_sentsupp.list());
+                m_SupplierModel = new ComboBoxValModel<>(m_sentsupp.list());
                 jComboDefaultSupplier.setModel(m_SupplierModel);
             } else {
-                m_SupplierModel = new ComboBoxValModel(m_sentsupp.list());
+                m_SupplierModel = new ComboBoxValModel<>(m_sentsupp.list());
                 m_SupplierModel.add(reject_bad_supplier);
                 jComboDefaultSupplier.setModel(m_SupplierModel);
             }
@@ -2076,17 +2078,17 @@ public class JPanelCSVImport extends JPanel implements JPanelView {
     private javax.swing.JComboBox<String> jCBiso;
     private javax.swing.JCheckBox jCheckInCatalogue;
     private javax.swing.JCheckBox jCheckSellIncTax;
-    private javax.swing.JComboBox jComboBarcode;
-    private javax.swing.JComboBox jComboBuy;
-    private javax.swing.JComboBox jComboCategory;
-    private javax.swing.JComboBox jComboDefaultCategory;
-    private javax.swing.JComboBox jComboDefaultSupplier;
-    private javax.swing.JComboBox jComboName;
-    private javax.swing.JComboBox jComboReference;
-    private javax.swing.JComboBox jComboSell;
-    private javax.swing.JComboBox jComboSeparator;
-    private javax.swing.JComboBox jComboSupplier;
-    private javax.swing.JComboBox jComboTax;
+    private javax.swing.JComboBox<Object> jComboBarcode;
+    private javax.swing.JComboBox<Object> jComboBuy;
+    private javax.swing.JComboBox<Object> jComboCategory;
+    private javax.swing.JComboBox<Object> jComboDefaultCategory;
+    private javax.swing.JComboBox<Object> jComboDefaultSupplier;
+    private javax.swing.JComboBox<Object> jComboName;
+    private javax.swing.JComboBox<Object> jComboReference;
+    private javax.swing.JComboBox<Object> jComboSell;
+    private javax.swing.JComboBox<Object> jComboSeparator;
+    private javax.swing.JComboBox<Object> jComboSupplier;
+    private javax.swing.JComboBox<Object> jComboTax;
     private javax.swing.JPanel jFileChooserPanel;
     private javax.swing.JTextField jFileName;
     private javax.swing.JButton jHeaderRead;

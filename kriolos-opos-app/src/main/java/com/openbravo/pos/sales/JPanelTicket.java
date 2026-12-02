@@ -61,6 +61,7 @@ import javax.swing.JPanel;
  *
  * @author JG uniCenta
  */
+@SuppressWarnings("removal")
 public abstract class JPanelTicket extends JPanel implements JPanelView, TicketsEditor {
 
     protected final static System.Logger LOGGER = System.getLogger(JPanelTicket.class.getName());
@@ -90,7 +91,7 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
 
     private JTicketsBag m_ticketsbag;
     protected SalesPeripheralCoordinator peripheralCoordinator;
-    private ComboBoxValModel taxcategoriesmodel;
+    private ComboBoxValModel<Object> taxcategoriesmodel;
     private TaxesLogic taxeslogic;
     private SalesService salesService;
     private TicketLineController ticketLineController;
@@ -155,7 +156,7 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
         m_jPanelLines.add(m_ticketlines, java.awt.BorderLayout.CENTER);
         peripheralCoordinator = new SalesPeripheralCoordinator(m_App, resourceService);
 
-        taxcategoriesmodel = new ComboBoxValModel();
+        taxcategoriesmodel = new ComboBoxValModel<>();
 
         stateToZero();
 
@@ -329,7 +330,7 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
         paymentdialogrefund.init(m_App, paymentService);
 
         String taxesid = m_jbtnconfig.getProperty(TicketConstants.PROP_TAX_CATEGORY_ID);
-        taxcategoriesmodel = new ComboBoxValModel(taxcategorieslist);
+        taxcategoriesmodel = new ComboBoxValModel<>(taxcategorieslist);
         taxcategoriesmodel.setSelectedKey(taxesid);
 
         inputPane.setTaxModel(taxcategoriesmodel);
@@ -1272,6 +1273,7 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
     }
 
     private class LogoutAction extends AbstractAction {
+        private static final long serialVersionUID = 1L;
 
         public LogoutAction() {
         }

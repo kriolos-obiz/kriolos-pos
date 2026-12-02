@@ -50,6 +50,7 @@ import org.xml.sax.helpers.DefaultHandler;
  * @author JG uniCenta
  */
 public class JPanelButtons extends javax.swing.JPanel {
+    private static final long serialVersionUID = 1L;
 
     private static final Logger LOGGER = Logger.getLogger(JPanelButtons.class.getName());
 

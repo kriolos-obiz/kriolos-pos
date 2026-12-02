@@ -32,10 +32,12 @@ import java.util.List;
  *
  * @author adrianromero
  */
+@SuppressWarnings({"rawtypes", "unchecked"})
 public class JParamsLocation extends javax.swing.JPanel implements ReportEditorCreator {
+    private static final long serialVersionUID = 1L;
     
     private InventoryService inventoryService;
-    private ComboBoxValModel m_LocationsModel;    
+    private ComboBoxValModel<Object> m_LocationsModel;    
     
     /** Creates new form JParamsLocation */
     public JParamsLocation() {
@@ -50,7 +52,7 @@ public class JParamsLocation extends javax.swing.JPanel implements ReportEditorC
     public void init(AppView app) {
          
         inventoryService = app.getBean(InventoryService.class);
-        m_LocationsModel = new ComboBoxValModel();   
+        m_LocationsModel = new ComboBoxValModel<>();   
     }
         
     /**
@@ -61,7 +63,7 @@ public class JParamsLocation extends javax.swing.JPanel implements ReportEditorC
     public void activate() throws BasicException {
         List<LocationInfo> a = new ArrayList<>(inventoryService.getLocationsList());
         addFirst(a);
-        m_LocationsModel = new ComboBoxValModel(a);
+        m_LocationsModel = new ComboBoxValModel<>(a);
         m_LocationsModel.setSelectedFirst();
         m_jLocation.setModel(m_LocationsModel); // refresh model   
     }
@@ -71,8 +73,8 @@ public class JParamsLocation extends javax.swing.JPanel implements ReportEditorC
      * @return
      */
     @Override
-    public SerializerWrite getSerializerWrite() {
-        return new SerializerWriteBasic(new Datas[] {Datas.OBJECT, Datas.STRING});
+    public SerializerWrite<?> getSerializerWrite() {
+        return new SerializerWriteBasic(new Datas<?>[] {Datas.OBJECT, Datas.STRING});
     }
 
     /**
@@ -130,7 +132,7 @@ public class JParamsLocation extends javax.swing.JPanel implements ReportEditorC
      */
     private void initComponents() {
 
-        m_jLocation = new javax.swing.JComboBox();
+        m_jLocation = new javax.swing.JComboBox<>();
         jLabel8 = new javax.swing.JLabel();
 
         setName("kriolos:reports:params-location");
@@ -174,11 +176,11 @@ public class JParamsLocation extends javax.swing.JPanel implements ReportEditorC
         );
     }
 
-    javax.swing.JComboBox getLocationComboBox() {
+    javax.swing.JComboBox<Object> getLocationComboBox() {
         return m_jLocation;
     }
 
     private javax.swing.JLabel jLabel8;
-    private javax.swing.JComboBox m_jLocation;
+    private javax.swing.JComboBox<Object> m_jLocation;
 
 }

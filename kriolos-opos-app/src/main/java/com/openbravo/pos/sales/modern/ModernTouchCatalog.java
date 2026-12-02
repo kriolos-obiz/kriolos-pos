@@ -44,6 +44,7 @@ import javax.swing.event.EventListenerList;
  *
  * @author KriolOS Team
  */
+@SuppressWarnings("deprecation")
 public class ModernTouchCatalog extends JPanel implements CatalogSelector, com.openbravo.pos.catalog.CatalogSelector {
 
     private static final long serialVersionUID = 1L;

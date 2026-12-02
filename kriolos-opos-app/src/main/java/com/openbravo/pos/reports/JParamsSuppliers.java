@@ -34,7 +34,9 @@ import javax.swing.event.DocumentListener;
  *
  * @author Jack Gerrard
  */
+@SuppressWarnings("deprecation")
 public class JParamsSuppliers extends javax.swing.JPanel implements ReportEditorCreator {
+    private static final long serialVersionUID = 1L;
     
     private SupplierService dlSuppliers;
     private SupplierInfo currentsupplier;
@@ -85,8 +87,8 @@ public class JParamsSuppliers extends javax.swing.JPanel implements ReportEditor
      * @return
      */
     @Override
-    public SerializerWrite getSerializerWrite() {
-        return new SerializerWriteBasic(new Datas[] {Datas.OBJECT, Datas.STRING, Datas.OBJECT, Datas.STRING});
+    public SerializerWrite<?> getSerializerWrite() {
+        return new SerializerWriteBasic(new Datas<?>[] {Datas.OBJECT, Datas.STRING, Datas.OBJECT, Datas.STRING});
     }
 
     /**

@@ -55,6 +55,7 @@ import javax.swing.border.EmptyBorder;
  * while button formatting is handled by {@link PlaceButtonRenderer}.
  */
 public class JTicketsBagRestaurantMap extends JTicketsBag {
+    private static final long serialVersionUID = 1L;
 
     private static final System.Logger LOGGER = System.getLogger(JTicketsBagRestaurantMap.class.getName());
 

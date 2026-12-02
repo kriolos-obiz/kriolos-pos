@@ -38,6 +38,7 @@ import javax.swing.JTextField;
  * @author adrianromero
  * @author KriolOS
  */
+@SuppressWarnings({"deprecation", "rawtypes", "unchecked"})
 public final class PlacesEditor extends JPanel implements EditorRecord<Place> {
 
     private static final System.Logger LOGGER = System.getLogger(PlacesEditor.class.getName());
@@ -45,7 +46,7 @@ public final class PlacesEditor extends JPanel implements EditorRecord<Place> {
 
     private RestaurantService restaurantService;
     private SentenceList m_sentfloor;
-    private ComboBoxValModel m_FloorModel;
+    private ComboBoxValModel<Object> m_FloorModel;
     private DirtyManager dirty;
     private SwingBinder<Place> binder;
 
@@ -73,7 +74,7 @@ public final class PlacesEditor extends JPanel implements EditorRecord<Place> {
         this.dirty = dirty;
         this.restaurantService = restaurantService;
         this.m_sentfloor = restaurantService != null ? restaurantService.getFloorsList() : null;
-        this.m_FloorModel = new ComboBoxValModel();
+        this.m_FloorModel = new ComboBoxValModel<>();
 
         m_jName.getDocument().addDocumentListener(dirty);
         m_jSeats.getDocument().addDocumentListener(dirty);
@@ -162,11 +163,11 @@ public final class PlacesEditor extends JPanel implements EditorRecord<Place> {
      */
     public void activate() throws BasicException {
         if (restaurantService != null) {
-            m_FloorModel = new ComboBoxValModel(restaurantService.getFloorsListAll());
+            m_FloorModel = new ComboBoxValModel<>(restaurantService.getFloorsListAll());
         } else if (m_sentfloor != null) {
-            m_FloorModel = new ComboBoxValModel(m_sentfloor.list());
+            m_FloorModel = new ComboBoxValModel<>(m_sentfloor.list());
         } else {
-            m_FloorModel = new ComboBoxValModel();
+            m_FloorModel = new ComboBoxValModel<>();
         }
         m_jFloor.setModel(m_FloorModel);
     }
@@ -285,11 +286,11 @@ public final class PlacesEditor extends JPanel implements EditorRecord<Place> {
         Integer x = null;
         Integer y = null;
         try {
-            x = (Integer) Formats.INT.parseValue(m_jX.getText());
+            x = Formats.INT.parseValue(m_jX.getText());
         } catch (BasicException ignored) {
         }
         try {
-            y = (Integer) Formats.INT.parseValue(m_jY.getText());
+            y = Formats.INT.parseValue(m_jY.getText());
         } catch (BasicException ignored) {
         }
 
@@ -349,7 +350,7 @@ public final class PlacesEditor extends JPanel implements EditorRecord<Place> {
         jLabel2 = new javax.swing.JLabel();
         m_jName = new javax.swing.JTextField();
         jLabel1 = new javax.swing.JLabel();
-        m_jFloor = new javax.swing.JComboBox();
+        m_jFloor = new javax.swing.JComboBox<>();
         jLabel6 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
@@ -481,7 +482,7 @@ public final class PlacesEditor extends JPanel implements EditorRecord<Place> {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JComboBox m_jFloor;
+    private javax.swing.JComboBox<Object> m_jFloor;
     private javax.swing.JTextField m_jName;
     private javax.swing.JTextField m_jSeats;
     private javax.swing.JTextField m_jX;

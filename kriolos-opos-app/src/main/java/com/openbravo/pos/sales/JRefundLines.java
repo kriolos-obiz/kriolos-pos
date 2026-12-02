@@ -187,7 +187,7 @@ public class JRefundLines extends javax.swing.JPanel {
     private void m_jbtnAddAllActionPerformed(java.awt.event.ActionEvent evt) {
 
         for (int i = 0; i < m_aLines.size(); i++) {
-            TicketLineInfo oLine = (TicketLineInfo) m_aLines.get(i);
+            TicketLineInfo oLine = m_aLines.get(i);
             TicketLineInfo oNewLine = new TicketLineInfo(oLine);
             oNewLine.setMultiply(-oLine.getMultiply());
             m_jTicketEdit.addTicketLine(oNewLine);
@@ -199,7 +199,7 @@ public class JRefundLines extends javax.swing.JPanel {
 
         int index = ticketlines.getSelectedIndex();
         if (index >= 0) {
-            TicketLineInfo oLine = (TicketLineInfo) m_aLines.get(index);
+            TicketLineInfo oLine = m_aLines.get(index);
             TicketLineInfo oNewLine = new TicketLineInfo(oLine);
             oNewLine.setMultiply(-1.0);
             m_jTicketEdit.addTicketLine(oNewLine);
@@ -211,7 +211,7 @@ public class JRefundLines extends javax.swing.JPanel {
 
         int index = ticketlines.getSelectedIndex();
         if (index >= 0) {
-            TicketLineInfo oLine = (TicketLineInfo) m_aLines.get(index);
+            TicketLineInfo oLine = m_aLines.get(index);
             TicketLineInfo oNewLine = new TicketLineInfo(oLine);
             oNewLine.setMultiply(-oLine.getMultiply());
             m_jTicketEdit.addTicketLine(oNewLine);

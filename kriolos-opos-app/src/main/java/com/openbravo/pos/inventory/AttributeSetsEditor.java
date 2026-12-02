@@ -32,7 +32,7 @@ import java.util.UUID;
  * @author  adrianromero
  * @author  KriolOS
  */
-public final class AttributeSetsEditor extends javax.swing.JPanel implements EditorRecord {
+public final class AttributeSetsEditor extends javax.swing.JPanel implements EditorRecord<Object> {
 
     private static final long serialVersionUID = 1L;
 

@@ -29,7 +29,9 @@ import java.util.List;
  *
  * @author adrianromero
  */
+@SuppressWarnings({"rawtypes", "unchecked"})
 public class PanelReportBean extends JPanelReport {
+    private static final long serialVersionUID = 1L;
     
     private String title;
     private String report;

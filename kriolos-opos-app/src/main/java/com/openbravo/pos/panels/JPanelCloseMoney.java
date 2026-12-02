@@ -50,7 +50,9 @@ import javax.swing.table.TableColumnModel;
  * @author adrianromero
  * @author KriolOS (Modernized Layout)
  */
+@SuppressWarnings("rawtypes")
 public class JPanelCloseMoney extends JPanel implements JPanelView, BeanFactoryApp {
+    private static final long serialVersionUID = 1L;
 
     private static final Logger LOGGER = Logger.getLogger(JPanelCloseMoney.class.getName());
     private AppView appView;
@@ -82,7 +84,7 @@ public class JPanelCloseMoney extends JPanel implements JPanelView, BeanFactoryA
         cashManagementService = new CashManagementServiceImpl(appView.getSession());
 
         m_jTicketTable.setDefaultRenderer(Object.class, new TableRendererBasic(
-                new Formats[] { new FormatsPayment(), Formats.CURRENCY, Formats.INT }));
+                new Formats<?>[] { new FormatsPayment(), Formats.CURRENCY, Formats.INT }));
         m_jTicketTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
         m_jScrollTableTicket.getVerticalScrollBar().setPreferredSize(new Dimension(25, 25));
         m_jTicketTable.getTableHeader().setReorderingAllowed(false);
@@ -90,7 +92,7 @@ public class JPanelCloseMoney extends JPanel implements JPanelView, BeanFactoryA
         m_jTicketTable.getSelectionModel().setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
         m_jsalestable.setDefaultRenderer(Object.class, new TableRendererBasic(
-                new Formats[] { Formats.STRING, Formats.CURRENCY, Formats.CURRENCY, Formats.CURRENCY }));
+                new Formats<?>[] { Formats.STRING, Formats.CURRENCY, Formats.CURRENCY, Formats.CURRENCY }));
         m_jsalestable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
         m_jScrollSales.getVerticalScrollBar().setPreferredSize(new Dimension(25, 25));
         m_jsalestable.getTableHeader().setReorderingAllowed(false);

@@ -49,7 +49,9 @@ import java.util.logging.Logger;
  * 
  * Allow to add or update many customers quickly and easily.
  */
+@SuppressWarnings({"rawtypes", "unchecked"})
 public class CustomerCSVImport extends JPanel implements JPanelView {
+    private static final long serialVersionUID = 1L;
 
     private static final Logger LOGGER = Logger.getLogger(CustomerCSVImport.class.getName());
     private ArrayList<String> Headers = new ArrayList<>();
@@ -701,23 +703,23 @@ public class CustomerCSVImport extends JPanel implements JPanelView {
         jtxtMissing = new javax.swing.JTextField();
         jtxtBad = new javax.swing.JTextField();
         jtxtNoChange = new javax.swing.JTextField();
-        jComboSeparator = new javax.swing.JComboBox();
+        jComboSeparator = new javax.swing.JComboBox<>();
         webPBar = new javax.swing.JProgressBar();
         jScrollPane1 = new javax.swing.JScrollPane();
         jPanel1 = new javax.swing.JPanel();
-        jComboSearchKey = new javax.swing.JComboBox();
-        jComboName = new javax.swing.JComboBox();
-        jComboAccountID = new javax.swing.JComboBox();
-        jComboAddress1 = new javax.swing.JComboBox();
-        jComboAddress2 = new javax.swing.JComboBox();
-        jComboCity = new javax.swing.JComboBox();
-        jComboRegion = new javax.swing.JComboBox();
-        jComboPostal = new javax.swing.JComboBox();
-        jComboFirstName = new javax.swing.JComboBox();
-        jComboLastName = new javax.swing.JComboBox();
-        jComboEmail = new javax.swing.JComboBox();
-        jComboPhone = new javax.swing.JComboBox();
-        jComboPhone2 = new javax.swing.JComboBox();
+        jComboSearchKey = new javax.swing.JComboBox<>();
+        jComboName = new javax.swing.JComboBox<>();
+        jComboAccountID = new javax.swing.JComboBox<>();
+        jComboAddress1 = new javax.swing.JComboBox<>();
+        jComboAddress2 = new javax.swing.JComboBox<>();
+        jComboCity = new javax.swing.JComboBox<>();
+        jComboRegion = new javax.swing.JComboBox<>();
+        jComboPostal = new javax.swing.JComboBox<>();
+        jComboFirstName = new javax.swing.JComboBox<>();
+        jComboLastName = new javax.swing.JComboBox<>();
+        jComboEmail = new javax.swing.JComboBox<>();
+        jComboPhone = new javax.swing.JComboBox<>();
+        jComboPhone2 = new javax.swing.JComboBox<>();
         jCheckVisible = new javax.swing.JCheckBox();
         jbtnReset = new javax.swing.JButton();
         jbtnImport = new javax.swing.JButton();
@@ -1012,7 +1014,7 @@ public class CustomerCSVImport extends JPanel implements JPanelView {
         });
 
         jComboAddress1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        jComboAddress1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "" }));
+        jComboAddress1.setModel(new javax.swing.DefaultComboBoxModel<Object>(new String[] { "" }));
         jComboAddress1.setSelectedIndex(-1);
         jComboAddress1.setEnabled(false);
         jComboAddress1.setMinimumSize(new java.awt.Dimension(32, 25));
@@ -1960,20 +1962,20 @@ public class CustomerCSVImport extends JPanel implements JPanelView {
 
     private javax.swing.JComboBox<String> jCBiso;
     private javax.swing.JCheckBox jCheckVisible;
-    private javax.swing.JComboBox jComboAccountID;
-    private javax.swing.JComboBox jComboAddress1;
-    private javax.swing.JComboBox jComboAddress2;
-    private javax.swing.JComboBox jComboCity;
-    private javax.swing.JComboBox jComboEmail;
-    private javax.swing.JComboBox jComboFirstName;
-    private javax.swing.JComboBox jComboLastName;
-    private javax.swing.JComboBox jComboName;
-    private javax.swing.JComboBox jComboPhone;
-    private javax.swing.JComboBox jComboPhone2;
-    private javax.swing.JComboBox jComboPostal;
-    private javax.swing.JComboBox jComboRegion;
-    private javax.swing.JComboBox jComboSearchKey;
-    private javax.swing.JComboBox jComboSeparator;
+    private javax.swing.JComboBox<Object> jComboAccountID;
+    private javax.swing.JComboBox<Object> jComboAddress1;
+    private javax.swing.JComboBox<Object> jComboAddress2;
+    private javax.swing.JComboBox<Object> jComboCity;
+    private javax.swing.JComboBox<Object> jComboEmail;
+    private javax.swing.JComboBox<Object> jComboFirstName;
+    private javax.swing.JComboBox<Object> jComboLastName;
+    private javax.swing.JComboBox<Object> jComboName;
+    private javax.swing.JComboBox<Object> jComboPhone;
+    private javax.swing.JComboBox<Object> jComboPhone2;
+    private javax.swing.JComboBox<Object> jComboPostal;
+    private javax.swing.JComboBox<Object> jComboRegion;
+    private javax.swing.JComboBox<Object> jComboSearchKey;
+    private javax.swing.JComboBox<Object> jComboSeparator;
     private javax.swing.JPanel jFileChooserPanel;
     private javax.swing.JTextField jFileName;
     private javax.swing.JLabel jLabel1;

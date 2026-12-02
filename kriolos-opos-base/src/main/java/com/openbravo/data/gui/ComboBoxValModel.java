@@ -36,8 +36,8 @@ public class ComboBoxValModel<E> extends AbstractListModel<E> implements ComboBo
     /** Creates a new instance of ComboBoxValModel
      * @param aData
      * @param keygetter */
-    public ComboBoxValModel(List<E> aData, IKeyGetter keygetter) {
-        m_aData = aData;
+    public ComboBoxValModel(List<? extends E> aData, IKeyGetter keygetter) {
+        m_aData = aData != null ? new ArrayList<>(aData) : new ArrayList<>();
         m_keygetter = keygetter;
         m_selected = null;
     }
@@ -46,7 +46,7 @@ public class ComboBoxValModel<E> extends AbstractListModel<E> implements ComboBo
      *
      * @param aData
      */
-    public ComboBoxValModel(List<E> aData) {
+    public ComboBoxValModel(List<? extends E> aData) {
         this(aData, KeyGetterBuilder.INSTANCE);
     }
 

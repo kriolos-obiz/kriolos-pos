@@ -630,6 +630,7 @@ public final class SuppliersView extends javax.swing.JPanel implements EditorRec
     }
 
     class TransactionTableModel extends AbstractTableModel {
+        private static final long serialVersionUID = 1L;
 
         String dte = AppLocal.getIntString("label.suptblHeaderCol1");
         String prd = AppLocal.getIntString("label.suptblHeaderCol2");
