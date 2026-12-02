@@ -459,9 +459,9 @@ public class DataLogicDocumentSeries extends BeanFactoryDataSingle implements Do
                             rs.getString("ref_ticket_id"),
                             rs.getString("ref_doc_type"),
                             rs.getString("ref_doc_number"),
-                            readInstant(rs, "ref_doc_date"),
+                            toInstant(rs.getTimestamp("ref_doc_date")),
                             TicketReferenceRelation.fromCode(rs.getString("relation_type")),
-                            readInstant(rs, "created_at")
+                            toInstant(rs.getTimestamp("created_at"))
                     ));
                 }
                 return List.copyOf(refs);
@@ -627,45 +627,22 @@ public class DataLogicDocumentSeries extends BeanFactoryDataSingle implements Do
                 rs.getLong("current_index"),
                 rs.getInt("increment_by"),
                 ResetPolicy.fromCode(rs.getString("reset_policy")),
-                readInstant(rs, "last_reset_date"),
+                toInstant(rs.getTimestamp("last_reset_date")),
                 rs.getString("fiscal_certification_code"),
                 RegistrationStatus.fromCode(rs.getString("registration_status")),
-                readInstant(rs, "registered_at"),
+                toInstant(rs.getTimestamp("registered_at")),
                 rs.getBoolean("is_gapless_mandatory"),
                 rs.getBoolean("requires_crypto_hash"),
-                readInstant(rs, "start_date"),
-                readInstant(rs, "end_date"),
+                toInstant(rs.getTimestamp("start_date")),
+                toInstant(rs.getTimestamp("end_date")),
                 rs.getBoolean("active"),
-                readInstant(rs, "created_at"),
-                readInstant(rs, "updated_at")
+                toInstant(rs.getTimestamp("created_at")),
+                toInstant(rs.getTimestamp("updated_at"))
         );
     }
 
-    private static Instant readInstant(ResultSet rs, String column) throws SQLException {
-        try {
-            Timestamp ts = rs.getTimestamp(column);
-            return ts == null ? null : ts.toInstant();
-        } catch (SQLException ex) {
-            Object raw = rs.getObject(column);
-            if (raw == null) {
-                return null;
-            }
-            if (raw instanceof Number n) {
-                return Instant.ofEpochMilli(n.longValue());
-            }
-            String text = raw.toString().trim();
-            if (text.isEmpty()) {
-                return null;
-            }
-            if (text.matches("-?\\d+")) {
-                return Instant.ofEpochMilli(Long.parseLong(text));
-            }
-            try {
-                return Instant.parse(text);
-            } catch (Exception ignored) {
-                return Timestamp.valueOf(text).toInstant();
-            }
-        }
+    private static Instant toInstant(Timestamp ts) {
+        return ts == null ? null : ts.toInstant();
     }
 
     private static void setNullableString(PreparedStatement ps, int idx, String val) throws SQLException {

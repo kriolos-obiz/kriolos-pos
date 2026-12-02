@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-123",
+        "ticket": "KP-234",
+        "agent": "antigravity",
+        "branch": "refactor/KP-234-clean-jdbc-sqlite-timestamps",
+        "title": "Extract SQLite connection string helper in Session and remove DAO timestamp workarounds",
+        "description": "Extracted private normalizeJdbcUrl(String) helper in Session.FakeDataSouce to append date_class=text on jdbc:sqlite: URLs, removed custom readInstant/parseRawTimestamp workarounds from DataLogicJournal and DataLogicDocumentSeries in favor of standard JDBC rs.getTimestamp(...), and verified real SQLite end-to-end tests (248/248 passing in domain, BUILD SUCCESS).",
+        "completed_at": "2026-12-02T02:03:45Z"
+      },
+      {
         "id": "TASK-122",
         "ticket": "KP-233",
         "agent": "antigravity",

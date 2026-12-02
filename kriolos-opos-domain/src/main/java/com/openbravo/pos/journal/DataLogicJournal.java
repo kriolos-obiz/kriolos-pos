@@ -297,8 +297,8 @@ public class DataLogicJournal implements JournalService {
             ps.setMaxRows(1);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    Instant ts = readInstant(rs, 1);
-                    return new LatestChainHead(ts != null ? ts.toEpochMilli() : 0L, rs.getString(2));
+                    Timestamp ts = rs.getTimestamp(1);
+                    return new LatestChainHead(ts != null ? ts.getTime() : 0L, rs.getString(2));
                 }
                 return new LatestChainHead(Long.MIN_VALUE, JournalEntry.GENESIS_HASH);
             }
@@ -341,11 +341,11 @@ public class DataLogicJournal implements JournalService {
     }
 
     private static JournalEntry mapRow(ResultSet rs) throws SQLException {
-        Instant occurredAt = readInstant(rs, "occurred_at");
+        Timestamp ts = rs.getTimestamp("occurred_at");
         return new JournalEntry(
                 rs.getString("event_id"),
                 rs.getString("event_type"),
-                occurredAt != null ? occurredAt : Instant.EPOCH,
+                ts != null ? Instant.ofEpochMilli(ts.getTime()) : Instant.EPOCH,
                 rs.getString("user_id"),
                 rs.getString("terminal_id"),
                 rs.getString("store_id"),
@@ -353,48 +353,6 @@ public class DataLogicJournal implements JournalService {
                 rs.getString("payload_json"),
                 rs.getString("prev_hash"),
                 rs.getString("entry_hash"));
-    }
-
-    private static Instant readInstant(ResultSet rs, String column) throws SQLException {
-        try {
-            Timestamp ts = rs.getTimestamp(column);
-            return ts != null ? Instant.ofEpochMilli(ts.getTime()) : null;
-        } catch (SQLException ex) {
-            return parseRawTimestamp(rs.getObject(column));
-        }
-    }
-
-    private static Instant readInstant(ResultSet rs, int index) throws SQLException {
-        try {
-            Timestamp ts = rs.getTimestamp(index);
-            return ts != null ? Instant.ofEpochMilli(ts.getTime()) : null;
-        } catch (SQLException ex) {
-            return parseRawTimestamp(rs.getObject(index));
-        }
-    }
-
-    private static Instant parseRawTimestamp(Object raw) {
-        if (raw == null) {
-            return null;
-        }
-        if (raw instanceof Timestamp ts) {
-            return Instant.ofEpochMilli(ts.getTime());
-        }
-        if (raw instanceof Number n) {
-            return Instant.ofEpochMilli(n.longValue());
-        }
-        String text = raw.toString().trim();
-        if (text.isEmpty()) {
-            return null;
-        }
-        if (text.matches("-?\\d+")) {
-            return Instant.ofEpochMilli(Long.parseLong(text));
-        }
-        try {
-            return Instant.parse(text);
-        } catch (Exception ignored) {
-            return Timestamp.valueOf(text).toInstant();
-        }
     }
 
     private <T> T inTransaction(TransactionalWork<T> work) throws BasicException {
