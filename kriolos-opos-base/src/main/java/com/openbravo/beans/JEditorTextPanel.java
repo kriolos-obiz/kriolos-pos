@@ -20,8 +20,14 @@ import com.openbravo.editor.JEditorKeys;
 import com.openbravo.editor.JEditorString;
 import com.openbravo.editor.JEditorText;
 import java.awt.Component;
+import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
+import javax.swing.AbstractAction;
 import javax.swing.Icon;
 import javax.swing.JPanel;
+import javax.swing.JRootPane;
+import javax.swing.KeyStroke;
+import javax.swing.SwingUtilities;
 
 /**
  * Text editor panel for input entry, presentable via {@link PosUIModal} or embedded directly into views.
@@ -61,12 +67,48 @@ public class JEditorTextPanel extends JPanel {
         jPanelKe.add(m_jKeyPad);
         jPanelInput.add(m_jtextEditor);
 
+        m_jKeyPad.addActionListener(e -> jcmdOK.doClick());
 
         m_jtextEditor.addEditorKeys(m_jKeyPad);
         m_jtextEditor.reset();
         m_jtextEditor.activate();
 
         m_jPanelTitle.setBorder(RoundedBorder.createGradientBorder());
+        initKeyboardShortcuts();
+    }
+
+    private void initKeyboardShortcuts() {
+        var inputMap = getInputMap(WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
+        var actionMap = getActionMap();
+
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0), "kriolos.editor.accept");
+        actionMap.put("kriolos.editor.accept", new AbstractAction() {
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                jcmdOK.doClick();
+            }
+        });
+
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), "kriolos.editor.cancel");
+        actionMap.put("kriolos.editor.cancel", new AbstractAction() {
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                jcmdCancel.doClick();
+            }
+        });
+    }
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        JRootPane rootPane = SwingUtilities.getRootPane(this);
+        if (rootPane != null) {
+            rootPane.setDefaultButton(jcmdOK);
+        }
     }
 
     /**

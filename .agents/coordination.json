@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-126",
+        "ticket": "KP-237",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-237-password-dialog-enter-ok",
+        "title": "Trigger OK button on Enter (and Cancel on Escape) in JEditorTextPanel / JPasswordPanel",
+        "description": "Wired JEditorKeys ActionListener, WHEN_ANCESTOR_OF_FOCUSED_COMPONENT VK_ENTER/VK_ESCAPE bindings, and JRootPane defaultButton in JEditorTextPanel so pressing Enter triggers jcmdOK and Escape triggers jcmdCancel in JPasswordPanel and all JEditorTextPanel dialogs; verified with JPasswordPanelTest (3/3 passing, BUILD SUCCESS).",
+        "completed_at": "2026-12-02T13:09:15Z"
+      },
+      {
         "id": "TASK-125",
         "ticket": "KP-236",
         "agent": "antigravity",
