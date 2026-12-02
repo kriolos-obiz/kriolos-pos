@@ -133,6 +133,7 @@ public class MenuStatic {
         submenu.addPanel("/com/openbravo/images/floors.png", "Menu.Floors", com.openbravo.pos.sales.restaurant.JPanelFloors.class.getName());
         submenu.addPanel("/com/openbravo/images/tables.png", "Menu.Tables", com.openbravo.pos.sales.restaurant.JPanelPlaces.class.getName());
         submenu.addPanel("/com/openbravo/images/products.png", "Menu.Vouchers", com.openbravo.pos.voucher.VoucherPanel.class.getName());
+        submenu.addPanel("/com/openbravo/images/bookmark.png", "Menu.DocumentSeries", com.openbravo.pos.admin.DocumentSeriesPanel.class.getName());
 
         submenu.addTitle("Menu.Panel.Maintenance.Reports");
         submenu.addPanel("/com/openbravo/images/reports.png", "Menu.UsersReport", "/com/openbravo/reports/users.bs");

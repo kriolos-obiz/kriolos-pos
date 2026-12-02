@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-115",
+        "ticket": "KP-226",
+        "agent": "antigravity",
+        "branch": "feature/KP-226-doc-series-ui",
+        "title": "Add DocumentSeriesPanel Admin UI, menu/role registration, i18n keys, and spec sync",
+        "description": "Implemented programmatic Swing DocumentSeriesPanel (kriolos:admin:doc-series:*) with master-detail table, live format preview, locale bootstrap (pt-PT, pt-CV, default), manual fiscal certification code registration, one-click active = false toggle, and post-use structural immutability locking; registered in MenuStatic, Menu.Root.bs, Role.Administrator.xml, and Role.Manager.xml; added EN and PT i18n keys; synced spec-document-series.adoc; added headless EDT DocumentSeriesPanelTest (1/1 passing) and verified full 34/34-module ./mvnw clean test BUILD SUCCESS.",
+        "completed_at": "2026-12-02T00:22:15Z"
+      },
+      {
         "id": "TASK-114",
         "ticket": "KP-225",
         "agent": "antigravity",
