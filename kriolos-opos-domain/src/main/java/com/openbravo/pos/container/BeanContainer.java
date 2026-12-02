@@ -64,6 +64,7 @@ public final class BeanContainer {
             Map.entry("com.openbravo.pos.pim.DataLogicUom", "com.openbravo.pos.pim.DataLogicUom"),
             Map.entry("com.openbravo.pos.sales.SharedTicketService", "com.openbravo.pos.sales.DataLogicReceipts"),
             Map.entry("com.openbravo.pos.sales.TicketLifecycleService", "com.openbravo.pos.sales.DataLogicSales"),
+            Map.entry("com.openbravo.pos.docseries.DocumentSeriesService", "com.openbravo.pos.docseries.DataLogicDocumentSeries"),
             Map.entry("com.openbravo.pos.suppliers.SupplierService", "com.openbravo.pos.suppliers.DataLogicSuppliers"),
             Map.entry("com.openbravo.pos.admin.PeopleService", "com.openbravo.pos.admin.DataLogicAdmin"),
             Map.entry("com.openbravo.pos.admin.SecurityService", "com.openbravo.pos.admin.DataLogicSystem"),

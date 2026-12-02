@@ -130,7 +130,8 @@ public class DocumentSeriesPanel extends JPanel implements JPanelView, BeanFacto
     @Override
     public void init(AppView app) throws BeanFactoryException {
         if (this.seriesService == null) {
-            this.seriesService = new DataLogicDocumentSeries(app.getSession());
+            DocumentSeriesService bean = app.getBean(DocumentSeriesService.class);
+            this.seriesService = bean != null ? bean : new DataLogicDocumentSeries(app.getSession());
         }
     }
 

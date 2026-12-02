@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-120",
+        "ticket": "KP-231",
+        "agent": "antigravity",
+        "branch": "feature/KP-231-pos-startup-bootstrap",
+        "title": "Wire DocumentSeries and AuditJournal interceptors at POS startup via PosLifecycleBootstrap",
+        "description": "Mapped DocumentSeriesService -> DataLogicDocumentSeries in BeanContainer, updated DocumentSeriesPanel to resolve the singleton via AppView.getBean, added PosLifecycleBootstrap composition root (config-driven via docseries.enabled and journal.enabled + SPI discovery), wired startup/login re-wiring and clean JournalService shutdown flush in ApplicationShell, verified with PosLifecycleBootstrapTest and full 34/34-module ./mvnw test BUILD SUCCESS.",
+        "completed_at": "2026-12-02T01:25:40Z"
+      },
+      {
         "id": "TASK-119",
         "ticket": "KP-230",
         "agent": "antigravity",

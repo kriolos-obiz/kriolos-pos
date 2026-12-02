@@ -29,6 +29,8 @@ import com.openbravo.pos.container.BeanContainer;
 import com.openbravo.pos.spi.config.BootstrapConfig;
 import com.openbravo.pos.spi.config.BootstrapConfigFactory;
 import com.openbravo.pos.spi.datasource.DataSourceFactory;
+import com.openbravo.pos.spi.journal.JournalService;
+import com.openbravo.pos.spi.journal.NoOpJournalService;
 import javax.sql.DataSource;
 import com.openbravo.pos.container.BeanFactoryApp;
 import com.openbravo.pos.container.BeanFactoryException;
@@ -83,6 +85,7 @@ public class ApplicationShell extends JPanel implements AppView {
     @Deprecated
     private DataLogicSystem dlogicSystem;
     private CashManagementService cashManagementService;
+    private JournalService activeJournalService = NoOpJournalService.INSTANCE;
 
     private Properties hostSavedProperties = null;
     private CashRegister activeCash = new CashRegister();
@@ -353,6 +356,7 @@ public class ApplicationShell extends JPanel implements AppView {
 
         LOGGER.log(Level.WARNING, "INFO :: showMainAppPanel");
         if (closeAppView()) {
+            activeJournalService = PosLifecycleBootstrap.wire(this);
 
             principalApp = new WordspacePanel(this, user);
 
@@ -376,8 +380,20 @@ public class ApplicationShell extends JPanel implements AppView {
 
     //Release hardware,files,...
     private void releaseResources() {
+        closeActiveJournal();
         if (deviceTicket != null) {
             deviceTicket.getDeviceDisplay().clearVisor();
+        }
+    }
+
+    private void closeActiveJournal() {
+        if (activeJournalService != null) {
+            try {
+                activeJournalService.close();
+            } catch (Exception ex) {
+                LOGGER.log(Level.WARNING, "Error closing active JournalService", ex);
+            }
+            activeJournalService = NoOpJournalService.INSTANCE;
         }
     }
 
@@ -522,6 +538,7 @@ public class ApplicationShell extends JPanel implements AppView {
                 cashManagementService= null;
                 cashManagementService = new CashManagementServiceImpl(session);
                 hostSavedProperties = systemService.getResourceAsProperties(getHostPropertyId());
+                activeJournalService = PosLifecycleBootstrap.wire(ApplicationShell.this);
 
                 publish(AppLocal.getIntString("label.database.initcashinventory"));
                 setInventoryLocation();
