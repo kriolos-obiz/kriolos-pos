@@ -501,7 +501,8 @@ public class DataLogicDocumentSeries extends BeanFactoryDataSingle implements Do
     }
 
     private Optional<DocumentSeriesInfo> findByIdForUpdate(String seriesId) throws BasicException {
-        String sql = "SELECT " + SELECT_COLUMNS + " FROM doc_series WHERE id = ? FOR UPDATE";
+        String sql = "SELECT " + SELECT_COLUMNS + " FROM doc_series WHERE id = ?"
+                + (supportsForUpdate() ? " FOR UPDATE" : "");
         try (PreparedStatement ps = connection().prepareStatement(sql)) {
             ps.setString(1, seriesId);
             try (ResultSet rs = ps.executeQuery()) {
@@ -509,6 +510,15 @@ public class DataLogicDocumentSeries extends BeanFactoryDataSingle implements Do
             }
         } catch (SQLException ex) {
             throw new BasicException("Failed to lock document series for update: " + seriesId, ex);
+        }
+    }
+
+    private boolean supportsForUpdate() {
+        try {
+            String product = connection().getMetaData().getDatabaseProductName();
+            return product == null || !product.toLowerCase().contains("sqlite");
+        } catch (SQLException ex) {
+            return true;
         }
     }
 

@@ -86,9 +86,13 @@
                 <constraints nullable="false"/>
             </column>
         </createTable>
-        <addUniqueConstraint tableName="doc_series"
-                             columnNames="company_id, store_id, terminal_id, doc_type, code"
-                             constraintName="uq_doc_series_scope_code"/>
+        <createIndex indexName="uq_doc_series_scope_code" tableName="doc_series" unique="true">
+            <column name="company_id"/>
+            <column name="store_id"/>
+            <column name="terminal_id"/>
+            <column name="doc_type"/>
+            <column name="code"/>
+        </createIndex>
         <createIndex indexName="idx_doc_series_resolve" tableName="doc_series">
             <column name="company_id"/>
             <column name="doc_type"/>
@@ -109,7 +113,7 @@
                 <constraints nullable="false" primaryKey="true" primaryKeyName="pk_ticket_references"/>
             </column>
             <column name="ticket_id" type="VARCHAR(255)">
-                <constraints nullable="false"/>
+                <constraints nullable="false" foreignKeyName="fk_ticket_refs_ticket" references="tickets(id)"/>
             </column>
             <column name="ref_ticket_id" type="VARCHAR(255)"/>
             <column name="ref_doc_type" type="VARCHAR(32)">
@@ -126,15 +130,6 @@
                 <constraints nullable="false"/>
             </column>
         </createTable>
-        <addForeignKeyConstraint baseColumnNames="ticket_id"
-                                 baseTableName="ticket_references"
-                                 constraintName="fk_ticket_refs_ticket"
-                                 deferrable="false"
-                                 initiallyDeferred="false"
-                                 onDelete="RESTRICT"
-                                 onUpdate="RESTRICT"
-                                 referencedColumnNames="id"
-                                 referencedTableName="tickets"/>
         <createIndex indexName="idx_ticket_refs_ticket" tableName="ticket_references">
             <column name="ticket_id"/>
         </createIndex>

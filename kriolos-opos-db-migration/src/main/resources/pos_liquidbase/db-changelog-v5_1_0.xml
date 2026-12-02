@@ -71,7 +71,7 @@
                 <constraints nullable="false" primaryKey="true" primaryKeyName="pk_tickettaxes"/>
             </column>
             <column name="ticket" type="VARCHAR(255)">
-                <constraints nullable="false"/>
+                <constraints nullable="false" foreignKeyName="fk_tickettaxes_ticket" references="tickets(id)"/>
             </column>
             <column name="taxid" type="VARCHAR(255)">
                 <constraints nullable="false"/>
@@ -101,15 +101,6 @@
                 <constraints nullable="false"/>
             </column>
         </createTable>
-        <addForeignKeyConstraint baseColumnNames="ticket"
-                                 baseTableName="tickettaxes"
-                                 constraintName="fk_tickettaxes_ticket"
-                                 deferrable="false"
-                                 initiallyDeferred="false"
-                                 onDelete="RESTRICT"
-                                 onUpdate="RESTRICT"
-                                 referencedColumnNames="id"
-                                 referencedTableName="tickets"/>
         <createIndex indexName="idx_tickettaxes_ticket" tableName="tickettaxes">
             <column name="ticket"/>
         </createIndex>
@@ -125,7 +116,8 @@
         <comment>Create ticketcustomers table storing immutable 1:0..1 customer snapshot at checkout</comment>
         <createTable tableName="ticketcustomers">
             <column name="ticket" type="VARCHAR(255)">
-                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_ticketcustomers"/>
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_ticketcustomers"
+                             foreignKeyName="fk_ticketcustomers_ticket" references="tickets(id)"/>
             </column>
             <column name="customer_id" type="VARCHAR(255)"/>
             <column name="searchkey" type="VARCHAR(255)"/>
@@ -145,15 +137,6 @@
             <column name="is_vip" type="BOOLEAN"/>
             <column name="discount" type="DECIMAL(10,6)"/>
         </createTable>
-        <addForeignKeyConstraint baseColumnNames="ticket"
-                                 baseTableName="ticketcustomers"
-                                 constraintName="fk_ticketcustomers_ticket"
-                                 deferrable="false"
-                                 initiallyDeferred="false"
-                                 onDelete="RESTRICT"
-                                 onUpdate="RESTRICT"
-                                 referencedColumnNames="id"
-                                 referencedTableName="tickets"/>
         <createIndex indexName="idx_ticketcustomers_custid" tableName="ticketcustomers">
             <column name="customer_id"/>
         </createIndex>
@@ -166,7 +149,7 @@
                 <constraints nullable="false" primaryKey="true" primaryKeyName="pk_ticketsecurity"/>
             </column>
             <column name="ticket" type="VARCHAR(255)">
-                <constraints nullable="false"/>
+                <constraints nullable="false" foreignKeyName="fk_ticketsecurity_ticket" references="tickets(id)"/>
             </column>
             <column name="region_code" type="VARCHAR(16)">
                 <constraints nullable="false"/>
@@ -188,18 +171,10 @@
                 <constraints nullable="false"/>
             </column>
         </createTable>
-        <addForeignKeyConstraint baseColumnNames="ticket"
-                                 baseTableName="ticketsecurity"
-                                 constraintName="fk_ticketsecurity_ticket"
-                                 deferrable="false"
-                                 initiallyDeferred="false"
-                                 onDelete="RESTRICT"
-                                 onUpdate="RESTRICT"
-                                 referencedColumnNames="id"
-                                 referencedTableName="tickets"/>
-        <addUniqueConstraint columnNames="ticket, scheme"
-                             constraintName="uk_ticketsecurity_ticket_scheme"
-                             tableName="ticketsecurity"/>
+        <createIndex indexName="uk_ticketsecurity_ticket_scheme" tableName="ticketsecurity" unique="true">
+            <column name="ticket"/>
+            <column name="scheme"/>
+        </createIndex>
         <createIndex indexName="idx_ticketsecurity_region_scheme" tableName="ticketsecurity">
             <column name="region_code"/>
             <column name="scheme"/>

@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-121",
+        "ticket": "KP-232",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-232-sqlite-liquibase-compatibility",
+        "title": "Fix Liquibase v5.1.0/v5.2.0 constraints and FOR UPDATE for SQLite compatibility",
+        "description": "Replaced standalone addForeignKeyConstraint and addUniqueConstraint tags in db-changelog-v5_1_0.xml and db-changelog-v5_2_0.xml with SQLite-compatible inline column foreign keys and unique createIndex definitions; guarded SELECT ... FOR UPDATE in DataLogicDocumentSeries for SQLite; added sqlite-jdbc test scope and SqliteSchemaMigrationTest verifying all 188 Liquibase changesets on real SQLite (BUILD SUCCESS: 5/5 in db-migration, 247/247 in domain).",
+        "completed_at": "2026-12-02T01:45:40Z"
+      },
+      {
         "id": "TASK-120",
         "ticket": "KP-231",
         "agent": "antigravity",
