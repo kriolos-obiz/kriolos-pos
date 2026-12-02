@@ -17,18 +17,19 @@
 package com.openbravo.data.loader;
 
 import com.openbravo.basic.BasicException;
+import java.util.Date;
 
 /**
  *
  * @author James Bolongan
  */
 
-public class SerializerReadDate implements SerializerRead {
+public class SerializerReadDate implements SerializerRead<Date> {
 
     /**
      *
      */
-    public static final SerializerRead INSTANCE = new SerializerReadDate();
+    public static final SerializerRead<Date> INSTANCE = new SerializerReadDate();
 
     /** Creates a new instance of SerializerReadImage */
     private SerializerReadDate() {
@@ -41,7 +42,7 @@ public class SerializerReadDate implements SerializerRead {
      * @throws BasicException
      */
     @Override
-    public Object readValues(DataRead dr) throws BasicException {
+    public Date readValues(DataRead dr) throws BasicException {
         return Datas.TIMESTAMP.getValue(dr, 1);
     }
 }

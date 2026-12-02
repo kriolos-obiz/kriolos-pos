@@ -53,7 +53,7 @@ import java.util.logging.Logger;
 /**
  * Programmatic Swing dialog panel for searching and selecting {@link PeopleInfo} records.
  */
-public class JPeopleFinderPanel extends JPanel implements EditorCreator {
+public class JPeopleFinderPanel extends JPanel implements EditorCreator<Object> {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -151,7 +151,9 @@ public class JPeopleFinderPanel extends JPanel implements EditorCreator {
         jScrollPane1.getVerticalScrollBar().setPreferredSize(new Dimension(35, 35));
         m_jtxtName.addEditorKeys(m_jKeys);
         m_jtxtName.reset();
-        lpr = new ListProviderCreator<>(dlPeople != null ? dlPeople.getPeopleList() : null, this);
+        @SuppressWarnings({"unchecked", "rawtypes"})
+        ListProvider<PeopleInfo> provider = new ListProviderCreator(dlPeople != null ? dlPeople.getPeopleList() : null, this);
+        lpr = provider;
         jListPeople.setCellRenderer(new PeopleRenderer());
 
         if (getRootPane() != null) {

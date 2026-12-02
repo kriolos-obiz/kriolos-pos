@@ -250,6 +250,7 @@ public class ResultSetTableModel implements TableModel {
    * @throws Throwable if something goes wrong
    */
   @Override
+  @SuppressWarnings("deprecation")
   public void finalize() throws Throwable {
     try {
       m_Helper.getResultSet().close();

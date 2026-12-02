@@ -32,6 +32,8 @@ import java.util.GregorianCalendar;
  * @author JG uniCenta
  */
 public class JClockPanel extends javax.swing.JPanel {
+
+    private static final long serialVersionUID = 1L;
     
     private static Calendar m_calendar = new GregorianCalendar(); // solo de ayuda...
     

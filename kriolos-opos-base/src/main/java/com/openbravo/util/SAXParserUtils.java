@@ -28,6 +28,9 @@ import org.xml.sax.SAXNotSupportedException;
  */
 public class SAXParserUtils {
 
+    private SAXParserUtils() {
+    }
+
     public static SAXParserFactory newSecureInstance() throws ParserConfigurationException, SAXNotRecognizedException, SAXNotSupportedException {
         SAXParserFactory spf = SAXParserFactory.newInstance();
         spf.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);

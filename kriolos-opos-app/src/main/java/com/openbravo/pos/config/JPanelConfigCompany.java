@@ -26,7 +26,9 @@ import javax.swing.ImageIcon;
  * @author JG uniCenta
  */
 public class JPanelConfigCompany extends javax.swing.JPanel implements PanelConfig {
-    
+
+    private static final long serialVersionUID = 1L;
+
     private final DirtyManager dirty = new DirtyManager();
 
 

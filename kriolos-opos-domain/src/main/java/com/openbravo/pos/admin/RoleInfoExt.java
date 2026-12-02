@@ -27,6 +27,8 @@ import com.openbravo.data.loader.DataRead;
  */
 public class RoleInfoExt extends RoleInfo {
 
+    private static final long serialVersionUID = 1L;
+
     public RoleInfoExt() {
         super();
     }
@@ -45,7 +47,7 @@ public class RoleInfoExt extends RoleInfo {
         return new String[]{m_sName};
     }
     
-    public Comparable[] toComparableArray() {
-        return new Comparable[]{m_sName};
+    public Comparable<?>[] toComparableArray() {
+        return new Comparable<?>[]{m_sName};
     }
 }

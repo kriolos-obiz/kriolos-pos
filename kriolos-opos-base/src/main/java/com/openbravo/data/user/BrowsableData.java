@@ -239,7 +239,7 @@ public class BrowsableData<E> implements ListModel<E> {
      * @return
      * @throws BasicException
      */
-    public final int findNext(int index, Finder f) throws BasicException {
+    public final int findNext(int index, Finder<? super E> f) throws BasicException {
         int i = index + 1;
         
         // search up to the end of the recordset

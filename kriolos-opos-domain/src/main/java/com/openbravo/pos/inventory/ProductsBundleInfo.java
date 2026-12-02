@@ -79,7 +79,7 @@ public class ProductsBundleInfo {
     }
     
     
-    public static SerializerRead getSerializerRead() {
+    public static SerializerRead<ProductsBundleInfo> getSerializerRead() {
         return (DataRead dr) -> new ProductsBundleInfo(dr.getString(1)
                 , dr.getString(2)
                 , dr.getString(3)

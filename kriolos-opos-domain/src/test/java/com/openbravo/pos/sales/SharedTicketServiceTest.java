@@ -31,6 +31,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("SharedTicketService Port Test Suite")
+@SuppressWarnings("deprecation")
 class SharedTicketServiceTest {
 
     @Test

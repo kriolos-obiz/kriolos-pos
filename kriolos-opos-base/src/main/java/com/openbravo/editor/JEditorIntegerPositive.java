@@ -26,8 +26,12 @@ public class JEditorIntegerPositive extends JEditorNumber<Integer> {
 
     private static final long serialVersionUID = 1L;
 
+    public JEditorIntegerPositive() {
+        super();
+    }
+
     @Override
-    protected Formats getFormat() {
+    protected Formats<Integer> getFormat() {
         return Formats.INT;
     }
 

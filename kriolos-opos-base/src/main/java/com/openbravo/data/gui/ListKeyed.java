@@ -25,7 +25,9 @@ import java.util.List;
  * @author adrianromero
  * @param <K>
  */
-public class ListKeyed<K extends IKeyed> extends ArrayList<K> {
+public class ListKeyed<K extends IKeyed<?>> extends ArrayList<K> {
+
+    private static final long serialVersionUID = 1L;
     
     /**
      *

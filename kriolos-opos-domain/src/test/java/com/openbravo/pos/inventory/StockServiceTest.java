@@ -35,6 +35,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("StockService & InventoryService Port Test Suite")
+@SuppressWarnings({"deprecation", "removal"})
 class StockServiceTest extends AbstractLiquibaseDatabaseTest {
 
     private static class MockStockService implements StockService {

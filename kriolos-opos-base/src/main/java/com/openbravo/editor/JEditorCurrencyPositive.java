@@ -26,8 +26,12 @@ public class JEditorCurrencyPositive extends JEditorDoublePositive {
 
     private static final long serialVersionUID = 1L;
 
+    public JEditorCurrencyPositive() {
+        super();
+    }
+
     @Override
-    protected Formats getFormat() {
+    protected Formats<Double> getFormat() {
         return Formats.CURRENCY;
     }     
 }

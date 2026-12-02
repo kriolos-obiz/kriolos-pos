@@ -448,6 +448,8 @@ public class JPanelConfiguration extends JPanel implements JPanelView {
 
     public class CloseEvent extends java.util.EventObject {
 
+        private static final long serialVersionUID = 1L;
+
         public CloseEvent(Object source) {
             super(source);
         }

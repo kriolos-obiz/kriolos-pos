@@ -28,6 +28,8 @@ import java.util.Date;
  * @author JG uniCenta 
  */
 public class SupplierInfoExt extends SupplierInfo {
+
+    private static final long serialVersionUID = 1L;
     
     protected String suppliertaxid;
     protected String card;

@@ -134,6 +134,7 @@ public final class FlyEffect {
     }
 
     private static class FlyingChip extends JComponent {
+        private static final long serialVersionUID = 1L;
         private final String text;
         private final Color bg;
         private final Color fg;

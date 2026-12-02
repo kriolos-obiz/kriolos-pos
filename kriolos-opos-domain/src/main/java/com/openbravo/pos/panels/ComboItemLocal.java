@@ -25,7 +25,7 @@ import com.openbravo.basic.AppLocal;
  * Created on February 12, 2007, 10:49 PM
  *
  */
-public class ComboItemLocal implements IKeyed {
+public class ComboItemLocal implements IKeyed<Object> {
 
     /**
      *

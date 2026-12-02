@@ -27,6 +27,12 @@ import javax.swing.table.AbstractTableModel;
  */
 public class GenericTableModel<T> extends AbstractTableModel {
 
+    private static final long serialVersionUID = 1L;
+
+    public GenericTableModel() {
+        super();
+    }
+
     List<T> rows = new ArrayList<>();
     //private final Map<String, Column<T, ?>> columnKeys = new HashMap<>();
 
@@ -47,6 +53,9 @@ public class GenericTableModel<T> extends AbstractTableModel {
 
     public static class Column<T, V> {
 
+        public Column() {
+            super();
+        }
     }
 
     @FunctionalInterface

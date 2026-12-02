@@ -21,6 +21,8 @@ package com.openbravo.pos.container;
  * @author adrianromero
  */
 public class BeanFactoryException extends java.lang.RuntimeException {
+
+    private static final long serialVersionUID = 1L;
     
     /**
      * Creates a new instance of <code>BeanFactoryException</code> without detail message.

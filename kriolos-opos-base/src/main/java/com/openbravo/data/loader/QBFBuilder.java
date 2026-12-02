@@ -37,7 +37,7 @@ public class QBFBuilder implements ISQLBuilderStatic {
      * @param tb
      * @param asFindFields 
      */
-    public QBFBuilder(TableDefinition tb, String[] asFindFields) {
+    public QBFBuilder(TableDefinition<?> tb, String[] asFindFields) {
         StringBuilder sent = new StringBuilder();
         sent.append("select ");
         for (int i = 0; i < tb.getFields().length; i++) {
@@ -81,13 +81,14 @@ public class QBFBuilder implements ISQLBuilderStatic {
      * @throws BasicException
      */
     @Override
-    public String getSQL(SerializerWrite sw, Object params) throws BasicException {
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public String getSQL(SerializerWrite<?> sw, Object params) throws BasicException {
 
         QBFDataWrite dwrite = new QBFDataWrite(m_asFindFields);
         if (sw == null || params == null) {
             return m_sSentNullFilter;
         } else {
-            sw.writeValues(dwrite, params);
+            ((SerializerWrite) sw).writeValues(dwrite, params);
             String sFilter = dwrite.getFilter();
             if (sFilter.length() == 0) {
                 return m_sSentNullFilter;

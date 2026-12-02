@@ -114,24 +114,18 @@ public class ProductStock implements Serializable{
         this.memodate = memodate;
     }    
 
-    public static SerializerRead getSerializerRead() {
-        return new SerializerRead() {
+    public static SerializerRead<ProductStock> getSerializerRead() {
+        return (DataRead dr) -> {
+            String pId = dr.getString(1);
+            String location = dr.getString(2);
+            Double units = dr.getDouble(3);
+            Double minimum = dr.getDouble(4);
+            Double maximum = dr.getDouble(5);
+            Double pricebuy = dr.getDouble(6);
+            Double pricesell = dr.getDouble(7);
+            Date memodate = dr.getTimestamp(8);
 
-            @Override
-            public Object readValues(DataRead dr) throws BasicException {
-
-                String pId = dr.getString(1);                
-                String location = dr.getString(2);
-                Double units = dr.getDouble(3);
-                Double minimum = dr.getDouble(4);
-                Double maximum = dr.getDouble(5);
-                Double pricebuy = dr.getDouble(6);                
-                Double pricesell = dr.getDouble(7);
-                Date memodate = dr.getTimestamp(8);                
-                
-                return 
-                    new ProductStock(pId, location, units, minimum, maximum, pricebuy, pricesell, memodate);                
-            }
+            return new ProductStock(pId, location, units, minimum, maximum, pricebuy, pricesell, memodate);
         };
     }
 }

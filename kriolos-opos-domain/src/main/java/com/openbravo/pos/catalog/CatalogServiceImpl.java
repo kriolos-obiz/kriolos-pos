@@ -149,46 +149,53 @@ public class CatalogServiceImpl extends BeanFactoryDataSingle implements Catalog
     }
 
     @Override
-    public ListProvider getProductListProvider() {
+    public ListProvider<Object[]> getProductListProvider() {
         return dataLogicProducts.getProductListProvider();
     }
 
     @Override
-    public ListProvider getProductListProvider(EditorCreator filter) {
+    public ListProvider<Object[]> getProductListProvider(EditorCreator<?> filter) {
         return dataLogicProducts.getProductListProvider(filter);
     }
 
     @Override
+    @Deprecated
     public SentenceList<ProductInfoExt> getProductList() {
         return dataLogicProducts.getProductList();
     }
 
     @Override
+    @Deprecated
     public SentenceList<ProductInfoExt> getProductListNormal() {
         return dataLogicProducts.getProductListNormal();
     }
 
     @Override
+    @Deprecated
     public SentenceList<ProductInfoExt> getProductListAuxiliar() {
         return dataLogicProducts.getProductListAuxiliar();
     }
 
     @Override
+    @Deprecated
     public SentenceList<Object[]> getProductCatQBF() {
         return dataLogicProducts.getProductCatQBF();
     }
 
     @Override
+    @Deprecated
     public SentenceExec productInsert() {
         return dataLogicProducts.productInsert();
     }
 
     @Override
+    @Deprecated
     public SentenceExec productUpdate() {
         return dataLogicProducts.productUpdate();
     }
 
     @Override
+    @Deprecated
     public SentenceExec getProductCatDelete() {
         return dataLogicProducts.getProductCatDelete();
     }
@@ -240,6 +247,7 @@ public class CatalogServiceImpl extends BeanFactoryDataSingle implements Catalog
     }
 
     @Override
+    @Deprecated
     public SentenceList<CategoryInfo> getCategoriesList_1() {
         return dataLogicCategories.getCategoriesList_1();
     }

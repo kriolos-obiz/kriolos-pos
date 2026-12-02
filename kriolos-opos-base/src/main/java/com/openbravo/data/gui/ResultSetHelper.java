@@ -109,7 +109,7 @@ public class ResultSetHelper {
       }
 
       // column classes
-      m_ColumnClasses = new Class[meta.getColumnCount()];
+      m_ColumnClasses = new Class<?>[meta.getColumnCount()];
       for (i = 1; i <= meta.getColumnCount(); i++) {
         try {
           m_ColumnClasses[i - 1] = typeToClass(meta.getColumnType(i));

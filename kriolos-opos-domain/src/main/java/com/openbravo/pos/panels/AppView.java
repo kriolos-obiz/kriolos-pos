@@ -22,6 +22,7 @@ import com.openbravo.data.loader.Session;
 import com.openbravo.pos.spi.config.AppProperties;
 import com.openbravo.pos.container.BeanFactoryException;
 import com.openbravo.pos.admin.DataLogicSystem;
+import com.openbravo.pos.admin.SystemService;
 import com.openbravo.pos.spi.config.BootstrapConfig;
 import com.openbravo.pos.spi.hardware.DeviceTicket;
 
@@ -100,7 +101,7 @@ public interface AppView {
      */
     default TicketParser createTicketParser() {
         try {
-            DataLogicSystem dlSystem = getBean(DataLogicSystem.class);
+            SystemService dlSystem = getBean(DataLogicSystem.class);
             return new TicketParser(getDeviceTicket(), dlSystem);
         } catch (BeanFactoryException e) {
             throw new IllegalStateException("DataLogicSystem not available in AppView", e);
@@ -117,7 +118,7 @@ public interface AppView {
      */
     default TicketParser createTicketParser(DeviceTicket deviceTicket) {
         try {
-            DataLogicSystem dlSystem = getBean(DataLogicSystem.class);
+            SystemService dlSystem = getBean(DataLogicSystem.class);
             return new TicketParser(deviceTicket, dlSystem);
         } catch (BeanFactoryException e) {
             throw new IllegalStateException("DataLogicSystem not available in AppView", e);

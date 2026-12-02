@@ -29,6 +29,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("InventoryService Port & Stock Commands Contract Test Suite")
+@SuppressWarnings("deprecation")
 class InventoryServiceTest extends AbstractLiquibaseDatabaseTest {
 
     @Test

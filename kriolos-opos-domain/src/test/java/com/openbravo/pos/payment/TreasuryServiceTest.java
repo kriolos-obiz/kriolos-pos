@@ -35,6 +35,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("TreasuryService Port & Payment Movement Commands Contract Test Suite")
+@SuppressWarnings("deprecation")
 class TreasuryServiceTest extends AbstractLiquibaseDatabaseTest {
 
     @Test

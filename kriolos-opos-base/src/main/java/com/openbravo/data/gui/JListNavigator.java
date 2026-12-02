@@ -19,6 +19,7 @@ package com.openbravo.data.gui;
 import java.awt.Dimension;
 import java.awt.Rectangle;
 import javax.swing.ListCellRenderer;
+import javax.swing.ListModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import com.openbravo.basic.BasicException;
@@ -31,15 +32,17 @@ import com.openbravo.data.user.BrowseListener;
  * @author JG uniCenta
  */
 public class JListNavigator extends javax.swing.JPanel implements BrowseListener, ListSelectionListener {
+
+    private static final long serialVersionUID = 1L;
     
     /**
      *
      */
-    protected BrowsableEditableData m_bd;
+    protected BrowsableEditableData<?> m_bd;
     
     /** Creates new form JListBrowse
      * @param bd */
-    public JListNavigator(BrowsableEditableData bd) {
+    public JListNavigator(BrowsableEditableData<?> bd) {
         this(bd, false);
     }
     
@@ -48,7 +51,8 @@ public class JListNavigator extends javax.swing.JPanel implements BrowseListener
      * @param bd
      * @param bTouchable
      */
-    public JListNavigator(BrowsableEditableData bd, boolean bTouchable) {
+    @SuppressWarnings("unchecked")
+    public JListNavigator(BrowsableEditableData<?> bd, boolean bTouchable) {
         
         m_bd = bd;
         
@@ -63,7 +67,7 @@ public class JListNavigator extends javax.swing.JPanel implements BrowseListener
 
 
         m_jlist.addListSelectionListener(this);        
-        m_jlist.setModel(m_bd.getListModel());
+        m_jlist.setModel((ListModel<Object>) m_bd.getListModel());
         
         m_bd.addBrowseListener(this);
     }
@@ -72,8 +76,9 @@ public class JListNavigator extends javax.swing.JPanel implements BrowseListener
      *
      * @param cellRenderer
      */
-    public void setCellRenderer(ListCellRenderer cellRenderer) {
-        m_jlist.setCellRenderer(cellRenderer);
+    @SuppressWarnings("unchecked")
+    public void setCellRenderer(ListCellRenderer<?> cellRenderer) {
+        m_jlist.setCellRenderer((ListCellRenderer<Object>) cellRenderer);
     }
     
     /**
@@ -120,7 +125,7 @@ public class JListNavigator extends javax.swing.JPanel implements BrowseListener
         setName("kriolos:base:list-navigator");
 
         jScrollPane1 = new javax.swing.JScrollPane();
-        m_jlist = new javax.swing.JList();
+        m_jlist = new javax.swing.JList<>();
 
         setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         setPreferredSize(new java.awt.Dimension(300, 2));
@@ -140,6 +145,6 @@ public class JListNavigator extends javax.swing.JPanel implements BrowseListener
     
     
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JList m_jlist;
+    private javax.swing.JList<Object> m_jlist;
     
 }

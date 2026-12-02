@@ -147,6 +147,7 @@ public final class TicketInfo implements SerializableRead, Externalizable {
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException {
         id = (String) in.readObject();
         ticketType = in.readInt();

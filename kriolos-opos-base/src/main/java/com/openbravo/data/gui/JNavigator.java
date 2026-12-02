@@ -31,12 +31,14 @@ import com.openbravo.data.user.StateListener;
  */
 public class JNavigator extends javax.swing.JPanel implements BrowseListener, StateListener {
 
+    private static final long serialVersionUID = 1L;
+
     public final static int BUTTONS_ALL = 0;
     public final static int BUTTONS_NONAVIGATE = 1;
 
-    protected BrowsableEditableData m_bd;
-    protected ComparatorCreator m_cc;
-    protected FindInfo m_LastFindInfo;  
+    protected BrowsableEditableData<?> m_bd;
+    protected ComparatorCreator<?> m_cc;
+    protected FindInfo<?> m_LastFindInfo;  
 
     private javax.swing.JButton jbtnFind = null;
     private javax.swing.JButton jbtnSort = null;
@@ -52,7 +54,7 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
      * @param vec
      * @param cc
      * @param iButtons */
-    public JNavigator(BrowsableEditableData bd, Vectorer vec, ComparatorCreator cc, int iButtons) {
+    public JNavigator(BrowsableEditableData<?> bd, Vectorer<?> vec, ComparatorCreator<?> cc, int iButtons) {
 
         initComponents();
         
@@ -158,7 +160,7 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
         if (vec == null) {
             m_LastFindInfo = null;
         } else {
-            m_LastFindInfo = new FindInfo(vec);
+            m_LastFindInfo = new FindInfo<>(vec);
             jbtnFind = new javax.swing.JButton();
             jbtnFind.setPreferredSize(new java.awt.Dimension(60,45));            
             jbtnFind.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/search24.png")));
@@ -196,11 +198,11 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
         bd.addStateListener(this);
     }
 
-    public JNavigator(BrowsableEditableData bd) {
+    public JNavigator(BrowsableEditableData<?> bd) {
         this(bd, null, null, BUTTONS_ALL);
     }
 
-    public JNavigator(BrowsableEditableData bd, Vectorer vec, ComparatorCreator cc) {
+    public JNavigator(BrowsableEditableData<?> bd, Vectorer<?> vec, ComparatorCreator<?> cc) {
         this(bd, vec, cc, BUTTONS_ALL);
     }
 
@@ -235,11 +237,12 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
         }
     }   
     
+    @SuppressWarnings("unchecked")
     private void jbtnSortActionPerformed(java.awt.event.ActionEvent evt) {                                         
         try {
-            Comparator c = JSortPanel.showMessage(this, m_cc);
+            Comparator<?> c = JSortPanel.showMessage(this, m_cc);
             if (c != null) {
-                m_bd.sort(c);
+                ((BrowsableEditableData<Object>) m_bd).sort((Comparator<Object>) c);
             }
         } catch (BasicException eD) {
             MessageInf msg = new MessageInf(MessageInf.SGN_NOTICE, AppLocal.getIntString("message.nolistdata"), eD);
@@ -247,14 +250,15 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
         }  
     }
     
+    @SuppressWarnings("unchecked")
     private void jbtnFindActionPerformed(java.awt.event.ActionEvent evt) {                                         
         
         try {
-            FindInfo newFindInfo = JFindPanel.showMessage(this, m_LastFindInfo);
+            FindInfo<?> newFindInfo = JFindPanel.showMessage(this, m_LastFindInfo);
             if (newFindInfo != null) {
                 m_LastFindInfo = newFindInfo;
                 
-                int index = m_bd.findNext(newFindInfo);
+                int index = ((BrowsableEditableData<Object>) m_bd).findNext((FindInfo<Object>) newFindInfo);
                 if (index < 0) {
                     MessageInf msg = new MessageInf(MessageInf.SGN_NOTICE, AppLocal.getIntString("message.norecord"));
                     msg.show(this);

@@ -31,6 +31,8 @@ import javax.swing.border.LineBorder;
  */
 public class JCalendarPanel extends javax.swing.JPanel {
 
+    private static final long serialVersionUID = 1L;
+
 
 
     private Date m_date;    
@@ -218,6 +220,8 @@ public class JCalendarPanel extends javax.swing.JPanel {
     }
 
     private static class JButtonDate extends JButton {
+
+        private static final long serialVersionUID = 1L;
 
         public Date DateInf;
 

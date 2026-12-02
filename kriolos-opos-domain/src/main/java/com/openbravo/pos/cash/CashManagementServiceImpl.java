@@ -28,10 +28,10 @@ public class CashManagementServiceImpl implements CashManagementService {
 
     @Override
     public void addCloseCash(CashRegister cash) throws BasicException {
-        final SentenceExec m_insertcash = new StaticSentence(this.session,
+        final SentenceExec m_insertcash = new StaticSentence<>(this.session,
                 "INSERT INTO closedcash(MONEY, HOST, HOSTSEQUENCE, DATESTART, DATEEND, NOSALES) "
                 + "VALUES (?, ?, ?, ?, ?, 0)",
-                new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING, Datas.INT, Datas.TIMESTAMP, Datas.TIMESTAMP}));
+                new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.INT, Datas.TIMESTAMP, Datas.TIMESTAMP}));
 
         Object[] cashParamenter = new Object[]{cash.getMoney(), cash.getHost(), cash.getHostsequence(), cash.getStartDate(), cash.getEndDate()};
         m_insertcash.exec(cashParamenter);
@@ -40,9 +40,9 @@ public class CashManagementServiceImpl implements CashManagementService {
     @Override
     public void closeCash(CloseCashCommand command) throws BasicException {
         Objects.requireNonNull(command, "CloseCashCommand must not be null");
-        new StaticSentence(session,
+        new StaticSentence<>(session,
                 "UPDATE closedcash SET DATEEND = ?, NOSALES = ? WHERE HOST = ? AND MONEY = ?",
-                new SerializerWriteBasic(new Datas[]{
+                new SerializerWriteBasic(new Datas<?>[]{
             Datas.TIMESTAMP,
             Datas.INT,
             Datas.STRING,
@@ -58,29 +58,30 @@ public class CashManagementServiceImpl implements CashManagementService {
 
     @Override
     public CashRegister getCloseCashBySequence(String host, int sequence) throws BasicException {
-        return (CashRegister) new StaticSentence(session,
+        return new StaticSentence<>(session,
                 "SELECT money, host, hostsequence, datestart, dateend, nosales "
                 + "FROM closedcash "
                 + "WHERE hostsequence = ? AND dateend IS NOT NULL AND host = ?",
-                new SerializerWriteBasic(new Datas[]{Datas.INT, Datas.STRING}),
-                new SerializerReadClass(CashRegister.class))
+                new SerializerWriteBasic(new Datas<?>[]{Datas.INT, Datas.STRING}),
+                new SerializerReadClass<>(CashRegister.class))
                 .find(new Object[]{sequence, host});
     }
 
+    @SuppressWarnings("unchecked")
     public int getCloseCashSequenceByHost(String host) throws BasicException {
-        final SentenceFind m_sequencecash = new PreparedSentence(this.session,
+        final SentenceFind<Integer> m_sequencecash = new PreparedSentence<String, Integer>(this.session,
                 "SELECT MAX(HOSTSEQUENCE) FROM closedcash WHERE HOST = ?",
                 SerializerWriteString.INSTANCE,
                 SerializerReadInteger.INSTANCE);
 
-        Integer i = (Integer) m_sequencecash.find(host);
+        Integer i = m_sequencecash.find(host);
         return (i == null) ? 0 : i;
     }
 
     @Override
     public boolean isCashActive(String id) throws BasicException {
 
-        return new PreparedSentence(this.session,
+        return new PreparedSentence<>(this.session,
                 "SELECT MONEY FROM closedcash WHERE DATEEND IS NULL AND MONEY = ?",
                 SerializerWriteString.INSTANCE,
                 SerializerReadString.INSTANCE).find(id)
@@ -90,47 +91,50 @@ public class CashManagementServiceImpl implements CashManagementService {
     @Override
     public CashRegister getCloseCashByMoney(String moneyToken) throws BasicException {
 
-        return (CashRegister) new PreparedSentence(this.session,
+        return new PreparedSentence<>(this.session,
                 "SELECT money, host, hostsequence, datestart, dateend, nosales "
                 + "FROM closedcash WHERE MONEY = ?",
                 SerializerWriteString.INSTANCE,
-                new SerializerReadClass(CashRegister.class))
+                new SerializerReadClass<>(CashRegister.class))
                 .find(moneyToken);
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public int getNumOfNoSales(Date startDate) throws BasicException {
-        Object result = new StaticSentence(session,
+        Integer result = new StaticSentence<Object[], Integer>(session,
                 "SELECT COUNT(*) FROM draweropened WHERE TICKETID = 'No Sale' AND OPENDATE > ?",
-                new SerializerWriteBasic(new Datas[]{Datas.TIMESTAMP}),
+                new SerializerWriteBasic(new Datas<?>[]{Datas.TIMESTAMP}),
                 com.openbravo.data.loader.SerializerReadInteger.INSTANCE)
                 .find(new Object[]{startDate});
-        return result == null ? 0 : ((Number) result).intValue();
+        return result == null ? 0 : result;
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public int getNumOfRemovedLines(Date startDate) throws BasicException {
-        Object result = new StaticSentence(session,
+        Integer result = new StaticSentence<Object[], Integer>(session,
                 "SELECT COUNT(*) FROM lineremoved WHERE REMOVEDDATE > ?",
-                new SerializerWriteBasic(new Datas[]{Datas.TIMESTAMP}),
+                new SerializerWriteBasic(new Datas<?>[]{Datas.TIMESTAMP}),
                 com.openbravo.data.loader.SerializerReadInteger.INSTANCE)
                 .find(new Object[]{startDate});
-        return result == null ? 0 : ((Number) result).intValue();
+        return result == null ? 0 : result;
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public int getNumOfVoidLines(Date startDate) throws BasicException {
-        Object result = new StaticSentence(session,
+        Integer result = new StaticSentence<Object[], Integer>(session,
                 "SELECT COUNT(*) FROM lineremoved WHERE TICKETID = 'Void' AND REMOVEDDATE >= ?",
-                new SerializerWriteBasic(new Datas[]{Datas.TIMESTAMP}),
+                new SerializerWriteBasic(new Datas<?>[]{Datas.TIMESTAMP}),
                 com.openbravo.data.loader.SerializerReadInteger.INSTANCE)
                 .find(new Object[]{startDate});
-        return result == null ? 0 : ((Number) result).intValue();
+        return result == null ? 0 : result;
     }
 
     @Override
     public void saveSnapshot(com.openbravo.pos.domain.audit.ClosedCashSnapshot snapshot) throws BasicException {
-        new StaticSentence(session,
+        new StaticSentence<>(session,
                 "INSERT INTO closedcash_snapshot ("
                 + "id, closedcash_id, host, hostsequence, datestart, dateend, "
                 + "total_gross_sales, total_net_sales, total_taxes, total_payments, cash_in_drawer, cash_difference, "
@@ -138,7 +142,7 @@ public class CashManagementServiceImpl implements CashManagementService {
                 + "series_id, document_no, journal_event_id, previous_checksum, "
                 + "app_version, created_by, created_at) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                new SerializerWriteBasic(new Datas[]{
+                new SerializerWriteBasic(new Datas<?>[]{
                     Datas.STRING, Datas.STRING, Datas.STRING, Datas.INT, Datas.TIMESTAMP, Datas.TIMESTAMP,
                     Datas.DOUBLE, Datas.DOUBLE, Datas.DOUBLE, Datas.DOUBLE, Datas.DOUBLE, Datas.DOUBLE,
                     Datas.STRING, Datas.STRING, Datas.INT, Datas.STRING,
@@ -174,7 +178,7 @@ public class CashManagementServiceImpl implements CashManagementService {
 
     @Override
     public com.openbravo.pos.domain.audit.ClosedCashSnapshot getSnapshotByClosedCashId(String closedCashId) throws BasicException {
-        return (com.openbravo.pos.domain.audit.ClosedCashSnapshot) new PreparedSentence(this.session,
+        return new PreparedSentence<>(this.session,
                 "SELECT id, closedcash_id, host, hostsequence, datestart, dateend, "
                 + "total_gross_sales, total_net_sales, total_taxes, total_payments, cash_in_drawer, cash_difference, "
                 + "payload, payload_format, payload_version, payload_checksum, "
@@ -188,14 +192,14 @@ public class CashManagementServiceImpl implements CashManagementService {
 
     @Override
     public com.openbravo.pos.domain.audit.ClosedCashSnapshot getSnapshotBySequence(String host, int sequence) throws BasicException {
-        return (com.openbravo.pos.domain.audit.ClosedCashSnapshot) new StaticSentence(session,
+        return new StaticSentence<>(session,
                 "SELECT id, closedcash_id, host, hostsequence, datestart, dateend, "
                 + "total_gross_sales, total_net_sales, total_taxes, total_payments, cash_in_drawer, cash_difference, "
                 + "payload, payload_format, payload_version, payload_checksum, "
                 + "series_id, document_no, journal_event_id, previous_checksum, "
                 + "app_version, created_by, created_at "
                 + "FROM closedcash_snapshot WHERE host = ? AND hostsequence = ?",
-                new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.INT}),
+                new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.INT}),
                 com.openbravo.pos.domain.audit.ClosedCashSnapshotSerializerRead.INSTANCE)
                 .find(new Object[]{host, sequence});
     }

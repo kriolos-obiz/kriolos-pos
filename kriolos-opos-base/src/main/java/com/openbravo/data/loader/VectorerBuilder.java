@@ -23,7 +23,7 @@ import com.openbravo.basic.BasicException;
  *
  * @author JG uniCenta
  */
-public abstract class VectorerBuilder implements Vectorer {
+public abstract class VectorerBuilder implements Vectorer<Object> {
     
     /** Creates a new instance of VectorerBuilder */
     public VectorerBuilder() {
@@ -51,11 +51,11 @@ public abstract class VectorerBuilder implements Vectorer {
     
     private static class SerializableToArray implements DataWrite {
 
-        private ArrayList m_aParams;
+        private ArrayList<String> m_aParams;
 
         /** Creates a new instance of MetaParameter */
         public SerializableToArray() {
-            m_aParams = new ArrayList();
+            m_aParams = new ArrayList<>();
         }
         
         public void setDouble(int paramIndex, Double dValue) throws BasicException {
@@ -99,7 +99,7 @@ public abstract class VectorerBuilder implements Vectorer {
         }
         
         public String[] getValues() {
-            return (String[]) m_aParams.toArray(new String[m_aParams.size()]);
+            return m_aParams.toArray(new String[0]);
         } 
     }
 }

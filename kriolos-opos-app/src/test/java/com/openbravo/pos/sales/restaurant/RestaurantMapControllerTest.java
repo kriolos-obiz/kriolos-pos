@@ -180,6 +180,7 @@ public class RestaurantMapControllerTest {
     }
 
     private static class TestPlace extends Place {
+        private static final long serialVersionUID = 1L;
         private final String id;
         private final String name;
 

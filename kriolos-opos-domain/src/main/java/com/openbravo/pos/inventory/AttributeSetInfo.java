@@ -22,7 +22,7 @@ import com.openbravo.data.loader.IKeyed;
  *
  * @author adrianromero
  */
-public class AttributeSetInfo implements IKeyed {
+public class AttributeSetInfo implements IKeyed<String> {
 
     private String id;
     private String name;
@@ -46,7 +46,7 @@ public class AttributeSetInfo implements IKeyed {
      * @return
      */
     @Override
-    public Object getKey() {
+    public String getKey() {
         return id;
     }
 

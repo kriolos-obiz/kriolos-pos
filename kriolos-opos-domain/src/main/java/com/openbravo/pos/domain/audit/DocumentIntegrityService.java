@@ -54,7 +54,7 @@ public final class DocumentIntegrityService {
         mapper.registerModule(new JavaTimeModule());
         mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
         mapper.enable(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS);
-        mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
+        mapper.setDefaultPropertyInclusion(JsonInclude.Include.NON_NULL);
         mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
         return mapper;
     }
@@ -138,6 +138,8 @@ public final class DocumentIntegrityService {
      * Runtime exception thrown when document serialization or deserialization fails.
      */
     public static class DocumentSerializationException extends RuntimeException {
+        private static final long serialVersionUID = 1L;
+
         public DocumentSerializationException(String message, Throwable cause) {
             super(message, cause);
         }

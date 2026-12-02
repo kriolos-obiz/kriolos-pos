@@ -25,6 +25,8 @@ import javax.swing.*;
  * @author JG uniCenta
  */
 public class ListCellRendererBasic extends DefaultListCellRenderer {
+
+    private static final long serialVersionUID = 1L;
     
     private IRenderString m_renderer;
     
@@ -35,7 +37,7 @@ public class ListCellRendererBasic extends DefaultListCellRenderer {
     }
 
     @Override
-    public Component getListCellRendererComponent(JList list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+    public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
         super.getListCellRendererComponent(list, null, index, isSelected, cellHasFocus);
         
         String s = m_renderer.getRenderString(value);

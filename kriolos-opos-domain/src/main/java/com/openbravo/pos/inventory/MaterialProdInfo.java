@@ -30,7 +30,7 @@ import com.openbravo.pos.ticket.ProductInfoExt;
  * @author  Luis Ig. Bacas Riveiro	lbacas@opensistemas.com
  * @author  Pablo J. Urbano Santos	purbano@opensistemas.com
  */
-public class MaterialProdInfo implements SerializableRead, IKeyed {
+public class MaterialProdInfo implements SerializableRead, IKeyed<Object> {
     private String m_sID;
     private String m_sName;
     private double m_dPriceBuy;

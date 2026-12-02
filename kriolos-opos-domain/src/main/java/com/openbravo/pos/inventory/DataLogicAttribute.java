@@ -48,18 +48,18 @@ public class DataLogicAttribute extends BeanFactoryDataSingle implements Attribu
 
         public static final String SQL_ATTRIBUTE_VALUE_LIST = "SELECT ID, ATTRIBUTE_ID, VALUE FROM attributevalue WHERE ATTRIBUTE_ID = ? ORDER BY VALUE ";
 
-        public SentenceFind attsetSent;
-        public SentenceList attvaluesSent;
-        public SentenceList attinstSent;
-        public SentenceList attinstSent2;
-        public SentenceFind attsetinstExistsSent;
+        public SentenceFind<AttributeSetInfo> attsetSent;
+        public SentenceList<String> attvaluesSent;
+        public SentenceList<AttributeInstInfo> attinstSent;
+        public SentenceList<AttributeInstInfo> attinstSent2;
+        public SentenceFind<String> attsetinstExistsSent;
         public SentenceExec attsetSave;
         public SentenceExec attinstSave;
 
         /** List all attributes (ID, NAME) ordered by NAME. */
-        public SentenceList attributeListSent;
+        public SentenceList<AttributeInfo> attributeListSent;
         /** List all attribute sets (ID, NAME) ordered by NAME. */
-        public SentenceList attributeSetListSent;
+        public SentenceList<AttributeSetInfo> attributeSetListSent;
 
         private Session s;
 
@@ -79,26 +79,26 @@ public class DataLogicAttribute extends BeanFactoryDataSingle implements Attribu
         public void init(Session session) {
                 this.s = session;
 
-                attsetSave = new PreparedSentence(s,
+                attsetSave = new PreparedSentence<>(s,
                                 "INSERT INTO attributesetinstance (ID, ATTRIBUTESET_ID, DESCRIPTION) VALUES (?, ?, ?)",
                                 new SerializerWriteBasic(Datas.STRING, Datas.STRING, Datas.STRING));
 
-                attinstSave = new PreparedSentence(s,
+                attinstSave = new PreparedSentence<>(s,
                                 "INSERT INTO attributeinstance(ID, ATTRIBUTESETINSTANCE_ID, ATTRIBUTE_ID, VALUE) VALUES (?, ?, ?, ?)",
                                 new SerializerWriteBasic(Datas.STRING, Datas.STRING, Datas.STRING, Datas.STRING));
 
-                attsetSent = new PreparedSentence(s,
+                attsetSent = new PreparedSentence<>(s,
                                 "SELECT ID, NAME FROM attributeset WHERE ID = ?",
                                 SerializerWriteString.INSTANCE,
                                 (DataRead dr) -> new AttributeSetInfo(dr.getString(1), dr.getString(2)));
 
-                attsetinstExistsSent = new PreparedSentence(s,
+                attsetinstExistsSent = new PreparedSentence<>(s,
                                 "SELECT ID FROM attributesetinstance WHERE ATTRIBUTESET_ID = ? AND DESCRIPTION = ?",
                                 new SerializerWriteBasic(Datas.STRING, Datas.STRING),
                                 SerializerReadString.INSTANCE);
 
                 String charNull = (s != null && s.DB != null) ? s.DB.CHAR_NULL() : "NULL";
-                attinstSent = new PreparedSentence(s,
+                attinstSent = new PreparedSentence<>(s,
                                 "SELECT A.ID, A.NAME, " + charNull + ", " + charNull + " "
                                                 + "FROM attributeuse AU JOIN attribute A ON AU.ATTRIBUTE_ID = A.ID "
                                                 + "WHERE AU.ATTRIBUTESET_ID = ? "
@@ -107,7 +107,7 @@ public class DataLogicAttribute extends BeanFactoryDataSingle implements Attribu
                                 (DataRead dr) -> new AttributeInstInfo(dr.getString(1), dr.getString(2),
                                                 dr.getString(3), dr.getString(4)));
 
-                attinstSent2 = new PreparedSentence(s, "SELECT A.ID, A.NAME, AI.ID, AI.VALUE "
+                attinstSent2 = new PreparedSentence<>(s, "SELECT A.ID, A.NAME, AI.ID, AI.VALUE "
                                 + "FROM attributeuse AU JOIN attribute A ON AU.ATTRIBUTE_ID = A.ID "
                                 + "LEFT OUTER JOIN attributeinstance AI ON AI.ATTRIBUTE_ID = A.ID "
                                 + "WHERE AU.ATTRIBUTESET_ID = ? AND AI.ATTRIBUTESETINSTANCE_ID = ?"
@@ -116,57 +116,53 @@ public class DataLogicAttribute extends BeanFactoryDataSingle implements Attribu
                                 (DataRead dr) -> new AttributeInstInfo(dr.getString(1), dr.getString(2),
                                                 dr.getString(3), dr.getString(4)));
 
-                attvaluesSent = new PreparedSentence(s,
+                attvaluesSent = new PreparedSentence<>(s,
                                 "SELECT VALUE FROM attributevalue WHERE ATTRIBUTE_ID = ? ORDER BY VALUE",
                                 SerializerWriteString.INSTANCE,
                                 SerializerReadString.INSTANCE);
 
                 // Lookup lists used by filters and editors
-                attributeListSent = new StaticSentence(s,
+                attributeListSent = new StaticSentence<>(s,
                                 "SELECT ID, NAME FROM attribute ORDER BY NAME",
                                 null,
                                 (DataRead dr) -> new AttributeInfo(dr.getString(1), dr.getString(2)));
 
-                attributeSetListSent = new StaticSentence(s,
+                attributeSetListSent = new StaticSentence<>(s,
                                 "SELECT ID, NAME FROM attributeset ORDER BY NAME",
                                 null,
                                 (DataRead dr) -> new AttributeSetInfo(dr.getString(1), dr.getString(2)));
         }
 
         @Override
-        @SuppressWarnings("unchecked")
         public List<AttributeInfo> getAttributeList() throws BasicException {
-                return (List<AttributeInfo>) (List<?>) attributeListSent.list();
+                return attributeListSent.list();
         }
 
         @Override
-        @SuppressWarnings("unchecked")
         public List<AttributeSetInfo> getAttributeSetList() throws BasicException {
-                return (List<AttributeSetInfo>) (List<?>) attributeSetListSent.list();
+                return attributeSetListSent.list();
         }
 
         @Override
         public AttributeSetInfo findAttributeSet(String attributeSetId) throws BasicException {
-                return (AttributeSetInfo) attsetSent.find(new Object[]{attributeSetId});
+                return attsetSent.find(new Object[]{attributeSetId});
         }
 
         @Override
-        @SuppressWarnings("unchecked")
         public List<AttributeInstInfo> getAttributeInstList(String attributeSetId, String attributeSetInstanceId) throws BasicException {
-                return (List<AttributeInstInfo>) (List<?>) (attributeSetInstanceId == null
+                return attributeSetInstanceId == null
                                 ? attinstSent.list(new Object[]{attributeSetId})
-                                : attinstSent2.list(new Object[]{attributeSetId, attributeSetInstanceId}));
+                                : attinstSent2.list(new Object[]{attributeSetId, attributeSetInstanceId});
         }
 
         @Override
-        @SuppressWarnings("unchecked")
         public List<String> getAttributeValues(String attributeId) throws BasicException {
-                return (List<String>) (List<?>) attvaluesSent.list(new Object[]{attributeId});
+                return attvaluesSent.list(new Object[]{attributeId});
         }
 
         @Override
         public String findAttributeSetInstanceId(String attributeSetId, String description) throws BasicException {
-                return (String) attsetinstExistsSent.find(new Object[]{attributeSetId, description});
+                return attsetinstExistsSent.find(new Object[]{attributeSetId, description});
         }
 
         @Override

@@ -24,9 +24,9 @@ import com.openbravo.basic.BasicException;
  */
 public class SerializerReadBasic implements SerializerRead<Object[]> {
     
-    private Datas[] m_classes;
+    private Datas<?>[] m_classes;
 
-    public SerializerReadBasic(Datas[] classes) {
+    public SerializerReadBasic(Datas<?>[] classes) {
         m_classes = classes;
     }
     

@@ -20,7 +20,7 @@ import com.openbravo.data.loader.DataRead;
 import com.openbravo.data.loader.IKeyed;
 import com.openbravo.data.loader.SerializerRead;
 
-public class HostInfo implements IKeyed {
+public class HostInfo implements IKeyed<Object> {
 
     //MONEY     HOST    HOSTSEQUENCE    DATESTART       DATEEND
     //private static final long serialVersionUID = 8612449444103L;

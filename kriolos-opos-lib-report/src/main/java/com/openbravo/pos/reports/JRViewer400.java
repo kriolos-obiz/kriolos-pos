@@ -619,8 +619,8 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
         btnFitWidth = new javax.swing.JToggleButton();
         jSeparator2 = new javax.swing.JToolBar.Separator();
         btnZoomIn = new javax.swing.JButton();
-        cmbZoom = new javax.swing.JComboBox();
-        DefaultComboBoxModel model = new DefaultComboBoxModel();
+        cmbZoom = new javax.swing.JComboBox<>();
+        DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
         for(int i = 0; i < zooms.length; i++)
         {
             model.addElement("" + zooms[i] + "%");
@@ -2043,7 +2043,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
     protected javax.swing.JButton btnSave;
     protected javax.swing.JButton btnZoomIn;
     protected javax.swing.JButton btnZoomOut;
-    protected javax.swing.JComboBox cmbZoom;
+    protected javax.swing.JComboBox<String> cmbZoom;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;

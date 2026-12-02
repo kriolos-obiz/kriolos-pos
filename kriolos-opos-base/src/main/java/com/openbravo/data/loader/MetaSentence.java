@@ -25,20 +25,20 @@ import com.openbravo.basic.BasicException;
  *
  * @author JG uniCenta
  */
-public class MetaSentence extends JDBCBaseSentence {
+public class MetaSentence extends JDBCBaseSentence<Object> {
     
     private String m_sSentence;
-    protected SerializerRead m_SerRead = null;
-    protected SerializerWrite m_SerWrite = null;
+    protected SerializerRead<?> m_SerRead = null;
+    protected SerializerWrite<?> m_SerWrite = null;
 
-    public MetaSentence(Session s, String sSentence, SerializerWrite serwrite, SerializerRead serread) {
+    public MetaSentence(Session s, String sSentence, SerializerWrite<?> serwrite, SerializerRead<?> serread) {
         super(s);
         m_sSentence = sSentence;
         m_SerWrite = serwrite;
         m_SerRead = serread;
     }
 
-    public MetaSentence(Session s, String sSentence, SerializerRead serread) {
+    public MetaSentence(Session s, String sSentence, SerializerRead<?> serread) {
         this(s, sSentence, null, serread);
     }
     
@@ -86,13 +86,20 @@ public class MetaSentence extends JDBCBaseSentence {
         }
     }
 
+    @SuppressWarnings("unchecked")
+    private DataResultSet<Object> wrapResultSet(ResultSet rs) {
+        return new JDBCDataResultSet<>(rs, (SerializerRead<Object>) m_SerRead);
+    }
+
     /**
      *
      * @param params
      * @return
      * @throws BasicException
      */
-    public DataResultSet openExec(Object params) throws BasicException {
+    @Override
+    @SuppressWarnings("unchecked")
+    public DataResultSet<Object> openExec(Object params) throws BasicException {
         
         closeExec();
         
@@ -102,64 +109,64 @@ public class MetaSentence extends JDBCBaseSentence {
             MetaParameter mp = new MetaParameter();               
             if (params != null) {
                 // si m_SerWrite fuera null deberiamos cascar
-                m_SerWrite.writeValues(mp, params);  
+                ((SerializerWrite<Object>) m_SerWrite).writeValues(mp, params);  
             }
 
             // Catalogs Has Schemas Has Objects
 
             // Lo generico de la base de datos
             if ("getCatalogs".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getCatalogs(), m_SerRead);
+                return wrapResultSet(db.getCatalogs());
             } else if ("getSchemas".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getSchemas(), m_SerRead);
+                return wrapResultSet(db.getSchemas());
             } else if ("getTableTypes".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getTableTypes(), m_SerRead);
+                return wrapResultSet(db.getTableTypes());
             } else if ("getTypeInfo".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getTypeInfo(), m_SerRead);
+                return wrapResultSet(db.getTypeInfo());
 
             // Los objetos por catalogo, esquema
 
             // Los tipos definidos por usuario
             } else if ("getUDTs".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getUDTs(mp.getString(0), mp.getString(1), null, null), m_SerRead);      
+                return wrapResultSet(db.getUDTs(mp.getString(0), mp.getString(1), null, null));      
             } else if ("getSuperTypes".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getSuperTypes(mp.getString(0), mp.getString(1), mp.getString(2)), m_SerRead);      
+                return wrapResultSet(db.getSuperTypes(mp.getString(0), mp.getString(1), mp.getString(2)));      
 
             // Los atributos
             } else if ("getAttributes".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getAttributes(mp.getString(0), mp.getString(1), null, null), m_SerRead);
+                return wrapResultSet(db.getAttributes(mp.getString(0), mp.getString(1), null, null));
 
             // Las Tablas y sus objetos relacionados
             } else if ("getTables".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getTables(mp.getString(0), mp.getString(1), null, null), m_SerRead);
+                return wrapResultSet(db.getTables(mp.getString(0), mp.getString(1), null, null));
             } else if ("getSuperTables".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getSuperTables(mp.getString(0), mp.getString(1), mp.getString(2)), m_SerRead);       
+                return wrapResultSet(db.getSuperTables(mp.getString(0), mp.getString(1), mp.getString(2)));       
             } else if ("getTablePrivileges".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getTablePrivileges(mp.getString(0), mp.getString(1), mp.getString(2)), m_SerRead);
+                return wrapResultSet(db.getTablePrivileges(mp.getString(0), mp.getString(1), mp.getString(2)));
             } else if ("getBestRowIdentifier".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getBestRowIdentifier(mp.getString(0), mp.getString(1), mp.getString(2), 0, true), m_SerRead);
+                return wrapResultSet(db.getBestRowIdentifier(mp.getString(0), mp.getString(1), mp.getString(2), 0, true));
             } else if ("getPrimaryKeys".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getPrimaryKeys(mp.getString(0), mp.getString(1), mp.getString(2)), m_SerRead);
+                return wrapResultSet(db.getPrimaryKeys(mp.getString(0), mp.getString(1), mp.getString(2)));
             } else if ("getColumnPrivileges".equals(m_sSentence)) {            
-                return new JDBCDataResultSet(db.getColumnPrivileges(mp.getString(0), mp.getString(1), mp.getString(2), null), m_SerRead);
+                return wrapResultSet(db.getColumnPrivileges(mp.getString(0), mp.getString(1), mp.getString(2), null));
             } else if ("getColumns".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getColumns(mp.getString(0), mp.getString(1), mp.getString(2), null), m_SerRead);
+                return wrapResultSet(db.getColumns(mp.getString(0), mp.getString(1), mp.getString(2), null));
             } else if ("getVersionColumns".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getVersionColumns(mp.getString(0), mp.getString(1), mp.getString(2)), m_SerRead);
+                return wrapResultSet(db.getVersionColumns(mp.getString(0), mp.getString(1), mp.getString(2)));
             } else if ("getIndexInfo".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getIndexInfo(mp.getString(0), mp.getString(1), mp.getString(2), false, false), m_SerRead);
+                return wrapResultSet(db.getIndexInfo(mp.getString(0), mp.getString(1), mp.getString(2), false, false));
             } else if ("getExportedKeys".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getExportedKeys(mp.getString(0), mp.getString(1), mp.getString(2)), m_SerRead);
+                return wrapResultSet(db.getExportedKeys(mp.getString(0), mp.getString(1), mp.getString(2)));
             } else if ("getImportedKeys".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getImportedKeys(mp.getString(0), mp.getString(1), mp.getString(2)), m_SerRead);
+                return wrapResultSet(db.getImportedKeys(mp.getString(0), mp.getString(1), mp.getString(2)));
             } else if ("getCrossReference".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getCrossReference(mp.getString(0), mp.getString(1), mp.getString(2), null, null, null), m_SerRead);
+                return wrapResultSet(db.getCrossReference(mp.getString(0), mp.getString(1), mp.getString(2), null, null, null));
 
             // Los procedimientos y sus objetos relacionados
             } else if ("getProcedures".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getProcedures(mp.getString(0), mp.getString(1), null), m_SerRead);
+                return wrapResultSet(db.getProcedures(mp.getString(0), mp.getString(1), null));
             } else if ("getProcedureColumns".equals(m_sSentence)) {
-                return new JDBCDataResultSet(db.getProcedureColumns(mp.getString(0), mp.getString(1), mp.getString(2), null), m_SerRead);
+                return wrapResultSet(db.getProcedureColumns(mp.getString(0), mp.getString(1), mp.getString(2), null));
 
             } else {
                 return null;
@@ -173,6 +180,7 @@ public class MetaSentence extends JDBCBaseSentence {
      *
      * @throws BasicException
      */
+    @Override
     public void closeExec() throws BasicException {}
     
     /**
@@ -180,7 +188,8 @@ public class MetaSentence extends JDBCBaseSentence {
      * @return
      * @throws BasicException
      */
-    public DataResultSet moreResults() throws BasicException {
+    @Override
+    public DataResultSet<Object> moreResults() throws BasicException {
         return null;
     }
 }

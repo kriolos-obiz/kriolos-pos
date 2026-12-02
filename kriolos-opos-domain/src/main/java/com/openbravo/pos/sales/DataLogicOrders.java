@@ -40,13 +40,13 @@ public class DataLogicOrders extends BeanFactoryDataSingle implements RemoteOrde
      */
     @Override
     public void init(Session s) {
-        m_addOrder = new StaticSentence(s,
+        m_addOrder = new StaticSentence<>(s,
                 "INSERT INTO orders (ORDERID, QTY, DETAILS, ATTRIBUTES, "
                 + "NOTES, TICKETID, ORDERTIME, DISPLAYID, AUXILIARY, "
                 + "COMPLETETIME) "
                 + "VALUES (?, ?, ?, ?, ?, "
                 + "?, ?, ?, ?, ? ) ",
-                new SerializerWriteBasic(new Datas[]{
+                new SerializerWriteBasic(new Datas<?>[]{
                     Datas.STRING,   // OrderId
                     Datas.DOUBLE,   // Qty
                     Datas.STRING,   // Details
@@ -59,7 +59,7 @@ public class DataLogicOrders extends BeanFactoryDataSingle implements RemoteOrde
                     Datas.TIMESTAMP // CompleteTime
                 }));
 
-        m_updateOrder = new StaticSentence(s,
+        m_updateOrder = new StaticSentence<>(s,
                 "UPDATE orders SET "
                 + "ORDERID = ?, "
                 + "QTY = ?, "
@@ -72,7 +72,7 @@ public class DataLogicOrders extends BeanFactoryDataSingle implements RemoteOrde
                 + "AUXILIARY = ?, "
                 + "COMPLETETIME = ? "
                 + "WHERE ORDERID = ? ",
-                new SerializerWriteBasic(new Datas[]{
+                new SerializerWriteBasic(new Datas<?>[]{
                     Datas.STRING, // OrderId
                     Datas.DOUBLE, // Qty
                     Datas.STRING, // Details
@@ -85,7 +85,7 @@ public class DataLogicOrders extends BeanFactoryDataSingle implements RemoteOrde
                     Datas.STRING  // CompleteTime
                 }));
 
-        m_deleteOrder = new StaticSentence(s,
+        m_deleteOrder = new StaticSentence<>(s,
                 "DELETE FROM orders WHERE ORDERID = ?",
                 SerializerWriteString.INSTANCE);
     }

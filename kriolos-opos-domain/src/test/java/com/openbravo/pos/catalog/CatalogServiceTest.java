@@ -111,6 +111,7 @@ class CatalogServiceTest extends AbstractLiquibaseDatabaseTest {
     }
 
     @Test
+    @SuppressWarnings("deprecation")
     @DisplayName("Typed category creation persists the supplied fields without positional mapping")
     void testTypedCategoryCreationPersistsFields() throws Exception {
         Session session = session();

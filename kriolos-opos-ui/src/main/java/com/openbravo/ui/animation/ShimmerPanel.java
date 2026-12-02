@@ -20,6 +20,8 @@ import java.util.List;
  */
 public class ShimmerPanel extends JPanel {
 
+    private static final long serialVersionUID = 1L;
+
     /** Default duration in milliseconds for one complete light sweep pass. */
     public static final int DEFAULT_SHIMMER_DURATION_MS = 1200;
 

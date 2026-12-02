@@ -22,7 +22,7 @@ import com.openbravo.basic.BasicException;
  *
  * @author  adrian
  */
-public class ImportSentence extends BaseSentence {
+public class ImportSentence extends BaseSentence<Object> {
     
     public ImportSentence() {}
     
@@ -40,7 +40,7 @@ public class ImportSentence extends BaseSentence {
      * @throws BasicException
      */
     @Override
-    public DataResultSet moreResults() throws BasicException {
+    public DataResultSet<Object> moreResults() throws BasicException {
         return null;
     }
     
@@ -51,7 +51,7 @@ public class ImportSentence extends BaseSentence {
      * @throws BasicException
      */
     @Override
-    public DataResultSet openExec(Object params) throws BasicException {
+    public DataResultSet<Object> openExec(Object params) throws BasicException {
         return null;
     }
 }

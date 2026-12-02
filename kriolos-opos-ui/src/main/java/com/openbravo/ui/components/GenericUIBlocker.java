@@ -19,6 +19,8 @@ import javax.swing.plaf.LayerUI;
  */
 public class GenericUIBlocker extends LayerUI<JPanel> implements ActionListener {
 
+    private static final long serialVersionUID = 1L;
+
     /**
      * Visual display mode for the blocker.
      */

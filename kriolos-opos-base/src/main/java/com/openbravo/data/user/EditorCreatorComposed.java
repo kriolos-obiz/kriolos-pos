@@ -22,16 +22,16 @@ import com.openbravo.basic.BasicException;
  *
  * @author JG uniCenta
  */
-public class EditorCreatorComposed implements EditorCreator{
+public class EditorCreatorComposed implements EditorCreator<Object[]> {
     
-    private EditorCreator[] m_editors;
+    private EditorCreator<?>[] m_editors;
 
-    public EditorCreatorComposed(EditorCreator... editors) {
+    public EditorCreatorComposed(EditorCreator<?>... editors) {
         m_editors = editors;
     }
 
     @Override
-    public Object createValue() throws BasicException {
+    public Object[] createValue() throws BasicException {
         
         Object[] value = new Object[m_editors.length];
         for (int i = 0; i < m_editors.length; i++) {

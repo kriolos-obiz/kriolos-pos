@@ -364,6 +364,7 @@ public class AuthenticationPanel extends javax.swing.JPanel {
                 }
 
                 @Override
+                @SuppressWarnings("deprecation")
                 public void onSuccess(DatabaseConfig activatedConfig, DataLogicSystem dlSystem) {
                     activeDbConfig = activatedConfig;
                     updateSecurityService(dlSystem);
@@ -693,6 +694,8 @@ public class AuthenticationPanel extends javax.swing.JPanel {
     }
 
     private static class DatabaseConfigRenderer extends DefaultListCellRenderer {
+
+        private static final long serialVersionUID = 1L;
 
         @Override
         public Component getListCellRendererComponent(JList<?> list, Object value, int index,

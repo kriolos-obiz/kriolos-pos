@@ -26,7 +26,7 @@ import java.util.logging.Logger;
  * @author JG uniCenta
  * @param <T>
  */
-public class SerializerReadClass<T extends SerializableRead> implements SerializerRead<SerializableRead> {
+public class SerializerReadClass<T extends SerializableRead> implements SerializerRead<T> {
 
     private static final Logger LOGGER = Logger.getLogger(SerializerReadClass.class.getName());
     private final Class<T> m_clazz;

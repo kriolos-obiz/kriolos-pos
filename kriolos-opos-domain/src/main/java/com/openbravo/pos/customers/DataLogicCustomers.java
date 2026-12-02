@@ -43,7 +43,7 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
     protected Session s;
     private Row customersRow;
 
-    private static final Datas[] CUSTOMER_DATA = new Datas[]{
+    private static final Datas<?>[] CUSTOMER_DATA = new Datas<?>[]{
         Datas.OBJECT, Datas.STRING, //TAXID
         Datas.OBJECT, Datas.STRING, //SEARCHKEY
         Datas.OBJECT, Datas.STRING, //NAME
@@ -51,6 +51,9 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
         Datas.OBJECT, Datas.STRING, //PHONE
         Datas.OBJECT, Datas.STRING //EMAIL
     };
+
+    public DataLogicCustomers() {
+    }
 
     @Override
     public void init(Session s) {
@@ -90,6 +93,8 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
         );
     }
 
+    @Override
+    @Deprecated
     public Row getCustomersRow() {
         if (customersRow == null) {
             initCustomersRow();
@@ -97,8 +102,10 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
         return customersRow;
     }
 
+    @Override
+    @Deprecated
     public SentenceList<CustomerInfo> getCustomerList() {
-        return new StaticSentence(s,
+        return new StaticSentence<>(s,
                 new QBFBuilder("SELECT "
                         + "ID, TAXID, SEARCHKEY, NAME, "
                         + "POSTAL, EMAIL, PHONE, IMAGE "
@@ -110,13 +117,14 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public List<CustomerInfo> findAllCustomers() throws BasicException {
         return getCustomerList().list();
     }
 
     @Override
     public final CustomerInfo getCustomerInfo(String id) throws BasicException {
-        return (CustomerInfo) new PreparedSentence(s,
+        return new PreparedSentence<>(s,
                 "SELECT "
                 + "ID, TAXID, SEARCHKEY, NAME, "
                 + "POSTAL, EMAIL, PHONE, IMAGE "
@@ -129,7 +137,7 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
     @Override
     public int updateCustomerExt(final CustomerInfoExt customer) throws BasicException {
 
-        return new PreparedSentence(s,
+        return new PreparedSentence<>(s,
                 "UPDATE customers SET NOTES = ? WHERE ID = ?",
                 SerializerWriteParams.INSTANCE
         ).exec(new DataParams() {
@@ -141,6 +149,7 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
         });
     }
 
+    @SuppressWarnings("deprecation")
     public RestaurantService getRestaurantService() {
         if (app != null) {
             try {
@@ -270,7 +279,7 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
                     "DISCOUNT",
                     "MEMODATE"
                 },
-                new Datas[]{
+                new Datas<?>[]{
                     Datas.STRING, //id
                     Datas.STRING, //searchkey
                     Datas.STRING, //taxid
@@ -299,7 +308,7 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
                     Datas.DOUBLE, //discount
                     Datas.TIMESTAMP //memodate
                 },
-                new Formats[]{
+                new Formats<?>[]{
                     Formats.STRING, //id
                     Formats.STRING, //searchkey
                     Formats.STRING, //taxid
@@ -341,6 +350,9 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
 
     protected static class CustomerInfoRead implements SerializerRead<CustomerInfo> {
 
+        protected CustomerInfoRead() {
+        }
+
         @Override
         public CustomerInfo readValues(DataRead dr) throws BasicException {
             CustomerInfo c = new CustomerInfo(dr.getString(1));
@@ -355,7 +367,7 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
         }
     }
 
-    Datas[] customerData = new Datas[]{
+    Datas<?>[] customerData = new Datas<?>[]{
         Datas.STRING, //id
         Datas.STRING, //searchkey
         Datas.STRING, //taxid
@@ -386,7 +398,7 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
     };
 
     private SentenceExec customerSentenceExecUpdate() {
-        SentenceExec sentupdate = new PreparedSentenceExec(this.s,
+        SentenceExec sentupdate = new PreparedSentenceExec<>(this.s,
                 "update customers set ID = ?, SEARCHKEY = ?, TAXID = ?, NAME = ?, TAXCATEGORY = ?, CARD = ?, MAXDEBT = ?, ADDRESS = ?, ADDRESS2 = ?, POSTAL = ?, CITY = ?, REGION = ?, COUNTRY = ?, FIRSTNAME = ?, LASTNAME = ?, EMAIL = ?, PHONE = ?, PHONE2 = ?, FAX = ?, NOTES = ?, VISIBLE = ?, CURDATE = ?, CURDEBT = ?, IMAGE = ?, ISVIP = ?, DISCOUNT = ?, MEMODATE = ? where ID = ?",
                 customerData, new int[]{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 0});
 
@@ -394,8 +406,8 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
     }
 
     private SentenceExec customerSentenceExecDelete() {
-        Datas[] resourcedata = new Datas[]{Datas.STRING};
-        SentenceExec sentdelete = new PreparedSentenceExec(this.s,
+        Datas<?>[] resourcedata = new Datas<?>[]{Datas.STRING};
+        SentenceExec sentdelete = new PreparedSentenceExec<>(this.s,
                 "DELETE FROM customers WHERE ID = ?",
                 resourcedata, new int[]{0});
 
@@ -403,7 +415,7 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
     }
 
     private SentenceExec customerSentenceExecInsert() {
-        SentenceExec sentinsert = new PreparedSentenceExec(this.s,
+        SentenceExec sentinsert = new PreparedSentenceExec<>(this.s,
                 "insert into customers (ID, SEARCHKEY, TAXID, NAME, TAXCATEGORY, CARD, MAXDEBT, ADDRESS, ADDRESS2, POSTAL, CITY, REGION, COUNTRY, FIRSTNAME, LASTNAME, EMAIL, PHONE, PHONE2, FAX, NOTES, VISIBLE, CURDATE, CURDEBT, IMAGE, ISVIP, DISCOUNT, MEMODATE) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 customerData, new int[]{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26});
 
@@ -423,7 +435,7 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
      */
     @Override
     public CustomerInfoExt findCustomerInfoExtByCard(String card) throws BasicException {
-        return (CustomerInfoExt) new PreparedSentence(this.s,
+        return new PreparedSentence<>(this.s,
                 "SELECT "
                 + "ID, "
                 + "TAXID, "
@@ -467,7 +479,7 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
      */
     @Override
     public CustomerInfoExt findCustomerInfoExtByName(String name) throws BasicException {
-        return (CustomerInfoExt) new PreparedSentence(this.s,
+        return new PreparedSentence<>(this.s,
                 "SELECT "
                 + "ID, "
                 + "SEARCHKEY, "
@@ -546,13 +558,14 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
     }
 
     @Override
-    public ListProvider<CustomerInfo> getCustomerListProvider(EditorCreator filter) {
+    @Deprecated
+    public ListProvider<CustomerInfo> getCustomerListProvider(EditorCreator<?> filter) {
         return new ListProviderCreator<>(getCustomerList(), filter);
     }
 
     @Override
     public CustomerInfoExt findCustomerInfoExtBySearchKey(String searchKey) throws BasicException {
-        return (CustomerInfoExt) new PreparedSentence(this.s,
+        return new PreparedSentence<>(this.s,
                 "SELECT "
                 + "ID, "
                 + "SEARCHKEY, "
@@ -590,7 +603,7 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
 
     @Override
     public CustomerInfoExt findCustomerInfoExtByTaxId(String taxId) throws BasicException {
-        return (CustomerInfoExt) new PreparedSentence(this.s,
+        return new PreparedSentence<>(this.s,
                 "SELECT "
                 + "ID, "
                 + "SEARCHKEY, "
@@ -627,6 +640,9 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
     }
 
     protected static class CustomerInfoExtRead implements SerializerRead<CustomerInfoExt> {
+
+        protected CustomerInfoExtRead() {
+        }
 
         @Override
         public CustomerInfoExt readValues(DataRead dr) throws BasicException {
@@ -666,25 +682,25 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
     @Override
     public final List<CustomerTransaction> getCustomersTransactionList(String cId) throws BasicException {
         return new PreparedSentence<>(s, """
-            SELECT 
-                tickets.TICKETID, 
-                products.NAME AS PNAME, 
-                SUM(ticketlines.UNITS) AS UNITS, 
-                SUM(ticketlines.UNITS * ticketlines.PRICE) AS AMOUNT, 
-                SUM(ticketlines.UNITS * ticketlines.PRICE * (1.0 + taxes.RATE)) AS TOTAL, 
-                receipts.DATENEW, 
-                customers.ID AS CID 
-            FROM ticketlines ticketlines 
-            INNER JOIN taxes taxes ON ticketlines.TAXID = taxes.ID 
-            INNER JOIN tickets tickets ON tickets.ID = ticketlines.TICKET 
-            INNER JOIN customers customers ON customers.ID = tickets.CUSTOMER 
-            INNER JOIN receipts receipts ON tickets.ID = receipts.ID 
-            LEFT OUTER JOIN products products ON ticketlines.PRODUCT = products.ID 
-            WHERE tickets.CUSTOMER = ? 
-            GROUP BY 
-                customers.ID, 
-                receipts.DATENEW, 
-                tickets.TICKETID, 
+            SELECT
+                tickets.TICKETID,
+                products.NAME AS PNAME,
+                SUM(ticketlines.UNITS) AS UNITS,
+                SUM(ticketlines.UNITS * ticketlines.PRICE) AS AMOUNT,
+                SUM(ticketlines.UNITS * ticketlines.PRICE * (1.0 + taxes.RATE)) AS TOTAL,
+                receipts.DATENEW,
+                customers.ID AS CID
+            FROM ticketlines ticketlines
+            INNER JOIN taxes taxes ON ticketlines.TAXID = taxes.ID
+            INNER JOIN tickets tickets ON tickets.ID = ticketlines.TICKET
+            INNER JOIN customers customers ON customers.ID = tickets.CUSTOMER
+            INNER JOIN receipts receipts ON tickets.ID = receipts.ID
+            LEFT OUTER JOIN products products ON ticketlines.PRODUCT = products.ID
+            WHERE tickets.CUSTOMER = ?
+            GROUP BY
+                customers.ID,
+                receipts.DATENEW,
+                tickets.TICKETID,
                 products.NAME
             ORDER BY receipts.DATENEW DESC
             """,
@@ -695,7 +711,7 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
     @Override
     public int updateCustomerDebt(CustomerDebtUpdateCommand command) throws BasicException {
         Objects.requireNonNull(command, "command must not be null");
-        return new PreparedSentence(s,
+        return new PreparedSentence<>(s,
                 "UPDATE customers SET CURDEBT = ?, CURDATE = ? WHERE ID = ?",
                 SerializerWriteParams.INSTANCE).exec(new DataParams() {
             @Override
@@ -713,11 +729,12 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
         return updateCustomerDebt(new CustomerDebtUpdateCommand(customerId, accDebt, date));
     }
 
+    @SuppressWarnings("deprecation")
     public final SentenceExec getCustomerInsert() {
         return new SentenceExecTransaction(s) {
             @Override
             public int execInTransaction(Object[] params) throws BasicException {
-                return new PreparedSentence(s,
+                return new PreparedSentence<>(s,
                         "INSERT INTO customers ("
                         + "ID, "
                         + "SEARCHKEY, "
@@ -764,11 +781,12 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
         };
     }
 
+    @SuppressWarnings("deprecation")
     public final SentenceExec getCustomerUpdate() {
         return new SentenceExecTransaction(s) {
             @Override
             public int execInTransaction(Object[] params) throws BasicException {
-                return new PreparedSentence(s,
+                return new PreparedSentence<>(s,
                         "UPDATE customers SET "
                         + "ID = ?, "
                         + "SEARCHKEY = ?, "
@@ -811,11 +829,12 @@ public class DataLogicCustomers extends BeanFactoryDataSingle implements Custome
         };
     }
 
+    @SuppressWarnings("deprecation")
     public final SentenceExec getCustomerDelete() {
         return new SentenceExecTransaction(s) {
             @Override
             public int execInTransaction(Object[] params) throws BasicException {
-                return new PreparedSentence(s,
+                return new PreparedSentence<>(s,
                         "DELETE FROM customers WHERE ID = ?",
                         new SerializerWriteBasicExt(getCustomersRow().getDatas(),
                                 new int[]{0}))

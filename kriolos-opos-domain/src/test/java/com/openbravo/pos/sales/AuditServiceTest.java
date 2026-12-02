@@ -31,6 +31,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("AuditService Port & Audit Commands Contract Test Suite")
+@SuppressWarnings("deprecation")
 class AuditServiceTest extends AbstractLiquibaseDatabaseTest {
 
     @Test

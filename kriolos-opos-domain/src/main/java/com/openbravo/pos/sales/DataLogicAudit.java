@@ -37,6 +37,9 @@ public class DataLogicAudit extends BeanFactoryDataSingle implements AuditServic
 
     private Session sessionDB;
 
+    public DataLogicAudit() {
+    }
+
     @Override
     public void init(Session sessionDB) {
         this.sessionDB = sessionDB;
@@ -45,12 +48,12 @@ public class DataLogicAudit extends BeanFactoryDataSingle implements AuditServic
     @Override
     public void recordLineRemoved(RecordAuditLineRemovedCommand command) {
         Objects.requireNonNull(command, "command must not be null");
-        final SentenceExec m_lineremoved = new StaticSentence(this.sessionDB,
+        final SentenceExec m_lineremoved = new StaticSentence<>(this.sessionDB,
                 """
                 INSERT INTO lineremoved (NAME, TICKETID, PRODUCTID, PRODUCTNAME, UNITS, REMOVEDDATE)
                     VALUES (?, ?, ?, ?, ?, ?)
                 """,
-                new SerializerWriteBasic(new Datas[]{
+                new SerializerWriteBasic(new Datas<?>[]{
                     Datas.STRING, Datas.STRING,
                     Datas.STRING, Datas.STRING,
                     Datas.DOUBLE, Datas.TIMESTAMP
@@ -74,12 +77,12 @@ public class DataLogicAudit extends BeanFactoryDataSingle implements AuditServic
     @Override
     public void recordTicketDeleted(RecordAuditTicketDeletedCommand command) {
         Objects.requireNonNull(command, "command must not be null");
-        final SentenceExec m_ticketremoved = new StaticSentence(this.sessionDB,
+        final SentenceExec m_ticketremoved = new StaticSentence<>(this.sessionDB,
                 """
                 INSERT INTO lineremoved (NAME, TICKETID, PRODUCTNAME, UNITS, REMOVEDDATE)
                     VALUES (?, ?, ?, ?, ?)
                 """,
-                new SerializerWriteBasic(new Datas[]{
+                new SerializerWriteBasic(new Datas<?>[]{
                     Datas.STRING, Datas.STRING,
                     Datas.STRING, Datas.DOUBLE, Datas.TIMESTAMP
                 }));

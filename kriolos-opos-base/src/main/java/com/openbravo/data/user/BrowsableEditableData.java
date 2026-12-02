@@ -445,7 +445,7 @@ public class BrowsableEditableData<E> {
      * @return
      * @throws BasicException
      */
-    public final int findNext(Finder f) throws BasicException {
+    public final int findNext(Finder<? super E> f) throws BasicException {
         return m_bd.findNext(m_iIndex, f);
     }
 

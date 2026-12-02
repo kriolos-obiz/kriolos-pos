@@ -46,7 +46,7 @@ class JPanelReportTest {
             }
 
             @Override
-            protected BaseSentence getSentence() {
+            protected BaseSentence<?> getSentence() {
                 return null;
             }
 

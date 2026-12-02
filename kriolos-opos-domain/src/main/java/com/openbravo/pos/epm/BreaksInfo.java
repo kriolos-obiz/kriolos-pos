@@ -30,7 +30,7 @@ import java.io.Serializable;
  * @author Ali Safdar and Aneeqa Baber
  * @author KriolOS
  */
-public class BreaksInfo implements Serializable, IKeyed {
+public class BreaksInfo implements Serializable, IKeyed<String> {
 
     private static final long serialVersionUID = 8936482715929L;
 
@@ -55,7 +55,7 @@ public class BreaksInfo implements Serializable, IKeyed {
     }
 
     @Override
-    public Object getKey() {
+    public String getKey() {
         return m_sID;
     }
 

@@ -30,7 +30,7 @@ import com.openbravo.format.Formats;
  * @author  Adrian
  * @version 
  */
-public class SalesDetailInfo implements IKeyed {
+public class SalesDetailInfo implements IKeyed<Object> {
 
     private static final long serialVersionUID = 8612449444103L;
     private String productName;

@@ -22,6 +22,8 @@ package com.openbravo.format;
  */
 public class FormatsException extends java.lang.Exception {
 
+    private static final long serialVersionUID = 1L;
+
     public FormatsException(String msg) {
         super(msg);
     }

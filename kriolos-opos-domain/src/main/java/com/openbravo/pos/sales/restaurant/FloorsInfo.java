@@ -33,7 +33,7 @@ import java.io.Serializable;
  * @author adrianromero
  * @author KriolOS
  */
-public class FloorsInfo implements SerializableRead, Serializable, IKeyed {
+public class FloorsInfo implements SerializableRead, Serializable, IKeyed<String> {
     
     private static final long serialVersionUID = 8906929819402L;
     
@@ -70,7 +70,7 @@ public class FloorsInfo implements SerializableRead, Serializable, IKeyed {
     }
    
     @Override
-    public Object getKey() {
+    public String getKey() {
         return id;
     }
 

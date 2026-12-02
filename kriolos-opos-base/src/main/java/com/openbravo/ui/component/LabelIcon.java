@@ -31,7 +31,9 @@ import javax.swing.JLabel;
  * @author adrianromero
  */
 public class LabelIcon extends JLabel implements Icon {
-    
+
+    private static final long serialVersionUID = 1L;
+
     private int iconwidth;
     private int iconheight;
     

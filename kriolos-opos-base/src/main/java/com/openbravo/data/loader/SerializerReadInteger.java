@@ -27,7 +27,7 @@ public class SerializerReadInteger implements SerializerRead<Integer> {
     /**
      *
      */
-    public static final SerializerRead INSTANCE = new SerializerReadInteger();
+    public static final SerializerRead<Integer> INSTANCE = new SerializerReadInteger();
     
     /** Creates a new instance of SerializerReadInteger */
     private SerializerReadInteger() {

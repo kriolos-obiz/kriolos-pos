@@ -49,6 +49,11 @@ public final class KriolOSPOSTheme {
      * Light Theme Variant (Adobe Spectrum Light adaptation)
      */
     public static final class Light extends FlatLightLaf {
+        private static final long serialVersionUID = 1L;
+
+        public Light() {
+            super();
+        }
         
         /**
          * Sets up the custom light look and feel.
@@ -69,6 +74,11 @@ public final class KriolOSPOSTheme {
      * Dark Theme Variant (Adobe Spectrum Darkest adaptation)
      */
     public static final class Dark extends FlatDarkLaf {
+        private static final long serialVersionUID = 1L;
+
+        public Dark() {
+            super();
+        }
 
         /**
          * Sets up the custom dark look and feel.

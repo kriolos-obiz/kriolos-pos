@@ -24,13 +24,13 @@ import com.openbravo.format.Formats;
  */
 public class RenderStringBasic implements IRenderString {
     
-    private Formats[] m_aFormats;
+    private Formats<?>[] m_aFormats;
     private int[] m_aiIndex;
     
     /** Creates a new instance of StringnizerBasic
      * @param fmts
      * @param aiIndex */
-    public RenderStringBasic(Formats[] fmts, int[] aiIndex) {
+    public RenderStringBasic(Formats<?>[] fmts, int[] aiIndex) {
         m_aFormats = fmts; 
         m_aiIndex = aiIndex;
     }
@@ -40,6 +40,8 @@ public class RenderStringBasic implements IRenderString {
      * @param value
      * @return
      */
+    @Override
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public String getRenderString(Object value) {
         
         if (value == null) {
@@ -52,7 +54,7 @@ public class RenderStringBasic implements IRenderString {
                 if (i > 0) {
                     sb.append(" - ");
                 }
-                sb.append(m_aFormats[m_aiIndex[i]].formatValue(avalue[m_aiIndex[i]]));
+                sb.append(((Formats) m_aFormats[m_aiIndex[i]]).formatValue(avalue[m_aiIndex[i]]));
             }
             
             return sb.toString();

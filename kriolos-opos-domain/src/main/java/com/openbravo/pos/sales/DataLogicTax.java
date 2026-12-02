@@ -45,6 +45,9 @@ public class DataLogicTax extends BeanFactoryDataSingle implements TaxService {
 
     private Session sessionDB;
 
+    public DataLogicTax() {
+    }
+
     @Override
     public void init(Session s) {
         this.sessionDB = s;
@@ -140,7 +143,7 @@ public class DataLogicTax extends BeanFactoryDataSingle implements TaxService {
     public void createTaxCategory(CreateTaxCategoryCommand command) throws BasicException {
         new StaticSentence<>(sessionDB,
                 "INSERT INTO taxcategories (ID, NAME) VALUES (?, ?)",
-                new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING}))
+                new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING}))
                 .exec(new Object[]{command.id(), command.name()});
     }
 
@@ -148,7 +151,7 @@ public class DataLogicTax extends BeanFactoryDataSingle implements TaxService {
     public void createTaxCustCategory(CreateTaxCustCategoryCommand command) throws BasicException {
         new StaticSentence<>(sessionDB,
                 "INSERT INTO taxcustcategories (ID, NAME) VALUES (?, ?)",
-                new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING}))
+                new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING}))
                 .exec(new Object[]{command.id(), command.name()});
     }
 
@@ -157,7 +160,7 @@ public class DataLogicTax extends BeanFactoryDataSingle implements TaxService {
         new StaticSentence<>(sessionDB,
                 "INSERT INTO taxes (ID, NAME, CATEGORY, CUSTCATEGORY, PARENTID, RATE, RATECASCADE, RATEORDER) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                new SerializerWriteBasic(new Datas[]{
+                new SerializerWriteBasic(new Datas<?>[]{
                     Datas.STRING, Datas.STRING, Datas.STRING, Datas.STRING,
                     Datas.STRING, Datas.DOUBLE, Datas.BOOLEAN, Datas.INT}))
                 .exec(new Object[]{
@@ -185,10 +188,10 @@ public class DataLogicTax extends BeanFactoryDataSingle implements TaxService {
                     AppLocal.getIntString("label.dutyrate"),
                     AppLocal.getIntString("label.cascade"),
                     AppLocal.getIntString("label.order")},
-                new Datas[]{Datas.STRING, Datas.STRING, Datas.STRING, Datas.STRING, Datas.STRING,
+                new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.STRING, Datas.STRING, Datas.STRING,
                     Datas.DOUBLE,
                     Datas.BOOLEAN, Datas.INT},
-                new Formats[]{Formats.STRING, Formats.STRING, Formats.STRING, Formats.STRING,
+                new Formats<?>[]{Formats.STRING, Formats.STRING, Formats.STRING, Formats.STRING,
                     Formats.STRING,
                     Formats.PERCENT, Formats.BOOLEAN, Formats.INT},
                 new int[]{0},
@@ -209,8 +212,8 @@ public class DataLogicTax extends BeanFactoryDataSingle implements TaxService {
                 "taxcustcategories",
                 new String[]{"ID", "NAME"},
                 new String[]{"ID", AppLocal.getIntString("label.name")},
-                new Datas[]{Datas.STRING, Datas.STRING},
-                new Formats[]{Formats.STRING, Formats.STRING},
+                new Datas<?>[]{Datas.STRING, Datas.STRING},
+                new Formats<?>[]{Formats.STRING, Formats.STRING},
                 new int[]{0},
                 TaxCustCategoryInfo.getSerializerRead(),
                 TaxCustCategoryInfo.getSerializerInsert(),
@@ -224,8 +227,8 @@ public class DataLogicTax extends BeanFactoryDataSingle implements TaxService {
                 "taxcategories",
                 new String[]{"ID", "NAME"},
                 new String[]{"ID", AppLocal.getIntString("label.name")},
-                new Datas[]{Datas.STRING, Datas.STRING},
-                new Formats[]{Formats.STRING, Formats.STRING},
+                new Datas<?>[]{Datas.STRING, Datas.STRING},
+                new Formats<?>[]{Formats.STRING, Formats.STRING},
                 new int[]{0},
                 TaxCategoryInfo.getSerializerRead(),
                 TaxCategoryInfo.getSerializerInsert(),

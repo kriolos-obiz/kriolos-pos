@@ -23,6 +23,9 @@ import java.util.Date;
  * @author poolborges
  */
 public class ProductStockTransaction {
+
+    public ProductStockTransaction() {
+    }
     private String id;
     private Date transactionDate;
     private int reasonId;

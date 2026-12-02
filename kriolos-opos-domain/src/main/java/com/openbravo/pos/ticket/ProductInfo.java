@@ -28,7 +28,7 @@ import com.openbravo.data.loader.SerializerRead;
  * @author Jack
  * @version
  */
-public class ProductInfo implements IKeyed {
+public class ProductInfo implements IKeyed<String> {
 
     private static final long serialVersionUID = 8712449444103L;
     private String id;
@@ -61,7 +61,7 @@ public class ProductInfo implements IKeyed {
      * @return
      */
     @Override
-    public Object getKey() {
+    public String getKey() {
         return id;
     }
 

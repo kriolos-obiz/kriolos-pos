@@ -93,11 +93,11 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
 
     protected Session sessionDB;
 
-    protected Datas[] auxiliarDatas;
-    protected Datas[] stockdiaryDatas;
-    protected Datas[] paymenttabledatas;
-    protected Datas[] stockdatas;
-    protected Datas[] stockAdjustDatas;
+    protected Datas<?>[] auxiliarDatas;
+    protected Datas<?>[] stockdiaryDatas;
+    protected Datas<?>[] paymenttabledatas;
+    protected Datas<?>[] stockdatas;
+    protected Datas<?>[] stockAdjustDatas;
     protected Row customersRow;
 
     private static final String PAYMENT_METHOD_DEBT = "debt";
@@ -151,24 +151,24 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
     public static final String SQL_AUXILIAR_LIST = DataLogicInventory.SQL_AUXILIAR_LIST;
 
     public DataLogicSales() {
-        stockdiaryDatas = new Datas[]{
+        stockdiaryDatas = new Datas<?>[]{
             Datas.STRING, Datas.TIMESTAMP, Datas.INT, Datas.STRING,
             Datas.STRING, Datas.STRING, Datas.DOUBLE, Datas.DOUBLE,
             Datas.STRING, Datas.STRING, Datas.STRING};
 
         paymenttabledatas = null;
 
-        stockdatas = new Datas[]{
+        stockdatas = new Datas<?>[]{
             Datas.STRING, Datas.STRING, Datas.STRING,
             Datas.DOUBLE, Datas.DOUBLE, Datas.DOUBLE};
 
-        stockAdjustDatas = new Datas[]{
+        stockAdjustDatas = new Datas<?>[]{
             Datas.STRING,
             Datas.STRING,
             Datas.STRING,
             Datas.DOUBLE};
 
-        auxiliarDatas = new Datas[]{
+        auxiliarDatas = new Datas<?>[]{
             Datas.STRING, Datas.STRING, Datas.STRING,
             Datas.STRING, Datas.STRING, Datas.STRING};
 
@@ -371,33 +371,33 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
      * @throws BasicException
      */
     public final List<ReprintTicketInfo> getReprintTicketList() throws BasicException {
-        return (List<ReprintTicketInfo>) new StaticSentence(sessionDB, """
-            SELECT 
-                T.TICKETID, 
-                T.TICKETTYPE, 
-                R.DATENEW, 
-                P.NAME, 
-                C.NAME, 
-                SUM(PM.TOTAL), 
-                T.STATUS 
-            FROM receipts R 
-            JOIN tickets T ON R.ID = T.ID 
-            LEFT OUTER JOIN payments PM ON R.ID = PM.RECEIPT 
-            LEFT OUTER JOIN customers C ON C.ID = T.CUSTOMER 
-            LEFT OUTER JOIN people P ON T.PERSON = P.ID 
-            GROUP BY 
-                T.ID, 
-                T.TICKETID, 
-                T.TICKETTYPE, 
-                R.DATENEW, 
-                P.NAME, 
+        return new StaticSentence<>(sessionDB, """
+            SELECT
+                T.TICKETID,
+                T.TICKETTYPE,
+                R.DATENEW,
+                P.NAME,
                 C.NAME,
-                T.STATUS 
-            ORDER BY R.DATENEW DESC, T.TICKETID 
+                SUM(PM.TOTAL),
+                T.STATUS
+            FROM receipts R
+            JOIN tickets T ON R.ID = T.ID
+            LEFT OUTER JOIN payments PM ON R.ID = PM.RECEIPT
+            LEFT OUTER JOIN customers C ON C.ID = T.CUSTOMER
+            LEFT OUTER JOIN people P ON T.PERSON = P.ID
+            GROUP BY
+                T.ID,
+                T.TICKETID,
+                T.TICKETTYPE,
+                R.DATENEW,
+                P.NAME,
+                C.NAME,
+                T.STATUS
+            ORDER BY R.DATENEW DESC, T.TICKETID
             LIMIT 10
             """,
                 null,
-                new SerializerReadClass(ReprintTicketInfo.class)).list();
+                new SerializerReadClass<>(ReprintTicketInfo.class)).list();
     }
 
     /**
@@ -411,7 +411,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
         if (Id == null) {
             return null;
         } else {
-            Object[] ticketInfoObjArray = (Object[]) new StaticSentence(sessionDB,
+            Object[] ticketInfoObjArray = new StaticSentence<>(sessionDB,
                     "SELECT "
                     + "T.TICKETID, "
                     + "SUM(PM.TOTAL), "
@@ -426,35 +426,35 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                     + "ON C.ID = T.CUSTOMER LEFT OUTER JOIN people P ON T.PERSON = P.ID "
                     + "WHERE T.TICKETID = ?",
                     SerializerWriteString.INSTANCE,
-                    new SerializerReadBasic(new Datas[]{Datas.SERIALIZABLE})).find(Id);
+                    new SerializerReadBasic(new Datas<?>[]{Datas.SERIALIZABLE})).find(Id);
             return ticketInfoObjArray == null ? null : (TicketInfo) ticketInfoObjArray[0];
         }
     }
 
     // Tickets and Receipt list
     public SentenceList<FindTicketsInfo> getTicketsList() {
-        return new StaticSentence(sessionDB,
+        return new StaticSentence<>(sessionDB,
                 new QBFBuilder("""
-                        SELECT 
-                            T.TICKETID, 
-                            T.TICKETTYPE, 
-                            R.DATENEW, 
-                            P.NAME, 
-                            C.NAME, 
-                            SUM(PM.TOTAL), 
-                            T.STATUS 
-                        FROM receipts R 
-                        JOIN tickets T ON R.ID = T.ID 
-                        LEFT OUTER JOIN payments PM ON R.ID = PM.RECEIPT 
-                        LEFT OUTER JOIN customers C ON C.ID = T.CUSTOMER 
-                        LEFT OUTER JOIN people P ON T.PERSON = P.ID 
-                        WHERE ?(QBF_FILTER) 
-                        GROUP BY 
-                            T.ID, 
-                            T.TICKETID, 
-                            T.TICKETTYPE, 
-                            R.DATENEW, 
-                            P.NAME, 
+                        SELECT
+                            T.TICKETID,
+                            T.TICKETTYPE,
+                            R.DATENEW,
+                            P.NAME,
+                            C.NAME,
+                            SUM(PM.TOTAL),
+                            T.STATUS
+                        FROM receipts R
+                        JOIN tickets T ON R.ID = T.ID
+                        LEFT OUTER JOIN payments PM ON R.ID = PM.RECEIPT
+                        LEFT OUTER JOIN customers C ON C.ID = T.CUSTOMER
+                        LEFT OUTER JOIN people P ON T.PERSON = P.ID
+                        WHERE ?(QBF_FILTER)
+                        GROUP BY
+                            T.ID,
+                            T.TICKETID,
+                            T.TICKETTYPE,
+                            R.DATENEW,
+                            P.NAME,
                             C.NAME,
                             T.STATUS
                         ORDER BY R.DATENEW DESC, T.TICKETID
@@ -463,7 +463,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                             "T.TICKETID", "T.TICKETTYPE", "PM.TOTAL", "R.DATENEW",
                             "R.DATENEW", "P.NAME", "C.NAME"
                         }),
-                new SerializerWriteBasic(new Datas[]{
+                new SerializerWriteBasic(new Datas<?>[]{
             Datas.OBJECT, Datas.INT,
             Datas.OBJECT, Datas.INT,
             Datas.OBJECT, Datas.DOUBLE,
@@ -472,7 +472,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
             Datas.OBJECT, Datas.STRING,
             Datas.OBJECT, Datas.STRING
         }),
-                new SerializerReadClass(FindTicketsInfo.class));
+                new SerializerReadClass<>(FindTicketsInfo.class));
     }
 
     /**
@@ -599,10 +599,10 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
      */
     public final TicketInfo loadTicket(final int tickettype, final int ticketid) throws BasicException {
 
-        SerializerWrite<Object[]> sw = new SerializerWriteBasicExt(new Datas[]{Datas.INT, Datas.INT}, new int[]{0, 1});
+        SerializerWrite<Object[]> sw = new SerializerWriteBasicExt(new Datas<?>[]{Datas.INT, Datas.INT}, new int[]{0, 1});
         Object[] params = new Object[]{tickettype, ticketid};
 
-        TicketInfo ticket = (TicketInfo) new PreparedSentence(sessionDB,
+        TicketInfo ticket = new PreparedSentence<>(sessionDB,
                 "SELECT "
                 + "T.ID, "
                 + "T.TICKETTYPE, "
@@ -620,7 +620,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                 + "WHERE T.TICKETTYPE = ? AND T.TICKETID = ? "
                 + "ORDER BY COALESCE(T.DATENEW, R.DATENEW) DESC",
                 sw,
-                new SerializerReadClass(TicketInfo.class))
+                new SerializerReadClass<>(TicketInfo.class))
                 .find(params);
 
         setTicketData(ticket);
@@ -636,10 +636,10 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
      */
     public final TicketInfo loadLastTicket(final int ticketType) throws BasicException {
 
-        SerializerWrite<Object[]> serialWriter = new SerializerWriteBasicExt(new Datas[]{Datas.INT}, new int[]{0});
+        SerializerWrite<Object[]> serialWriter = new SerializerWriteBasicExt(new Datas<?>[]{Datas.INT}, new int[]{0});
         Object[] params = new Object[]{ticketType};
 
-        TicketInfo ticket = (TicketInfo) new PreparedSentence(sessionDB,
+        TicketInfo ticket = new PreparedSentence<>(sessionDB,
                 "SELECT "
                 + "T.ID, "
                 + "T.TICKETTYPE, "
@@ -657,7 +657,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                 + "WHERE T.TICKETTYPE = ?  "
                 + "ORDER BY COALESCE(T.DATENEW, R.DATENEW) DESC LIMIT 1",
                 serialWriter,
-                new SerializerReadClass(TicketInfo.class))
+                new SerializerReadClass<>(TicketInfo.class))
                 .find(params);
 
         setTicketData(ticket);
@@ -699,7 +699,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
 
             // 2. Hydrate ticket lines using frozen v5.1.0 snapshot columns via COALESCE,
             //    falling back to live taxes only when legacy rows have NULL snapshot columns.
-            ticket.setLines(new PreparedSentence(sessionDB,
+            ticket.setLines(new PreparedSentence<>(sessionDB,
                     "SELECT L.TICKET, L.LINE, L.PRODUCT, L.ATTRIBUTESETINSTANCE_ID, "
                     + "L.UNITS, L.PRICE, L.TAXID, "
                     + "COALESCE(L.TAX_NAME, T.NAME), "
@@ -714,13 +714,14 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                     + "LEFT OUTER JOIN taxes T ON L.TAXID = T.ID "
                     + "WHERE L.TICKET = ? ORDER BY L.LINE",
                     SerializerWriteString.INSTANCE,
-                    new SerializerReadClass(TicketLineInfo.class)).list(ticket.getId()));
+                    new SerializerReadClass<>(TicketLineInfo.class)).list(ticket.getId()));
 
             // 3. Hydrate payments
-            ticket.setPayments(new PreparedSentence(sessionDB,
+            List<PaymentInfoTicket> paymentTickets = new PreparedSentence<>(sessionDB,
                     "SELECT PAYMENT, TOTAL, TRANSID, TENDERED, CARDNAME FROM payments WHERE RECEIPT = ?",
                     SerializerWriteString.INSTANCE,
-                    new SerializerReadClass(PaymentInfoTicket.class)).list(ticket.getId()));
+                    new SerializerReadClass<>(PaymentInfoTicket.class)).list(ticket.getId());
+            ticket.setPayments(new ArrayList<>(paymentTickets));
 
             // 4. Hydrate precomputed immutable tax summaries from tickettaxes
             List<TicketTaxInfo> taxSummaries = loadTicketTaxSummaries(ticket.getId());
@@ -753,7 +754,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
         final TicketInfo ticket = command.ticket();
         final String location = command.location();
 
-        Transaction t = new Transaction(sessionDB) {
+        Transaction<Object> t = new Transaction<>(sessionDB) {
             @Override
             public Object transact() throws BasicException {
 
@@ -816,7 +817,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
 
                 // Receipt Writer (legacy compatibility)
                 SerializerWrite<Object[]> sw = new SerializerWriteBasicExt(
-                        new Datas[]{Datas.STRING, Datas.STRING, Datas.TIMESTAMP, Datas.BYTES,
+                        new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.TIMESTAMP, Datas.BYTES,
                             Datas.STRING},
                         new int[]{0, 1, 2, 3, 4});
                 Object[] params = new Object[]{
@@ -826,13 +827,13 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                     properties,
                     ticket.getProperty("person")};
 
-                new PreparedSentence(sessionDB,
+                new PreparedSentence<>(sessionDB,
                         "INSERT INTO receipts (ID, MONEY, DATENEW, ATTRIBUTES, PERSON) VALUES (?, ?, ?, ?, ?)",
                         sw)
                         .exec(params);
 
                 // Immutable Ticket Header (legacy 6 + v5.1.0 snapshot & Document Series #87 columns)
-                new PreparedSentence(sessionDB,
+                new PreparedSentence<>(sessionDB,
                         "INSERT INTO tickets ("
                         + "ID, TICKETTYPE, TICKETID, PERSON, CUSTOMER, STATUS, "
                         + "MONEY, DATENEW, HOST, PERSON_NAME, "
@@ -869,7 +870,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
 
                 // Ticket: Update status on original sale ticket (fixed parameter order: STATUS, TICKETID)
                 if (ticket.getTicketType() == TicketInfo.RECEIPT_REFUND && ticket.getTicketStatus() > 0) {
-                    new PreparedSentence(sessionDB,
+                    new PreparedSentence<>(sessionDB,
                             "UPDATE tickets SET STATUS = ? "
                             + "WHERE TICKETTYPE = 0 AND TICKETID = ?",
                             SerializerWriteParams.INSTANCE)
@@ -883,7 +884,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                 }
 
                 // Immutable Ticket Lines (legacy 8 + v5.1.0 frozen product, cost, category, tax & line totals)
-                SentenceExec ticketlineinsert = new PreparedSentence(sessionDB,
+                SentenceExec ticketlineinsert = new PreparedSentence<>(sessionDB,
                         "INSERT INTO ticketlines ("
                         + "TICKET, LINE, PRODUCT, ATTRIBUTESETINSTANCE_ID, UNITS, PRICE, TAXID, ATTRIBUTES, "
                         + "PRODUCT_REFERENCE, PRODUCT_CODE, PRODUCT_NAME, PRODUCT_CATEGORY_ID, PRODUCT_CATEGORY_NAME, "
@@ -948,7 +949,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                 }
 
                 // Native-style workflow approximation for Openbravo POS database persistence
-                SentenceExec paymentinsert = new PreparedSentence(sessionDB,
+                SentenceExec paymentinsert = new PreparedSentence<>(sessionDB,
                         "INSERT INTO payments (ID, RECEIPT, PAYMENT, TOTAL, TRANSID, RETURNMSG, TENDERED, CARDNAME, VOUCHER) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                         SerializerWriteParams.INSTANCE);
 
@@ -1034,6 +1035,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
     }
 
     @Override
+    @Deprecated
     public final void saveTicket(final TicketInfo ticket, final String location) throws BasicException {
         saveTicket(new SaveTicketCommand(ticket, location));
     }
@@ -1041,7 +1043,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
     private int insertTicketTaxLine(String ticketId, String taxId, Double taxableAmount, Double taxAmount) throws BasicException {
 
         // TAX Lines
-        SentenceExec taxlinesinsert = new PreparedSentence(sessionDB,
+        SentenceExec taxlinesinsert = new PreparedSentence<>(sessionDB,
                 "INSERT INTO taxlines (ID, RECEIPT, TAXID, BASE, AMOUNT) VALUES (?, ?, ?, ?, ?)",
                 SerializerWriteParams.INSTANCE);
 
@@ -1058,7 +1060,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
     }
 
     private void insertTicketTaxSnapshot(final TicketTaxSnapshot taxSnap) throws BasicException {
-        new PreparedSentence(sessionDB,
+        new PreparedSentence<>(sessionDB,
                 "INSERT INTO tickettaxes ("
                 + "ID, TICKET, TAXID, TAX_NAME, TAX_CATEGORY_ID, TAX_CATEGORY_NAME, "
                 + "TAX_RATE, RATE_CASCADE, RATE_ORDER, LINE_COUNT, BASE, AMOUNT, TOTAL"
@@ -1085,7 +1087,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
     }
 
     private void insertTicketCustomerSnapshot(final TicketCustomerSnapshot custSnap) throws BasicException {
-        new PreparedSentence(sessionDB,
+        new PreparedSentence<>(sessionDB,
                 "INSERT INTO ticketcustomers ("
                 + "TICKET, CUSTOMER_ID, SEARCHKEY, TAXID, NAME, TAXCATEGORY_ID, TAXCATEGORY_NAME, "
                 + "CARD, ADDRESS, ADDRESS2, POSTAL, CITY, REGION, COUNTRY, EMAIL, PHONE, IS_VIP, DISCOUNT"
@@ -1117,7 +1119,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
     }
 
     private void insertTicketSecurityRecord(final TicketSecurityRecord sec) throws BasicException {
-        new PreparedSentence(sessionDB,
+        new PreparedSentence<>(sessionDB,
                 "INSERT INTO ticketsecurity ("
                 + "ID, TICKET, REGION_CODE, SCHEME, ALGORITHM, HASH_VALUE, PREV_HASH, "
                 + "KEY_VERSION, SIGNED_PAYLOAD, METADATA_JSON, CREATED_AT"
@@ -1143,14 +1145,13 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
 
     private String findLatestWormHash() {
         try {
-            Object hash = new PreparedSentence(sessionDB,
+            return new PreparedSentence<>(sessionDB,
                     "SELECT HASH_VALUE FROM ticketsecurity "
                     + "WHERE REGION_CODE = ? AND SCHEME = ? "
                     + "ORDER BY CREATED_AT DESC LIMIT 1",
-                    new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING}),
+                    new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING}),
                     SerializerReadString.INSTANCE)
                     .find(WormSha256SecurityProvider.REGION_GLOBAL, WormSha256SecurityProvider.SCHEME_WORM_SHA256);
-            return hash instanceof String s ? s : null;
         } catch (BasicException e) {
             LOGGER.log(Level.FINE, "Could not query latest WORM hash; defaulting to GENESIS", e);
             return null;
@@ -1158,12 +1159,12 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
     }
 
     private void loadTicketHeaderMetadata(final TicketInfo ticket) throws BasicException {
-        Object[] row = (Object[]) new PreparedSentence(sessionDB,
+        Object[] row = new PreparedSentence<>(sessionDB,
                 "SELECT HOST, CURRENCY_CODE, DOC_SERIES_ID, DOC_TYPE, DOC_NUMBER, "
                 + "PARENT_TICKET_ID, FINALIZED_AT, DISCOUNT_TOTAL "
                 + "FROM tickets WHERE ID = ?",
                 SerializerWriteString.INSTANCE,
-                new SerializerReadBasic(new Datas[]{
+                new SerializerReadBasic(new Datas<?>[]{
                     Datas.STRING, Datas.STRING, Datas.STRING, Datas.STRING,
                     Datas.STRING, Datas.STRING, Datas.TIMESTAMP, Datas.DOUBLE
                 }))
@@ -1197,7 +1198,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
     }
 
     private CustomerInfoExt loadTicketCustomerSnapshot(final String ticketId) throws BasicException {
-        return (CustomerInfoExt) new PreparedSentence(sessionDB,
+        return new PreparedSentence<>(sessionDB,
                 "SELECT CUSTOMER_ID, SEARCHKEY, TAXID, NAME, TAXCATEGORY_ID, CARD, "
                 + "ADDRESS, ADDRESS2, POSTAL, CITY, REGION, COUNTRY, EMAIL, PHONE, IS_VIP, DISCOUNT "
                 + "FROM ticketcustomers WHERE TICKET = ?",
@@ -1225,9 +1226,8 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                 .find(ticketId);
     }
 
-    @SuppressWarnings("unchecked")
     private List<TicketTaxInfo> loadTicketTaxSummaries(final String ticketId) throws BasicException {
-        return new PreparedSentence(sessionDB,
+        return new PreparedSentence<>(sessionDB,
                 "SELECT TAXID, TAX_NAME, TAX_CATEGORY_ID, TAX_CATEGORY_NAME, "
                 + "TAX_RATE, RATE_CASCADE, RATE_ORDER, LINE_COUNT, BASE, AMOUNT "
                 + "FROM tickettaxes WHERE TICKET = ? ORDER BY TAXID",
@@ -1259,9 +1259,8 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                 .list(ticketId);
     }
 
-    @SuppressWarnings("unchecked")
     private List<TicketSecurityRecord> loadTicketSecurityRecords(final String ticketId) throws BasicException {
-        return new PreparedSentence(sessionDB,
+        return new PreparedSentence<>(sessionDB,
                 "SELECT ID, TICKET, REGION_CODE, SCHEME, ALGORITHM, HASH_VALUE, PREV_HASH, "
                 + "KEY_VERSION, SIGNED_PAYLOAD, METADATA_JSON, CREATED_AT "
                 + "FROM ticketsecurity WHERE TICKET = ? ORDER BY CREATED_AT ASC",
@@ -1285,14 +1284,13 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                 .list(ticketId);
     }
 
-    @SuppressWarnings("unchecked")
     private Map<String, String> loadCategoryNameMap() {
         Map<String, String> map = new HashMap<>();
         try {
-            List<Object[]> rows = new StaticSentence(sessionDB,
+            List<Object[]> rows = new StaticSentence<>(sessionDB,
                     "SELECT ID, NAME FROM categories",
                     null,
-                    new SerializerReadBasic(new Datas[]{Datas.STRING, Datas.STRING}))
+                    new SerializerReadBasic(new Datas<?>[]{Datas.STRING, Datas.STRING}))
                     .list();
             for (Object[] row : rows) {
                 if (row[0] instanceof String id && row[1] instanceof String name) {
@@ -1305,14 +1303,13 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
         return map;
     }
 
-    @SuppressWarnings("unchecked")
     private Map<String, String> loadTaxCategoryNameMap() {
         Map<String, String> map = new HashMap<>();
         try {
-            List<Object[]> rows = new StaticSentence(sessionDB,
+            List<Object[]> rows = new StaticSentence<>(sessionDB,
                     "SELECT ID, NAME FROM taxcategories",
                     null,
-                    new SerializerReadBasic(new Datas[]{Datas.STRING, Datas.STRING}))
+                    new SerializerReadBasic(new Datas<?>[]{Datas.STRING, Datas.STRING}))
                     .list();
             for (Object[] row : rows) {
                 if (row[0] instanceof String id && row[1] instanceof String name) {
@@ -1330,12 +1327,11 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
             return null;
         }
         try {
-            Object name = new PreparedSentence(sessionDB,
+            return new PreparedSentence<>(sessionDB,
                     "SELECT NAME FROM taxcustcategories WHERE ID = ?",
                     SerializerWriteString.INSTANCE,
                     SerializerReadString.INSTANCE)
                     .find(taxCustCatId);
-            return name instanceof String s ? s : null;
         } catch (BasicException e) {
             LOGGER.log(Level.FINE, "Could not resolve customer tax category name for ticket snapshot", e);
             return null;
@@ -1357,7 +1353,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
     }
 
     private int updateVoucherNonActive(String voucherNumber) throws BasicException {
-        return getVoucherService().deactivateVoucher(voucherNumber);
+        return getVoucherService().deactivateVoucher(new com.openbravo.pos.voucher.DeactivateVoucherCommand(voucherNumber));
     }
 
     private boolean isPaymentMethodCustomerDebt(String paymentMethod) {
@@ -1376,8 +1372,8 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
         final TicketInfo ticket = command.ticket();
         final String location = command.location();
 
-        Transaction t;
-        t = new Transaction(sessionDB) {
+        Transaction<Object> t;
+        t = new Transaction<>(sessionDB) {
             @Override
             public Object transact() throws BasicException {
 
@@ -1401,7 +1397,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                         ));
                     }
                     // For productBundle
-                    List<ProductsBundleInfo> bundle = getProductsBundle((String) ticket.getLine(ticketLineNumber).getProductID());
+                    List<ProductsBundleInfo> bundle = getProductsBundle(ticket.getLine(ticketLineNumber).getProductID());
 
                     if (bundle.size() > 0) {
                         for (ProductsBundleInfo bundleComponent : bundle) {
@@ -1452,28 +1448,28 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                 }
 
                 // and delete the receipt and immutable child rows (respecting ON DELETE RESTRICT FKs)
-                new StaticSentence(sessionDB,
+                new StaticSentence<>(sessionDB,
                         "DELETE FROM ticketsecurity WHERE TICKET = ?",
                         SerializerWriteString.INSTANCE).exec(ticket.getId());
-                new StaticSentence(sessionDB,
+                new StaticSentence<>(sessionDB,
                         "DELETE FROM ticketcustomers WHERE TICKET = ?",
                         SerializerWriteString.INSTANCE).exec(ticket.getId());
-                new StaticSentence(sessionDB,
+                new StaticSentence<>(sessionDB,
                         "DELETE FROM tickettaxes WHERE TICKET = ?",
                         SerializerWriteString.INSTANCE).exec(ticket.getId());
-                new StaticSentence(sessionDB,
+                new StaticSentence<>(sessionDB,
                         "DELETE FROM taxlines WHERE RECEIPT = ?",
                         SerializerWriteString.INSTANCE).exec(ticket.getId());
-                new StaticSentence(sessionDB,
+                new StaticSentence<>(sessionDB,
                         "DELETE FROM payments WHERE RECEIPT = ?",
                         SerializerWriteString.INSTANCE).exec(ticket.getId());
-                new StaticSentence(sessionDB,
+                new StaticSentence<>(sessionDB,
                         "DELETE FROM ticketlines WHERE TICKET = ?",
                         SerializerWriteString.INSTANCE).exec(ticket.getId());
-                new StaticSentence(sessionDB,
+                new StaticSentence<>(sessionDB,
                         "DELETE FROM tickets WHERE ID = ?",
                         SerializerWriteString.INSTANCE).exec(ticket.getId());
-                new StaticSentence(sessionDB,
+                new StaticSentence<>(sessionDB,
                         "DELETE FROM receipts WHERE ID = ?",
                         SerializerWriteString.INSTANCE).exec(ticket.getId());
                 return null;
@@ -1483,6 +1479,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
     }
 
     @Override
+    @Deprecated
     public final void deleteTicket(final TicketInfo ticket, final String location) throws BasicException {
         deleteTicket(new DeleteTicketCommand(ticket, location));
     }
@@ -1535,8 +1532,8 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
      * @deprecated Use {@link CatalogService#getProductImage(String)} instead.
      */
     @Deprecated
-    public final SentenceFind getProductImage() {
-        return new PreparedSentence(sessionDB,
+    public final SentenceFind<BufferedImage> getProductImage() {
+        return new PreparedSentence<>(sessionDB,
                 "SELECT IMAGE FROM products WHERE ID = ?",
                 SerializerWriteString.INSTANCE,
                 (DataRead dr) -> ImageUtils.readImage(dr.getBytes(1)));
@@ -1601,7 +1598,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
      *
      */
     private List<ProductsBundleInfo> getProductsBundle(String productId) throws BasicException {
-        return new PreparedSentence(sessionDB,
+        return new PreparedSentence<>(sessionDB,
                 "SELECT ID, PRODUCT, PRODUCT_BUNDLE, QUANTITY FROM products_bundle WHERE PRODUCT = ?",
                 SerializerWriteString.INSTANCE,
                 ProductsBundleInfo.getSerializerRead()).list(productId);

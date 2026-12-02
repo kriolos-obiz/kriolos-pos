@@ -164,7 +164,7 @@ public class DocumentSeriesPanel extends JPanelTable {
     }
 
     @Override
-    public ListCellRenderer getListCellRenderer() {
+    public ListCellRenderer<Object> getListCellRenderer() {
         return new DefaultListCellRenderer() {
             @Serial
             private static final long serialVersionUID = 1L;

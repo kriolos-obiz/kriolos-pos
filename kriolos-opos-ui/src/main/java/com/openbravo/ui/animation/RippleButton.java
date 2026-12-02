@@ -16,6 +16,8 @@ import java.awt.*;
  */
 public class RippleButton extends JButton {
 
+    private static final long serialVersionUID = 1L;
+
     /** Default corner arc radius in pixels for rounded button rendering. */
     public static final int DEFAULT_CORNER_RADIUS = 8;
 

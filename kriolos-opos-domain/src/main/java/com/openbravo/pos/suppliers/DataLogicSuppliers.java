@@ -38,7 +38,7 @@ public class DataLogicSuppliers extends BeanFactoryDataSingle implements Supplie
      */
     protected Session s;
     private TableDefinition<SupplierInfo> tsuppliers;
-    private static final Datas[] supplierdatas = new Datas[]{
+    private static final Datas<?>[] supplierdatas = new Datas<?>[]{
         Datas.STRING,
         Datas.STRING,
         Datas.STRING,
@@ -46,6 +46,9 @@ public class DataLogicSuppliers extends BeanFactoryDataSingle implements Supplie
         Datas.STRING,
         Datas.STRING,
         Datas.STRING};
+
+    public DataLogicSuppliers() {
+    }
 
     /**
      *
@@ -102,14 +105,14 @@ public class DataLogicSuppliers extends BeanFactoryDataSingle implements Supplie
                     AppLocal.getIntString("label.curdate"),
                     AppLocal.getIntString("label.curdebt"),
                     AppLocal.getIntString("label.suppliervatid")},
-                new Datas[]{
+                new Datas<?>[]{
                     Datas.STRING, Datas.STRING, Datas.STRING, Datas.STRING,
                     Datas.DOUBLE, Datas.STRING, Datas.STRING, Datas.STRING,
                     Datas.STRING, Datas.STRING, Datas.STRING, Datas.STRING,
                     Datas.STRING, Datas.STRING, Datas.STRING, Datas.STRING,
                     Datas.STRING, Datas.STRING, Datas.BOOLEAN, Datas.TIMESTAMP,
                     Datas.DOUBLE, Datas.STRING},
-                new Formats[]{
+                new Formats<?>[]{
                     Formats.STRING, Formats.STRING, Formats.STRING, Formats.STRING,
                     Formats.CURRENCY, Formats.STRING, Formats.STRING, Formats.STRING,
                     Formats.STRING, Formats.STRING, Formats.STRING, Formats.STRING,
@@ -129,14 +132,14 @@ public class DataLogicSuppliers extends BeanFactoryDataSingle implements Supplie
      * @return supplier data
      */
     public SentenceList<SupplierInfo> getSupplierList() {
-        return new StaticSentence(s,
+        return new StaticSentence<>(s,
                 new QBFBuilder("SELECT "
                         + "ID, SEARCHKEY, TAXID, NAME, "
                         + "POSTAL, PHONE, EMAIL "
                         + "FROM suppliers "
                         + "WHERE VISIBLE = " + s.DB.TRUE() + " AND ?(QBF_FILTER) ORDER BY NAME",
                         new String[]{"SEARCHKEY", "TAXID", "NAME", "POSTAL", "PHONE", "EMAIL"}),
-                new SerializerWriteBasic(new Datas[]{
+                new SerializerWriteBasic(new Datas<?>[]{
             Datas.OBJECT, Datas.STRING,
             Datas.OBJECT, Datas.STRING,
             Datas.OBJECT, Datas.STRING,
@@ -171,14 +174,14 @@ public class DataLogicSuppliers extends BeanFactoryDataSingle implements Supplie
      * @return supplier data
      */
     public SentenceList<SupplierInfo> getSuppList() {
-        return new StaticSentence(s,
+        return new StaticSentence<>(s,
                 new QBFBuilder("SELECT "
                         + "ID, SEARCHKEY, TAXID, NAME, "
                         + "POSTAL, PHONE, EMAIL "
                         + "FROM suppliers "
                         + "WHERE VISIBLE = " + s.DB.TRUE() + " ORDER BY NAME",
                         new String[]{"SEARCHKEY", "TAXID", "NAME", "POSTAL", "PHONE", "EMAIL"}),
-                new SerializerWriteBasic(new Datas[]{
+                new SerializerWriteBasic(new Datas<?>[]{
             Datas.OBJECT, Datas.STRING,
             Datas.OBJECT, Datas.STRING,
             Datas.OBJECT, Datas.STRING,
@@ -202,7 +205,7 @@ public class DataLogicSuppliers extends BeanFactoryDataSingle implements Supplie
      * @return
      */
     public final SentenceList<SupplierInfo> getSuppListExt() {
-        return new StaticSentence(s,
+        return new StaticSentence<>(s,
                 "SELECT "
                 + "ID, "
                 + "SEARCHKEY, "
@@ -218,7 +221,7 @@ public class DataLogicSuppliers extends BeanFactoryDataSingle implements Supplie
 
     @Override
     public int updateSupplierNotes(final UpdateSupplierNotesCommand command) throws BasicException {
-        return new PreparedSentence(s,
+        return new PreparedSentence<>(s,
                 "UPDATE suppliers SET NOTES = ? WHERE ID = ?",
                 SerializerWriteParams.INSTANCE)
                 .exec(new DataParams() {
@@ -249,18 +252,18 @@ public class DataLogicSuppliers extends BeanFactoryDataSingle implements Supplie
      * @throws BasicException
      */
     public final List<SupplierTransaction> getSuppliersTransactionList(String sId) throws BasicException {
-        return new PreparedSentence(s, """
-            SELECT 
-                stockdiary.datenew, 
-                products.NAME, 
-                stockdiary.units, 
-                stockdiary.price, 
-                stockdiary.reason, 
-                suppliers.id 
-            FROM stockdiary stockdiary 
-            INNER JOIN suppliers suppliers ON (stockdiary.supplier = suppliers.id) 
-            INNER JOIN products products ON (stockdiary.product = products.ID) 
-            WHERE suppliers.id = ? 
+        return new PreparedSentence<>(s, """
+            SELECT
+                stockdiary.datenew,
+                products.NAME,
+                stockdiary.units,
+                stockdiary.price,
+                stockdiary.reason,
+                suppliers.id
+            FROM stockdiary stockdiary
+            INNER JOIN suppliers suppliers ON (stockdiary.supplier = suppliers.id)
+            INNER JOIN products products ON (stockdiary.product = products.ID)
+            WHERE suppliers.id = ?
             ORDER BY stockdiary.datenew DESC
             """,
             SerializerWriteString.INSTANCE,
@@ -270,10 +273,10 @@ public class DataLogicSuppliers extends BeanFactoryDataSingle implements Supplie
 
     @Override
     public final void createSupplier(SupplierCreateCommand supplier) throws BasicException {
-        SentenceExec m_createSupp = new StaticSentence(this.s,
+        SentenceExec m_createSupp = new StaticSentence<>(this.s,
                 "INSERT INTO suppliers ( ID, NAME, SEARCHKEY, VISIBLE ) "
                 + "VALUES (?, ?, ?, ?)",
-                new SerializerWriteBasic(new Datas[]{
+                new SerializerWriteBasic(new Datas<?>[]{
             Datas.STRING,
             Datas.STRING,
             Datas.STRING,
@@ -299,7 +302,7 @@ public class DataLogicSuppliers extends BeanFactoryDataSingle implements Supplie
      * @throws BasicException
      */
     public SupplierInfoExt loadSupplierExt(String id) throws BasicException {
-        return (SupplierInfoExt) new PreparedSentence(s,
+        return new PreparedSentence<>(s,
                 "SELECT "
                 + "ID, "
                 + "SEARCHKEY, "
@@ -331,7 +334,10 @@ public class DataLogicSuppliers extends BeanFactoryDataSingle implements Supplie
     /**
      *
      */
-    protected static class SupplierExtRead implements SerializerRead {
+    protected static class SupplierExtRead implements SerializerRead<SupplierInfoExt> {
+
+        protected SupplierExtRead() {
+        }
 
         /**
          *
@@ -340,7 +346,7 @@ public class DataLogicSuppliers extends BeanFactoryDataSingle implements Supplie
          * @throws BasicException
          */
         @Override
-        public Object readValues(DataRead dr) throws BasicException {
+        public SupplierInfoExt readValues(DataRead dr) throws BasicException {
             SupplierInfoExt s = new SupplierInfoExt(dr.getString(1));
             s.setSearchkey(dr.getString(2));
             s.setTaxid(dr.getString(3));

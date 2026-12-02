@@ -25,7 +25,8 @@ import java.awt.*;
  * @author JG uniCenta
  */
 public class JPanelConfigSystem extends javax.swing.JPanel implements PanelConfig {
-    
+
+    private static final long serialVersionUID = 1L;
     private DirtyManager dirty = new DirtyManager();
     
     /** Creates new form JPanelConfigDatabase */

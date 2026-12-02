@@ -32,7 +32,7 @@ import java.io.Serializable;
  * @author JG uniCenta
  * @author KriolOS
  */
-public class Place implements SerializableRead, Serializable, IKeyed {
+public class Place implements SerializableRead, Serializable, IKeyed<String> {
 
     private static final long serialVersionUID = 8652254694281L;
 
@@ -75,7 +75,7 @@ public class Place implements SerializableRead, Serializable, IKeyed {
     }
 
     @Override
-    public Object getKey() {
+    public String getKey() {
         return m_sId;
     }
 

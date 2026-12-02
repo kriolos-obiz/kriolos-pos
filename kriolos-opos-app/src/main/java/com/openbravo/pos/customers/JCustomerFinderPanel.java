@@ -63,7 +63,7 @@ import javax.swing.event.ListSelectionEvent;
  *
  * @author KriolOS
  */
-public class JCustomerFinderPanel extends JPanel implements EditorCreator {
+public class JCustomerFinderPanel extends JPanel implements EditorCreator<Object> {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -219,10 +219,12 @@ public class JCustomerFinderPanel extends JPanel implements EditorCreator {
         m_jtxtTaxID.activate();
 
         if (customerService != null) {
-            lpr = new ListProviderCreator<>(customerService.getCustomerList(), this);
+            @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
+            ListProvider<CustomerInfo> provider = new ListProviderCreator(customerService.getCustomerList(), this);
+            lpr = provider;
         }
 
-        jListCustomers.setCellRenderer(new BusinessPartnerListCellRenderer());
+        jListCustomers.setCellRenderer(new BusinessPartnerListCellRenderer<>());
 
         if (getRootPane() != null) {
             getRootPane().setDefaultButton(jcmdOK);

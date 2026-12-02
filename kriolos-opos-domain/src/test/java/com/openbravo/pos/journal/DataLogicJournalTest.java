@@ -56,6 +56,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@SuppressWarnings("deprecation")
 @DisplayName("DataLogicJournal, SPI Discovery & Ticket Interceptor Integration Tests (KP-229)")
 class DataLogicJournalTest extends AbstractLiquibaseDatabaseTest {
 

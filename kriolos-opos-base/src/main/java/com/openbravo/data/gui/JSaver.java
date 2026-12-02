@@ -31,9 +31,9 @@ public class JSaver extends JPanel implements StateListener {
 
     private static final long serialVersionUID = 1L;
 
-    protected BrowsableEditableData m_bd;
+    protected BrowsableEditableData<?> m_bd;
 
-    public JSaver(BrowsableEditableData bd) {
+    public JSaver(BrowsableEditableData<?> bd) {
 
         initComponents();
         m_bd = bd;

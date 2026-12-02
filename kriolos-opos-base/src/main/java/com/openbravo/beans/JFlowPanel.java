@@ -30,6 +30,8 @@ import javax.swing.SwingConstants;
  * @author JG uniCenta
  */
 public class JFlowPanel extends JPanel implements Scrollable {
+
+    private static final long serialVersionUID = 1L;
     
     private int hgap = 5;
     private int vgap  = 5;

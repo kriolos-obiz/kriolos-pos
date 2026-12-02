@@ -45,9 +45,8 @@ public class PlaceServiceImpl implements PlaceService {
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public List<Floor> getFloors() throws BasicException {
-        return (List<Floor>) (List<?>) new StaticSentence(
+        return new StaticSentence<>(
                 dbSession,
                 "SELECT ID, NAME, IMAGE FROM floors ORDER BY NAME",
                 null,
@@ -56,9 +55,8 @@ public class PlaceServiceImpl implements PlaceService {
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public List<Place> getPlaces() throws BasicException {
-        return (List<Place>) (List<?>) new StaticSentence(
+        return new StaticSentence<>(
                 dbSession,
                 "SELECT ID, NAME, SEATS, X, Y, FLOOR, CUSTOMER, WAITER, TICKETID, TABLEMOVED FROM places ORDER BY FLOOR",
                 null,
@@ -96,9 +94,9 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public void setCustomerNameInTable(String custName, String tableName) {
         try {
-            new PreparedSentence(dbSession,
+            new PreparedSentence<>(dbSession,
                     "UPDATE places SET CUSTOMER = ? WHERE NAME = ?",
-                    new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING}))
+                    new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING}))
                     .exec(new Object[]{custName, tableName});
         } catch (BasicException e) {
             LOGGER.log(Level.SEVERE, "Exception setting customer name in table: " + tableName, e);
@@ -108,9 +106,9 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public void setCustomerNameInTableById(String custName, String tableID) {
         try {
-            new PreparedSentence(dbSession,
+            new PreparedSentence<>(dbSession,
                     "UPDATE places SET CUSTOMER = ? WHERE ID = ?",
-                    new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING}))
+                    new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING}))
                     .exec(new Object[]{custName, tableID});
         } catch (BasicException e) {
             LOGGER.log(Level.SEVERE, "Exception setting customer name in table by ID: " + tableID, e);
@@ -120,9 +118,9 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public void setCustomerNameInTableByTicketId(String custName, String ticketID) {
         try {
-            new PreparedSentence(dbSession,
+            new PreparedSentence<>(dbSession,
                     "UPDATE places SET CUSTOMER = ? WHERE TICKETID = ?",
-                    new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING}))
+                    new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING}))
                     .exec(new Object[]{custName, ticketID});
         } catch (BasicException e) {
             LOGGER.log(Level.SEVERE, "Exception setting customer name in table by ticketId: " + ticketID, e);
@@ -132,7 +130,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public String getCustomerNameInTable(String tableName) {
         try {
-            String customerName = (String) new PreparedSentence(dbSession,
+            String customerName = new PreparedSentence<>(dbSession,
                     "SELECT customer FROM places WHERE NAME = ?",
                     SerializerWriteString.INSTANCE,
                     SerializerReadString.INSTANCE)
@@ -147,7 +145,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public String getCustomerNameInTableById(String tableId) {
         try {
-            String customer = (String) new PreparedSentence(dbSession,
+            String customer = new PreparedSentence<>(dbSession,
                     "SELECT customer FROM places WHERE ID = ?",
                     SerializerWriteString.INSTANCE,
                     SerializerReadString.INSTANCE)
@@ -162,7 +160,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public void clearCustomerNameInTable(String tableName) {
         try {
-            new PreparedSentence(dbSession,
+            new PreparedSentence<>(dbSession,
                     "UPDATE places SET CUSTOMER = null WHERE NAME = ?",
                     SerializerWriteString.INSTANCE)
                     .exec(tableName);
@@ -174,7 +172,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public void clearCustomerNameInTableById(String tableID) {
         try {
-            new PreparedSentence(dbSession,
+            new PreparedSentence<>(dbSession,
                     "UPDATE places SET CUSTOMER = null WHERE ID = ?",
                     SerializerWriteString.INSTANCE)
                     .exec(tableID);
@@ -186,9 +184,9 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public void setWaiterNameInTable(String waiterName, String tableName) {
         try {
-            new PreparedSentence(dbSession,
+            new PreparedSentence<>(dbSession,
                     "UPDATE places SET WAITER = ? WHERE NAME = ?",
-                    new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING}))
+                    new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING}))
                     .exec(new Object[]{waiterName, tableName});
         } catch (BasicException e) {
             LOGGER.log(Level.SEVERE, "Exception setting waiter in table: " + tableName, e);
@@ -198,9 +196,9 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public void setWaiterNameInTableById(String waiterName, String tableID) {
         try {
-            new PreparedSentence(dbSession,
+            new PreparedSentence<>(dbSession,
                     "UPDATE places SET WAITER = ? WHERE ID = ?",
-                    new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING}))
+                    new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING}))
                     .exec(new Object[]{waiterName, tableID});
         } catch (BasicException e) {
             LOGGER.log(Level.SEVERE, "Exception setting waiter in table by id: " + tableID, e);
@@ -210,7 +208,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public String getWaiterNameInTable(String tableName) {
         try {
-            String waiter = (String) new PreparedSentence(dbSession,
+            String waiter = new PreparedSentence<>(dbSession,
                     "SELECT waiter FROM places WHERE NAME = ?",
                     SerializerWriteString.INSTANCE,
                     SerializerReadString.INSTANCE)
@@ -225,7 +223,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public String getWaiterNameInTableById(String tableID) {
         try {
-            String waiter = (String) new PreparedSentence(dbSession,
+            String waiter = new PreparedSentence<>(dbSession,
                     "SELECT waiter FROM places WHERE ID = ?",
                     SerializerWriteString.INSTANCE,
                     SerializerReadString.INSTANCE)
@@ -240,7 +238,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public void clearWaiterNameInTable(String tableName) {
         try {
-            new PreparedSentence(dbSession,
+            new PreparedSentence<>(dbSession,
                     "UPDATE places SET WAITER = null WHERE NAME = ?",
                     SerializerWriteString.INSTANCE)
                     .exec(tableName);
@@ -252,7 +250,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public void clearWaiterNameInTableById(String tableID) {
         try {
-            new PreparedSentence(dbSession,
+            new PreparedSentence<>(dbSession,
                     "UPDATE places SET WAITER = null WHERE ID = ?",
                     SerializerWriteString.INSTANCE)
                     .exec(tableID);
@@ -264,7 +262,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public String getTicketIdInTable(String tableID) {
         try {
-            String ticket = (String) new PreparedSentence(dbSession,
+            String ticket = new PreparedSentence<>(dbSession,
                     "SELECT TICKETID FROM places WHERE ID = ?",
                     SerializerWriteString.INSTANCE,
                     SerializerReadString.INSTANCE)
@@ -279,9 +277,9 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public void setTicketIdInTable(String ticketId, String tableName) {
         try {
-            new PreparedSentence(dbSession,
+            new PreparedSentence<>(dbSession,
                     "UPDATE places SET TICKETID = ? WHERE NAME = ?",
-                    new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING}))
+                    new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING}))
                     .exec(new Object[]{ticketId, tableName});
         } catch (BasicException e) {
             LOGGER.log(Level.SEVERE, "Exception setting ticketId in table: " + tableName, e);
@@ -291,7 +289,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public void clearTicketIdInTable(String tableName) {
         try {
-            new PreparedSentence(dbSession,
+            new PreparedSentence<>(dbSession,
                     "UPDATE places SET TICKETID = null WHERE NAME = ?",
                     SerializerWriteString.INSTANCE)
                     .exec(tableName);
@@ -303,7 +301,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public void clearTicketIdInTableById(String tableID) {
         try {
-            new PreparedSentence(dbSession,
+            new PreparedSentence<>(dbSession,
                     "UPDATE places SET TICKETID = null WHERE ID = ?",
                     SerializerWriteString.INSTANCE)
                     .exec(tableID);
@@ -315,7 +313,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public Integer countTicketIdInTable(String ticketID) {
         try {
-            Integer count = (Integer) new PreparedSentence(dbSession,
+            Integer count = new PreparedSentence<>(dbSession,
                     "SELECT COUNT(*) FROM places WHERE TICKETID = ?",
                     SerializerWriteString.INSTANCE,
                     SerializerReadInteger.INSTANCE)
@@ -330,7 +328,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public String getTableDetails(String ticketID) {
         try {
-            String name = (String) new PreparedSentence(dbSession,
+            String name = new PreparedSentence<>(dbSession,
                     "SELECT NAME FROM places WHERE TICKETID = ?",
                     SerializerWriteString.INSTANCE,
                     SerializerReadString.INSTANCE)
@@ -345,7 +343,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public void setTableMovedFlag(String tableID) {
         try {
-            new PreparedSentence(dbSession,
+            new PreparedSentence<>(dbSession,
                     "UPDATE places SET TABLEMOVED = TRUE WHERE ID = ?",
                     SerializerWriteString.INSTANCE)
                     .exec(tableID);
@@ -357,7 +355,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public String getTableMovedName(String ticketID) {
         try {
-            return (String) new PreparedSentence(dbSession,
+            return new PreparedSentence<>(dbSession,
                     "SELECT NAME FROM places WHERE TICKETID = ? AND TABLEMOVED = TRUE",
                     SerializerWriteString.INSTANCE,
                     SerializerReadString.INSTANCE)
@@ -371,7 +369,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public Boolean getTableMovedFlag(String ticketID) {
         try {
-            String moved = (String) new PreparedSentence(dbSession,
+            String moved = new PreparedSentence<>(dbSession,
                     "SELECT TABLEMOVED FROM places WHERE TICKETID = ?",
                     SerializerWriteString.INSTANCE,
                     SerializerReadString.INSTANCE)
@@ -386,7 +384,7 @@ public class PlaceServiceImpl implements PlaceService {
     @Override
     public void clearTableMovedFlag(String tableID) {
         try {
-            new PreparedSentence(dbSession,
+            new PreparedSentence<>(dbSession,
                     "UPDATE places SET TABLEMOVED = FALSE WHERE NAME = ?",
                     SerializerWriteString.INSTANCE)
                     .exec(tableID);
@@ -400,7 +398,7 @@ public class PlaceServiceImpl implements PlaceService {
         Objects.requireNonNull(command, "command must not be null");
         new StaticSentence<>(this.dbSession,
                 "UPDATE PLACES SET X = ?, Y = ? WHERE ID = ?",
-                new SerializerWriteBasic(new Datas[]{Datas.INT, Datas.INT, Datas.STRING}))
+                new SerializerWriteBasic(new Datas<?>[]{Datas.INT, Datas.INT, Datas.STRING}))
                 .exec(new Object[]{command.x(), command.y(), command.id()});
     }
 }

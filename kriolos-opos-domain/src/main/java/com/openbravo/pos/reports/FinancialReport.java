@@ -10,6 +10,11 @@ import com.openbravo.pos.payment.PaymentInfo;
  */
 public class FinancialReport implements Serializable {
 
+    private static final long serialVersionUID = 1L;
+
+    public FinancialReport() {
+    }
+
     private String host;
     private String user;
     private int sequence;

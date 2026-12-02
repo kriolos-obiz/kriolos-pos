@@ -476,6 +476,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                             <arg>-Xlint:all</arg>
                             <!-- Mutes the false-positive bootstrap warning caused by compiling Java 8 on a modern JDK -->
                             <arg>-Xlint:-options</arg>
+                            <!-- Mutes unclaimed runtime annotation warnings (e.g. JUnit, @PluginMetadata) when AutoService is active -->
+                            <arg>-Xlint:-processing</arg>
+                            <!-- Mutes automatic-module warnings for third-party non-JPMS dependencies -->
+                            <arg>-Xlint:-requires-automatic</arg>
+                            <arg>-Xmaxwarns</arg>
+                            <arg>10000</arg>
                         </compilerArgs>
                         <annotationProcessorPaths>
                             <!-- 
@@ -511,6 +517,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     <configuration>
                         <!-- Forces tests to run on the classpath -->
                         <useModulePath>false</useModulePath>
+                        <systemPropertyVariables>
+                            <java.util.logging.config.file>${maven.multiModuleProjectDirectory}/src/test/resources/logging-test.properties</java.util.logging.config.file>
+                        </systemPropertyVariables>
                     </configuration>
                 </plugin>
                 
@@ -574,7 +583,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     <artifactId>maven-pmd-plugin</artifactId>
                     <version>3.28.0</version>
                     <configuration>
-                        <sourceEncoding>UTF-8</sourceEncoding>
                         <targetJdk>17</targetJdk>
                         <failOnViolation>false</failOnViolation>
                         <printFailingErrors>true</printFailingErrors>
@@ -619,10 +627,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                 <groupId>de.smartics.maven.plugin</groupId>
                 <artifactId>buildmetadata-maven-plugin</artifactId>
                 <version>1.7.0</version>
-                <configuration>
-                    <failOnMissingHostConfig>false</failOnMissingHostConfig>
-                    <addToPropertiesFile>true</addToPropertiesFile>
-                </configuration>
                 <executions>
                     <execution>
                         <phase>initialize</phase>
@@ -711,7 +715,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                 <artifactId>maven-pmd-plugin</artifactId>
                 <version>3.28.0</version>
                 <configuration>
-                    <sourceEncoding>UTF-8</sourceEncoding>
                     <targetJdk>17</targetJdk>
                     <linkXRef>true</linkXRef>
                 </configuration>

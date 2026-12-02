@@ -274,8 +274,8 @@ public final class LeavesView extends javax.swing.JPanel implements EditorRecord
     public LeavesInfo createValue() throws BasicException {
         String id = leaveId == null ? UUID.randomUUID().toString() : leaveId;
         String name = m_jEmployeeName.getText();
-        Date startDate = (Date) Formats.TIMESTAMP.parseValue(m_jStartDate.getText());
-        Date endDate = (Date) Formats.TIMESTAMP.parseValue(m_jEndDate.getText());
+        Date startDate = Formats.TIMESTAMP.parseValue(m_jStartDate.getText());
+        Date endDate = Formats.TIMESTAMP.parseValue(m_jEndDate.getText());
         String notes = m_jLeaveNote.getText();
 
         if (m_employeeid != null && shiftService != null) {
@@ -496,6 +496,7 @@ public final class LeavesView extends javax.swing.JPanel implements EditorRecord
         );
     }
 
+    @SuppressWarnings("deprecation")
     private void onSelectEmployee() {
         JEmployeeFinder finder = JEmployeeFinder.getEmployeeFinder(this, shiftService);
         finder.search(null);

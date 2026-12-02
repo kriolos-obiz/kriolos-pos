@@ -22,11 +22,16 @@ import java.awt.image.BufferedImage;
  * @author poolborges
  */
 public class PeopleInfoExt extends PeopleInfo{
+    private static final long serialVersionUID = 1L;
     private String password;
     private String roleId;
     private Boolean visible;
     private String card;
     private BufferedImage image;
+
+    public PeopleInfoExt() {
+        super();
+    }
 
     public String getPassword() {
         return password;
