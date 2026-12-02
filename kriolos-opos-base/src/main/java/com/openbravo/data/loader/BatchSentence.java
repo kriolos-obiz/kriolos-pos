@@ -31,7 +31,7 @@ import java.util.regex.Pattern;
  *
  * @author JG uniCenta
  */
-public abstract class BatchSentence extends BaseSentence {
+public abstract class BatchSentence extends BaseSentence<BasicException> {
 
     private static final String L10N_EXCEPTION_NODATASET = "exception.nodataset";
 
@@ -133,12 +133,12 @@ public abstract class BatchSentence extends BaseSentence {
     }
 
     @Override
-    public final DataResultSet moreResults() throws BasicException {
+    public final DataResultSet<BasicException> moreResults() throws BasicException {
         return null;
     }
 
     @Override
-    public DataResultSet openExec(Object params) throws BasicException {
+    public DataResultSet<BasicException> openExec(Object params) throws BasicException {
 
         BufferedReader br = new BufferedReader(getReader());
 
@@ -180,12 +180,12 @@ public abstract class BatchSentence extends BaseSentence {
 
                         // La disparo
                         try {
-                            BaseSentence sent;
+                            BaseSentence<?> sent;
                             if (paramlist.isEmpty()) {
-                                sent = new StaticSentence(session, buf.toString());
+                                sent = new StaticSentence<>(session, buf.toString());
                                 sent.exec();
                             } else {
-                                sent = new PreparedSentence(session, buf.toString(), SerializerWriteBuilder.INSTANCE);
+                                sent = new PreparedSentence<>(session, buf.toString(), SerializerWriteBuilder.INSTANCE);
                                 sent.exec(new VarParams(paramlist));
                             }
                         } catch (BasicException eD) {

@@ -32,7 +32,7 @@ abstract class PreparedSentenceAbstract<W extends Object, R> extends JDBCBaseSen
 
     private final String m_sentence;
 
-    private SerializerWrite m_SerWrite = null;
+    private SerializerWrite<W> m_SerWrite = null;
     private SerializerRead<R> m_SerRead = null;
     private PreparedStatement m_Stmt;
 
@@ -52,21 +52,22 @@ abstract class PreparedSentenceAbstract<W extends Object, R> extends JDBCBaseSen
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public DataResultSet<R> openExec(Object paramObject) throws BasicException {
         closeExec();
         try {
             this.m_Stmt = this.session.getConnection().prepareStatement(this.m_sentence);
             if (this.m_SerWrite != null) {
-                this.m_SerWrite.writeValues(new PreparedSentenceDataWrite(this.m_Stmt), paramObject);
+                this.m_SerWrite.writeValues(new PreparedSentenceDataWrite(this.m_Stmt), (W) paramObject);
             }
             if (this.m_Stmt.execute()) {
-                return new JDBCDataResultSet(this.m_Stmt.getResultSet(), this.m_SerRead);
+                return new JDBCDataResultSet<>(this.m_Stmt.getResultSet(), this.m_SerRead);
             }
             int iUC = this.m_Stmt.getUpdateCount();
             if (iUC < 0) {
                 return null;
             }
-            return new UpdateDataResultSet(iUC);
+            return new UpdateDataResultSet<>(iUC);
         } catch (SQLException ex) {
             LOGGER.log(Level.WARNING, "Exception", ex);
             throw new BasicException(ex);
@@ -77,13 +78,13 @@ abstract class PreparedSentenceAbstract<W extends Object, R> extends JDBCBaseSen
     public final DataResultSet<R> moreResults() throws BasicException {
         try {
             if (this.m_Stmt.getMoreResults()) {
-                return new JDBCDataResultSet(this.m_Stmt.getResultSet(), this.m_SerRead);
+                return new JDBCDataResultSet<>(this.m_Stmt.getResultSet(), this.m_SerRead);
             }
             int iUC = this.m_Stmt.getUpdateCount();
             if (iUC < 0) {
                 return null;
             }
-            return new UpdateDataResultSet(iUC);
+            return new UpdateDataResultSet<>(iUC);
         } catch (SQLException ex) {
             LOGGER.log(Level.WARNING, "Exception", ex);
             throw new BasicException(ex);

@@ -68,9 +68,9 @@ public class DataLogicCategories extends BeanFactoryDataSingle {
                 new String[]{"ID", AppLocal.getIntString("label.name"),
                     AppLocal.getIntString("label.image"), "",
                     "", "", "", "", ""},
-                new Datas[]{Datas.STRING, Datas.STRING, Datas.IMAGE, Datas.STRING,
+                new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.IMAGE, Datas.STRING,
                     Datas.BOOLEAN, Datas.STRING, Datas.STRING, Datas.BOOLEAN, Datas.STRING},
-                new Formats[]{Formats.STRING, Formats.STRING, Formats.NULL,
+                new Formats<?>[]{Formats.STRING, Formats.STRING, Formats.NULL,
                     Formats.STRING, Formats.BOOLEAN, Formats.STRING, Formats.STRING, Formats.BOOLEAN, Formats.STRING},
                 new int[]{0},
                 CategoryInfo.getSerializerRead(),
@@ -87,10 +87,10 @@ public class DataLogicCategories extends BeanFactoryDataSingle {
      */
     public void createCategory(CreateCategoryCommand command) throws BasicException {
         Objects.requireNonNull(command, "command must not be null");
-        SentenceExec createCatSentence = new StaticSentence(this.sessionDB,
+        SentenceExec createCatSentence = new StaticSentence<>(this.sessionDB,
                 "INSERT INTO categories ( ID, NAME, CATSHOWNAME ) "
                 + "VALUES (?, ?, ?)",
-                new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING, Datas.BOOLEAN}));
+                new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.BOOLEAN}));
         createCatSentence.exec(new Object[]{command.id(), command.name(), command.showName()});
     }
 

@@ -22,6 +22,9 @@ package com.openbravo.data.loader;
  */
 public class SessionDBDerby implements SessionDB {
 
+    public SessionDBDerby() {
+    }
+
     /**
      *
      * @return
@@ -74,7 +77,7 @@ public class SessionDBDerby implements SessionDB {
      * @return
      */
     @Override
-    public SentenceFind getSequenceSentence(Session s, String sequence) {
+    public SentenceFind<Integer> getSequenceSentence(Session s, String sequence) {
         return new SequenceForGeneric(s, sequence);
     }
     

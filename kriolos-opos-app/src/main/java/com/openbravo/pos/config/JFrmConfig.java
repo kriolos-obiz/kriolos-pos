@@ -33,6 +33,7 @@ import javax.imageio.ImageIO;
  */
 public class JFrmConfig extends javax.swing.JFrame {
 
+    private static final long serialVersionUID = 1L;
     private static final Logger LOGGER = Logger.getLogger(JFrmConfig.class.getName());
     private final JPanelConfiguration config;
 

@@ -24,12 +24,12 @@ public class FinancialReportServiceImpl implements FinancialReportService {
         report.setDateEnd(dateEnd);
 
         // 1. Payments (Count, SUM)
-        Object[] valtickets = (Object[]) new PreparedSentence(session,
+        Object[] valtickets = new PreparedSentence<>(session,
                 "SELECT COUNT(*) AS total_count, COALESCE(SUM(payments.TOTAL), 0) AS total_sum "
                         + "FROM payments, receipts "
                         + "WHERE payments.RECEIPT = receipts.ID AND receipts.MONEY = ?",
                 SerializerWriteString.INSTANCE,
-                new SerializerReadBasic(new Datas[] { Datas.INT, Datas.DOUBLE }))
+                new SerializerReadBasic(new Datas<?>[] { Datas.INT, Datas.DOUBLE }))
                 .find(money);
 
         //check columns
@@ -43,19 +43,19 @@ public class FinancialReportServiceImpl implements FinancialReportService {
         }
 
         // 2. Payment Lines
-        List<PaymentsListLine> paymentLines = new PreparedSentence(session,
+        List<PaymentsListLine> paymentLines = new PreparedSentence<>(session,
                 "SELECT payments.PAYMENT, SUM(payments.TOTAL), payments.NOTES, COUNT(payments.PAYMENT) "
                         + "FROM payments, receipts "
                         + "WHERE payments.RECEIPT = receipts.ID AND receipts.MONEY = ? "
                         + "GROUP BY payments.PAYMENT, payments.NOTES",
                 SerializerWriteString.INSTANCE,
-                new SerializerReadClass(PaymentsListLine.class))
+                new SerializerReadClass<>(PaymentsListLine.class))
                 .list(money);
 
         report.setPaymentLines(paymentLines != null ? paymentLines : new ArrayList<>());
 
         // 3. Category Sales Summary (immutable ticketlines snapshot with legacy fallback)
-        Object[] valcategorysales = (Object[]) new PreparedSentence(session,
+        Object[] valcategorysales = new PreparedSentence<>(session,
                 "SELECT COUNT(*), "
                         + "SUM(tl.UNITS), "
                         + "SUM(COALESCE(tl.LINE_TOTAL, (tl.PRICE + tl.PRICE * COALESCE(tl.TAX_RATE, tx.RATE)) * tl.UNITS)) "
@@ -67,7 +67,7 @@ public class FinancialReportServiceImpl implements FinancialReportService {
                         + "AND COALESCE(tk.MONEY, r.MONEY) = ? "
                         + "GROUP BY COALESCE(tk.MONEY, r.MONEY)",
                 SerializerWriteString.INSTANCE,
-                new SerializerReadBasic(new Datas[] { Datas.INT, Datas.DOUBLE, Datas.DOUBLE }))
+                new SerializerReadBasic(new Datas<?>[] { Datas.INT, Datas.DOUBLE, Datas.DOUBLE }))
                 .find(money);
 
         //check columns
@@ -82,7 +82,7 @@ public class FinancialReportServiceImpl implements FinancialReportService {
         }
 
         // 4. Category Sales Lines (immutable ticketlines snapshot with legacy fallback)
-        List<CategorySalesLine> categorys = new PreparedSentence(session,
+        List<CategorySalesLine> categorys = new PreparedSentence<>(session,
                 "SELECT COALESCE(tl.PRODUCT_CATEGORY_NAME, cat.NAME), "
                         + "SUM(tl.UNITS), "
                         + "SUM(COALESCE(tl.LINE_TOTAL, tl.UNITS * (tl.PRICE + (tl.PRICE * COALESCE(tl.TAX_RATE, tx.RATE))))) "
@@ -96,18 +96,18 @@ public class FinancialReportServiceImpl implements FinancialReportService {
                         + "AND COALESCE(tl.PRODUCT_CATEGORY_NAME, cat.NAME) IS NOT NULL "
                         + "GROUP BY COALESCE(tl.PRODUCT_CATEGORY_NAME, cat.NAME)",
                 SerializerWriteString.INSTANCE,
-                new SerializerReadClass(CategorySalesLine.class))
+                new SerializerReadClass<>(CategorySalesLine.class))
                 .list(money);
 
         report.setCategorySalesLines(categorys != null ? categorys : new ArrayList<>());
 
         // 5. Sales Summary
-        Object[] recsales = (Object[]) new PreparedSentence(session,
+        Object[] recsales = new PreparedSentence<>(session,
                 "SELECT COUNT(DISTINCT receipts.ID), COALESCE(SUM(ticketlines.UNITS * ticketlines.PRICE), 0) "
                         + "FROM receipts, ticketlines "
                         + "WHERE receipts.ID = ticketlines.TICKET AND receipts.MONEY = ?",
                 SerializerWriteString.INSTANCE,
-                new SerializerReadBasic(new Datas[] { Datas.INT, Datas.DOUBLE }))
+                new SerializerReadBasic(new Datas<?>[] { Datas.INT, Datas.DOUBLE }))
                 .find(money);
 
         //check columns
@@ -120,14 +120,14 @@ public class FinancialReportServiceImpl implements FinancialReportService {
         }
 
         // 6. Taxes Summary (immutable tickettaxes)
-        Object[] rectaxes = (Object[]) new PreparedSentence(session,
+        Object[] rectaxes = new PreparedSentence<>(session,
                 "SELECT COALESCE(SUM(tt.AMOUNT), 0), COALESCE(SUM(tt.BASE), 0) "
                         + "FROM tickettaxes tt "
                         + "INNER JOIN tickets tk ON tt.TICKET = tk.ID "
                         + "LEFT OUTER JOIN receipts r ON tk.ID = r.ID "
                         + "WHERE COALESCE(tk.MONEY, r.MONEY) = ?",
                 SerializerWriteString.INSTANCE,
-                new SerializerReadBasic(new Datas[] { Datas.DOUBLE, Datas.DOUBLE }))
+                new SerializerReadBasic(new Datas<?>[] { Datas.DOUBLE, Datas.DOUBLE }))
                 .find(money);
 
         //check columns
@@ -138,7 +138,7 @@ public class FinancialReportServiceImpl implements FinancialReportService {
         }
 
         // 7. Sales Lines (Taxes breakdown from immutable tickettaxes)
-        List<SalesLine> asales = new PreparedSentence(session,
+        List<SalesLine> asales = new PreparedSentence<>(session,
                 "SELECT COALESCE(tt.TAX_CATEGORY_NAME, tt.TAX_NAME), "
                         + "COALESCE(SUM(tt.AMOUNT), 0), "
                         + "COALESCE(SUM(tt.BASE), 0), "
@@ -149,37 +149,37 @@ public class FinancialReportServiceImpl implements FinancialReportService {
                         + "WHERE COALESCE(tk.MONEY, r.MONEY) = ? "
                         + "GROUP BY COALESCE(tt.TAX_CATEGORY_NAME, tt.TAX_NAME)",
                 SerializerWriteString.INSTANCE,
-                new SerializerReadClass(SalesLine.class))
+                new SerializerReadClass<>(SalesLine.class))
                 .list(money);
 
         report.setSalesLines(asales != null ? asales : new ArrayList<>());
 
         // 8. Removed Lines
-        List<RemovedProductLines> removedLines = new PreparedSentence(session,
+        List<RemovedProductLines> removedLines = new PreparedSentence<>(session,
                 "SELECT lineremoved.NAME, lineremoved.TICKETID, lineremoved.PRODUCTNAME, COALESCE(SUM(lineremoved.UNITS),0) AS TOTAL_UNITS  "
                         + "FROM lineremoved "
                         + "WHERE lineremoved.REMOVEDDATE > ? "
                         + "GROUP BY lineremoved.NAME, lineremoved.TICKETID, lineremoved.PRODUCTNAME",
                 SerializerWriteDate.INSTANCE,
-                new SerializerReadClass(RemovedProductLines.class))
+                new SerializerReadClass<>(RemovedProductLines.class))
                 .list(dateStart);
 
         report.setRemovedProductLines(removedLines != null ? removedLines : new ArrayList<>());
 
         // 9. Drawer Opened Lines
-        List<DrawerOpenedLines> drawerOpenedLines = new PreparedSentence(session,
+        List<DrawerOpenedLines> drawerOpenedLines = new PreparedSentence<>(session,
                 "SELECT OPENDATE, NAME, TICKETID  "
                         + "FROM draweropened "
                         + "WHERE TICKETID = 'No Sale' AND OPENDATE > ? "
                         + "GROUP BY NAME, OPENDATE, TICKETID",
                 SerializerWriteDate.INSTANCE,
-                new SerializerReadClass(DrawerOpenedLines.class))
+                new SerializerReadClass<>(DrawerOpenedLines.class))
                 .list(dateStart);
 
         report.setDrawerOpenedLines(drawerOpenedLines != null ? drawerOpenedLines : new ArrayList<>());
 
         // 10. Product Sales Summary (immutable ticketlines snapshot with legacy fallback)
-        Object[] valproductsales = (Object[]) new PreparedSentence(session,
+        Object[] valproductsales = new PreparedSentence<>(session,
                 "SELECT COUNT(*), SUM(tl.UNITS), "
                         + "SUM(COALESCE(tl.LINE_TOTAL, (tl.PRICE + tl.PRICE * COALESCE(tl.TAX_RATE, tx.RATE)) * tl.UNITS)) "
                         + "FROM ticketlines tl "
@@ -190,7 +190,7 @@ public class FinancialReportServiceImpl implements FinancialReportService {
                         + "AND COALESCE(tk.MONEY, r.MONEY) = ? "
                         + "GROUP BY COALESCE(tk.MONEY, r.MONEY)",
                 SerializerWriteString.INSTANCE,
-                new SerializerReadBasic(new Datas[] { Datas.INT, Datas.DOUBLE, Datas.DOUBLE }))
+                new SerializerReadBasic(new Datas<?>[] { Datas.INT, Datas.DOUBLE, Datas.DOUBLE }))
                 .find(money);
 
         //check columns
@@ -205,7 +205,7 @@ public class FinancialReportServiceImpl implements FinancialReportService {
         }
 
         // 11. Product Sales Lines (immutable ticketlines snapshot with legacy fallback)
-        List<ProductSalesLine> products = new PreparedSentence(session,
+        List<ProductSalesLine> products = new PreparedSentence<>(session,
                 "SELECT COALESCE(tl.PRODUCT_NAME, p.NAME), "
                         + "SUM(tl.UNITS), "
                         + "tl.PRICE, "
@@ -219,7 +219,7 @@ public class FinancialReportServiceImpl implements FinancialReportService {
                         + "AND COALESCE(tl.PRODUCT_NAME, p.NAME) IS NOT NULL "
                         + "GROUP BY COALESCE(tl.PRODUCT_NAME, p.NAME), tl.PRICE, COALESCE(tl.TAX_RATE, tx.RATE)",
                 SerializerWriteString.INSTANCE,
-                new SerializerReadClass(ProductSalesLine.class))
+                new SerializerReadClass<>(ProductSalesLine.class))
                 .list(money);
 
         report.setProductSalesLines(products != null ? products : new ArrayList<>());

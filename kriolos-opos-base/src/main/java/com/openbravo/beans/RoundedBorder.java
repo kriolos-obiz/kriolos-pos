@@ -188,7 +188,7 @@ public class RoundedBorder extends AbstractBorder {
             g2d.setStroke(new BasicStroke(thickness));
             g2d.setPaint(colorBorder);
             g2d.drawRoundRect(
-                    (int) (x), 
+                    x, 
                     (int) (y - ftop), 
                     (int) (width- thickness), 
                     (int) (height - thickness + ftop + fbottom), 

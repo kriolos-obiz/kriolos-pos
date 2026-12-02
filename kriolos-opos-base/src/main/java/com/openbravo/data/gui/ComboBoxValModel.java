@@ -25,7 +25,9 @@ import javax.swing.*;
  *
  * @author  adrian
  */
-public class ComboBoxValModel<E> extends AbstractListModel<E> implements ComboBoxModel<E> {  
+public class ComboBoxValModel<E> extends AbstractListModel<E> implements ComboBoxModel<E> {
+
+    private static final long serialVersionUID = 1L;
    
     private List<E> m_aData;
     private IKeyGetter m_keygetter;

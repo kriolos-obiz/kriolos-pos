@@ -22,6 +22,9 @@ package com.openbravo.data.loader;
  */
 public class SessionDBOracle implements SessionDB {
 
+    public SessionDBOracle() {
+    }
+
     /**
      *
      * @return
@@ -68,7 +71,8 @@ public class SessionDBOracle implements SessionDB {
      * @param sequence
      * @return
      */
-    public SentenceFind getSequenceSentence(Session s, String sequence) {
+    @Override
+    public SentenceFind<Integer> getSequenceSentence(Session s, String sequence) {
         return new SequenceForGeneric(s, sequence);
     }
 

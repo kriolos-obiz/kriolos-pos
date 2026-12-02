@@ -37,7 +37,8 @@ import javax.swing.JOptionPane;
  */
 
 public class JPanelConfigGeneral extends javax.swing.JPanel implements PanelConfig {
-    
+
+    private static final long serialVersionUID = 1L;
     private static final Logger LOGGER = Logger.getLogger(JPanelConfigGeneral.class.getName());
 
     private final DirtyManager dirty = new DirtyManager();
@@ -122,7 +123,7 @@ public class JPanelConfigGeneral extends javax.swing.JPanel implements PanelConf
         jcboLAF.setSelectedItem(null);
         if (themeId != null) {
             for (int position = 0; position < jcboLAF.getItemCount(); position++) {
-                POSThemeDefinition item = (POSThemeDefinition) jcboLAF.getItemAt(position);
+                POSThemeDefinition item = jcboLAF.getItemAt(position);
                 if (item != null && item.id().equalsIgnoreCase(themeId)) {
                     jcboLAF.setSelectedIndex(position);
                     break;
@@ -212,9 +213,9 @@ public class JPanelConfigGeneral extends javax.swing.JPanel implements PanelConf
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jtxtMachineHostname = new javax.swing.JTextField();
-        jcboLAF = new javax.swing.JComboBox();
-        jcboMachineScreenmode = new javax.swing.JComboBox();
-        jcboTicketsBag = new javax.swing.JComboBox();
+        jcboLAF = new javax.swing.JComboBox<>();
+        jcboMachineScreenmode = new javax.swing.JComboBox<>();
+        jcboTicketsBag = new javax.swing.JComboBox<>();
         jchkHideInfo = new javax.swing.JCheckBox();
         jLabel18 = new javax.swing.JLabel();
         jtxtStartupLogo = new javax.swing.JTextField();
@@ -634,9 +635,9 @@ public class JPanelConfigGeneral extends javax.swing.JPanel implements PanelConf
     private javax.swing.JButton jbtnLogo;
     private javax.swing.JButton jbtnText;
     private javax.swing.JButton jbtnTextClear;
-    private javax.swing.JComboBox jcboLAF;
-    private javax.swing.JComboBox jcboMachineScreenmode;
-    private javax.swing.JComboBox jcboTicketsBag;
+    private javax.swing.JComboBox<POSThemeDefinition> jcboLAF;
+    private javax.swing.JComboBox<String> jcboMachineScreenmode;
+    private javax.swing.JComboBox<SaleLayoutDefinition> jcboTicketsBag;
     private javax.swing.JCheckBox jchkHideInfo;
     private javax.swing.JTextField jtxtMachineDepartment;
     private javax.swing.JTextField jtxtMachineHostname;

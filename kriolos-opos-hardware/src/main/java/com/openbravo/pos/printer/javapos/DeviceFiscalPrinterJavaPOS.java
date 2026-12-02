@@ -30,7 +30,9 @@ import jpos.JposException;
  * @author KriolOS
  */
 public class DeviceFiscalPrinterJavaPOS extends javax.swing.JPanel implements VirtualFiscalPrinter {
-    
+
+    private static final long serialVersionUID = 1L;
+
     private final String m_sName;
     
     private final FiscalPrinter m_fiscal;
@@ -173,6 +175,7 @@ public class DeviceFiscalPrinterJavaPOS extends javax.swing.JPanel implements Vi
     }
     
     @Override
+    @SuppressWarnings("deprecation")
     protected void finalize() throws Throwable {
     
         m_fiscal.setDeviceEnabled(false);

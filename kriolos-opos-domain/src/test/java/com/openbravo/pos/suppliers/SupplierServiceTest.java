@@ -36,6 +36,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("SupplierService Port Test Suite")
+@SuppressWarnings("deprecation")
 class SupplierServiceTest extends AbstractLiquibaseDatabaseTest {
 
     @Test

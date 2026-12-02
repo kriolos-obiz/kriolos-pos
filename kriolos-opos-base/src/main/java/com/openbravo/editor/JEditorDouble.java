@@ -24,10 +24,13 @@ import com.openbravo.format.Formats;
 public class JEditorDouble extends JEditorNumber<Double> {
 
     private static final long serialVersionUID = 1L;
-    
-    
+
+    public JEditorDouble() {
+        super();
+    }
+
     @Override
-    protected Formats getFormat() {
+    protected Formats<Double> getFormat() {
         return Formats.DOUBLE;
     }
 

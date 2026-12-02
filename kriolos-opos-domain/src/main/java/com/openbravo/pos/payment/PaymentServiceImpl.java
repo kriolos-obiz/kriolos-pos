@@ -5,6 +5,9 @@ package com.openbravo.pos.payment;
  */
 public class PaymentServiceImpl implements PaymentService {
 
+    public PaymentServiceImpl() {
+    }
+
     @Override
     public PaymentInfoList createPaymentList() {
         return new PaymentInfoList();

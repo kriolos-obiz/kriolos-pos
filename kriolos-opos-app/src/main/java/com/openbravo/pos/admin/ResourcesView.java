@@ -124,7 +124,7 @@ public final class ResourcesView extends JPanel implements EditorRecord<Resource
                                 byte[] bytes = null;
                                 if (text != null && !text.trim().isEmpty()) {
                                     try {
-                                        bytes = (byte[]) Formats.BYTEA.parseValue(text);
+                                        bytes = Formats.BYTEA.parseValue(text);
                                     } catch (BasicException ex) {
                                         bytes = text.getBytes(StandardCharsets.UTF_8);
                                     }
@@ -319,7 +319,7 @@ public final class ResourcesView extends JPanel implements EditorRecord<Resource
         int type = restype != null && restype.getKey() != null ? (Integer) restype.getKey() : 0;
         byte[] content;
         if (restype == ResourceType.TEXT) {
-            content = (byte[]) Formats.BYTEA.parseValue(m_RSyntaxTextArea.getText());
+            content = Formats.BYTEA.parseValue(m_RSyntaxTextArea.getText());
         } else if (restype == ResourceType.IMAGE) {
             content = ImageUtils.writeImage(m_jImage.getImage());
         } else if (restype == ResourceType.BINARY) {

@@ -415,10 +415,10 @@ public class CustomerInfoExt extends CustomerInfo {
             return;
         }
         try {
-            this.memodate = (Date) Formats.TIMESTAMP.parseValue(memodateStr);
+            this.memodate = Formats.TIMESTAMP.parseValue(memodateStr);
         } catch (BasicException e) {
             try {
-                this.memodate = (Date) Formats.DATE.parseValue(memodateStr);
+                this.memodate = Formats.DATE.parseValue(memodateStr);
             } catch (BasicException ignored) {
                 this.memodate = null;
             }

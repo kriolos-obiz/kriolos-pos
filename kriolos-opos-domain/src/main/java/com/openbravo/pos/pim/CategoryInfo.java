@@ -34,7 +34,7 @@ import java.io.Serializable;
  * @author Adrian
  * @author KriolOS
  */
-public class CategoryInfo implements Serializable, IKeyed {
+public class CategoryInfo implements Serializable, IKeyed<String> {
 
     private static final long serialVersionUID = 8612449444103L;
     private String id;
@@ -81,7 +81,7 @@ public class CategoryInfo implements Serializable, IKeyed {
     }
 
     @Override
-    public Object getKey() {
+    public String getKey() {
         return id;
     }
 

@@ -34,6 +34,9 @@ public class SharedTicketInfo implements SerializableRead, SerializableWrite {
     private Integer pickupId;
     private TicketInfo ticketInfo;
 
+    public SharedTicketInfo() {
+    }
+
 
     @Override
     public void readValues(DataRead dr) throws BasicException {

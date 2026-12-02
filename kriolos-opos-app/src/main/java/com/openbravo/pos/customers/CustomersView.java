@@ -63,8 +63,8 @@ public final class CustomersView extends javax.swing.JPanel implements EditorRec
     private String m_oId;
     private SwingBinder<CustomerInfoExt> binder;
 
-    private SentenceList m_sentcat;
-    private ComboBoxValModel m_CategoryModel;
+    private SentenceList<?> m_sentcat;
+    private ComboBoxValModel<Object> m_CategoryModel;
 
     private DirtyManager m_Dirty;
     private CustomerService customerService;
@@ -103,7 +103,7 @@ public final class CustomersView extends javax.swing.JPanel implements EditorRec
             initComponents();
 
             m_sentcat = this.taxService != null ? this.taxService.getTaxCustCategoriesList() : null;
-            m_CategoryModel = new ComboBoxValModel();
+            m_CategoryModel = new ComboBoxValModel<>();
 
             m_Dirty = dirty;
             m_jTaxID.getDocument().addDocumentListener(dirty);
@@ -215,15 +215,15 @@ public final class CustomersView extends javax.swing.JPanel implements EditorRec
      */
     public void activate() throws BasicException {
 
-        List a = new ArrayList();
+        List<Object> a = new ArrayList<>();
         a.add(null); // The null item
         if (m_sentcat != null) {
-            List cats = m_sentcat.list();
+            List<?> cats = m_sentcat.list();
             if (cats != null) {
                 a.addAll(cats);
             }
         }
-        m_CategoryModel = new ComboBoxValModel(a);
+        m_CategoryModel = new ComboBoxValModel<>(a);
         m_jCategory.setModel(m_CategoryModel);
     }
 
@@ -588,59 +588,59 @@ public final class CustomersView extends javax.swing.JPanel implements EditorRec
             customer.setTaxCustCategoryID((String) m_CategoryModel.getSelectedKey());
         }
         if (customer.getCard() == null) {
-            customer.setCard((String) Formats.STRING.parseValue(jcard.getText()));
+            customer.setCard(Formats.STRING.parseValue(jcard.getText()));
         }
         if (customer.getMaxdebt() == null) {
-            customer.setMaxdebt((Double) Formats.CURRENCY.parseValue(txtMaxdebt.getText(), 0.0));
+            customer.setMaxdebt(Formats.CURRENCY.parseValue(txtMaxdebt.getText(), 0.0));
         }
         if (customer.getAddress() == null) {
-            customer.setAddress((String) Formats.STRING.parseValue(txtAddress.getText()));
+            customer.setAddress(Formats.STRING.parseValue(txtAddress.getText()));
         }
         if (customer.getAddress2() == null) {
-            customer.setAddress2((String) Formats.STRING.parseValue(txtAddress2.getText()));
+            customer.setAddress2(Formats.STRING.parseValue(txtAddress2.getText()));
         }
         if (customer.getPostal() == null) {
-            customer.setPostal((String) Formats.STRING.parseValue(txtPostal.getText()));
+            customer.setPostal(Formats.STRING.parseValue(txtPostal.getText()));
         }
         if (customer.getCity() == null) {
-            customer.setCity((String) Formats.STRING.parseValue(txtCity.getText()));
+            customer.setCity(Formats.STRING.parseValue(txtCity.getText()));
         }
         if (customer.getRegion() == null) {
-            customer.setRegion((String) Formats.STRING.parseValue(txtRegion.getText()));
+            customer.setRegion(Formats.STRING.parseValue(txtRegion.getText()));
         }
         if (customer.getCountry() == null) {
-            customer.setCountry((String) Formats.STRING.parseValue(txtCountry.getText()));
+            customer.setCountry(Formats.STRING.parseValue(txtCountry.getText()));
         }
         if (customer.getFirstname() == null) {
-            customer.setFirstname((String) Formats.STRING.parseValue(txtFirstName.getText()));
+            customer.setFirstname(Formats.STRING.parseValue(txtFirstName.getText()));
         }
         if (customer.getLastname() == null) {
-            customer.setLastname((String) Formats.STRING.parseValue(txtLastName.getText()));
+            customer.setLastname(Formats.STRING.parseValue(txtLastName.getText()));
         }
         if (customer.getEmail() == null) {
-            customer.setEmail((String) Formats.STRING.parseValue(txtEmail.getText()));
+            customer.setEmail(Formats.STRING.parseValue(txtEmail.getText()));
         }
         if (customer.getPhone() == null) {
-            customer.setPhone((String) Formats.STRING.parseValue(txtPhone.getText()));
+            customer.setPhone(Formats.STRING.parseValue(txtPhone.getText()));
         }
         if (customer.getPhone2() == null) {
-            customer.setPhone2((String) Formats.STRING.parseValue(txtPhone2.getText()));
+            customer.setPhone2(Formats.STRING.parseValue(txtPhone2.getText()));
         }
         if (customer.getFax() == null) {
-            customer.setFax((String) Formats.STRING.parseValue(txtFax.getText()));
+            customer.setFax(Formats.STRING.parseValue(txtFax.getText()));
         }
         if (customer.getNotes() == null) {
             customer.setNotes(m_jNotes.getText());
         }
         customer.setVisible(m_jVisible.isSelected());
-        customer.setCurdate((Date) Formats.TIMESTAMP.parseValue(txtCurdate.getText()));
-        customer.setCurdebt((Double) Formats.CURRENCY.parseValue(txtCurdebt.getText()));
+        customer.setCurdate(Formats.TIMESTAMP.parseValue(txtCurdate.getText()));
+        customer.setCurdebt(Formats.CURRENCY.parseValue(txtCurdebt.getText()));
         customer.setImage(m_jImage.getImage());
         customer.setisVIP(m_jVip.isSelected());
         if (customer.getDiscount() == null) {
-            customer.setDiscount((Double) Formats.CURRENCY.parseValue(txtDiscount.getText(), 0.0));
+            customer.setDiscount(Formats.CURRENCY.parseValue(txtDiscount.getText(), 0.0));
         }
-        customer.setMemoDate((Date) Formats.TIMESTAMP.parseValue(m_jdate.getText()));
+        customer.setMemoDate(Formats.TIMESTAMP.parseValue(m_jdate.getText()));
 
         return customer;
     }
@@ -677,6 +677,8 @@ public final class CustomersView extends javax.swing.JPanel implements EditorRec
     }
 
     class TransactionTableModel extends AbstractTableModel {
+
+        private static final long serialVersionUID = 1L;
 
         String tkt = AppLocal.getIntString("label.tblHeaderCol1");
         String dte = AppLocal.getIntString("label.tblHeaderCol2");
@@ -760,7 +762,7 @@ public final class CustomersView extends javax.swing.JPanel implements EditorRec
         m_jbtndate = new javax.swing.JButton();
         jLabel9 = new javax.swing.JLabel();
         m_jdate = new javax.swing.JTextField();
-        m_jCategory = new javax.swing.JComboBox();
+        m_jCategory = new javax.swing.JComboBox<>();
         jLabel10 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         m_jVisible = new javax.swing.JCheckBox();
@@ -1684,7 +1686,7 @@ public final class CustomersView extends javax.swing.JPanel implements EditorRec
 
         Date date;
         try {
-            date = (Date) Formats.TIMESTAMP.parseValue(m_jdate.getText());
+            date = Formats.TIMESTAMP.parseValue(m_jdate.getText());
         } catch (BasicException e) {
             date = null;
         }
@@ -1748,7 +1750,7 @@ public final class CustomersView extends javax.swing.JPanel implements EditorRec
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTable jTableCustomerTransactions;
     private javax.swing.JTextField jcard;
-    private javax.swing.JComboBox m_jCategory;
+    private javax.swing.JComboBox<Object> m_jCategory;
     private com.openbravo.data.gui.JImageEditor m_jImage;
     private javax.swing.JTextField m_jName;
     private javax.swing.JTextArea m_jNotes;

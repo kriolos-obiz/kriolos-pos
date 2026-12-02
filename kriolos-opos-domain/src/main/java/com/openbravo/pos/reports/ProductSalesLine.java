@@ -8,6 +8,11 @@ import java.io.Serializable;
 
 public class ProductSalesLine implements SerializableRead, Serializable {
 
+    private static final long serialVersionUID = 1L;
+
+    public ProductSalesLine() {
+    }
+
     private String m_ProductName;
     private Double m_ProductUnits;
     private Double m_ProductPrice;

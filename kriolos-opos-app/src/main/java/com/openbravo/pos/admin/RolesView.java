@@ -103,7 +103,7 @@ public final class RolesView extends javax.swing.JPanel implements EditorRecord<
                                 byte[] bytes = null;
                                 if (text != null && !text.trim().isEmpty()) {
                                     try {
-                                        bytes = (byte[]) Formats.BYTEA.parseValue(text);
+                                        bytes = Formats.BYTEA.parseValue(text);
                                     } catch (BasicException ex) {
                                         bytes = text.getBytes(StandardCharsets.UTF_8);
                                     }
@@ -211,7 +211,7 @@ public final class RolesView extends javax.swing.JPanel implements EditorRecord<
         String text = m_RSyntaxTextArea.getText();
         if (text != null && !text.trim().isEmpty()) {
             try {
-                permissions = (byte[]) Formats.BYTEA.parseValue(text);
+                permissions = Formats.BYTEA.parseValue(text);
             } catch (BasicException ex) {
                 permissions = text.getBytes(StandardCharsets.UTF_8);
             }

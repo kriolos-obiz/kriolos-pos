@@ -163,7 +163,7 @@ public class PeopleView extends JPanel implements EditorRecord<PeopleInfo> {
         return m_jVisible;
     }
 
-    JComboBox getRoleComboBox() {
+    JComboBox<RoleInfo> getRoleComboBox() {
         return m_jRole;
     }
 

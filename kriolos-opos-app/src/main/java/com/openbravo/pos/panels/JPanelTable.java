@@ -53,7 +53,7 @@ public abstract class JPanelTable extends JPanel implements JPanelView, BeanFact
     private static final long serialVersionUID = 1L;
     private static final Logger LOGEER = Logger.getLogger(JPanelTable.class.getName());
 
-    protected BrowsableEditableData bd;
+    protected BrowsableEditableData<?> bd;
     protected DirtyManager dirty;
     protected AppView app;
 
@@ -85,9 +85,14 @@ public abstract class JPanelTable extends JPanel implements JPanelView, BeanFact
         return this;
     }
 
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private BrowsableEditableData<?> createBrowsableEditableData() {
+        return new BrowsableEditableData(getListProvider(), getSaveProvider(), getEditor(), dirty);
+    }
+
     private void startNavigation() {
         if (bd == null) {
-            bd = new BrowsableEditableData(getListProvider(), getSaveProvider(), getEditor(), dirty);
+            bd = createBrowsableEditableData();
         }
 
         Component c = getFilter();
@@ -102,7 +107,7 @@ public abstract class JPanelTable extends JPanel implements JPanelView, BeanFact
             container.add(c, BorderLayout.CENTER);
         }
 
-        ListCellRenderer cr = getListCellRenderer();
+        ListCellRenderer<?> cr = getListCellRenderer();
         if (cr != null) {
             var nl = new JListNavigator(bd);
             nl.applyComponentOrientation(getComponentOrientation());
@@ -143,21 +148,21 @@ public abstract class JPanelTable extends JPanel implements JPanelView, BeanFact
 
     protected abstract void init();
 
-    public abstract EditorRecord getEditor();
+    public abstract EditorRecord<?> getEditor();
 
-    public abstract ListProvider getListProvider();
+    public abstract ListProvider<?> getListProvider();
 
-    public abstract SaveProvider getSaveProvider();
+    public abstract SaveProvider<?> getSaveProvider();
 
-    public Vectorer getVectorer() {
+    public Vectorer<?> getVectorer() {
         return null;
     }
 
-    public ComparatorCreator getComparatorCreator() {
+    public ComparatorCreator<?> getComparatorCreator() {
         return null;
     }
 
-    public ListCellRenderer getListCellRenderer() {
+    public ListCellRenderer<?> getListCellRenderer() {
         return null;
     }
 

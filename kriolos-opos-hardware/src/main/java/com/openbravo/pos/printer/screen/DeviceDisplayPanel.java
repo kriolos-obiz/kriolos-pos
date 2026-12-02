@@ -28,7 +28,9 @@ import javax.swing.JPanel;
  * @author  adrianromero
  */
 public class DeviceDisplayPanel extends JPanel implements DeviceDisplay {
-    
+
+    private static final long serialVersionUID = 1L;
+
     private String m_sName;
     
     private DeviceDisplayEngine deviceDisplayEngine;

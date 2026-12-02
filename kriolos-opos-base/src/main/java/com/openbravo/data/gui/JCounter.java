@@ -27,10 +27,12 @@ import com.openbravo.data.user.StateListener;
  * @author  adrianromero
  */
 public class JCounter extends JPanel implements BrowseListener, StateListener  {
+
+    private static final long serialVersionUID = 1L;
     
     /** Creates new form JCounter
      * @param bd */
-    public JCounter(BrowsableEditableData bd) {
+    public JCounter(BrowsableEditableData<?> bd) {
         initComponents();
         bd.addBrowseListener(this);
         bd.addStateListener(this);

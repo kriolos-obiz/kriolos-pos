@@ -86,7 +86,7 @@ public class DataLogicConfiguration extends BeanFactoryDataSingle {
         SentenceExec updateSentence = new PreparedSentence<>(
                 sessionDB,
                 "UPDATE config_properties SET config_value = ?, updated_at = ? WHERE pos_id = ? AND config_key = ?",
-                new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.TIMESTAMP, Datas.STRING, Datas.STRING})
+                new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.TIMESTAMP, Datas.STRING, Datas.STRING})
         );
 
         int updated = updateSentence.exec(new Object[]{value, now, posId, key});
@@ -96,7 +96,7 @@ public class DataLogicConfiguration extends BeanFactoryDataSingle {
                     sessionDB,
                     "INSERT INTO config_properties (pos_id, config_key, config_value, created_at, updated_at) "
                     + "VALUES (?, ?, ?, ?, ?)",
-                    new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING, Datas.STRING, Datas.TIMESTAMP, Datas.TIMESTAMP})
+                    new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.STRING, Datas.TIMESTAMP, Datas.TIMESTAMP})
             );
             insertSentence.exec(new Object[]{posId, key, value, now, now});
         }
@@ -106,7 +106,7 @@ public class DataLogicConfiguration extends BeanFactoryDataSingle {
         SentenceExec deleteSentence = new PreparedSentence<>(
                 sessionDB,
                 "DELETE FROM config_properties WHERE pos_id = ? AND config_key = ?",
-                new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING})
+                new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING})
         );
         deleteSentence.exec(new Object[]{posId, key});
     }

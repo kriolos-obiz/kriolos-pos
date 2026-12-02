@@ -144,11 +144,8 @@ public class StaticSentence<W extends Object, T> extends JDBCBaseSentence<T> {
 
             Object[] objectsArray;
 
-            if (params instanceof Collection) {
-                Collection objectsCollection = (Collection) params;
-
+            if (params instanceof Collection<?> objectsCollection) {
                 objectsArray = objectsCollection.toArray();
-
             } else if (params instanceof Object[]) {
                 objectsArray = (Object[]) params;
             } else {

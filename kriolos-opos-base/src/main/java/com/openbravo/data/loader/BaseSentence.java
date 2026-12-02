@@ -29,6 +29,10 @@ import java.util.List;
  */
 public abstract class BaseSentence<T> implements SentenceList<T>, SentenceFind<T>, SentenceExec {
 
+    public BaseSentence() {
+        super();
+    }
+
     public abstract DataResultSet<T> openExec(Object params) throws BasicException;
 
     public abstract DataResultSet<T> moreResults() throws BasicException;

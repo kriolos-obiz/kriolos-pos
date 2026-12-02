@@ -72,7 +72,7 @@ public class SessionDBGeneric implements SessionDB {
     }
 
     @Override
-    public SentenceFind getSequenceSentence(Session s, String sequence) {
+    public SentenceFind<Integer> getSequenceSentence(Session s, String sequence) {
         return new SequenceForGeneric(s, sequence);
     }
 

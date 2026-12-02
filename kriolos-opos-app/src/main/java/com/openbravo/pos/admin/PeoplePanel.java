@@ -34,7 +34,9 @@ import javax.swing.ListCellRenderer;
  * @author adrianromero
  */
 public class PeoplePanel extends JPanelTable {
-    
+
+    private static final long serialVersionUID = 1L;
+
     private PeopleService peopleService;
     private TableDefinition<PeopleInfo> tpeople;
     private PeopleView jeditor;
@@ -95,7 +97,7 @@ public class PeoplePanel extends JPanelTable {
      * @return
      */
     @Override
-    public ComparatorCreator getComparatorCreator() {
+    public ComparatorCreator<?> getComparatorCreator() {
         return tpeople.getComparatorCreator(new int[] {1, 3});
     }
     

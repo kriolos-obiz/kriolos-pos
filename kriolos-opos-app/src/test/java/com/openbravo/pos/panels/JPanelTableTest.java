@@ -43,17 +43,17 @@ class JPanelTableTest {
             }
 
             @Override
-            public EditorRecord getEditor() {
+            public EditorRecord<?> getEditor() {
                 return null;
             }
 
             @Override
-            public ListProvider getListProvider() {
+            public ListProvider<?> getListProvider() {
                 return null;
             }
 
             @Override
-            public SaveProvider getSaveProvider() {
+            public SaveProvider<?> getSaveProvider() {
                 return null;
             }
 

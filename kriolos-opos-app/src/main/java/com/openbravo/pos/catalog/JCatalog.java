@@ -53,6 +53,7 @@ import javax.swing.event.ListSelectionListener;
  * @author poolborges
  * @author KriolOS
  */
+@SuppressWarnings("deprecation")
 public class JCatalog extends JPanel implements ListSelectionListener, CatalogSelector {
 
     private static final long serialVersionUID = 1L;

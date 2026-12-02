@@ -35,6 +35,10 @@ public class NativeDialogModalStrategy implements ModalStrategy {
 
     private JDialog dialog;
 
+    public NativeDialogModalStrategy() {
+        super();
+    }
+
     @Override
     public void display(PosUIModal modal) {
         Window owner = PosUIModal.resolveWindowOwner(modal.getParent());

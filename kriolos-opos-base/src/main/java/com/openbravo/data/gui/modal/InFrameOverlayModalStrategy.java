@@ -58,6 +58,10 @@ public class InFrameOverlayModalStrategy implements ModalStrategy {
     private JLayeredPane targetLayeredPane;
     private SecondaryLoop secondaryLoop;
 
+    public InFrameOverlayModalStrategy() {
+        super();
+    }
+
     @Override
     public void display(PosUIModal modal) {
         targetLayeredPane = resolveLayeredPane(modal.getParent());

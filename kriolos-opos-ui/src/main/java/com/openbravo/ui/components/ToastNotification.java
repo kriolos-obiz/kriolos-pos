@@ -18,7 +18,9 @@ import org.jdesktop.core.animation.timing.TimingTargetAdapter;
  * @since 1.0.0
  */
 public class ToastNotification extends JWindow {
-    
+
+    private static final long serialVersionUID = 1L;
+
     private float opacity = 0.0f;
     private final int displayTimeMs = 3000; 
     private final JFrame parentFrame;

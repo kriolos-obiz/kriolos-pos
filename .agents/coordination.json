@@ -26,8 +26,24 @@
   "active_locks": [],
   "task_queue": {
     "in_progress": [],
-    "available": [],
+    "available": [
+      {
+        "id": "TASK-128",
+        "ticket": "KP-239",
+        "branch": "chore/KP-239-clean-app-javac-warnings",
+        "title": "Eliminate remaining 1,149 javac warnings across 128 main source files in kriolos-opos-app"
+      }
+    ],
     "completed": [
+      {
+        "id": "TASK-127",
+        "ticket": "KP-238",
+        "agent": "antigravity",
+        "branch": "chore/KP-238-clean-build-warnings",
+        "title": "Eliminate Maven POM/plugin warnings, noisy expected-exception test logs, and javac warnings across 33/34 modules",
+        "description": "Eliminated all Maven POM/plugin warnings across all 34 modules, configured src/test/resources/logging-test.properties in Surefire to silence noisy expected-exception test logs, and fixed all javac -Xlint:all warnings across 33/34 modules (0 warnings in kriolos-opos-base, kriolos-opos-domain, all 31 other modules, and 100% of test sources including kriolos-opos-app tests). Fixed SerializerReadClass<T> type parameter bug and ListProviderCreator wildcard filter typing. Verified full 34/34-module ./mvnw clean test BUILD SUCCESS. Remaining 1,149 main-source javac warnings in kriolos-opos-app (128 files) tracked in TASK-128 (KP-239).",
+        "completed_at": "2026-12-02T20:04:00Z"
+      },
       {
         "id": "TASK-126",
         "ticket": "KP-237",

@@ -27,6 +27,8 @@ import java.awt.Component;
  */
 public class JPanelConfigERP extends javax.swing.JPanel implements PanelConfig {
 
+    private static final long serialVersionUID = 1L;
+
     private DirtyManager dirty = new DirtyManager();
         
     /** Creates new form JPanelConfigERP */

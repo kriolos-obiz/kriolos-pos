@@ -14,7 +14,7 @@ import java.util.Objects;
  *
  * @author KriolOS
  */
-public class UomInfo implements IKeyed, Serializable {
+public class UomInfo implements IKeyed<Object>, Serializable {
 
     private static final long serialVersionUID = 1L;
 

@@ -41,6 +41,9 @@ public class DataLogicVouchers extends BeanFactoryDataSingle implements VoucherS
     private Session sessionDB;
     private TableDefinition<VoucherInfo> tableVouchers;
 
+    public DataLogicVouchers() {
+    }
+
     @Override
     public void init(Session sessionDB) {
         this.sessionDB = sessionDB;
@@ -58,26 +61,29 @@ public class DataLogicVouchers extends BeanFactoryDataSingle implements VoucherS
     // <editor-fold defaultstate="collapsed" desc="Voucher MANAGEMENT">
 
     @Override
+    @SuppressWarnings("deprecation")
     public VoucherInfo getVoucher(String id) throws BasicException {
         return getVoucherInfo(id);
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public VoucherInfo getVoucherAll(String id) throws BasicException {
         return getVoucherInfoAll(id);
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public String findLastVoucherNumber(String prefix) throws BasicException {
-        return (String) getVoucherNumber().find(prefix);
+        return getVoucherNumber().find(prefix);
     }
 
     @Override
     public void createVoucher(CreateVoucherCommand command) throws BasicException {
         Objects.requireNonNull(command, "command must not be null");
-        new PreparedSentence(sessionDB,
+        new PreparedSentence<>(sessionDB,
                 "INSERT INTO vouchers (ID, VOUCHER_NUMBER, CUSTOMER, AMOUNT, STATUS) VALUES (?, ?, ?, ?, ?)",
-                new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING, Datas.STRING, Datas.DOUBLE, Datas.STRING}))
+                new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.STRING, Datas.DOUBLE, Datas.STRING}))
                 .exec(new Object[]{command.id(), command.voucherNumber(), command.customerId(), command.amount(), command.status()});
     }
 
@@ -100,8 +106,8 @@ public class DataLogicVouchers extends BeanFactoryDataSingle implements VoucherS
                     "vouchers",
                     new String[]{"ID", "VOUCHER_NUMBER", "CUSTOMER", "AMOUNT", "STATUS"},
                     new String[]{"ID", AppLocal.getIntString("label.Number"), AppLocal.getIntString("label.customer"), AppLocal.getIntString("label.paymenttotal"), AppLocal.getIntString("label.status")},
-                    new Datas[]{Datas.STRING, Datas.STRING, Datas.STRING, Datas.DOUBLE, Datas.STRING},
-                    new Formats[]{Formats.STRING, Formats.STRING, Formats.STRING, Formats.CURRENCY, Formats.NULL},
+                    new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.STRING, Datas.DOUBLE, Datas.STRING},
+                    new Formats<?>[]{Formats.STRING, Formats.STRING, Formats.STRING, Formats.CURRENCY, Formats.NULL},
                     new int[]{0}
             );
         }
@@ -112,8 +118,8 @@ public class DataLogicVouchers extends BeanFactoryDataSingle implements VoucherS
      * @deprecated Use {@link #findLastVoucherNumber(String)} or {@link #generateNextVoucherNumber()} instead.
      */
     @Deprecated
-    public final PreparedSentence getVoucherNumber() {
-        return new PreparedSentence(this.sessionDB,
+    public final PreparedSentence<String, String> getVoucherNumber() {
+        return new PreparedSentence<>(this.sessionDB,
                 "SELECT SUBSTRING(MAX(VOUCHER_NUMBER),10,3) AS LAST_NUMBER FROM vouchers "
                 + "WHERE SUBSTRING(VOUCHER_NUMBER,1,8) = ?",
                 SerializerWriteString.INSTANCE, (SerializerRead<String>) (DataRead dr) -> dr.getString(1));
@@ -124,14 +130,14 @@ public class DataLogicVouchers extends BeanFactoryDataSingle implements VoucherS
      */
     @Deprecated
     public final VoucherInfo getVoucherInfo(String id) throws BasicException {
-        return (VoucherInfo) new PreparedSentence(this.sessionDB,
+        return new PreparedSentence<>(this.sessionDB,
                 "SELECT vouchers.ID, VOUCHER_NUMBER, CUSTOMER, "
                 + "customers.NAME, AMOUNT, STATUS "
                 + "FROM vouchers "
                 + "JOIN customers ON customers.id = vouchers.CUSTOMER "
                 + "WHERE STATUS='A' AND vouchers.ID=?",
                  SerializerWriteString.INSTANCE,
-                VoucherInfo.getSerializerRead()).<VoucherInfo>find(id);
+                VoucherInfo.getSerializerRead()).find(id);
     }
 
     /**
@@ -139,19 +145,19 @@ public class DataLogicVouchers extends BeanFactoryDataSingle implements VoucherS
      */
     @Deprecated
     public final VoucherInfo getVoucherInfoAll(String id) throws BasicException {
-        return (VoucherInfo) new PreparedSentence(this.sessionDB,
+        return new PreparedSentence<>(this.sessionDB,
                 "SELECT vouchers.ID, VOUCHER_NUMBER, CUSTOMER, "
                 + "customers.NAME, AMOUNT, STATUS "
                 + "FROM vouchers "
                 + "JOIN customers ON customers.id = vouchers.CUSTOMER "
                 + "WHERE vouchers.ID=?",
                 SerializerWriteString.INSTANCE,
-                VoucherInfo.getSerializerRead()).<VoucherInfo>find(id);
+                VoucherInfo.getSerializerRead()).find(id);
     }
 
     @Override
     public final List<VoucherInfo> getVoucherList() throws BasicException {
-        return new StaticSentence(sessionDB,
+        return new StaticSentence<>(sessionDB,
                 "SELECT vouchers.ID,vouchers.VOUCHER_NUMBER,vouchers.CUSTOMER, "
                 + "customers.NAME,AMOUNT, STATUS "
                 + "FROM vouchers   "
@@ -162,7 +168,7 @@ public class DataLogicVouchers extends BeanFactoryDataSingle implements VoucherS
     }
 
     public final static int updateVoucherNonActive(String voucherNumber, Session sessionDB) throws BasicException  {
-        return new PreparedSentence(sessionDB,
+        return new PreparedSentence<>(sessionDB,
                 "UPDATE vouchers SET STATUS = 'D' "
                 + "WHERE VOUCHER_NUMBER = ?",
                 SerializerWriteString.INSTANCE).exec(voucherNumber);

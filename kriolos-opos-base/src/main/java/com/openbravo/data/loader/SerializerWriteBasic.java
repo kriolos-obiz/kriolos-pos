@@ -23,17 +23,18 @@ import com.openbravo.basic.BasicException;
  */
 public class SerializerWriteBasic implements SerializerWrite<Object[]> {
 
-    private final Datas<Object>[] m_classes;
+    private final Datas<?>[] m_classes;
 
-    public SerializerWriteBasic(Datas... classes) {
+    public SerializerWriteBasic(Datas<?>... classes) {
         m_classes = classes;
     }
 
     @Override
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public void writeValues(DataWrite dp, Object[] obj) throws BasicException {
 
         for (int i = 0; i < m_classes.length; i++) {
-            m_classes[i].setValue(dp, i + 1, obj[i]);
+            ((Datas) m_classes[i]).setValue(dp, i + 1, obj[i]);
         }
     }
 

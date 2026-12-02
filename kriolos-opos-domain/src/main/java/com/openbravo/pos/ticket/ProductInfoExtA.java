@@ -8,6 +8,9 @@ import com.openbravo.data.loader.SerializerRead;
  * @author poolborges
  */
 public class ProductInfoExtA {
+
+    public ProductInfoExtA() {
+    }
     
     private String id;
     private String name;

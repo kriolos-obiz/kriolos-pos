@@ -2,6 +2,9 @@ package com.openbravo.data.loader;
 
 public class SessionDBSQLite3 implements SessionDB {
 
+    public SessionDBSQLite3() {
+    }
+
     @Override
     public String TRUE() {
         return "1";
@@ -28,7 +31,7 @@ public class SessionDBSQLite3 implements SessionDB {
     }
 
     @Override
-    public SentenceFind getSequenceSentence(Session s, String sequence) {
+    public SentenceFind<Integer> getSequenceSentence(Session s, String sequence) {
         return new SequenceForGeneric(s, sequence);
     }
 

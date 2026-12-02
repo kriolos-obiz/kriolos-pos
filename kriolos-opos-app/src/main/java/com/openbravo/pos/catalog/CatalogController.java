@@ -66,6 +66,7 @@ public class CatalogController {
     }
 
     @Deprecated
+    @SuppressWarnings("removal")
     public CatalogController(DataLogicSales dlSales, DataLogicPIM dataLogicPIM) {
         this(dlSales != null ? dlSales.getTaxService() : null, dataLogicPIM);
     }

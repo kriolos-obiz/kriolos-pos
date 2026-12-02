@@ -23,7 +23,9 @@ import javax.swing.ComboBoxModel;
  *
  * @author adrian
  */
-public class ListQBFModelNumber extends AbstractListModel implements ComboBoxModel {
+public class ListQBFModelNumber extends AbstractListModel<Object> implements ComboBoxModel<Object> {
+
+    private static final long serialVersionUID = 1L;
 
     private Object[] m_items;
     private Object m_sel;

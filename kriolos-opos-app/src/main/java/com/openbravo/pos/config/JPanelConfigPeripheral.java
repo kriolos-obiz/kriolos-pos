@@ -32,6 +32,8 @@ import javax.print.PrintServiceLookup;
 
 public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelConfig {
 
+    private static final long serialVersionUID = 1L;
+
     private final DirtyManager dirty = new DirtyManager();
 
     private PrintService[] printServices;
@@ -195,7 +197,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         }
     }
 
-    private void setupCommonSerialPortList(javax.swing.JComboBox jcbo) {
+    private void setupCommonSerialPortList(javax.swing.JComboBox<String> jcbo) {
         jcbo.addItem("COM1");
         jcbo.addItem("COM2");
         jcbo.addItem("COM3");
@@ -213,7 +215,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcbo.addItem("/dev/ttyS5");
     }
 
-    private void setupMachinePrinterOptions(javax.swing.JComboBox jcbo) {
+    private void setupMachinePrinterOptions(javax.swing.JComboBox<String> jcbo) {
         // printers
         jcbo.addItem("Not defined");
         jcbo.addItem("screen");
@@ -228,7 +230,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcbo.addItem("javapos");
     }
     
-    private void setupMode(javax.swing.JComboBox jcboConn){
+    private void setupMode(javax.swing.JComboBox<String> jcboConn){
         jcboConn.addItem("file");
         jcboConn.addItem("serial");
         jcboConn.addItem("usb");
@@ -610,7 +612,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         return value == null ? "" : value.toString();
     }
     
-    private void buildPrinterList(javax.swing.JComboBox comboBox) {
+    private void buildPrinterList(javax.swing.JComboBox<String> comboBox) {
 
         comboBox.addItem("COM1");
         comboBox.addItem("COM2");
@@ -634,7 +636,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         comboBox.addItem("/dev/ttyS5");
     }
 
-    private void addRegisteredPrinters(javax.swing.JComboBox comboBox) {
+    private void addRegisteredPrinters(javax.swing.JComboBox<String> comboBox) {
         for (PrintService printer : printServices) {
             comboBox.addItem(printer.getName());
         }
@@ -660,23 +662,23 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jLabel12 = new javax.swing.JLabel();
         jLabel13 = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
-        jcboMachineDisplay = new javax.swing.JComboBox();
-        jcboMachinePrinter = new javax.swing.JComboBox();
-        jcboMachinePrinter2 = new javax.swing.JComboBox();
-        jcboMachinePrinter3 = new javax.swing.JComboBox();
-        jcboMachinePrinter4 = new javax.swing.JComboBox();
-        jcboMachinePrinter5 = new javax.swing.JComboBox();
-        jcboMachinePrinter6 = new javax.swing.JComboBox();
-        jcboMachineScale = new javax.swing.JComboBox();
-        jcboMachineScanner = new javax.swing.JComboBox();
-        cboPrinters = new javax.swing.JComboBox();
+        jcboMachineDisplay = new javax.swing.JComboBox<>();
+        jcboMachinePrinter = new javax.swing.JComboBox<>();
+        jcboMachinePrinter2 = new javax.swing.JComboBox<>();
+        jcboMachinePrinter3 = new javax.swing.JComboBox<>();
+        jcboMachinePrinter4 = new javax.swing.JComboBox<>();
+        jcboMachinePrinter5 = new javax.swing.JComboBox<>();
+        jcboMachinePrinter6 = new javax.swing.JComboBox<>();
+        jcboMachineScale = new javax.swing.JComboBox<>();
+        jcboMachineScanner = new javax.swing.JComboBox<>();
+        cboPrinters = new javax.swing.JComboBox<>();
         m_jDisplayParams = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
         jlblConnDisplay = new javax.swing.JLabel();
-        jcboConnDisplay = new javax.swing.JComboBox();
+        jcboConnDisplay = new javax.swing.JComboBox<>();
         jlblDisplayPort = new javax.swing.JLabel();
-        jcboSerialDisplay = new javax.swing.JComboBox();
+        jcboSerialDisplay = new javax.swing.JComboBox<>();
         jPanel3 = new javax.swing.JPanel();
         jLabel20 = new javax.swing.JLabel();
         m_jtxtJPOSName = new javax.swing.JTextField();
@@ -684,9 +686,9 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jPanel5 = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
         jlblConnPrinter = new javax.swing.JLabel();
-        jcboConnPrinter = new javax.swing.JComboBox();
+        jcboConnPrinter = new javax.swing.JComboBox<>();
         jlblPrinterPort = new javax.swing.JLabel();
-        jcboSerialPrinter = new javax.swing.JComboBox();
+        jcboSerialPrinter = new javax.swing.JComboBox<>();
         jPanel4 = new javax.swing.JPanel();
         jLabel21 = new javax.swing.JLabel();
         m_jtxtJPOSPrinter = new javax.swing.JTextField();
@@ -696,9 +698,9 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jPanel7 = new javax.swing.JPanel();
         jPanel8 = new javax.swing.JPanel();
         jlblConnPrinter2 = new javax.swing.JLabel();
-        jcboConnPrinter2 = new javax.swing.JComboBox();
+        jcboConnPrinter2 = new javax.swing.JComboBox<>();
         jlblPrinterPort2 = new javax.swing.JLabel();
-        jcboSerialPrinter2 = new javax.swing.JComboBox();
+        jcboSerialPrinter2 = new javax.swing.JComboBox<>();
         jPanel11 = new javax.swing.JPanel();
         m_jtxtJPOSPrinter2 = new javax.swing.JTextField();
         m_jtxtJPOSDrawer2 = new javax.swing.JTextField();
@@ -708,9 +710,9 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jPanel9 = new javax.swing.JPanel();
         jPanel10 = new javax.swing.JPanel();
         jlblConnPrinter3 = new javax.swing.JLabel();
-        jcboConnPrinter3 = new javax.swing.JComboBox();
+        jcboConnPrinter3 = new javax.swing.JComboBox<>();
         jlblPrinterPort3 = new javax.swing.JLabel();
-        jcboSerialPrinter3 = new javax.swing.JComboBox();
+        jcboSerialPrinter3 = new javax.swing.JComboBox<>();
         jPanel12 = new javax.swing.JPanel();
         m_jtxtJPOSPrinter3 = new javax.swing.JTextField();
         m_jtxtJPOSDrawer3 = new javax.swing.JTextField();
@@ -720,9 +722,9 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jPanel14 = new javax.swing.JPanel();
         jPanel15 = new javax.swing.JPanel();
         jlblConnPrinter4 = new javax.swing.JLabel();
-        jcboConnPrinter4 = new javax.swing.JComboBox();
+        jcboConnPrinter4 = new javax.swing.JComboBox<>();
         jlblPrinterPort6 = new javax.swing.JLabel();
-        jcboSerialPrinter4 = new javax.swing.JComboBox();
+        jcboSerialPrinter4 = new javax.swing.JComboBox<>();
         jPanel18 = new javax.swing.JPanel();
         m_jtxtJPOSPrinter4 = new javax.swing.JTextField();
         m_jtxtJPOSDrawer4 = new javax.swing.JTextField();
@@ -732,9 +734,9 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jPanel20 = new javax.swing.JPanel();
         jPanel21 = new javax.swing.JPanel();
         jlblConnPrinter5 = new javax.swing.JLabel();
-        jcboConnPrinter5 = new javax.swing.JComboBox();
+        jcboConnPrinter5 = new javax.swing.JComboBox<>();
         jlblPrinterPort7 = new javax.swing.JLabel();
-        jcboSerialPrinter5 = new javax.swing.JComboBox();
+        jcboSerialPrinter5 = new javax.swing.JComboBox<>();
         jPanel22 = new javax.swing.JPanel();
         m_jtxtJPOSPrinter5 = new javax.swing.JTextField();
         m_jtxtJPOSDrawer5 = new javax.swing.JTextField();
@@ -744,9 +746,9 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jPanel23 = new javax.swing.JPanel();
         jPanel25 = new javax.swing.JPanel();
         jlblConnPrinter6 = new javax.swing.JLabel();
-        jcboConnPrinter6 = new javax.swing.JComboBox();
+        jcboConnPrinter6 = new javax.swing.JComboBox<>();
         jlblPrinterPort8 = new javax.swing.JLabel();
-        jcboSerialPrinter6 = new javax.swing.JComboBox();
+        jcboSerialPrinter6 = new javax.swing.JComboBox<>();
         jPanel26 = new javax.swing.JPanel();
         m_jtxtJPOSPrinter6 = new javax.swing.JTextField();
         m_jtxtJPOSDrawer6 = new javax.swing.JTextField();
@@ -756,11 +758,11 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jPanel16 = new javax.swing.JPanel();
         jPanel17 = new javax.swing.JPanel();
         jlblPrinterPort4 = new javax.swing.JLabel();
-        jcboSerialScale = new javax.swing.JComboBox();
+        jcboSerialScale = new javax.swing.JComboBox<>();
         m_jScannerParams = new javax.swing.JPanel();
         jPanel24 = new javax.swing.JPanel();
         jPanel19 = new javax.swing.JPanel();
-        jcboSerialScanner = new javax.swing.JComboBox();
+        jcboSerialScanner = new javax.swing.JComboBox<>();
         jlblPrinterPort5 = new javax.swing.JLabel();
         jPanel27 = new javax.swing.JPanel();
         webSwtch_iButton = new javax.swing.JCheckBox();
@@ -2176,7 +2178,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboSerialPrinter6.setSelectedItem(null);
     }//GEN-LAST:event_jcboConnPrinter6ActionPerformed
 
-    private javax.swing.JComboBox cboPrinters;
+    private javax.swing.JComboBox<String> cboPrinters;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
@@ -2227,31 +2229,31 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
-    private javax.swing.JComboBox jcboConnDisplay;
-    private javax.swing.JComboBox jcboConnPrinter;
-    private javax.swing.JComboBox jcboConnPrinter2;
-    private javax.swing.JComboBox jcboConnPrinter3;
-    private javax.swing.JComboBox jcboConnPrinter4;
-    private javax.swing.JComboBox jcboConnPrinter5;
-    private javax.swing.JComboBox jcboConnPrinter6;
-    private javax.swing.JComboBox jcboMachineDisplay;
-    private javax.swing.JComboBox jcboMachinePrinter;
-    private javax.swing.JComboBox jcboMachinePrinter2;
-    private javax.swing.JComboBox jcboMachinePrinter3;
-    private javax.swing.JComboBox jcboMachinePrinter4;
-    private javax.swing.JComboBox jcboMachinePrinter5;
-    private javax.swing.JComboBox jcboMachinePrinter6;
-    private javax.swing.JComboBox jcboMachineScale;
-    private javax.swing.JComboBox jcboMachineScanner;
-    private javax.swing.JComboBox jcboSerialDisplay;
-    private javax.swing.JComboBox jcboSerialPrinter;
-    private javax.swing.JComboBox jcboSerialPrinter2;
-    private javax.swing.JComboBox jcboSerialPrinter3;
-    private javax.swing.JComboBox jcboSerialPrinter4;
-    private javax.swing.JComboBox jcboSerialPrinter5;
-    private javax.swing.JComboBox jcboSerialPrinter6;
-    private javax.swing.JComboBox jcboSerialScale;
-    private javax.swing.JComboBox jcboSerialScanner;
+    private javax.swing.JComboBox<String> jcboConnDisplay;
+    private javax.swing.JComboBox<String> jcboConnPrinter;
+    private javax.swing.JComboBox<String> jcboConnPrinter2;
+    private javax.swing.JComboBox<String> jcboConnPrinter3;
+    private javax.swing.JComboBox<String> jcboConnPrinter4;
+    private javax.swing.JComboBox<String> jcboConnPrinter5;
+    private javax.swing.JComboBox<String> jcboConnPrinter6;
+    private javax.swing.JComboBox<String> jcboMachineDisplay;
+    private javax.swing.JComboBox<String> jcboMachinePrinter;
+    private javax.swing.JComboBox<String> jcboMachinePrinter2;
+    private javax.swing.JComboBox<String> jcboMachinePrinter3;
+    private javax.swing.JComboBox<String> jcboMachinePrinter4;
+    private javax.swing.JComboBox<String> jcboMachinePrinter5;
+    private javax.swing.JComboBox<String> jcboMachinePrinter6;
+    private javax.swing.JComboBox<String> jcboMachineScale;
+    private javax.swing.JComboBox<String> jcboMachineScanner;
+    private javax.swing.JComboBox<String> jcboSerialDisplay;
+    private javax.swing.JComboBox<String> jcboSerialPrinter;
+    private javax.swing.JComboBox<String> jcboSerialPrinter2;
+    private javax.swing.JComboBox<String> jcboSerialPrinter3;
+    private javax.swing.JComboBox<String> jcboSerialPrinter4;
+    private javax.swing.JComboBox<String> jcboSerialPrinter5;
+    private javax.swing.JComboBox<String> jcboSerialPrinter6;
+    private javax.swing.JComboBox<String> jcboSerialScale;
+    private javax.swing.JComboBox<String> jcboSerialScanner;
     private javax.swing.JLabel jlblConnDisplay;
     private javax.swing.JLabel jlblConnPrinter;
     private javax.swing.JLabel jlblConnPrinter2;

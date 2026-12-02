@@ -28,6 +28,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("ResourceService Port & SetResourceCommand Contract Test Suite")
+@SuppressWarnings("deprecation")
 class ResourceServiceTest extends AbstractLiquibaseDatabaseTest {
 
     @Test

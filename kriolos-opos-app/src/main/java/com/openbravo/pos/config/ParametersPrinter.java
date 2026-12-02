@@ -27,6 +27,7 @@ import java.awt.Component;
  */
 public class ParametersPrinter extends javax.swing.JPanel implements ParametersConfig {
 
+    private static final long serialVersionUID = 1L;
     private String othersizename = "standard";
 
     /** Creates new form ParametersPrinter
@@ -92,7 +93,7 @@ public class ParametersPrinter extends javax.swing.JPanel implements ParametersC
      */
     private void initComponents() {
 
-        jPrinters = new javax.swing.JComboBox();
+        jPrinters = new javax.swing.JComboBox<>();
         jReceiptPrinter = new javax.swing.JCheckBox();
 
         setName("kriolos:config:parameters-printer");
@@ -129,7 +130,7 @@ public class ParametersPrinter extends javax.swing.JPanel implements ParametersC
         );
     }
 
-    private javax.swing.JComboBox jPrinters;
+    private javax.swing.JComboBox<String> jPrinters;
     private javax.swing.JCheckBox jReceiptPrinter;
 
 }

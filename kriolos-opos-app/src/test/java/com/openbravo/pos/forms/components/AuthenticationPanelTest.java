@@ -236,12 +236,14 @@ class AuthenticationPanelTest {
         public void execChangePassword(ChangePasswordCommand command) throws BasicException {}
 
         @Override
+        @SuppressWarnings("deprecation")
         public void execChangePassword(Object[] userdata) throws BasicException {}
 
         @Override
         public void execUpdatePermissions(UpdateRolePermissionsCommand command) throws BasicException {}
 
         @Override
+        @SuppressWarnings("deprecation")
         public void execUpdatePermissions(Object[] permissions) throws BasicException {}
     }
 }

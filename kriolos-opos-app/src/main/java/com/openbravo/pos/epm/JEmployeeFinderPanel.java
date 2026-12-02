@@ -52,7 +52,7 @@ import java.util.logging.Logger;
 /**
  * Programmatic Swing dialog panel for searching and selecting {@link EmployeeInfo} records.
  */
-public class JEmployeeFinderPanel extends JPanel implements EditorCreator {
+public class JEmployeeFinderPanel extends JPanel implements EditorCreator<Object> {
 
     @Serial
     private static final long serialVersionUID = 1L;

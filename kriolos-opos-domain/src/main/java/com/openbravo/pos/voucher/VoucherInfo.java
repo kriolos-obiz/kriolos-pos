@@ -21,7 +21,7 @@ import com.openbravo.data.loader.DataRead;
 import com.openbravo.data.loader.IKeyed;
 import com.openbravo.data.loader.SerializerRead;
 
-public class VoucherInfo implements IKeyed {
+public class VoucherInfo implements IKeyed<Object> {
 
     public static final String VOUCHER_STATUS_AVAILABLE = "A";
     public static final String VOUCHER_STATUS_REDEEMED = "D";

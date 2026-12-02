@@ -41,6 +41,8 @@ import javax.swing.filechooser.FileFilter;
  * @author JG uniCenta
  */
 public class JImageEditor extends javax.swing.JPanel {
+
+    private static final long serialVersionUID = 1L;
     
     private Dimension m_maxsize;
     private ZoomIcon m_icon;
@@ -212,11 +214,11 @@ public class JImageEditor extends javax.swing.JPanel {
         int mywidth = img.getWidth();
         
         if (myheight > m_maxsize.height) {
-            mywidth = (int) (mywidth * m_maxsize.height / myheight); 
+            mywidth = mywidth * m_maxsize.height / myheight; 
             myheight = m_maxsize.height;
         }
         if (mywidth > m_maxsize.width) {
-            myheight = (int) (myheight * m_maxsize.width / mywidth);
+            myheight = myheight * m_maxsize.width / mywidth;
             mywidth = m_maxsize.width;
         }
 

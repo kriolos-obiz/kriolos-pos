@@ -22,14 +22,14 @@ public class ReportServiceImpl implements ReportService {
     }
 
     @Override
-    public List<Object[]> executeReport(String sentence, List<String> paramNames, List<Datas> fieldDatas, Object params,
-            SerializerWrite sw) throws BasicException {
+    public List<Object[]> executeReport(String sentence, List<String> paramNames, List<Datas<?>> fieldDatas, Object params,
+            SerializerWrite<?> sw) throws BasicException {
         // We need to construct the QBFBuilder.
-        QBFBuilder qbf = new QBFBuilder(sentence, paramNames.toArray(new String[paramNames.size()]));
+        QBFBuilder qbf = new QBFBuilder(sentence, paramNames.toArray(new String[0]));
 
         // Use the passed SerializerWrite and field definitions
-        StaticSentence s = new StaticSentence(session, qbf, sw,
-                new SerializerReadBasic(fieldDatas.toArray(new Datas[fieldDatas.size()])));
+        StaticSentence<?, Object[]> s = new StaticSentence<>(session, qbf, sw,
+                new SerializerReadBasic(fieldDatas.toArray(new Datas<?>[0])));
 
         return s.list(params);
     }

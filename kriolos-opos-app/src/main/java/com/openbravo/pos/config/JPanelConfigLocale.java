@@ -35,6 +35,7 @@ import java.util.List;
  */
 public class JPanelConfigLocale extends javax.swing.JPanel implements PanelConfig, ActionListener {
 
+    private static final long serialVersionUID = 1L;
     private final DirtyManager dirty = new DirtyManager();
 
     private final static String DEFAULT_VALUE = "(Default)";
@@ -142,7 +143,7 @@ public class JPanelConfigLocale extends javax.swing.JPanel implements PanelConfi
         if (slang != null && !slang.equals("") && scountry != null && svariant != null) {
             Locale currentlocale = new Locale(slang, scountry, svariant);
             for (int i = 0; i < jcboLocale.getItemCount(); i++) {
-                LocaleInfo l = (LocaleInfo) jcboLocale.getItemAt(i);
+                LocaleInfo l = jcboLocale.getItemAt(i);
                 if (currentlocale.equals(l.getLocale())) {
                     jcboLocale.setSelectedIndex(i);
                     break;
@@ -262,21 +263,21 @@ public class JPanelConfigLocale extends javax.swing.JPanel implements PanelConfi
 
         jPanel1 = new javax.swing.JPanel();
         lblLocale = new javax.swing.JLabel();
-        jcboLocale = new javax.swing.JComboBox();
+        jcboLocale = new javax.swing.JComboBox<>();
         lblInteger = new javax.swing.JLabel();
-        jcboInteger = new javax.swing.JComboBox();
+        jcboInteger = new javax.swing.JComboBox<>();
         lblDouble = new javax.swing.JLabel();
-        jcboDouble = new javax.swing.JComboBox();
+        jcboDouble = new javax.swing.JComboBox<>();
         lblCurrency = new javax.swing.JLabel();
-        jcboCurrency = new javax.swing.JComboBox();
+        jcboCurrency = new javax.swing.JComboBox<>();
         lblPercent = new javax.swing.JLabel();
-        jcboPercent = new javax.swing.JComboBox();
+        jcboPercent = new javax.swing.JComboBox<>();
         lblDate = new javax.swing.JLabel();
-        jcboDate = new javax.swing.JComboBox();
+        jcboDate = new javax.swing.JComboBox<>();
         lblTime = new javax.swing.JLabel();
-        jcboTime = new javax.swing.JComboBox();
+        jcboTime = new javax.swing.JComboBox<>();
         lblDateTime = new javax.swing.JLabel();
-        jcboDatetime = new javax.swing.JComboBox();
+        jcboDatetime = new javax.swing.JComboBox<>();
 
         setMinimumSize(new java.awt.Dimension(0, 0));
         setOpaque(false);
@@ -481,14 +482,14 @@ public class JPanelConfigLocale extends javax.swing.JPanel implements PanelConfi
     }
 
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JComboBox jcboCurrency;
-    private javax.swing.JComboBox jcboDate;
-    private javax.swing.JComboBox jcboDatetime;
-    private javax.swing.JComboBox jcboDouble;
-    private javax.swing.JComboBox jcboInteger;
-    private javax.swing.JComboBox jcboLocale;
-    private javax.swing.JComboBox jcboPercent;
-    private javax.swing.JComboBox jcboTime;
+    private javax.swing.JComboBox<String> jcboCurrency;
+    private javax.swing.JComboBox<String> jcboDate;
+    private javax.swing.JComboBox<String> jcboDatetime;
+    private javax.swing.JComboBox<String> jcboDouble;
+    private javax.swing.JComboBox<String> jcboInteger;
+    private javax.swing.JComboBox<LocaleInfo> jcboLocale;
+    private javax.swing.JComboBox<String> jcboPercent;
+    private javax.swing.JComboBox<String> jcboTime;
     private javax.swing.JLabel lblCurrency;
     private javax.swing.JLabel lblDate;
     private javax.swing.JLabel lblDateTime;

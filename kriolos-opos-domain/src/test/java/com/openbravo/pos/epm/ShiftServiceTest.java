@@ -77,6 +77,7 @@ class ShiftServiceTest {
     }
 
     @Test
+    @SuppressWarnings("deprecation")
     @DisplayName("ShiftService should dispatch StartBreakCommand and forward legacy overload")
     void shouldDispatchStartBreakCommand() throws BasicException {
         final StartBreakCommand[] captured = new StartBreakCommand[1];

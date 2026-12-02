@@ -33,6 +33,8 @@ import javax.swing.JButton;
  * @author JG uniCenta
  */
 public class JTimePanel extends javax.swing.JPanel {
+
+    private static final long serialVersionUID = 1L;
     
     /**
      *
@@ -300,6 +302,8 @@ public class JTimePanel extends javax.swing.JPanel {
     }
 
     private static class JButtonDate extends JButton {
+
+        private static final long serialVersionUID = 1L;
 
         public Date DateInf;
 

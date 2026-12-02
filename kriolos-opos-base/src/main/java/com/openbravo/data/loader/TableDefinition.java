@@ -29,8 +29,8 @@ public class TableDefinition<T> {
    
     private String[] fieldname;
     private String[] fieldtran;
-    private Datas[] fielddata;
-    private Formats[] fieldformat;
+    private Datas<?>[] fielddata;
+    private Formats<?>[] fieldformat;
     
     private int[] idinx;
    
@@ -51,7 +51,7 @@ public class TableDefinition<T> {
      * @param idinx     IDs position of 
      */
     public TableDefinition(Session s, String tablename, String[] fieldname, 
-            String[] fieldtran, Datas[] fielddata, Formats[] fieldformat, int[] idinx) {
+            String[] fieldtran, Datas<?>[] fielddata, Formats<?>[] fieldformat, int[] idinx) {
         
         m_s = s;
         this.tablename = tablename;       
@@ -80,7 +80,7 @@ public class TableDefinition<T> {
      * @param serializerDelete delete statement parameter serializer
      */
     public TableDefinition(Session s, String tablename, String[] fieldname, 
-            String[] fieldtran, Datas[] fielddata, Formats[] fieldformat, int[] idinx,
+            String[] fieldtran, Datas<?>[] fielddata, Formats<?>[] fieldformat, int[] idinx,
             SerializerRead<T> serializerRead,
             SerializerWrite<T> serializerInsert,
             SerializerWrite<T> serializerUpdate,
@@ -106,7 +106,7 @@ public class TableDefinition<T> {
      * @param serializerWrite parameter serializer for DML operations
      */
     public TableDefinition(Session s, String tablename, String[] fieldname, 
-            String[] fieldtran, Datas[] fielddata, Formats[] fieldformat, int[] idinx,
+            String[] fieldtran, Datas<?>[] fielddata, Formats<?>[] fieldformat, int[] idinx,
             SerializerRead<T> serializerRead,
             SerializerWrite<T> serializerWrite) {
         this(s, tablename, fieldname, fieldtran, fielddata, fieldformat, idinx, serializerRead, serializerWrite, serializerWrite, serializerWrite);
@@ -121,7 +121,7 @@ public class TableDefinition<T> {
      * @param fieldformat Fields format
      * @param idinx IDs or PKs
      */
-    public TableDefinition(Session session,String tablename, String[] fieldname, Datas[] fielddata, Formats[] fieldformat,int[] idinx) {
+    public TableDefinition(Session session,String tablename, String[] fieldname, Datas<?>[] fielddata, Formats<?>[] fieldformat,int[] idinx) {
         this(session, tablename, fieldname, fieldname, fielddata, fieldformat, idinx);
     }
 
@@ -146,7 +146,7 @@ public class TableDefinition<T> {
      * @param aiFields
      * @return
      */
-    public Vectorer getVectorerBasic(int[] aiFields) {
+    public Vectorer<Object> getVectorerBasic(int[] aiFields) {
         return new VectorerBasic(fieldtran, fieldformat, aiFields);
     }
     
@@ -159,7 +159,7 @@ public class TableDefinition<T> {
         return new RenderStringBasic(fieldformat, aiFields);
     }
 
-    public ComparatorCreator getComparatorCreator(int [] aiOrders) {
+    public ComparatorCreator<?> getComparatorCreator(int [] aiOrders) {
         return new ComparatorCreatorBasic(fieldtran, fielddata, aiOrders);
     }
 
@@ -175,19 +175,19 @@ public class TableDefinition<T> {
         }
     }
 
-    private SerializerRead getSerializerReadBasic() {
+    private SerializerRead<Object[]> getSerializerReadBasic() {
         return new SerializerReadBasic(fielddata);
     }
 
-    private SerializerWrite getSerializerInsertBasic(int[] fieldindx) {
+    private SerializerWrite<Object[]> getSerializerInsertBasic(int[] fieldindx) {
         return new SerializerWriteBasicExt(fielddata, fieldindx);
     }
 
-    private SerializerWrite getSerializerDeleteBasic() {     
+    private SerializerWrite<Object[]> getSerializerDeleteBasic() {     
         return new SerializerWriteBasicExt(fielddata, idinx);
     }
 
-    private SerializerWrite getSerializerUpdateBasic(int[] fieldindx) {
+    private SerializerWrite<Object[]> getSerializerUpdateBasic(int[] fieldindx) {
        int[] aindex= updateStatementParams(fieldindx);
        return new SerializerWriteBasicExt(fielddata, aindex);
     }
@@ -205,15 +205,16 @@ public class TableDefinition<T> {
         return aindex;
     }
 
+    @SuppressWarnings("unchecked")
     public SentenceList<T> getListSentence() {
         if (serializerRead != null) {
             return getListSentence(serializerRead);
         }
-        return getListSentence(getSerializerReadBasic());
+        return getListSentence((SerializerRead<T>) getSerializerReadBasic());
     }
 
     public SentenceList<T> getListSentence(SerializerRead<T> sr) {
-        return new PreparedSentence(m_s, getListSQL(), null,  sr);
+        return new PreparedSentence<>(m_s, getListSQL(), null,  sr);
     }
 
     private String getListSQL() {
@@ -238,7 +239,7 @@ public class TableDefinition<T> {
         if (serializerDelete != null) {
             return getDeleteSentence(serializerDelete);
         }
-        return new PreparedSentenceExec(m_s,getDeleteSQL(), fielddata, idinx);
+        return new PreparedSentenceExec<>(m_s,getDeleteSQL(), fielddata, idinx);
     }
 
     public SentenceExec getDeleteSentence(SerializerWrite<T> sw) {
@@ -272,7 +273,7 @@ public class TableDefinition<T> {
         if (serializerInsert != null) {
             return new PreparedSentenceExec<>(m_s, getInsertSQL(fieldindx), serializerInsert);
         }
-        return new PreparedSentenceExec(m_s,getInsertSQL(fieldindx), fielddata, fieldindx);
+        return new PreparedSentenceExec<>(m_s,getInsertSQL(fieldindx), fielddata, fieldindx);
     }
 
     public SentenceExec getInsertSentence(SerializerWrite<T> sw) {
@@ -324,7 +325,7 @@ public class TableDefinition<T> {
         if (serializerUpdate != null) {
             return new PreparedSentenceExec<>(m_s, getUpdateSQL(fieldindx), serializerUpdate);
         }
-        return new PreparedSentenceExec(m_s,getUpdateSQL(fieldindx), fielddata, updateStatementParams(fieldindx));
+        return new PreparedSentenceExec<>(m_s,getUpdateSQL(fieldindx), fielddata, updateStatementParams(fieldindx));
     }
 
     public SentenceExec getUpdateSentence(SerializerWrite<T> sw) {

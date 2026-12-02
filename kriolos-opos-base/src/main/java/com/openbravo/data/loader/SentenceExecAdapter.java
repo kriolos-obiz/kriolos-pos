@@ -23,6 +23,9 @@ import com.openbravo.basic.BasicException;
  * @author JG uniCenta
  */
 public abstract class SentenceExecAdapter implements SentenceExec {
+
+    protected SentenceExecAdapter() {
+    }
     
     /**
      *

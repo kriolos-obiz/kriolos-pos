@@ -23,10 +23,11 @@ import java.util.logging.Logger;
  *
  * @author JG uniCenta
  */
-public class SerializerWriteString implements SerializerWrite {
+public class SerializerWriteString implements SerializerWrite<Object> {
 
     private final static Logger LOGGER = Logger.getLogger(SerializerWriteString.class.getName());
-    public static final SerializerWrite<String> INSTANCE = new SerializerWriteString();
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static final SerializerWrite<String> INSTANCE = (SerializerWrite) new SerializerWriteString();
 
     private SerializerWriteString() {}
 

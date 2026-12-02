@@ -131,6 +131,7 @@ public class JPanelEmployeePresence extends JPanel implements JPanelView, BeanFa
         }
 
         @Override
+        @SuppressWarnings("deprecation")
         public void actionPerformed(ActionEvent evt) {
             try {
                 shiftService.startBreak(app.getAppUserView().getUser().getId(), m_break.getId());

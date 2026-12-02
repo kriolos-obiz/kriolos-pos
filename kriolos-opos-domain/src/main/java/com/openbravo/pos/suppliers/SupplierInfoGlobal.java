@@ -33,7 +33,7 @@ public class SupplierInfoGlobal {
 
     private static SupplierInfoGlobal INSTANCE;
     private SupplierInfoExt supplierInfoExt;
-    private BrowsableEditableData editableData;
+    private BrowsableEditableData<?> editableData;
 
     private SupplierInfoGlobal() {
     }
@@ -70,7 +70,7 @@ public class SupplierInfoGlobal {
      *
      * @return
      */
-    public BrowsableEditableData getEditableData() {
+    public BrowsableEditableData<?> getEditableData() {
         return editableData;
 }
 
@@ -78,7 +78,7 @@ public class SupplierInfoGlobal {
      *
      * @param editableData
      */
-    public void setEditableData(BrowsableEditableData editableData) {
+    public void setEditableData(BrowsableEditableData<?> editableData) {
         this.editableData = editableData;
     }
 }

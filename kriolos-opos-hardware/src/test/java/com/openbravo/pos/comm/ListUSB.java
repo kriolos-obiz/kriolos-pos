@@ -27,8 +27,8 @@ import org.usb4java.*;
 public class ListUSB {
 
     public static void listDevices(UsbHub hub) {
-        List devices = hub.getAttachedUsbDevices();
-        Iterator iterator = devices.iterator();
+        List<?> devices = hub.getAttachedUsbDevices();
+        Iterator<?> iterator = devices.iterator();
         while (iterator.hasNext()) {
             UsbDevice device = (UsbDevice) iterator.next();
             System.out.println(device);
@@ -53,8 +53,8 @@ public class ListUSB {
 
     public static void listPeripherique(UsbHub hub) {
         //List all the USBs attached
-        List perepheriques = hub.getAttachedUsbDevices();
-        Iterator iterator = perepheriques.iterator();
+        List<?> perepheriques = hub.getAttachedUsbDevices();
+        Iterator<?> iterator = perepheriques.iterator();
 
         while (iterator.hasNext()) {
 

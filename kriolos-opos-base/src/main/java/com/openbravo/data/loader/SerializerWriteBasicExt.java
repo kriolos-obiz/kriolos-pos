@@ -25,7 +25,7 @@ import java.util.Objects;
  */
 public class SerializerWriteBasicExt implements SerializerWrite<Object[]> {
     
-    private final Datas[] paramsTypeOfData;
+    private final Datas<?>[] paramsTypeOfData;
     private final int[] paramsIndexOfValue;
 
     
@@ -34,7 +34,7 @@ public class SerializerWriteBasicExt implements SerializerWrite<Object[]> {
      * @param paramsDataTypes  The underlying data types schema configuration
      * @param paramsValueIndexes  The mapping indices pointing to data types and values
      */
-    public SerializerWriteBasicExt(Datas[] paramsDataTypes, int[] paramsValueIndexes) {
+    public SerializerWriteBasicExt(Datas<?>[] paramsDataTypes, int[] paramsValueIndexes) {
         // Enforce non-null structures immediately
         this.paramsTypeOfData = Objects.requireNonNull(paramsDataTypes, "paramsDataTypes cannot be null");
         this.paramsIndexOfValue = Objects.requireNonNull(paramsValueIndexes, "paramsValueIndexes cannot be null");
@@ -57,6 +57,7 @@ public class SerializerWriteBasicExt implements SerializerWrite<Object[]> {
      * @throws BasicException If index mismatches occur or data writing fails 
      */
     @Override
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public void writeValues(DataWrite dataWrite, Object[] paramValues) throws BasicException {
         
         if (paramsIndexOfValue.length > 0) {
@@ -75,10 +76,10 @@ public class SerializerWriteBasicExt implements SerializerWrite<Object[]> {
             
             
             // Extract the metadata serializer definition
-            Datas dataType = paramsTypeOfData[targetTypeIndex];
+            Datas<?> dataType = paramsTypeOfData[targetTypeIndex];
             
             // Safely write the sequence value from the dynamic index
-            dataType.setValue(dataWrite, i + 1, paramValues[targetTypeIndex]);
+            ((Datas) dataType).setValue(dataWrite, i + 1, paramValues[targetTypeIndex]);
         }
     }
     

@@ -27,6 +27,8 @@ import javax.swing.event.EventListenerList;
  * @author JG uniCenta
  */
 public class JEditorKeys extends javax.swing.JPanel implements EditorKeys {
+
+    private static final long serialVersionUID = 1L;
     
     private final static char[] SET_DOUBLE = {'\u007f', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '-'};
     private final static char[] SET_DOUBLE_POSITIVE = {'\u007f', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.'};

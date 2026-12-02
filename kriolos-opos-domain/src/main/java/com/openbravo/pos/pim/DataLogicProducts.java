@@ -84,7 +84,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
             new Field("CATORDER", Datas.INT, Formats.INT)
     );
 
-    private static final Datas[] PRODUCT_TABLE = new Datas[]{
+    private static final Datas<?>[] PRODUCT_TABLE = new Datas<?>[]{
         Datas.STRING, Datas.STRING, Datas.STRING, Datas.STRING, Datas.STRING,
         Datas.DOUBLE, Datas.DOUBLE, Datas.STRING, Datas.STRING, Datas.STRING,
         Datas.DOUBLE, Datas.DOUBLE, Datas.IMAGE, Datas.BOOLEAN, Datas.BOOLEAN,
@@ -128,7 +128,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
      * @return {@link SaveProvider} for products
      */
     public SaveProvider<Object[]> getProductSaveProvider() {
-        return new DefaultSaveProvider(productUpdate(), productInsert(), getProductCatDelete());
+        return new DefaultSaveProvider<>(productUpdate(), productInsert(), getProductCatDelete());
     }
 
     /**
@@ -136,8 +136,8 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
      *
      * @return {@link ListProvider} for products
      */
-    public ListProvider getProductListProvider() {
-        return new ListProviderCreator(getProductCatQBF());
+    public ListProvider<Object[]> getProductListProvider() {
+        return new ListProviderCreator<>(getProductCatQBF());
     }
 
     /**
@@ -146,8 +146,8 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
      * @param filter editor filter
      * @return filtered {@link ListProvider} for products
      */
-    public ListProvider getProductListProvider(EditorCreator filter) {
-        return new ListProviderCreator(getProductCatQBF(), filter);
+    public ListProvider<Object[]> getProductListProvider(EditorCreator<?> filter) {
+        return new ListProviderCreator<>(getProductCatQBF(), filter);
     }
 
     /**
@@ -172,7 +172,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
         return new SentenceExecTransaction(sessionDB) {
             @Override
             public int execInTransaction(Object[] params) throws BasicException {
-                int inserted = new PreparedSentenceExec(sessionDB,
+                int inserted = new PreparedSentenceExec<>(sessionDB,
                         "INSERT INTO products ("
                         + "ID, REFERENCE, CODE, CODETYPE, NAME, PRICEBUY, "
                         + "PRICESELL, CATEGORY, TAXCAT, ATTRIBUTESET_ID, STOCKCOST, STOCKVOLUME, "
@@ -195,7 +195,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
                         .exec(params);
 
                 if (inserted > 0 && ((Boolean) params[30])) {
-                    return new PreparedSentence(sessionDB,
+                    return new PreparedSentence<>(sessionDB,
                             "INSERT INTO products_cat (PRODUCT, CATORDER) VALUES (?, ?)",
                             new SerializerWriteBasicExt(PRODUCTS_ROW.getDatas(), new int[]{0, 31}))
                             .exec(params);
@@ -215,7 +215,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
         return new SentenceExecTransaction(sessionDB) {
             @Override
             public int execInTransaction(Object[] params) throws BasicException {
-                int updated = new PreparedSentenceExec(sessionDB,
+                int updated = new PreparedSentenceExec<>(sessionDB,
                         "UPDATE products SET "
                         + "ID = ?, REFERENCE = ?, CODE = ?, CODETYPE = ?, NAME = ?, PRICEBUY = ?, "
                         + "PRICESELL = ?, CATEGORY = ?, TAXCAT = ?, ATTRIBUTESET_ID = ?, STOCKCOST = ?, "
@@ -236,17 +236,17 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
 
                 if (updated > 0) {
                     if (((Boolean) params[30])) {
-                        if (new PreparedSentence(sessionDB,
+                        if (new PreparedSentence<>(sessionDB,
                                 "UPDATE products_cat SET CATORDER = ? WHERE PRODUCT = ?",
                                 new SerializerWriteBasicExt(PRODUCTS_ROW.getDatas(), new int[]{31, 0}))
                                 .exec(params) == 0) {
-                            new PreparedSentence(sessionDB,
+                            new PreparedSentence<>(sessionDB,
                                     "INSERT INTO products_cat (PRODUCT, CATORDER) VALUES (?, ?)",
                                     new SerializerWriteBasicExt(PRODUCTS_ROW.getDatas(), new int[]{0, 31}))
                                     .exec(params);
                         }
                     } else {
-                        new PreparedSentence(sessionDB,
+                        new PreparedSentence<>(sessionDB,
                                 "DELETE FROM products_cat WHERE PRODUCT = ?",
                                 new SerializerWriteBasicExt(PRODUCTS_ROW.getDatas(), new int[]{0}))
                                 .exec(params);
@@ -266,11 +266,11 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
         return new SentenceExecTransaction(sessionDB) {
             @Override
             public int execInTransaction(Object[] params) throws BasicException {
-                new PreparedSentence(sessionDB,
+                new PreparedSentence<>(sessionDB,
                         "DELETE FROM products_cat WHERE PRODUCT = ?",
                         new SerializerWriteBasicExt(PRODUCTS_ROW.getDatas(), new int[]{0}))
                         .exec(params);
-                return new PreparedSentence(sessionDB,
+                return new PreparedSentence<>(sessionDB,
                         "DELETE FROM products WHERE ID = ?",
                         new SerializerWriteBasicExt(PRODUCTS_ROW.getDatas(), new int[]{0}))
                         .exec(params);
@@ -301,7 +301,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
                         + "WHERE ?(QBF_FILTER) "
                         + "ORDER BY P.REFERENCE",
                         new String[]{"P.NAME", "P.PRICEBUY", "P.PRICESELL", "P.CATEGORY", "P.CODE"}),
-                new SerializerWriteBasic(new Datas[]{
+                new SerializerWriteBasic(new Datas<?>[]{
                     Datas.OBJECT, Datas.STRING, Datas.OBJECT, Datas.DOUBLE, Datas.OBJECT,
                     Datas.DOUBLE, Datas.OBJECT, Datas.STRING, Datas.OBJECT, Datas.STRING}),
                 PRODUCTS_ROW.getSerializerRead());
@@ -319,9 +319,9 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
      * @throws BasicException on database failure
      */
     public void updateProductPrice(String productId, double newPrice) throws BasicException {
-        new PreparedSentence(sessionDB,
+        new PreparedSentence<>(sessionDB,
                 "UPDATE PRODUCTS SET PRICESELL = ? WHERE ID = ?",
-                new SerializerWriteBasic(new Datas[]{Datas.DOUBLE, Datas.STRING}))
+                new SerializerWriteBasic(new Datas<?>[]{Datas.DOUBLE, Datas.STRING}))
                 .exec(new Object[]{newPrice, productId});
     }
 
@@ -531,7 +531,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
      * @return {@link SentenceList} of {@link ProductInfoExt}
      */
     public SentenceList<ProductInfoExt> getProductList() {
-        return new StaticSentence(sessionDB,
+        return new StaticSentence<>(sessionDB,
                 new QBFBuilder(
                         "SELECT "
                         + "ID, REFERENCE, CODE, CODETYPE, NAME, PRICEBUY, PRICESELL, "
@@ -543,7 +543,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
                         + "WHERE ?(QBF_FILTER) "
                         + "ORDER BY REFERENCE",
                         new String[]{"NAME", "PRICEBUY", "PRICESELL", "CATEGORY", "CODE"}),
-                new SerializerWriteBasic(new Datas[]{
+                new SerializerWriteBasic(new Datas<?>[]{
                     Datas.OBJECT, Datas.STRING,
                     Datas.OBJECT, Datas.DOUBLE,
                     Datas.OBJECT, Datas.DOUBLE,
@@ -558,7 +558,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
      * @return {@link SentenceList} of {@link ProductInfoExt}
      */
     public SentenceList<ProductInfoExt> getProductListNormal() {
-        return new StaticSentence(sessionDB,
+        return new StaticSentence<>(sessionDB,
                 new QBFBuilder(
                         "SELECT "
                         + "ID, REFERENCE, CODE, CODETYPE, NAME, PRICEBUY, PRICESELL, "
@@ -570,7 +570,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
                         + "WHERE ISCOM = " + sessionDB.DB.FALSE()
                         + " AND ?(QBF_FILTER) ORDER BY REFERENCE",
                         new String[]{"NAME", "PRICEBUY", "PRICESELL", "CATEGORY", "CODE"}),
-                new SerializerWriteBasic(new Datas[]{
+                new SerializerWriteBasic(new Datas<?>[]{
                     Datas.OBJECT, Datas.STRING,
                     Datas.OBJECT, Datas.DOUBLE,
                     Datas.OBJECT, Datas.DOUBLE,
@@ -585,7 +585,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
      * @return {@link SentenceList} of {@link ProductInfo}
      */
     public SentenceList<ProductInfo> getProductsList() {
-        return new StaticSentence(sessionDB,
+        return new StaticSentence<>(sessionDB,
                 "SELECT "
                 + "ID, REFERENCE, CODE, CODETYPE, NAME, PRICEBUY, PRICESELL, "
                 + "CATEGORY, TAXCAT, ATTRIBUTESET_ID, STOCKCOST, STOCKVOLUME, "
@@ -604,11 +604,11 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
      * @throws BasicException on database failure
      */
     public int getProductsCount() throws BasicException {
-        Object result = new StaticSentence(sessionDB,
+        Integer result = new StaticSentence<>(sessionDB,
                 "SELECT COUNT(*) as count FROM products",
                 com.openbravo.data.loader.SerializerReadInteger.INSTANCE)
                 .find();
-        return result == null ? 0 : ((Number) result).intValue();
+        return result == null ? 0 : result;
     }
 
     /**
@@ -617,7 +617,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
      * @return {@link SentenceList} of {@link ProductInfoExtA}
      */
     public SentenceList<ProductInfoExtA> getProductList2() {
-        return new StaticSentence(sessionDB,
+        return new StaticSentence<>(sessionDB,
                 new QBFBuilder(
                         "SELECT "
                         + "products.id, products.name, stockcurrent.units, locations.name, "
@@ -636,7 +636,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
                         + "WHERE ?(QBF_FILTER) "
                         + "GROUP BY products.name ",
                         new String[]{"NAME", "UNITS", "SellIncTax", "LOCATION"}),
-                new SerializerWriteBasic(new Datas[]{
+                new SerializerWriteBasic(new Datas<?>[]{
                     Datas.OBJECT, Datas.STRING,
                     Datas.OBJECT, Datas.DOUBLE,
                     Datas.OBJECT, Datas.DOUBLE,
@@ -650,7 +650,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
      * @return {@link SentenceList} of {@link ProductInfoExt}
      */
     public SentenceList<ProductInfoExt> getProductListAuxiliar() {
-        return new StaticSentence(sessionDB,
+        return new StaticSentence<>(sessionDB,
                 new QBFBuilder(
                         "SELECT "
                         + "ID, REFERENCE, CODE, CODETYPE, NAME, PRICEBUY, PRICESELL, "
@@ -663,7 +663,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
                         + " AND ?(QBF_FILTER) "
                         + "ORDER BY REFERENCE",
                         new String[]{"NAME", "PRICEBUY", "PRICESELL", "CATEGORY", "CODE"}),
-                new SerializerWriteBasic(new Datas[]{
+                new SerializerWriteBasic(new Datas<?>[]{
                     Datas.OBJECT, Datas.STRING,
                     Datas.OBJECT, Datas.DOUBLE,
                     Datas.OBJECT, Datas.DOUBLE,
@@ -681,7 +681,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
      * @throws BasicException on database failure
      */
     public static List<ProductsBundleInfo> getProductsBundle(String productId, Session sessionDB) throws BasicException {
-        return new PreparedSentence(sessionDB,
+        return new PreparedSentence<>(sessionDB,
                 "SELECT ID, PRODUCT, PRODUCT_BUNDLE, QUANTITY "
                 + "FROM products_bundle WHERE PRODUCT = ?",
                 SerializerWriteString.INSTANCE,
@@ -728,8 +728,8 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
      *
      * @return {@link SentenceFind} returning {@link BufferedImage}
      */
-    public SentenceFind getProductImage() {
-        return new PreparedSentence(sessionDB,
+    public SentenceFind<BufferedImage> getProductImage() {
+        return new PreparedSentence<>(sessionDB,
                 "SELECT IMAGE FROM products WHERE ID = ?",
                 SerializerWriteString.INSTANCE,
                 (DataRead dr) -> ImageUtils.readImage(dr.getBytes(1)));
@@ -743,7 +743,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
      */
     public BufferedImage getProductImage(String imageId) {
         try {
-            return (BufferedImage) getProductImage().find(imageId);
+            return getProductImage().find(imageId);
         } catch (BasicException e) {
             return null;
         }
@@ -757,7 +757,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
      * @throws BasicException on database failure
      */
     public int addProductsToCatalogWithCategoryId(String categoryId) throws BasicException {
-        StaticSentence sentence = new StaticSentence(sessionDB,
+        StaticSentence<String, Void> sentence = new StaticSentence<>(sessionDB,
                 "INSERT INTO products_cat(PRODUCT, CATORDER) SELECT ID, " + sessionDB.DB.INTEGER_NULL()
                 + " FROM products WHERE CATEGORY = ?",
                 SerializerWriteString.INSTANCE);
@@ -772,7 +772,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
      * @throws BasicException on database failure
      */
     public int removeProductsFromCatalogWithCategoryId(String categoryId) throws BasicException {
-        StaticSentence sentence = new StaticSentence(sessionDB,
+        StaticSentence<String, Void> sentence = new StaticSentence<>(sessionDB,
                 "DELETE FROM products_cat WHERE PRODUCT IN (SELECT ID FROM products WHERE CATEGORY = ?)",
                 SerializerWriteString.INSTANCE);
         return sentence.exec(categoryId);

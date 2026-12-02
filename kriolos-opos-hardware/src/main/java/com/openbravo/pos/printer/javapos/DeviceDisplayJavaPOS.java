@@ -112,6 +112,7 @@ public class DeviceDisplayJavaPOS implements DeviceDisplay {
     }
     
     @Override
+    @SuppressWarnings("deprecation")
     public void finalize() throws Throwable {
    
         m_ld.setDeviceEnabled(false);

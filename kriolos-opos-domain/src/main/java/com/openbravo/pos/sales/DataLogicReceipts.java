@@ -76,10 +76,10 @@ public class DataLogicReceipts extends BeanFactoryDataSingle implements SharedTi
 
         try {
             if (id != null) {
-                Object[] record = (Object[]) new StaticSentence(sessionDB,
+                Object[] record = new StaticSentence<>(sessionDB,
                         "SELECT CONTENT FROM sharedtickets WHERE ID = ?",
                         SerializerWriteString.INSTANCE,
-                        new SerializerReadBasic(new Datas[]{Datas.SERIALIZABLE})).find(id);
+                        new SerializerReadBasic(new Datas<?>[]{Datas.SERIALIZABLE})).find(id);
 
                 if (record != null && record[0] != null) {
                     ticketInfo = (TicketInfo) record[0];
@@ -332,11 +332,11 @@ public class DataLogicReceipts extends BeanFactoryDataSingle implements SharedTi
 
         try {
             Object[] values = new Object[]{id, locked};
-            Datas[] datas = new Datas[]{
+            Datas<?>[] datas = new Datas<?>[]{
                 Datas.STRING,
                 Datas.STRING
             };
-            new PreparedSentence(sessionDB,
+            new PreparedSentence<>(sessionDB,
                     "UPDATE sharedtickets SET "
                     + "LOCKED = ? "
                     + "WHERE ID = ?",
@@ -363,11 +363,11 @@ public class DataLogicReceipts extends BeanFactoryDataSingle implements SharedTi
                 id,
                 unlocked
             };
-            Datas[] datas = new Datas[]{
+            Datas<?>[] datas = new Datas<?>[]{
                 Datas.STRING,
                 Datas.STRING
             };
-            new PreparedSentence(sessionDB,
+            new PreparedSentence<>(sessionDB,
                     "UPDATE sharedtickets SET "
                     + "LOCKED = ? "
                     + "WHERE ID = ?",
@@ -406,7 +406,7 @@ public class DataLogicReceipts extends BeanFactoryDataSingle implements SharedTi
     public final void deleteSharedTicket(final String id) throws BasicException {
 
         try {
-            new StaticSentence(sessionDB,
+            new StaticSentence<>(sessionDB,
                     "DELETE FROM sharedtickets WHERE ID = ?",
                     SerializerWriteString.INSTANCE).exec(id);
         }

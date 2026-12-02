@@ -25,6 +25,10 @@ import java.util.Date;
  */
 public abstract class DataParams implements DataWrite {
 
+    public DataParams() {
+        super();
+    }
+
     protected DataWrite datawrite;
 
     public abstract void writeValues() throws BasicException;

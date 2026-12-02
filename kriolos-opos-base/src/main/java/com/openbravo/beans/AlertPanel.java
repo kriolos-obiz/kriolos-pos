@@ -36,6 +36,8 @@ import java.awt.geom.*;
  */
 public class AlertPanel extends JPanel {
 
+    private static final long serialVersionUID = 1L;
+
     // =========================================================================
     // Adobe Spectrum "Notice / Warning" Semantic Color Tokens
     // =========================================================================
@@ -277,6 +279,8 @@ public class AlertPanel extends JPanel {
      */
     private static final class WarningIcon extends JComponent {
 
+        private static final long serialVersionUID = 1L;
+
         private final int size;
 
         WarningIcon(int size) {
@@ -403,6 +407,8 @@ public class AlertPanel extends JPanel {
      * </ul>
      */
     static final class SpectrumButton extends JButton {
+
+        private static final long serialVersionUID = 1L;
 
         // Primary filled-button palette
         private static final Color P_DEFAULT = new Color(0xCB, 0x6F, 0x10);

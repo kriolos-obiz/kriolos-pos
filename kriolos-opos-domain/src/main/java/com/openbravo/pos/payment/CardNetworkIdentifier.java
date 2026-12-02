@@ -23,6 +23,9 @@ import java.util.regex.Pattern;
  */
 public class CardNetworkIdentifier {
 
+    public CardNetworkIdentifier() {
+    }
+
     /**
      * Payment Card Networks and brands
      *

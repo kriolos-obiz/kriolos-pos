@@ -30,7 +30,7 @@ import java.io.Serializable;
  * @author adrianromero
  * @author KriolOS
  */
-public class TaxCustCategoryInfo implements Serializable, IKeyed {
+public class TaxCustCategoryInfo implements Serializable, IKeyed<Object> {
     
     private static final long serialVersionUID = 8936482715929L;
     private String m_sID;

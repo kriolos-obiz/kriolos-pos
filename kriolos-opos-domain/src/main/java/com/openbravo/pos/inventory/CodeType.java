@@ -22,7 +22,7 @@ import com.openbravo.data.loader.IKeyed;
  *
  * @author adrianromero
  */
-public class CodeType implements IKeyed {
+public class CodeType implements IKeyed<String> {
     
     /**
      *
@@ -54,7 +54,7 @@ public class CodeType implements IKeyed {
      * @return
      */
     @Override
-    public Object getKey() {
+    public String getKey() {
         return m_sKey;
     }
 

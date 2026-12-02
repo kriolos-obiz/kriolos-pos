@@ -80,6 +80,7 @@ class CashManagementServiceTest extends AbstractLiquibaseDatabaseTest {
     }
 
     @Test
+    @SuppressWarnings("deprecation")
     @DisplayName("CashManagementServiceImpl should execute closeCash command and contract methods on database")
     void testCashManagementServiceDatabaseOperations() throws Exception {
         Session session = session();

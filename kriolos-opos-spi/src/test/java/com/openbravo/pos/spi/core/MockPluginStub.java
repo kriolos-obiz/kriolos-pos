@@ -1,34 +1,12 @@
 package com.openbravo.pos.spi.core;
 
 import com.openbravo.pos.spi.annotation.PluginMetadata;
-import com.openbravo.pos.spi.annotation.PropertyDefinition;
 import com.openbravo.pos.spi.provider.ConfigurableProvider;
 import com.openbravo.pos.spi.localization.LocalizationProvider;
 import java.text.NumberFormat;
 import java.util.Locale;
 import java.util.Map;
 import java.util.HashMap;
-
-/**
- * Static metadata configuration schema container simulating third-party extensions.
- * 
- * @author KriolOS POS
- * @since 1.0.0
- */
-@PropertyDefinition(
-    key = "mock.test.setting",
-    label = "Mock Setting Label",
-    i18nLabelKey = "label.mock.test.setting",
-    description = "A testing property definition block",
-    type = "SECRET",
-    required = true
-)
-class MockPluginSchema {
-    /** Unique fully-qualified identification signature for the test driver instance boundary */
-    public static final String MOCK_ID = "org.kriolos.pos.mock.test.plugin";
-    
-    private MockPluginSchema() {}
-}
 
 /**
  * Concrete test stub execution driver emulating pluggable core lifecycle providers.

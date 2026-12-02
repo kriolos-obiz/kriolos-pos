@@ -30,6 +30,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("SalesStockCoordinator Test Suite")
+@SuppressWarnings("deprecation")
 class SalesStockCoordinatorTest {
 
     private static class StubInventoryService implements InventoryService {

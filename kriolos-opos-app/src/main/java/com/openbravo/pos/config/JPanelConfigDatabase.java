@@ -590,6 +590,8 @@ public class JPanelConfigDatabase extends JPanel implements PanelConfig {
 
     private class DatabaseTableModel extends AbstractTableModel {
 
+        private static final long serialVersionUID = 1L;
+
         private final String[] columns = {"Role", "Name", "JDBC URL"};
 
         @Override

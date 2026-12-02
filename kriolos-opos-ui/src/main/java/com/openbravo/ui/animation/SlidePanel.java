@@ -18,6 +18,8 @@ import java.util.Map;
  */
 public class SlidePanel extends JPanel {
 
+    private static final long serialVersionUID = 1L;
+
     /** Default transition duration in milliseconds. */
     public static final int DEFAULT_TRANSITION_DURATION_MS = 400;
 

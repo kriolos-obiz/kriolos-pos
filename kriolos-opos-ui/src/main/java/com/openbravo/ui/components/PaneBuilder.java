@@ -42,6 +42,7 @@ public class PaneBuilder {
     private boolean scrollable = false;
 
     private static class ScrollablePanel extends JPanel implements Scrollable {
+        private static final long serialVersionUID = 1L;
         public ScrollablePanel(LayoutManager layout) {
             super(layout);
         }

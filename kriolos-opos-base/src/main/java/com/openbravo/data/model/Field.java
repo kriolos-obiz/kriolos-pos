@@ -26,8 +26,8 @@ import com.openbravo.format.Formats;
 public class Field {
     
     private String label;
-    private Datas data;
-    private Formats format;
+    private Datas<?> data;
+    private Formats<?> format;
     
     private boolean searchable;
     private boolean comparable;
@@ -42,7 +42,7 @@ public class Field {
      * @param searchable
      * @param comparable
      */
-    public Field(String label, Datas data, Formats format, boolean title, boolean searchable, boolean comparable) {
+    public Field(String label, Datas<?> data, Formats<?> format, boolean title, boolean searchable, boolean comparable) {
         this.label = label;
         this.data = data;
         this.format = format;
@@ -57,7 +57,7 @@ public class Field {
      * @param data
      * @param format
      */
-    public Field(String label, Datas data, Formats format) {
+    public Field(String label, Datas<?> data, Formats<?> format) {
         this(label, data, format, false, false, false);
     }
     
@@ -73,7 +73,7 @@ public class Field {
      *
      * @return
      */
-    public Formats getFormat() {
+    public Formats<?> getFormat() {
         return format;
     }
     
@@ -81,7 +81,7 @@ public class Field {
      *
      * @return
      */
-    public Datas getData() {
+    public Datas<?> getData() {
         return data;
     }
     

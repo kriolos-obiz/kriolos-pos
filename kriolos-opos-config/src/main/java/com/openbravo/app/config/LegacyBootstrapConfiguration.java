@@ -395,6 +395,10 @@ public class LegacyBootstrapConfiguration implements BootstrapConfig {
     public static class SortedStoreProperties extends Properties {
         private static final long serialVersionUID = 1L;
 
+        public SortedStoreProperties() {
+            super();
+        }
+
         @Override
         public synchronized Enumeration<Object> keys() {
             return Collections.enumeration(new TreeSet<>(super.keySet()));

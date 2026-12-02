@@ -22,6 +22,6 @@ public interface ReportService {
      * @return List of object arrays representing the report rows.
      * @throws BasicException If an error occurs.
      */
-    List<Object[]> executeReport(String sentence, List<String> paramNames, List<Datas> fieldDatas, Object params,
-            SerializerWrite sw) throws BasicException;
+    List<Object[]> executeReport(String sentence, List<String> paramNames, List<Datas<?>> fieldDatas, Object params,
+            SerializerWrite<?> sw) throws BasicException;
 }

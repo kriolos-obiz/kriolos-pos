@@ -58,7 +58,7 @@ public interface SessionDB {
      * @param sequence
      * @return
      */
-    public SentenceFind getSequenceSentence(Session s, String sequence);
+    public SentenceFind<?> getSequenceSentence(Session s, String sequence);
 
     /**
      *

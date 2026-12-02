@@ -353,7 +353,7 @@ public abstract class Formats<T> {
 
     public abstract int getAlignment();
 
-    private static final class FormatsNULL extends Formats {
+    private static final class FormatsNULL extends Formats<Object> {
 
         @Override
         protected String formatValueInt(Object value) {
@@ -627,7 +627,7 @@ public abstract class Formats<T> {
 
     }
 
-    private static final class FormatsRESOURCE extends Formats {
+    private static final class FormatsRESOURCE extends Formats<Object> {
 
         private ResourceBundle m_rb;
         private String m_sPrefix;

@@ -49,6 +49,7 @@ class ImportServiceTest extends AbstractLiquibaseDatabaseTest {
     }
 
     @Test
+    @SuppressWarnings("deprecation")
     @DisplayName("Default convenience methods should delegate correctly to Object[] overloads")
     void shouldDelegateConvenienceMethods() throws BasicException {
         AtomicReference<Object[]> productRef = new AtomicReference<>();

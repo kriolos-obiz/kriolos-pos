@@ -22,28 +22,29 @@ import java.text.ParseException;
  *
  * @author JG uniCenta
  */
-public class FormatsValidate extends Formats {
+public class FormatsValidate extends Formats<Object> {
     
-    private Formats m_fmt;
+    private Formats<?> m_fmt;
     private FormatsConstrain[] m_aConstrains;
 
     
-    public FormatsValidate(Formats fmt, FormatsConstrain[] constrains) {
+    public FormatsValidate(Formats<?> fmt, FormatsConstrain[] constrains) {
         m_fmt = fmt;
         m_aConstrains = constrains;
     }
 
-    public FormatsValidate(Formats fmt) {
+    public FormatsValidate(Formats<?> fmt) {
         this(fmt, new FormatsConstrain[0]);
     }
 
-    public FormatsValidate(Formats fmt, FormatsConstrain constrain) {
+    public FormatsValidate(Formats<?> fmt, FormatsConstrain constrain) {
         this(fmt, new FormatsConstrain[]{constrain});
     }
 
     @Override
+    @SuppressWarnings({"unchecked", "rawtypes"})
     protected String formatValueInt(Object value) {
-        return m_fmt.formatValueInt(value);
+        return ((Formats) m_fmt).formatValueInt(value);
     }
 
     @Override

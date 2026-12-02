@@ -36,6 +36,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("RestaurantService Port Test Suite")
+@SuppressWarnings("deprecation")
 class RestaurantServiceTest {
 
     @Test

@@ -8,6 +8,11 @@ import java.io.Serializable;
 
 public class DrawerOpenedLines implements SerializableRead, Serializable {
 
+    private static final long serialVersionUID = 1L;
+
+    public DrawerOpenedLines() {
+    }
+
     private String m_DrawerOpened;
     private String m_Name;
     private String m_TicketId;

@@ -37,7 +37,7 @@ public abstract class JEditorNumber<T extends Number> extends JEditorAbstract {
     private String m_sNumber;
     private boolean m_bNegative;
 
-    private final Formats m_fmt;
+    private final Formats<T> m_fmt;
 
     //private final Boolean priceWith00;
 
@@ -48,7 +48,7 @@ public abstract class JEditorNumber<T extends Number> extends JEditorAbstract {
         reset();
     }
 
-    protected abstract Formats getFormat();
+    protected abstract Formats<T> getFormat();
     protected abstract T getCurrentValue();
     protected abstract void setCurrentValue(T value);
 

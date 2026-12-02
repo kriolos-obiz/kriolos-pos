@@ -61,7 +61,7 @@ import java.util.logging.Logger;
 /**
  * Programmatic Swing dialog panel for searching and selecting business partners / customer records.
  */
-public class JBusinessPartnerFinderPanel extends JPanel implements EditorCreator {
+public class JBusinessPartnerFinderPanel extends JPanel implements EditorCreator<Object> {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -177,11 +177,13 @@ public class JBusinessPartnerFinderPanel extends JPanel implements EditorCreator
 
         m_jtxtTaxID.activate();
 
-        lpr = customerService != null
-                ? new ListProviderCreator<>(customerService.getCustomerList(), this)
+        @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
+        ListProvider<CustomerInfo> provider = customerService != null
+                ? new ListProviderCreator(customerService.getCustomerList(), this)
                 : null;
+        lpr = provider;
 
-        jListBPartner.setCellRenderer(new BusinessPartnerListCellRenderer());
+        jListBPartner.setCellRenderer(new BusinessPartnerListCellRenderer<>());
 
         if (getRootPane() != null) {
             getRootPane().setDefaultButton(jcmdOK);

@@ -281,6 +281,7 @@ public class DevicePrinterJavaPOS  implements DevicePrinter {
     }
     
     @Override
+    @SuppressWarnings("deprecation")
     public void finalize() throws Throwable {
        
         m_printer.setDeviceEnabled(false);
