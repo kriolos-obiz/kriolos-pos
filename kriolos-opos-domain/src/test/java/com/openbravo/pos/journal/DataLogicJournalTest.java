@@ -17,10 +17,14 @@
 package com.openbravo.pos.journal;
 
 import com.openbravo.basic.BasicException;
+import com.openbravo.data.loader.Session;
 import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
+import com.openbravo.pos.data.DBMigrator;
+import com.openbravo.pos.docseries.AllocateDocumentNumberCommand;
 import com.openbravo.pos.docseries.BootstrapLocaleSeriesCommand;
 import com.openbravo.pos.docseries.DataLogicDocumentSeries;
 import com.openbravo.pos.docseries.DocumentSeriesTicketInterceptor;
+import com.openbravo.pos.docseries.DocumentType;
 import com.openbravo.pos.payment.PaymentInfoCash;
 import com.openbravo.pos.sales.DataLogicSales;
 import com.openbravo.pos.spi.journal.JournalChainVerificationResult;
@@ -143,6 +147,35 @@ class DataLogicJournalTest extends AbstractLiquibaseDatabaseTest {
         assertThrows(BasicException.class, () -> dlSales.saveTicket(doomed, "LOC-01"));
         assertTrue(journal.queryEvents(JournalQuery.forEntity(doomed.getId())).isEmpty());
         assertEquals(2, journal.queryEvents(JournalQuery.recent(20)).size());
+    }
+
+    @Test
+    @DisplayName("Real SQLite Session stores ISO timestamps, allocates doc_series without FOR UPDATE, and chains multiple journal events")
+    void realSqliteEndToEndDocumentSeriesAndAuditJournal() throws Exception {
+        Session sqliteSession = new Session("jdbc:sqlite::memory:", null, null);
+        try {
+            DBMigrator.execDBMigration(sqliteSession.getConnection());
+
+            DataLogicDocumentSeries sqliteSeries = new DataLogicDocumentSeries(sqliteSession);
+            sqliteSeries.bootstrapLocale(new BootstrapLocaleSeriesCommand("default", "DEFAULT", "ALL", "ALL", 2026));
+            assertEquals("FS/2026/000001",
+                    sqliteSeries.allocateNext(AllocateDocumentNumberCommand.of(DocumentType.SALE_SIMPLIFIED)).formattedNumber());
+            assertEquals("FS/2026/000002",
+                    sqliteSeries.allocateNext(AllocateDocumentNumberCommand.of(DocumentType.SALE_SIMPLIFIED)).formattedNumber());
+
+            DataLogicJournal sqliteJournal = new DataLogicJournal(sqliteSession);
+            sqliteJournal.record(RecordJournalEventCommand.of(
+                    JournalEventType.SALES_PAYMENT_TENDERED, "user-1", "POS-01", "LOC-01", "tkt-1", "{\"amount\":10.0}"));
+            sqliteJournal.record(RecordJournalEventCommand.of(
+                    JournalEventType.SALES_ORDER_COMPLETED, "user-1", "POS-01", "LOC-01", "tkt-1", "{\"docNumber\":\"FS/2026/000001\"}"));
+
+            assertEquals(2, sqliteJournal.queryEvents(JournalQuery.recent(10)).size());
+            JournalChainVerificationResult verification = sqliteJournal.verifyChain();
+            assertTrue(verification.valid(), verification.message());
+            assertEquals(2L, verification.entriesChecked());
+        } finally {
+            sqliteSession.close();
+        }
     }
 
     private void seedSalesFixtures() throws Exception {

@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-122",
+        "ticket": "KP-233",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-233-sqlite-timestamp-resilience",
+        "title": "Configure SQLite date_class=text in Session and add resilient timestamp parsing",
+        "description": "Configured date_class=text for jdbc:sqlite: connections in Session.FakeDataSouce so sqlite-jdbc stores ISO timestamps; added SQLite-resilient readInstant parsing in DataLogicJournal and DataLogicDocumentSeries supporting Timestamp, epoch millis Number/String, and ISO strings; added real SQLite end-to-end test in DataLogicJournalTest (248/248 passing in domain, BUILD SUCCESS).",
+        "completed_at": "2026-12-02T01:58:55Z"
+      },
+      {
         "id": "TASK-121",
         "ticket": "KP-232",
         "agent": "antigravity",

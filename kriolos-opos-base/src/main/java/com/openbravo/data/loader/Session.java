@@ -265,7 +265,17 @@ public final class Session {
         }
 
         public Connection getConnection() throws SQLException {
-
+            if (m_surl != null && m_surl.startsWith("jdbc:sqlite:") && !m_surl.contains("date_class=")) {
+                java.util.Properties props = new java.util.Properties();
+                props.setProperty("date_class", "text");
+                if (m_sappuser != null) {
+                    props.setProperty("user", m_sappuser);
+                }
+                if (m_spassword != null) {
+                    props.setProperty("password", m_spassword);
+                }
+                return DriverManager.getConnection(m_surl, props);
+            }
             return (m_sappuser == null && m_spassword == null)
                     ? DriverManager.getConnection(m_surl)
                     : DriverManager.getConnection(m_surl, m_sappuser, m_spassword);
