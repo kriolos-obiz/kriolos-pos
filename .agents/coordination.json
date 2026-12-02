@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-119",
+        "ticket": "KP-230",
+        "agent": "antigravity",
+        "branch": "feature/KP-230-audit-journal-ui",
+        "title": "Add read-only AuditJournalPanel Admin UI, menu/role/i18n wiring, and spec sync",
+        "description": "Implemented read-only programmatic Swing AuditJournalPanel (kriolos:admin:audit-journal:*) with multi-criteria filter bar, JSON payload & SHA-256 hash inspector, one-click Verify Chain Integrity, and clean disabled-mode handling via JournalServiceRegistry; wired into MenuStatic, Menu.Root.bs, Role.Administrator.xml, Role.Manager.xml, and EN/PT i18n bundles; synced spec-audit-journal.adoc; verified with headless EDT AuditJournalPanelTest and full 34/34-module ./mvnw clean test BUILD SUCCESS.",
+        "completed_at": "2026-12-02T01:08:40Z"
+      },
+      {
         "id": "TASK-118",
         "ticket": "KP-229",
         "agent": "antigravity",

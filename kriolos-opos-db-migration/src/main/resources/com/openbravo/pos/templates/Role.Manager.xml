@@ -160,6 +160,7 @@
     <class name="com.openbravo.pos.sales.restaurant.JPanelPlaces"/>
     <class name="com.openbravo.pos.voucher.VoucherPanel"/>    
     <class name="com.openbravo.pos.admin.DocumentSeriesPanel"/>
+    <class name="com.openbravo.pos.admin.AuditJournalPanel"/>
     <class name="/com/openbravo/reports/users.bs"/>
     <class name="/com/openbravo/reports/usersales.bs"/>
     <class name="/com/openbravo/reports/usernosales.bs"/>
