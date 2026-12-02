@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-125",
+        "ticket": "KP-236",
+        "agent": "antigravity",
+        "branch": "refactor/KP-236-simplify-docseries-ui",
+        "title": "Remove locale selector and bootstrap controls from DocumentSeriesPanel UI",
+        "description": "Removed locale dropdown, year field, and bootstrap button from DocumentSeriesPanel toolbar and removed locale input field from DocumentSeriesView (keeping default locale automatically and preserving DocumentSeriesPresetProvider SPI for centralized Country Setup); verified with DocumentSeriesPanelTest and AuditJournalPanelTest (2/2 passing, BUILD SUCCESS).",
+        "completed_at": "2026-12-02T12:50:20Z"
+      },
+      {
         "id": "TASK-124",
         "ticket": "KP-235",
         "agent": "antigravity",

@@ -18,6 +18,7 @@ package com.openbravo.pos.admin;
 
 import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import com.openbravo.pos.docseries.AllocateDocumentNumberCommand;
+import com.openbravo.pos.docseries.BootstrapLocaleSeriesCommand;
 import com.openbravo.pos.docseries.DataLogicDocumentSeries;
 import com.openbravo.pos.docseries.DocumentSeriesInfo;
 import com.openbravo.pos.docseries.RegistrationStatus;
@@ -32,13 +33,14 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-@DisplayName("DocumentSeriesPanel (JPanelTable + DocumentSeriesView) Headless EDT Tests (KP-235)")
+@DisplayName("DocumentSeriesPanel (JPanelTable + DocumentSeriesView) Headless EDT Tests (KP-236)")
 class DocumentSeriesPanelTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
-    @DisplayName("Uses JPanelTable chrome, bootstraps pt-PT, registers ATCUD, locks used series, and toggles active = false")
+    @DisplayName("Loads series in JPanelTable chrome, previews, registers fiscal code, locks used series, and toggles active = false")
     void fullJPanelTableWorkflowOnEdt() throws Exception {
         DataLogicDocumentSeries service = new DataLogicDocumentSeries(session());
+        service.bootstrapLocale(new BootstrapLocaleSeriesCommand("pt-PT", "DEFAULT", "ALL", "ALL", 2026));
 
         SwingUtilities.invokeAndWait(() -> {
             try {
@@ -46,29 +48,22 @@ class DocumentSeriesPanelTest extends AbstractLiquibaseDatabaseTest {
                 assertEquals("kriolos:admin:doc-series:panel", panel.getName());
                 assertEquals("kriolos:admin:doc-series:editor", panel.getDocumentSeriesView().getName());
 
-                // Activate standard JPanelTable lifecycle (initializes BrowsableEditableData + toolbar extras)
                 panel.activate();
-                assertEquals(0, panel.getLoadedSeriesCount());
-
-                // 1. Bootstrap pt-PT for 2026
-                panel.getBootstrapLocaleCombo().setSelectedItem("pt-PT");
-                panel.getBootstrapYearField().setText("2026");
-                panel.performBootstrap();
-
                 assertEquals(9, panel.getLoadedSeriesCount());
+
                 DocumentSeriesInfo selected = panel.getSelectedSeries();
                 assertNotNull(selected);
                 assertEquals(RegistrationStatus.PENDING_REGISTRATION, selected.registrationStatus());
                 assertTrue(panel.getDocumentSeriesView().getPrefixTemplateField().isEnabled());
                 assertTrue(panel.getDocumentSeriesView().getPreviewText().contains("2026A/000001"));
 
-                // 2. Register fiscal certification code (AT ATCUD)
+                // Register fiscal certification code
                 panel.registerFiscalCode("JF839201");
                 DocumentSeriesInfo registered = service.findById(selected.id()).orElseThrow();
                 assertEquals(RegistrationStatus.REGISTERED, registered.registrationStatus());
                 assertEquals("JF839201", registered.fiscalCertificationCode());
 
-                // 3. Allocate #1 -> reload -> verify EditorRecord locks structural fields
+                // Allocate #1 -> verify EditorRecord locks structural fields
                 service.allocateNext(new AllocateDocumentNumberCommand(
                         registered.docType(), "DEFAULT", "ALL", "ALL",
                         Instant.parse("2026-12-01T12:00:00Z"), ZoneOffset.UTC));
@@ -77,7 +72,7 @@ class DocumentSeriesPanelTest extends AbstractLiquibaseDatabaseTest {
                 assertFalse(panel.getDocumentSeriesView().getPrefixTemplateField().isEnabled(),
                         "Prefix template must be locked once series has issued documents");
 
-                // 4. One-click active = false toggle works even on used series
+                // One-click active = false toggle works even on used series
                 panel.performToggleActive();
                 assertFalse(service.findById(registered.id()).orElseThrow().active());
             } catch (Exception ex) {

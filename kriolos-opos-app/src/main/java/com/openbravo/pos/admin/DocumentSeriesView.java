@@ -82,7 +82,6 @@ public final class DocumentSeriesView extends JPanel implements EditorRecord<Doc
     private JComboBox<ResetPolicy> cmbResetPolicy;
     private JTextField txtStoreId;
     private JTextField txtTerminalId;
-    private JTextField txtLocaleCode;
     private JTextField txtFiscalCode;
     private JLabel lblRegistrationStatus;
     private JLabel lblCurrentIndex;
@@ -120,7 +119,6 @@ public final class DocumentSeriesView extends JPanel implements EditorRecord<Doc
 
         txtStoreId = styledField(16);
         txtTerminalId = styledField(16);
-        txtLocaleCode = styledField(12);
         txtFiscalCode = styledField(18);
         lblRegistrationStatus = styledValueLabel("-");
         lblCurrentIndex = styledValueLabel("0");
@@ -154,7 +152,6 @@ public final class DocumentSeriesView extends JPanel implements EditorRecord<Doc
         JPanel scopeTab = new JPanel(new GridBagLayout());
         scopeTab.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         int sr = 0;
-        addRow(scopeTab, sr++, "docseries.label.locale", txtLocaleCode);
         addRow(scopeTab, sr++, "docseries.label.store", txtStoreId);
         addRow(scopeTab, sr++, "docseries.label.terminal", txtTerminalId);
         addRow(scopeTab, sr++, "docseries.label.fiscalcode", txtFiscalCode);
@@ -211,7 +208,6 @@ public final class DocumentSeriesView extends JPanel implements EditorRecord<Doc
         txtIncrementBy.getDocument().addDocumentListener(dirty);
         txtStoreId.getDocument().addDocumentListener(dirty);
         txtTerminalId.getDocument().addDocumentListener(dirty);
-        txtLocaleCode.getDocument().addDocumentListener(dirty);
         txtFiscalCode.getDocument().addDocumentListener(dirty);
         cmbDocType.addActionListener(dirty);
         cmbResetPolicy.addActionListener(dirty);
@@ -243,7 +239,6 @@ public final class DocumentSeriesView extends JPanel implements EditorRecord<Doc
         cmbResetPolicy.setSelectedItem(ResetPolicy.NEVER);
         txtStoreId.setText(DocumentSeriesInfo.ALL_STORES);
         txtTerminalId.setText(DocumentSeriesInfo.ALL_TERMINALS);
-        txtLocaleCode.setText(DocumentSeriesInfo.DEFAULT_LOCALE);
         txtFiscalCode.setText("");
         lblRegistrationStatus.setText("-");
         lblCurrentIndex.setText("0");
@@ -271,7 +266,6 @@ public final class DocumentSeriesView extends JPanel implements EditorRecord<Doc
         cmbResetPolicy.setSelectedItem(ResetPolicy.NEVER);
         txtStoreId.setText(DocumentSeriesInfo.ALL_STORES);
         txtTerminalId.setText(DocumentSeriesInfo.ALL_TERMINALS);
-        txtLocaleCode.setText(DocumentSeriesInfo.DEFAULT_LOCALE);
         txtFiscalCode.setText("");
         lblRegistrationStatus.setText(RegistrationStatus.NOT_REQUIRED.name());
         lblCurrentIndex.setText("0");
@@ -326,7 +320,7 @@ public final class DocumentSeriesView extends JPanel implements EditorRecord<Doc
                     currentValue != null ? currentValue.companyId() : DocumentSeriesInfo.DEFAULT_COMPANY,
                     txtStoreId.getText().trim(),
                     txtTerminalId.getText().trim(),
-                    txtLocaleCode.getText().trim(),
+                    currentValue != null ? currentValue.localeCode() : DocumentSeriesInfo.DEFAULT_LOCALE,
                     docType,
                     txtCode.getText().trim(),
                     txtName.getText().trim(),
@@ -370,7 +364,7 @@ public final class DocumentSeriesView extends JPanel implements EditorRecord<Doc
                     DocumentSeriesInfo.DEFAULT_COMPANY,
                     txtStoreId.getText(),
                     txtTerminalId.getText(),
-                    txtLocaleCode.getText(),
+                    DocumentSeriesInfo.DEFAULT_LOCALE,
                     docType,
                     code,
                     "Preview",
@@ -429,7 +423,6 @@ public final class DocumentSeriesView extends JPanel implements EditorRecord<Doc
         cmbResetPolicy.setSelectedItem(info.resetPolicy());
         txtStoreId.setText(info.storeId());
         txtTerminalId.setText(info.terminalId());
-        txtLocaleCode.setText(info.localeCode());
         txtFiscalCode.setText(info.fiscalCertificationCode() == null ? "" : info.fiscalCertificationCode());
         lblRegistrationStatus.setText(info.registrationStatus().name());
         lblCurrentIndex.setText(String.valueOf(info.currentIndex()));
@@ -460,7 +453,6 @@ public final class DocumentSeriesView extends JPanel implements EditorRecord<Doc
         cmbResetPolicy.setEnabled(enabled);
         txtStoreId.setEnabled(enabled);
         txtTerminalId.setEnabled(enabled);
-        txtLocaleCode.setEnabled(enabled);
         chkGapless.setEnabled(enabled);
         chkCryptoHash.setEnabled(enabled);
     }

@@ -23,7 +23,6 @@ import com.openbravo.data.user.DirtyManager;
 import com.openbravo.data.user.EditorRecord;
 import com.openbravo.data.user.ListProvider;
 import com.openbravo.data.user.SaveProvider;
-import com.openbravo.pos.docseries.BootstrapLocaleSeriesCommand;
 import com.openbravo.pos.docseries.CreateDocumentSeriesCommand;
 import com.openbravo.pos.docseries.DataLogicDocumentSeries;
 import com.openbravo.pos.docseries.DocumentSeriesInfo;
@@ -38,16 +37,13 @@ import java.awt.FlowLayout;
 import java.awt.Font;
 import java.io.Serial;
 import java.time.Instant;
-import java.time.Year;
 import java.util.List;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JTextField;
 import javax.swing.ListCellRenderer;
 
 /**
@@ -68,9 +64,6 @@ public class DocumentSeriesPanel extends JPanelTable {
     private DocumentSeriesService seriesService;
     private DocumentSeriesView editor;
 
-    private JComboBox<String> cmbBootstrapLocale;
-    private JTextField txtBootstrapYear;
-    private JButton btnBootstrap;
     private JButton btnRegister;
     private JButton btnToggleActive;
 
@@ -194,20 +187,6 @@ public class DocumentSeriesPanel extends JPanelTable {
     public Component getToolbarExtras() {
         JPanel extras = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 0));
 
-        cmbBootstrapLocale = new JComboBox<>(new String[]{"pt-PT", "pt-CV", "default"});
-        cmbBootstrapLocale.setFont(UI_FONT);
-        cmbBootstrapLocale.setPreferredSize(new Dimension(95, 36));
-        cmbBootstrapLocale.setName("kriolos:admin:doc-series:bootstrap-locale");
-
-        txtBootstrapYear = new JTextField(String.valueOf(Year.now().getValue()), 4);
-        txtBootstrapYear.setFont(UI_FONT);
-        txtBootstrapYear.setPreferredSize(new Dimension(60, 36));
-        txtBootstrapYear.setName("kriolos:admin:doc-series:bootstrap-year");
-
-        btnBootstrap = toolbarButton("docseries.btn.bootstrap", "/com/openbravo/images/reload.png",
-                "kriolos:admin:doc-series:btn-bootstrap");
-        btnBootstrap.addActionListener(e -> performBootstrap());
-
         btnRegister = toolbarButton("docseries.btn.register", "/com/openbravo/images/ok.png",
                 "kriolos:admin:doc-series:btn-register");
         btnRegister.addActionListener(e -> performRegisterPrompt());
@@ -216,9 +195,6 @@ public class DocumentSeriesPanel extends JPanelTable {
                 "kriolos:admin:doc-series:btn-toggle-active");
         btnToggleActive.addActionListener(e -> performToggleActive());
 
-        extras.add(cmbBootstrapLocale);
-        extras.add(txtBootstrapYear);
-        extras.add(btnBootstrap);
         extras.add(btnRegister);
         extras.add(btnToggleActive);
         return extras;
@@ -227,27 +203,6 @@ public class DocumentSeriesPanel extends JPanelTable {
     @Override
     public String getTitle() {
         return AppLocal.getIntString("Menu.DocumentSeries");
-    }
-
-    public void performBootstrap() {
-        if (seriesService == null) {
-            return;
-        }
-        try {
-            String locale = String.valueOf(cmbBootstrapLocale.getSelectedItem());
-            int year = Integer.parseInt(txtBootstrapYear.getText().trim());
-            seriesService.bootstrapLocale(new BootstrapLocaleSeriesCommand(
-                    locale,
-                    DocumentSeriesInfo.DEFAULT_COMPANY,
-                    DocumentSeriesInfo.ALL_STORES,
-                    DocumentSeriesInfo.ALL_TERMINALS,
-                    year));
-            if (bd != null) {
-                bd.actionLoad();
-            }
-        } catch (Exception ex) {
-            showError(ex);
-        }
     }
 
     public void performToggleActive() {
@@ -325,14 +280,6 @@ public class DocumentSeriesPanel extends JPanelTable {
 
     DocumentSeriesInfo getSelectedSeries() {
         return editor != null ? editor.getCurrentValue() : null;
-    }
-
-    JComboBox<String> getBootstrapLocaleCombo() {
-        return cmbBootstrapLocale;
-    }
-
-    JTextField getBootstrapYearField() {
-        return txtBootstrapYear;
     }
 
     int getLoadedSeriesCount() {
