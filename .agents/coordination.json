@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-117",
+        "ticket": "KP-228",
+        "agent": "antigravity",
+        "branch": "feature/KP-228-audit-journal-schema-spi",
+        "title": "Add Liquibase v5.3.0 pos_journal schema and disableable Journal SPI in kriolos-opos-spi",
+        "description": "Added com.openbravo.pos.spi.journal in kriolos-opos-spi (JournalEventType, JournalEntry, RecordJournalEventCommand, JournalQuery, JournalChainVerificationResult, JournalService, JournalContext, JournalProvider, NoOpJournalService, JournalServiceRegistry) exported & declared uses in module-info.java; added Liquibase v5.3.0 db-changelog-v5_3_0.xml (pos_journal + 4 indexes) registered in db-changelog-master.xml; verified with JournalSpiTest and AuditJournalSchemaMigrationTest (188 changesets, BUILD SUCCESS).",
+        "completed_at": "2026-12-02T00:56:20Z"
+      },
+      {
         "id": "TASK-116",
         "ticket": "KP-227",
         "agent": "antigravity",

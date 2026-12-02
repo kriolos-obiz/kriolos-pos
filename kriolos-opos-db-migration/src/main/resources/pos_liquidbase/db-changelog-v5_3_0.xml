@@ -1,0 +1,64 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+                   xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext
+                    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                    http://www.liquibase.org/xml/ns/pro
+                    http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.9.xsd
+                    http://www.liquibase.org/xml/ns/dbchangelog
+                    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
+
+    <!-- ====================================================================== -->
+    <!-- KP-228 (Phase 1): Append-Only Audit Journal (pos_journal, Issue #86)   -->
+    <!-- ====================================================================== -->
+
+    <changeSet id="20261202-01" author="antigravity (KP-228)">
+        <comment>Create append-only tamper-evident pos_journal table for business and security audit events</comment>
+        <createTable tableName="pos_journal">
+            <column name="event_id" type="VARCHAR(64)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_pos_journal"/>
+            </column>
+            <column name="event_type" type="VARCHAR(64)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="occurred_at" type="datetime">
+                <constraints nullable="false"/>
+            </column>
+            <column name="user_id" type="VARCHAR(64)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="terminal_id" type="VARCHAR(64)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="store_id" type="VARCHAR(64)" defaultValue="DEFAULT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="entity_id" type="VARCHAR(64)"/>
+            <column name="payload_json" type="CLOB">
+                <constraints nullable="false"/>
+            </column>
+            <column name="prev_hash" type="VARCHAR(64)"/>
+            <column name="entry_hash" type="VARCHAR(64)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <createIndex indexName="idx_pos_journal_type_time" tableName="pos_journal">
+            <column name="event_type"/>
+            <column name="occurred_at"/>
+        </createIndex>
+        <createIndex indexName="idx_pos_journal_user" tableName="pos_journal">
+            <column name="user_id"/>
+            <column name="occurred_at"/>
+        </createIndex>
+        <createIndex indexName="idx_pos_journal_terminal" tableName="pos_journal">
+            <column name="terminal_id"/>
+            <column name="occurred_at"/>
+        </createIndex>
+        <createIndex indexName="idx_pos_journal_entity" tableName="pos_journal">
+            <column name="entity_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>
