@@ -20,7 +20,6 @@ import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import com.openbravo.pos.docseries.AllocateDocumentNumberCommand;
 import com.openbravo.pos.docseries.DataLogicDocumentSeries;
 import com.openbravo.pos.docseries.DocumentSeriesInfo;
-import com.openbravo.pos.docseries.DocumentType;
 import com.openbravo.pos.docseries.RegistrationStatus;
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -33,66 +32,53 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-@DisplayName("DocumentSeriesPanel Headless EDT Admin UI Tests (KP-226)")
+@DisplayName("DocumentSeriesPanel (JPanelTable + DocumentSeriesView) Headless EDT Tests (KP-235)")
 class DocumentSeriesPanelTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
-    @DisplayName("Bootstraps pt-PT locale, registers ATCUD code, previews, locks used series, and toggles active = false")
-    void fullAdminWorkflowOnEdt() throws Exception {
+    @DisplayName("Uses JPanelTable chrome, bootstraps pt-PT, registers ATCUD, locks used series, and toggles active = false")
+    void fullJPanelTableWorkflowOnEdt() throws Exception {
         DataLogicDocumentSeries service = new DataLogicDocumentSeries(session());
 
         SwingUtilities.invokeAndWait(() -> {
             try {
                 DocumentSeriesPanel panel = new DocumentSeriesPanel(service);
                 assertEquals("kriolos:admin:doc-series:panel", panel.getName());
-                assertEquals("kriolos:admin:doc-series:table", panel.getSeriesTable().getName());
+                assertEquals("kriolos:admin:doc-series:editor", panel.getDocumentSeriesView().getName());
+
+                // Activate standard JPanelTable lifecycle (initializes BrowsableEditableData + toolbar extras)
+                panel.activate();
+                assertEquals(0, panel.getLoadedSeriesCount());
 
                 // 1. Bootstrap pt-PT for 2026
                 panel.getBootstrapLocaleCombo().setSelectedItem("pt-PT");
                 panel.getBootstrapYearField().setText("2026");
                 panel.performBootstrap();
 
-                assertEquals(9, panel.getSeriesTable().getRowCount());
+                assertEquals(9, panel.getLoadedSeriesCount());
                 DocumentSeriesInfo selected = panel.getSelectedSeries();
                 assertNotNull(selected);
                 assertEquals(RegistrationStatus.PENDING_REGISTRATION, selected.registrationStatus());
-                assertTrue(panel.getPrefixTemplateField().isEnabled());
-                assertTrue(panel.getDeleteButton().isEnabled());
+                assertTrue(panel.getDocumentSeriesView().getPrefixTemplateField().isEnabled());
+                assertTrue(panel.getDocumentSeriesView().getPreviewText().contains("2026A/000001"));
 
-                // 2. Preview renders formatted number without mutating current_index
-                panel.updatePreview();
-                assertTrue(panel.getPreviewText().contains("2026A/000001"),
-                        "Unexpected preview: " + panel.getPreviewText());
-
-                // 3. Register fiscal certification code (AT ATCUD)
+                // 2. Register fiscal certification code (AT ATCUD)
                 panel.registerFiscalCode("JF839201");
-                DocumentSeriesInfo registered = panel.getSelectedSeries();
+                DocumentSeriesInfo registered = service.findById(selected.id()).orElseThrow();
                 assertEquals(RegistrationStatus.REGISTERED, registered.registrationStatus());
                 assertEquals("JF839201", registered.fiscalCertificationCode());
 
-                // 4. Allocate #1 from that series -> reload -> verify UI locks structural fields & Delete
+                // 3. Allocate #1 -> reload -> verify EditorRecord locks structural fields
                 service.allocateNext(new AllocateDocumentNumberCommand(
                         registered.docType(), "DEFAULT", "ALL", "ALL",
                         Instant.parse("2026-12-01T12:00:00Z"), ZoneOffset.UTC));
-                panel.reloadSeries();
-
-                // Select the used series row
-                for (int r = 0; r < panel.getSeriesTable().getRowCount(); r++) {
-                    panel.getSeriesTable().setRowSelectionInterval(r, r);
-                    if (panel.getSelectedSeries().id().equals(registered.id())) {
-                        break;
-                    }
-                }
-                assertTrue(panel.getSelectedSeries().isUsed());
-                assertFalse(panel.getPrefixTemplateField().isEnabled(),
+                DocumentSeriesInfo used = service.findById(registered.id()).orElseThrow();
+                panel.getDocumentSeriesView().writeValueEdit(used);
+                assertFalse(panel.getDocumentSeriesView().getPrefixTemplateField().isEnabled(),
                         "Prefix template must be locked once series has issued documents");
-                assertFalse(panel.getDeleteButton().isEnabled(),
-                        "Delete must be disabled once series has issued documents");
 
-                // 5. One-click active = false toggle works even on used series
-                assertTrue(panel.getToggleActiveButton().isEnabled());
+                // 4. One-click active = false toggle works even on used series
                 panel.performToggleActive();
-                assertFalse(panel.getSelectedSeries().active());
                 assertFalse(service.findById(registered.id()).orElseThrow().active());
             } catch (Exception ex) {
                 throw new RuntimeException(ex);

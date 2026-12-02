@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-124",
+        "ticket": "KP-235",
+        "agent": "antigravity",
+        "branch": "feature/KP-235-align-docseries-journal-ui-standard",
+        "title": "Align DocumentSeriesPanel (JPanelTable + EditorRecord) and AuditJournalPanel (RSyntaxTextArea) to KriolOS UI standard",
+        "description": "Refactored DocumentSeriesPanel to extend JPanelTable with standard JListNavigator, JLabelDirty, JCounter, JNavigator, JSaver chrome and toolbar extras; created DocumentSeriesView implementing EditorRecord<DocumentSeriesInfo> with KriolOS Arial 14pt typography, 30px inputs, DirtyManager integration, and 2-tab layout; restyled AuditJournalPanel with KriolOS touch controls and RSyntaxTextArea JSON viewer matching RolesView; verified headless EDT tests (2/2 passing, BUILD SUCCESS).",
+        "completed_at": "2026-12-02T11:26:40Z"
+      },
+      {
         "id": "TASK-123",
         "ticket": "KP-234",
         "agent": "antigravity",

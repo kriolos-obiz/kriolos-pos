@@ -31,12 +31,14 @@ import com.openbravo.pos.spi.journal.JournalService;
 import com.openbravo.pos.spi.journal.JournalServiceRegistry;
 import com.openbravo.pos.spi.journal.NoOpJournalService;
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.io.Serial;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
@@ -45,21 +47,25 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
 import javax.swing.JTable;
-import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.AbstractTableModel;
+import org.fife.ui.rsyntaxtextarea.RSyntaxTextArea;
+import org.fife.ui.rsyntaxtextarea.SyntaxConstants;
+import org.fife.ui.rtextarea.RTextScrollPane;
 
 /**
- * Read-only Swing forensic viewer for the append-only Audit Journal (GitHub Issue #86).
- * <p>
- * Resolves {@link JournalService} via {@link JournalServiceRegistry}: when journaling is disabled
- * or no {@code JournalProvider} is installed, displays a clean disabled notice with zero errors.
+ * Read-only Swing forensic viewer for the append-only Audit Journal (GitHub Issue #86),
+ * styled with standard KriolOS POS typography ({@code Arial 14pt}), touch-sized controls,
+ * and {@link RSyntaxTextArea} JSON inspection matching {@link RolesView}.
  */
 public class AuditJournalPanel extends JPanel implements JPanelView, BeanFactoryApp {
 
     @Serial
     private static final long serialVersionUID = 1L;
+
+    private static final Font UI_FONT = new Font("Arial", Font.PLAIN, 14);
+    private static final Font TABLE_FONT = new Font("Arial", Font.PLAIN, 13);
 
     private JournalService journalService = NoOpJournalService.INSTANCE;
 
@@ -71,7 +77,7 @@ public class AuditJournalPanel extends JPanel implements JPanelView, BeanFactory
     private JButton btnVerifyChain;
     private JTable journalTable;
     private JournalTableModel tableModel;
-    private JTextArea txtPayloadInspector;
+    private RSyntaxTextArea txtPayloadInspector;
     private JLabel lblStatus;
 
     public AuditJournalPanel() {
@@ -128,8 +134,8 @@ public class AuditJournalPanel extends JPanel implements JPanelView, BeanFactory
         setLayout(new BorderLayout(8, 8));
         setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
 
-        // Filter bar
-        JPanel filterBar = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 4));
+        // Standard KriolOS touch filter bar
+        JPanel filterBar = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 6));
         List<String> types = new ArrayList<>();
         types.add("");
         for (JournalEventType t : JournalEventType.values()) {
@@ -137,27 +143,34 @@ public class AuditJournalPanel extends JPanel implements JPanelView, BeanFactory
         }
         cmbEventType = new JComboBox<>(types.toArray(String[]::new));
         cmbEventType.setEditable(true);
-        txtUserId = new JTextField(10);
-        txtTerminalId = new JTextField(10);
-        txtEntityId = new JTextField(12);
-        btnSearch = new JButton(AppLocal.getIntString("auditjournal.btn.search"));
-        btnVerifyChain = new JButton(AppLocal.getIntString("auditjournal.btn.verify"));
+        cmbEventType.setFont(UI_FONT);
+        cmbEventType.setPreferredSize(new Dimension(210, 32));
 
-        filterBar.add(new JLabel(AppLocal.getIntString("auditjournal.label.eventtype")));
+        txtUserId = styledField(100);
+        txtTerminalId = styledField(100);
+        txtEntityId = styledField(130);
+
+        btnSearch = touchButton("auditjournal.btn.search", "/com/openbravo/images/search24.png");
+        btnVerifyChain = touchButton("auditjournal.btn.verify", "/com/openbravo/images/ok.png");
+
+        filterBar.add(styledLabel("auditjournal.label.eventtype"));
         filterBar.add(cmbEventType);
-        filterBar.add(new JLabel(AppLocal.getIntString("auditjournal.label.user")));
+        filterBar.add(styledLabel("auditjournal.label.user"));
         filterBar.add(txtUserId);
-        filterBar.add(new JLabel(AppLocal.getIntString("auditjournal.label.terminal")));
+        filterBar.add(styledLabel("auditjournal.label.terminal"));
         filterBar.add(txtTerminalId);
-        filterBar.add(new JLabel(AppLocal.getIntString("auditjournal.label.entity")));
+        filterBar.add(styledLabel("auditjournal.label.entity"));
         filterBar.add(txtEntityId);
         filterBar.add(btnSearch);
         filterBar.add(btnVerifyChain);
         add(filterBar, BorderLayout.NORTH);
 
-        // Read-only event table
+        // Touch-friendly read-only event table
         tableModel = new JournalTableModel();
         journalTable = new JTable(tableModel);
+        journalTable.setFont(TABLE_FONT);
+        journalTable.setRowHeight(28);
+        journalTable.getTableHeader().setFont(new Font("Arial", Font.BOLD, 13));
         journalTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         journalTable.setAutoCreateRowSorter(true);
         journalTable.getSelectionModel().addListSelectionListener(e -> {
@@ -166,11 +179,13 @@ public class AuditJournalPanel extends JPanel implements JPanelView, BeanFactory
             }
         });
 
-        // JSON payload & hash inspector
-        txtPayloadInspector = new JTextArea(6, 40);
+        // Syntax-highlighted JSON payload & hash proof inspector (matching RolesView RSyntaxTextArea)
+        txtPayloadInspector = new RSyntaxTextArea(7, 60);
         txtPayloadInspector.setEditable(false);
-        txtPayloadInspector.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
-        JScrollPane inspectorScroll = new JScrollPane(txtPayloadInspector);
+        txtPayloadInspector.setCodeFoldingEnabled(true);
+        txtPayloadInspector.setSyntaxEditingStyle(SyntaxConstants.SYNTAX_STYLE_JSON);
+        txtPayloadInspector.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 13));
+        RTextScrollPane inspectorScroll = new RTextScrollPane(txtPayloadInspector);
         inspectorScroll.setBorder(BorderFactory.createTitledBorder(
                 AppLocal.getIntString("auditjournal.panel.payload")));
 
@@ -178,12 +193,13 @@ public class AuditJournalPanel extends JPanel implements JPanelView, BeanFactory
                 JSplitPane.VERTICAL_SPLIT,
                 new JScrollPane(journalTable),
                 inspectorScroll);
-        splitPane.setResizeWeight(0.72);
+        splitPane.setResizeWeight(0.68);
         add(splitPane, BorderLayout.CENTER);
 
         // Status bar
         lblStatus = new JLabel(" ");
-        lblStatus.setBorder(BorderFactory.createEmptyBorder(2, 4, 2, 4));
+        lblStatus.setFont(UI_FONT);
+        lblStatus.setBorder(BorderFactory.createEmptyBorder(4, 6, 4, 6));
         add(lblStatus, BorderLayout.SOUTH);
 
         btnSearch.addActionListener(e -> performSearch());
@@ -255,10 +271,38 @@ public class AuditJournalPanel extends JPanel implements JPanelView, BeanFactory
         }
         JournalEntry entry = tableModel.getRow(journalTable.convertRowIndexToModel(viewRow));
         txtPayloadInspector.setText(
-                "eventId:   " + entry.eventId() + "\n"
-                        + "prevHash:  " + entry.prevHash() + "\n"
-                        + "entryHash: " + entry.entryHash() + "\n"
-                        + "payload:   " + entry.payloadJson());
+                "{\n"
+                        + "  \"eventId\": \"" + entry.eventId() + "\",\n"
+                        + "  \"prevHash\": \"" + entry.prevHash() + "\",\n"
+                        + "  \"entryHash\": \"" + entry.entryHash() + "\",\n"
+                        + "  \"payload\": " + entry.payloadJson() + "\n"
+                        + "}");
+        txtPayloadInspector.setCaretPosition(0);
+    }
+
+    private static JLabel styledLabel(String key) {
+        JLabel lbl = new JLabel(AppLocal.getIntString(key));
+        lbl.setFont(UI_FONT);
+        return lbl;
+    }
+
+    private static JTextField styledField(int width) {
+        JTextField tf = new JTextField();
+        tf.setFont(UI_FONT);
+        tf.setPreferredSize(new Dimension(width, 32));
+        return tf;
+    }
+
+    private JButton touchButton(String i18nKey, String iconPath) {
+        JButton btn = new JButton(AppLocal.getIntString(i18nKey));
+        btn.setFont(UI_FONT);
+        btn.setFocusPainted(false);
+        var url = getClass().getResource(iconPath);
+        if (url != null) {
+            btn.setIcon(new ImageIcon(url));
+        }
+        btn.setPreferredSize(new Dimension(btn.getPreferredSize().width + 16, 40));
+        return btn;
     }
 
     private static String blankToNull(String text) {

@@ -18,429 +18,215 @@ package com.openbravo.pos.admin;
 
 import com.openbravo.basic.AppLocal;
 import com.openbravo.basic.BasicException;
-import com.openbravo.pos.container.BeanFactoryApp;
-import com.openbravo.pos.container.BeanFactoryException;
+import com.openbravo.data.gui.MessageInf;
+import com.openbravo.data.user.DirtyManager;
+import com.openbravo.data.user.EditorRecord;
+import com.openbravo.data.user.ListProvider;
+import com.openbravo.data.user.SaveProvider;
 import com.openbravo.pos.docseries.BootstrapLocaleSeriesCommand;
 import com.openbravo.pos.docseries.CreateDocumentSeriesCommand;
 import com.openbravo.pos.docseries.DataLogicDocumentSeries;
-import com.openbravo.pos.docseries.DocumentSeriesFormatter;
 import com.openbravo.pos.docseries.DocumentSeriesInfo;
 import com.openbravo.pos.docseries.DocumentSeriesService;
-import com.openbravo.pos.docseries.DocumentType;
 import com.openbravo.pos.docseries.RegisterDocumentSeriesCommand;
 import com.openbravo.pos.docseries.RegistrationStatus;
-import com.openbravo.pos.docseries.ResetPolicy;
 import com.openbravo.pos.docseries.UpdateDocumentSeriesCommand;
-import com.openbravo.pos.panels.AppView;
-import com.openbravo.pos.panels.JPanelView;
-import java.awt.BorderLayout;
+import com.openbravo.pos.panels.JPanelTable;
+import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Insets;
 import java.io.Serial;
 import java.time.Instant;
 import java.time.Year;
-import java.time.ZoneId;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import javax.swing.BorderFactory;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
-import javax.swing.JComponent;
-import javax.swing.JLabel;
+import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JSplitPane;
-import javax.swing.JTable;
 import javax.swing.JTextField;
-import javax.swing.ListSelectionModel;
-import javax.swing.table.AbstractTableModel;
+import javax.swing.ListCellRenderer;
 
 /**
- * Programmatic Swing administration panel for managing Document Number Series (GitHub Issue #87).
+ * Standard KriolOS {@link JPanelTable} maintenance screen for Document Number Series (GitHub Issue #87).
  * <p>
- * Supports locale-based bootstrapping ({@code pt-PT}, {@code pt-CV}, {@code default}),
- * live format preview, fiscal certification code registration (AT ATCUD / DNRE LED),
- * one-click {@code active = false} deactivation, and post-use structural immutability locking.
+ * Inherits the standard KriolOS master-detail chrome ({@code JListNavigator} + {@code JLabelDirty}
+ * + {@code JCounter} + {@code JNavigator} + {@code JSaver}) and adds toolbar extras for one-click
+ * locale bootstrapping ({@code pt-PT}, {@code pt-CV}, {@code default}), fiscal certification code
+ * registration, and one-click {@code active = false} toggling.
  */
-public class DocumentSeriesPanel extends JPanel implements JPanelView, BeanFactoryApp {
+public class DocumentSeriesPanel extends JPanelTable {
 
     @Serial
     private static final long serialVersionUID = 1L;
 
+    private static final Font UI_FONT = new Font("Arial", Font.PLAIN, 14);
+
     private DocumentSeriesService seriesService;
-    private DocumentSeriesInfo selectedSeries;
+    private DocumentSeriesView editor;
 
-    private SeriesTableModel tableModel;
-    private JTable seriesTable;
-
-    // Toolbar controls
     private JComboBox<String> cmbBootstrapLocale;
     private JTextField txtBootstrapYear;
     private JButton btnBootstrap;
-    private JButton btnNew;
-    private JButton btnSave;
-    private JButton btnToggleActive;
     private JButton btnRegister;
-    private JButton btnDelete;
-    private JButton btnRefresh;
-
-    // Detail form fields
-    private JComboBox<String> cmbDocType;
-    private JTextField txtCode;
-    private JTextField txtName;
-    private JTextField txtStoreId;
-    private JTextField txtTerminalId;
-    private JTextField txtLocaleCode;
-    private JTextField txtPrefixTemplate;
-    private JTextField txtSuffixTemplate;
-    private JTextField txtSeparator;
-    private JTextField txtPaddingDigits;
-    private JTextField txtStartNumber;
-    private JTextField txtEndNumber;
-    private JTextField txtIncrementBy;
-    private JComboBox<ResetPolicy> cmbResetPolicy;
-    private JTextField txtFiscalCode;
-    private JLabel lblRegistrationStatus;
-    private JCheckBox chkGapless;
-    private JCheckBox chkCryptoHash;
-    private JCheckBox chkActive;
-    private JLabel lblPreviewValue;
-    private JButton btnPreview;
-    private JLabel lblStatus;
+    private JButton btnToggleActive;
 
     public DocumentSeriesPanel() {
-        initComponents();
-        anchorUrns();
+        setName("kriolos:admin:doc-series:panel");
     }
 
     /**
-     * Headless / dependency-injected constructor for programmatic initialization and unit testing.
+     * Headless / dependency-injected constructor for unit testing without full {@code AppView}.
      */
     public DocumentSeriesPanel(DocumentSeriesService seriesService) {
         this();
+        this.dirty = new DirtyManager();
         this.seriesService = seriesService;
+        init();
     }
 
     @Override
-    public void init(AppView app) throws BeanFactoryException {
-        if (this.seriesService == null) {
+    protected void init() {
+        if (this.seriesService == null && app != null) {
             DocumentSeriesService bean = app.getBean(DocumentSeriesService.class);
             this.seriesService = bean != null ? bean : new DataLogicDocumentSeries(app.getSession());
         }
+        this.editor = new DocumentSeriesView(dirty);
     }
 
     @Override
-    public Object getBean() {
-        return this;
+    public EditorRecord<DocumentSeriesInfo> getEditor() {
+        return editor;
+    }
+
+    @Override
+    public ListProvider<DocumentSeriesInfo> getListProvider() {
+        return new ListProvider<>() {
+            @Override
+            public List<DocumentSeriesInfo> loadData() throws BasicException {
+                return seriesService == null ? List.of() : seriesService.listAll();
+            }
+
+            @Override
+            public List<DocumentSeriesInfo> refreshData() throws BasicException {
+                return loadData();
+            }
+        };
+    }
+
+    @Override
+    public SaveProvider<DocumentSeriesInfo> getSaveProvider() {
+        return new SaveProvider<>() {
+            @Override
+            public boolean canDelete() {
+                return true;
+            }
+
+            @Override
+            public boolean canInsert() {
+                return true;
+            }
+
+            @Override
+            public boolean canUpdate() {
+                return true;
+            }
+
+            @Override
+            public int insertData(DocumentSeriesInfo v) throws BasicException {
+                seriesService.create(new CreateDocumentSeriesCommand(
+                        v.id(), v.companyId(), v.storeId(), v.terminalId(), v.localeCode(),
+                        v.docType(), v.code(), v.name(), v.prefixTemplate(), v.suffixTemplate(),
+                        v.separatorChar(), v.paddingDigits(), v.startNumber(), v.endNumber(),
+                        v.incrementBy(), v.resetPolicy(), v.fiscalCertificationCode(),
+                        v.registrationStatus(), v.gaplessMandatory(), v.requiresCryptoHash(),
+                        v.startDate(), v.endDate(), v.active()));
+                return 1;
+            }
+
+            @Override
+            public int updateData(DocumentSeriesInfo v) throws BasicException {
+                if (v.isUsed()) {
+                    seriesService.update(new UpdateDocumentSeriesCommand(
+                            v.id(), v.name(), null, null, null, null, null,
+                            v.endNumber(), null, null, null, null, v.active()));
+                } else {
+                    seriesService.update(new UpdateDocumentSeriesCommand(
+                            v.id(), v.name(), v.prefixTemplate(), v.suffixTemplate(),
+                            v.separatorChar(), v.paddingDigits(), v.startNumber(), v.endNumber(),
+                            v.incrementBy(), v.resetPolicy(), v.startDate(), v.endDate(), v.active()));
+                }
+                return 1;
+            }
+
+            @Override
+            public int deleteData(DocumentSeriesInfo v) throws BasicException {
+                seriesService.delete(v.id());
+                return 1;
+            }
+        };
+    }
+
+    @Override
+    public ListCellRenderer getListCellRenderer() {
+        return new DefaultListCellRenderer() {
+            @Serial
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public Component getListCellRendererComponent(
+                    JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                setFont(UI_FONT);
+                if (value instanceof DocumentSeriesInfo s) {
+                    String status = s.active() ? "" : " [OFF]";
+                    setText(s.code() + " - " + s.name() + " (" + s.docType() + ")" + status);
+                }
+                return this;
+            }
+        };
+    }
+
+    @Override
+    public Component getToolbarExtras() {
+        JPanel extras = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 0));
+
+        cmbBootstrapLocale = new JComboBox<>(new String[]{"pt-PT", "pt-CV", "default"});
+        cmbBootstrapLocale.setFont(UI_FONT);
+        cmbBootstrapLocale.setPreferredSize(new Dimension(95, 36));
+        cmbBootstrapLocale.setName("kriolos:admin:doc-series:bootstrap-locale");
+
+        txtBootstrapYear = new JTextField(String.valueOf(Year.now().getValue()), 4);
+        txtBootstrapYear.setFont(UI_FONT);
+        txtBootstrapYear.setPreferredSize(new Dimension(60, 36));
+        txtBootstrapYear.setName("kriolos:admin:doc-series:bootstrap-year");
+
+        btnBootstrap = toolbarButton("docseries.btn.bootstrap", "/com/openbravo/images/reload.png",
+                "kriolos:admin:doc-series:btn-bootstrap");
+        btnBootstrap.addActionListener(e -> performBootstrap());
+
+        btnRegister = toolbarButton("docseries.btn.register", "/com/openbravo/images/ok.png",
+                "kriolos:admin:doc-series:btn-register");
+        btnRegister.addActionListener(e -> performRegisterPrompt());
+
+        btnToggleActive = toolbarButton("docseries.btn.deactivate", "/com/openbravo/images/cancel.png",
+                "kriolos:admin:doc-series:btn-toggle-active");
+        btnToggleActive.addActionListener(e -> performToggleActive());
+
+        extras.add(cmbBootstrapLocale);
+        extras.add(txtBootstrapYear);
+        extras.add(btnBootstrap);
+        extras.add(btnRegister);
+        extras.add(btnToggleActive);
+        return extras;
     }
 
     @Override
     public String getTitle() {
         return AppLocal.getIntString("Menu.DocumentSeries");
-    }
-
-    @Override
-    public void activate() throws BasicException {
-        reloadSeries();
-    }
-
-    @Override
-    public boolean deactivate() {
-        return true;
-    }
-
-    @Override
-    public JComponent getComponent() {
-        return this;
-    }
-
-    private void initComponents() {
-        setLayout(new BorderLayout(8, 8));
-        setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
-
-        // Top toolbar
-        JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 4));
-        cmbBootstrapLocale = new JComboBox<>(new String[]{"pt-PT", "pt-CV", "default"});
-        txtBootstrapYear = new JTextField(String.valueOf(Year.now().getValue()), 5);
-        btnBootstrap = new JButton(AppLocal.getIntString("docseries.btn.bootstrap"));
-        btnNew = new JButton(AppLocal.getIntString("docseries.btn.new"));
-        btnSave = new JButton(AppLocal.getIntString("docseries.btn.save"));
-        btnToggleActive = new JButton(AppLocal.getIntString("docseries.btn.deactivate"));
-        btnRegister = new JButton(AppLocal.getIntString("docseries.btn.register"));
-        btnDelete = new JButton(AppLocal.getIntString("docseries.btn.delete"));
-        btnRefresh = new JButton(AppLocal.getIntString("docseries.btn.refresh"));
-
-        toolbar.add(new JLabel(AppLocal.getIntString("docseries.label.locale")));
-        toolbar.add(cmbBootstrapLocale);
-        toolbar.add(txtBootstrapYear);
-        toolbar.add(btnBootstrap);
-        toolbar.add(btnNew);
-        toolbar.add(btnSave);
-        toolbar.add(btnToggleActive);
-        toolbar.add(btnRegister);
-        toolbar.add(btnDelete);
-        toolbar.add(btnRefresh);
-        add(toolbar, BorderLayout.NORTH);
-
-        // Master table
-        tableModel = new SeriesTableModel();
-        seriesTable = new JTable(tableModel);
-        seriesTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        seriesTable.setAutoCreateRowSorter(true);
-        seriesTable.getSelectionModel().addListSelectionListener(e -> {
-            if (!e.getValueIsAdjusting()) {
-                onRowSelected();
-            }
-        });
-
-        // Detail form
-        JPanel formPanel = buildFormPanel();
-
-        JSplitPane splitPane = new JSplitPane(
-                JSplitPane.HORIZONTAL_SPLIT,
-                new JScrollPane(seriesTable),
-                new JScrollPane(formPanel));
-        splitPane.setResizeWeight(0.55);
-        add(splitPane, BorderLayout.CENTER);
-
-        // Status bar
-        lblStatus = new JLabel(" ");
-        lblStatus.setBorder(BorderFactory.createEmptyBorder(2, 4, 2, 4));
-        add(lblStatus, BorderLayout.SOUTH);
-
-        // Action listeners
-        btnBootstrap.addActionListener(e -> performBootstrap());
-        btnNew.addActionListener(e -> clearFormForNew());
-        btnSave.addActionListener(e -> performSave());
-        btnToggleActive.addActionListener(e -> performToggleActive());
-        btnRegister.addActionListener(e -> performRegisterPrompt());
-        btnDelete.addActionListener(e -> performDelete());
-        btnRefresh.addActionListener(e -> safeReload());
-        btnPreview.addActionListener(e -> updatePreview());
-
-        clearFormForNew();
-    }
-
-    private JPanel buildFormPanel() {
-        JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBorder(BorderFactory.createTitledBorder(AppLocal.getIntString("docseries.panel.details")));
-
-        String[] docTypes = Arrays.stream(DocumentType.values()).map(DocumentType::code).toArray(String[]::new);
-        cmbDocType = new JComboBox<>(docTypes);
-        cmbDocType.setEditable(true);
-        txtCode = new JTextField(14);
-        txtName = new JTextField(20);
-        txtStoreId = new JTextField(DocumentSeriesInfo.ALL_STORES, 14);
-        txtTerminalId = new JTextField(DocumentSeriesInfo.ALL_TERMINALS, 14);
-        txtLocaleCode = new JTextField(DocumentSeriesInfo.DEFAULT_LOCALE, 10);
-        txtPrefixTemplate = new JTextField("{DOC_CODE}/{YEAR}/", 18);
-        txtSuffixTemplate = new JTextField("", 14);
-        txtSeparator = new JTextField("/", 4);
-        txtPaddingDigits = new JTextField("6", 4);
-        txtStartNumber = new JTextField("1", 8);
-        txtEndNumber = new JTextField("", 8);
-        txtIncrementBy = new JTextField("1", 4);
-        cmbResetPolicy = new JComboBox<>(ResetPolicy.values());
-        txtFiscalCode = new JTextField(16);
-        lblRegistrationStatus = new JLabel(RegistrationStatus.NOT_REQUIRED.name());
-        chkGapless = new JCheckBox(AppLocal.getIntString("docseries.label.gapless"), true);
-        chkCryptoHash = new JCheckBox(AppLocal.getIntString("docseries.label.cryptohash"), false);
-        chkActive = new JCheckBox(AppLocal.getIntString("docseries.label.active"), true);
-        lblPreviewValue = new JLabel("-");
-        lblPreviewValue.setFont(lblPreviewValue.getFont().deriveFont(Font.BOLD));
-        btnPreview = new JButton(AppLocal.getIntString("docseries.btn.preview"));
-
-        int row = 0;
-        addField(panel, row++, "docseries.label.doctype", cmbDocType);
-        addField(panel, row++, "docseries.label.code", txtCode);
-        addField(panel, row++, "docseries.label.name", txtName);
-        addField(panel, row++, "docseries.label.store", txtStoreId);
-        addField(panel, row++, "docseries.label.terminal", txtTerminalId);
-        addField(panel, row++, "docseries.label.locale", txtLocaleCode);
-        addField(panel, row++, "docseries.label.prefix", txtPrefixTemplate);
-        addField(panel, row++, "docseries.label.suffix", txtSuffixTemplate);
-        addField(panel, row++, "docseries.label.separator", txtSeparator);
-        addField(panel, row++, "docseries.label.padding", txtPaddingDigits);
-        addField(panel, row++, "docseries.label.startnumber", txtStartNumber);
-        addField(panel, row++, "docseries.label.endnumber", txtEndNumber);
-        addField(panel, row++, "docseries.label.increment", txtIncrementBy);
-        addField(panel, row++, "docseries.label.resetpolicy", cmbResetPolicy);
-        addField(panel, row++, "docseries.label.fiscalcode", txtFiscalCode);
-        addField(panel, row++, "docseries.label.regstatus", lblRegistrationStatus);
-
-        JPanel flagsPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
-        flagsPanel.add(chkGapless);
-        flagsPanel.add(chkCryptoHash);
-        flagsPanel.add(chkActive);
-        GridBagConstraints gbcFlags = new GridBagConstraints();
-        gbcFlags.gridx = 0;
-        gbcFlags.gridy = row++;
-        gbcFlags.gridwidth = 2;
-        gbcFlags.anchor = GridBagConstraints.WEST;
-        gbcFlags.insets = new Insets(4, 4, 4, 4);
-        panel.add(flagsPanel, gbcFlags);
-
-        JPanel previewPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
-        previewPanel.add(btnPreview);
-        previewPanel.add(lblPreviewValue);
-        GridBagConstraints gbcPrev = new GridBagConstraints();
-        gbcPrev.gridx = 0;
-        gbcPrev.gridy = row;
-        gbcPrev.gridwidth = 2;
-        gbcPrev.anchor = GridBagConstraints.WEST;
-        gbcPrev.insets = new Insets(6, 4, 4, 4);
-        panel.add(previewPanel, gbcPrev);
-
-        return panel;
-    }
-
-    private static void addField(JPanel panel, int row, String labelKey, JComponent field) {
-        GridBagConstraints gbcLabel = new GridBagConstraints();
-        gbcLabel.gridx = 0;
-        gbcLabel.gridy = row;
-        gbcLabel.anchor = GridBagConstraints.WEST;
-        gbcLabel.insets = new Insets(3, 4, 3, 8);
-        panel.add(new JLabel(AppLocal.getIntString(labelKey)), gbcLabel);
-
-        GridBagConstraints gbcField = new GridBagConstraints();
-        gbcField.gridx = 1;
-        gbcField.gridy = row;
-        gbcField.fill = GridBagConstraints.HORIZONTAL;
-        gbcField.weightx = 1.0;
-        gbcField.insets = new Insets(3, 4, 3, 4);
-        panel.add(field, gbcField);
-    }
-
-    private void anchorUrns() {
-        setName("kriolos:admin:doc-series:panel");
-        seriesTable.setName("kriolos:admin:doc-series:table");
-        cmbBootstrapLocale.setName("kriolos:admin:doc-series:bootstrap-locale");
-        txtBootstrapYear.setName("kriolos:admin:doc-series:bootstrap-year");
-        btnBootstrap.setName("kriolos:admin:doc-series:btn-bootstrap");
-        btnNew.setName("kriolos:admin:doc-series:btn-new");
-        btnSave.setName("kriolos:admin:doc-series:btn-save");
-        btnToggleActive.setName("kriolos:admin:doc-series:btn-toggle-active");
-        btnRegister.setName("kriolos:admin:doc-series:btn-register");
-        btnDelete.setName("kriolos:admin:doc-series:btn-delete");
-        btnRefresh.setName("kriolos:admin:doc-series:btn-refresh");
-        btnPreview.setName("kriolos:admin:doc-series:btn-preview");
-        lblPreviewValue.setName("kriolos:admin:doc-series:preview-label");
-        lblStatus.setName("kriolos:admin:doc-series:status-label");
-    }
-
-    public void reloadSeries() throws BasicException {
-        if (seriesService == null) {
-            return;
-        }
-        List<DocumentSeriesInfo> list = seriesService.listAll();
-        tableModel.setRows(list);
-        if (!list.isEmpty()) {
-            seriesTable.setRowSelectionInterval(0, 0);
-        } else {
-            clearFormForNew();
-        }
-    }
-
-    private void safeReload() {
-        try {
-            reloadSeries();
-        } catch (BasicException ex) {
-            setStatusError(ex.getMessage());
-        }
-    }
-
-    private void onRowSelected() {
-        int viewRow = seriesTable.getSelectedRow();
-        if (viewRow < 0) {
-            return;
-        }
-        int modelRow = seriesTable.convertRowIndexToModel(viewRow);
-        DocumentSeriesInfo info = tableModel.getRow(modelRow);
-        populateForm(info);
-    }
-
-    private void populateForm(DocumentSeriesInfo info) {
-        this.selectedSeries = info;
-        cmbDocType.setSelectedItem(info.docType());
-        txtCode.setText(info.code());
-        txtName.setText(info.name());
-        txtStoreId.setText(info.storeId());
-        txtTerminalId.setText(info.terminalId());
-        txtLocaleCode.setText(info.localeCode());
-        txtPrefixTemplate.setText(info.prefixTemplate() == null ? "" : info.prefixTemplate());
-        txtSuffixTemplate.setText(info.suffixTemplate() == null ? "" : info.suffixTemplate());
-        txtSeparator.setText(info.separatorChar());
-        txtPaddingDigits.setText(String.valueOf(info.paddingDigits()));
-        txtStartNumber.setText(String.valueOf(info.startNumber()));
-        txtEndNumber.setText(info.endNumber() == null ? "" : String.valueOf(info.endNumber()));
-        txtIncrementBy.setText(String.valueOf(info.incrementBy()));
-        cmbResetPolicy.setSelectedItem(info.resetPolicy());
-        txtFiscalCode.setText(info.fiscalCertificationCode() == null ? "" : info.fiscalCertificationCode());
-        lblRegistrationStatus.setText(info.registrationStatus().name());
-        chkGapless.setSelected(info.gaplessMandatory());
-        chkCryptoHash.setSelected(info.requiresCryptoHash());
-        chkActive.setSelected(info.active());
-
-        boolean editableStructure = !info.isUsed();
-        setStructuralFieldsEnabled(editableStructure);
-        btnDelete.setEnabled(editableStructure);
-        btnToggleActive.setEnabled(true);
-        btnRegister.setEnabled(true);
-        btnToggleActive.setText(AppLocal.getIntString(
-                info.active() ? "docseries.btn.deactivate" : "docseries.btn.activate"));
-        updatePreview();
-    }
-
-    public void clearFormForNew() {
-        this.selectedSeries = null;
-        seriesTable.clearSelection();
-        cmbDocType.setSelectedItem(DocumentType.SALE_INVOICE.code());
-        txtCode.setText(Year.now().getValue() + "A");
-        txtName.setText("");
-        txtStoreId.setText(DocumentSeriesInfo.ALL_STORES);
-        txtTerminalId.setText(DocumentSeriesInfo.ALL_TERMINALS);
-        txtLocaleCode.setText(DocumentSeriesInfo.DEFAULT_LOCALE);
-        txtPrefixTemplate.setText("{DOC_CODE}/{YEAR}/");
-        txtSuffixTemplate.setText("");
-        txtSeparator.setText("/");
-        txtPaddingDigits.setText("6");
-        txtStartNumber.setText("1");
-        txtEndNumber.setText("");
-        txtIncrementBy.setText("1");
-        cmbResetPolicy.setSelectedItem(ResetPolicy.NEVER);
-        txtFiscalCode.setText("");
-        lblRegistrationStatus.setText(RegistrationStatus.NOT_REQUIRED.name());
-        chkGapless.setSelected(true);
-        chkCryptoHash.setSelected(false);
-        chkActive.setSelected(true);
-        setStructuralFieldsEnabled(true);
-        btnDelete.setEnabled(false);
-        btnToggleActive.setEnabled(false);
-        btnRegister.setEnabled(false);
-        updatePreview();
-    }
-
-    private void setStructuralFieldsEnabled(boolean enabled) {
-        cmbDocType.setEnabled(enabled);
-        txtCode.setEnabled(enabled);
-        txtStoreId.setEnabled(enabled);
-        txtTerminalId.setEnabled(enabled);
-        txtLocaleCode.setEnabled(enabled);
-        txtPrefixTemplate.setEnabled(enabled);
-        txtSuffixTemplate.setEnabled(enabled);
-        txtSeparator.setEnabled(enabled);
-        txtPaddingDigits.setEnabled(enabled);
-        txtStartNumber.setEnabled(enabled);
-        txtIncrementBy.setEnabled(enabled);
-        cmbResetPolicy.setEnabled(enabled);
-        chkGapless.setEnabled(enabled);
-        chkCryptoHash.setEnabled(enabled);
     }
 
     public void performBootstrap() {
@@ -450,214 +236,95 @@ public class DocumentSeriesPanel extends JPanel implements JPanelView, BeanFacto
         try {
             String locale = String.valueOf(cmbBootstrapLocale.getSelectedItem());
             int year = Integer.parseInt(txtBootstrapYear.getText().trim());
-            List<DocumentSeriesInfo> created = seriesService.bootstrapLocale(
-                    new BootstrapLocaleSeriesCommand(
-                            locale,
-                            DocumentSeriesInfo.DEFAULT_COMPANY,
-                            DocumentSeriesInfo.ALL_STORES,
-                            DocumentSeriesInfo.ALL_TERMINALS,
-                            year));
-            reloadSeries();
-            lblStatus.setText(AppLocal.getIntString("docseries.msg.bootstrapped") + ": " + created.size());
-        } catch (Exception ex) {
-            setStatusError(ex.getMessage());
-        }
-    }
-
-    public void performSave() {
-        if (seriesService == null) {
-            return;
-        }
-        try {
-            Long endNumber = txtEndNumber.getText().isBlank() ? null : Long.parseLong(txtEndNumber.getText().trim());
-            if (selectedSeries == null) {
-                String docType = String.valueOf(cmbDocType.getSelectedItem()).trim();
-                String fiscalCode = txtFiscalCode.getText().isBlank() ? null : txtFiscalCode.getText().trim();
-                RegistrationStatus regStatus = fiscalCode != null
-                        ? RegistrationStatus.REGISTERED
-                        : RegistrationStatus.NOT_REQUIRED;
-                seriesService.create(new CreateDocumentSeriesCommand(
-                        null,
-                        DocumentSeriesInfo.DEFAULT_COMPANY,
-                        txtStoreId.getText().trim(),
-                        txtTerminalId.getText().trim(),
-                        txtLocaleCode.getText().trim(),
-                        docType,
-                        txtCode.getText().trim(),
-                        txtName.getText().trim(),
-                        txtPrefixTemplate.getText().isBlank() ? null : txtPrefixTemplate.getText(),
-                        txtSuffixTemplate.getText().isBlank() ? null : txtSuffixTemplate.getText(),
-                        txtSeparator.getText(),
-                        Integer.parseInt(txtPaddingDigits.getText().trim()),
-                        Long.parseLong(txtStartNumber.getText().trim()),
-                        endNumber,
-                        Integer.parseInt(txtIncrementBy.getText().trim()),
-                        (ResetPolicy) cmbResetPolicy.getSelectedItem(),
-                        fiscalCode,
-                        regStatus,
-                        chkGapless.isSelected(),
-                        chkCryptoHash.isSelected(),
-                        null,
-                        null,
-                        chkActive.isSelected()));
-            } else if (selectedSeries.isUsed()) {
-                seriesService.update(new UpdateDocumentSeriesCommand(
-                        selectedSeries.id(),
-                        txtName.getText().trim(),
-                        null, null, null, null, null,
-                        endNumber,
-                        null, null, null, null,
-                        chkActive.isSelected()));
-            } else {
-                seriesService.update(new UpdateDocumentSeriesCommand(
-                        selectedSeries.id(),
-                        txtName.getText().trim(),
-                        txtPrefixTemplate.getText().isBlank() ? null : txtPrefixTemplate.getText(),
-                        txtSuffixTemplate.getText().isBlank() ? null : txtSuffixTemplate.getText(),
-                        txtSeparator.getText(),
-                        Integer.parseInt(txtPaddingDigits.getText().trim()),
-                        Long.parseLong(txtStartNumber.getText().trim()),
-                        endNumber,
-                        Integer.parseInt(txtIncrementBy.getText().trim()),
-                        (ResetPolicy) cmbResetPolicy.getSelectedItem(),
-                        null,
-                        null,
-                        chkActive.isSelected()));
+            seriesService.bootstrapLocale(new BootstrapLocaleSeriesCommand(
+                    locale,
+                    DocumentSeriesInfo.DEFAULT_COMPANY,
+                    DocumentSeriesInfo.ALL_STORES,
+                    DocumentSeriesInfo.ALL_TERMINALS,
+                    year));
+            if (bd != null) {
+                bd.actionLoad();
             }
-            reloadSeries();
-            lblStatus.setText(AppLocal.getIntString("docseries.msg.saved"));
         } catch (Exception ex) {
-            setStatusError(ex.getMessage());
+            showError(ex);
         }
     }
 
     public void performToggleActive() {
-        if (seriesService == null || selectedSeries == null) {
+        DocumentSeriesInfo selected = getSelectedSeries();
+        if (seriesService == null || selected == null) {
             return;
         }
         try {
-            DocumentSeriesInfo updated = selectedSeries.active()
-                    ? seriesService.deactivate(selectedSeries.id())
-                    : seriesService.activate(selectedSeries.id());
-            reloadSeries();
-            selectById(updated.id());
-            lblStatus.setText(AppLocal.getIntString(
-                    updated.active() ? "docseries.msg.activated" : "docseries.msg.deactivated"));
+            if (selected.active()) {
+                seriesService.deactivate(selected.id());
+            } else {
+                seriesService.activate(selected.id());
+            }
+            if (bd != null) {
+                bd.actionLoad();
+            }
         } catch (BasicException ex) {
-            setStatusError(ex.getMessage());
+            showError(ex);
+        }
+    }
+
+    public void registerFiscalCode(String code) {
+        DocumentSeriesInfo selected = getSelectedSeries();
+        if (seriesService == null || selected == null) {
+            return;
+        }
+        try {
+            seriesService.registerManually(new RegisterDocumentSeriesCommand(
+                    selected.id(), code, RegistrationStatus.REGISTERED, Instant.now()));
+            if (bd != null) {
+                bd.actionLoad();
+            }
+        } catch (Exception ex) {
+            showError(ex);
         }
     }
 
     private void performRegisterPrompt() {
-        if (selectedSeries == null) {
+        DocumentSeriesInfo selected = getSelectedSeries();
+        if (selected == null) {
             return;
         }
         String code = JOptionPane.showInputDialog(
                 this,
                 AppLocal.getIntString("docseries.prompt.fiscalcode"),
-                txtFiscalCode.getText());
+                selected.fiscalCertificationCode() == null ? "" : selected.fiscalCertificationCode());
         if (code != null && !code.isBlank()) {
             registerFiscalCode(code);
         }
     }
 
-    public void registerFiscalCode(String certificationCode) {
-        if (seriesService == null || selectedSeries == null) {
-            return;
-        }
-        try {
-            DocumentSeriesInfo updated = seriesService.registerManually(new RegisterDocumentSeriesCommand(
-                    selectedSeries.id(),
-                    certificationCode,
-                    RegistrationStatus.REGISTERED,
-                    Instant.now()));
-            reloadSeries();
-            selectById(updated.id());
-            lblStatus.setText(AppLocal.getIntString("docseries.msg.registered"));
-        } catch (Exception ex) {
-            setStatusError(ex.getMessage());
+    private void showError(Exception ex) {
+        if (!java.awt.GraphicsEnvironment.isHeadless()) {
+            new MessageInf(MessageInf.SGN_WARNING, ex.getMessage(), ex).show(this);
         }
     }
 
-    public void performDelete() {
-        if (seriesService == null || selectedSeries == null) {
-            return;
+    private JButton toolbarButton(String i18nKey, String iconPath, String urn) {
+        JButton btn = new JButton(AppLocal.getIntString(i18nKey));
+        btn.setFont(UI_FONT);
+        btn.setPreferredSize(new Dimension(btn.getPreferredSize().width + 36, 36));
+        btn.setFocusPainted(false);
+        btn.setName(urn);
+        var url = getClass().getResource(iconPath);
+        if (url != null) {
+            btn.setIcon(new ImageIcon(url));
         }
-        try {
-            seriesService.delete(selectedSeries.id());
-            reloadSeries();
-            lblStatus.setText(AppLocal.getIntString("docseries.msg.deleted"));
-        } catch (BasicException ex) {
-            setStatusError(ex.getMessage());
-        }
-    }
-
-    public void updatePreview() {
-        try {
-            String docType = String.valueOf(cmbDocType.getSelectedItem());
-            String code = txtCode.getText().isBlank() ? "2026A" : txtCode.getText().trim();
-            int pad = Integer.parseInt(txtPaddingDigits.getText().trim());
-            long start = Long.parseLong(txtStartNumber.getText().trim());
-            long seq = (selectedSeries != null && selectedSeries.currentIndex() > 0)
-                    ? selectedSeries.currentIndex() + selectedSeries.incrementBy()
-                    : start;
-            DocumentSeriesInfo previewModel = new DocumentSeriesInfo(
-                    "preview",
-                    DocumentSeriesInfo.DEFAULT_COMPANY,
-                    txtStoreId.getText(),
-                    txtTerminalId.getText(),
-                    txtLocaleCode.getText(),
-                    docType,
-                    code,
-                    "Preview",
-                    txtPrefixTemplate.getText().isBlank() ? null : txtPrefixTemplate.getText(),
-                    txtSuffixTemplate.getText().isBlank() ? null : txtSuffixTemplate.getText(),
-                    txtSeparator.getText(),
-                    pad,
-                    start,
-                    null,
-                    0L,
-                    1,
-                    (ResetPolicy) cmbResetPolicy.getSelectedItem(),
-                    null,
-                    null,
-                    RegistrationStatus.NOT_REQUIRED,
-                    null,
-                    true,
-                    false,
-                    null,
-                    null,
-                    true,
-                    Instant.now(),
-                    Instant.now());
-            lblPreviewValue.setText(DocumentSeriesFormatter.formatNumber(
-                    previewModel, seq, Instant.now(), ZoneId.systemDefault()));
-        } catch (Exception ex) {
-            lblPreviewValue.setText("-");
-        }
-    }
-
-    private void selectById(String seriesId) {
-        for (int i = 0; i < tableModel.getRowCount(); i++) {
-            if (tableModel.getRow(i).id().equals(seriesId)) {
-                int viewRow = seriesTable.convertRowIndexToView(i);
-                seriesTable.setRowSelectionInterval(viewRow, viewRow);
-                return;
-            }
-        }
-    }
-
-    private void setStatusError(String message) {
-        lblStatus.setText(message == null ? "Error" : message);
+        return btn;
     }
 
     // Package-private accessors for headless EDT unit tests
-    JTable getSeriesTable() {
-        return seriesTable;
+    DocumentSeriesView getDocumentSeriesView() {
+        return editor;
     }
 
     DocumentSeriesInfo getSelectedSeries() {
-        return selectedSeries;
+        return editor != null ? editor.getCurrentValue() : null;
     }
 
     JComboBox<String> getBootstrapLocaleCombo() {
@@ -668,86 +335,7 @@ public class DocumentSeriesPanel extends JPanel implements JPanelView, BeanFacto
         return txtBootstrapYear;
     }
 
-    String getPreviewText() {
-        return lblPreviewValue.getText();
-    }
-
-    JTextField getPrefixTemplateField() {
-        return txtPrefixTemplate;
-    }
-
-    JButton getDeleteButton() {
-        return btnDelete;
-    }
-
-    JButton getToggleActiveButton() {
-        return btnToggleActive;
-    }
-
-    private static final class SeriesTableModel extends AbstractTableModel {
-        @Serial
-        private static final long serialVersionUID = 1L;
-
-        private final List<DocumentSeriesInfo> rows = new ArrayList<>();
-        private final String[] columns = {
-                AppLocal.getIntString("docseries.col.doctype"),
-                AppLocal.getIntString("docseries.col.code"),
-                AppLocal.getIntString("docseries.col.name"),
-                AppLocal.getIntString("docseries.col.scope"),
-                AppLocal.getIntString("docseries.col.locale"),
-                AppLocal.getIntString("docseries.col.index"),
-                AppLocal.getIntString("docseries.col.registration"),
-                AppLocal.getIntString("docseries.col.active")
-        };
-
-        void setRows(List<DocumentSeriesInfo> data) {
-            rows.clear();
-            rows.addAll(data);
-            fireTableDataChanged();
-        }
-
-        DocumentSeriesInfo getRow(int rowIndex) {
-            return rows.get(rowIndex);
-        }
-
-        @Override
-        public int getRowCount() {
-            return rows.size();
-        }
-
-        @Override
-        public int getColumnCount() {
-            return columns.length;
-        }
-
-        @Override
-        public String getColumnName(int column) {
-            return columns[column];
-        }
-
-        @Override
-        public Object getValueAt(int rowIndex, int columnIndex) {
-            DocumentSeriesInfo s = rows.get(rowIndex);
-            return switch (columnIndex) {
-                case 0 -> s.docType();
-                case 1 -> s.code();
-                case 2 -> s.name();
-                case 3 -> s.storeId() + "/" + s.terminalId();
-                case 4 -> s.localeCode();
-                case 5 -> s.currentIndex();
-                case 6 -> s.registrationStatus().name();
-                case 7 -> s.active();
-                default -> "";
-            };
-        }
-
-        @Override
-        public Class<?> getColumnClass(int columnIndex) {
-            return switch (columnIndex) {
-                case 5 -> Long.class;
-                case 7 -> Boolean.class;
-                default -> String.class;
-            };
-        }
+    int getLoadedSeriesCount() {
+        return bd != null ? bd.getListModel().getSize() : 0;
     }
 }
