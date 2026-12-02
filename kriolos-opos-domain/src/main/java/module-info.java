@@ -44,6 +44,7 @@ module kriolos.opos.domain {
     exports com.openbravo.pos.epm;
     exports com.openbravo.pos.imports;
     exports com.openbravo.pos.inventory;
+    exports com.openbravo.pos.journal;
     exports com.openbravo.pos.panels;
     exports com.openbravo.pos.payment;
     exports com.openbravo.pos.pim;
@@ -65,4 +66,6 @@ module kriolos.opos.domain {
 
     uses com.openbravo.pos.docseries.DocumentSeriesPresetProvider;
     uses com.openbravo.pos.docseries.FiscalSeriesRegistrationPort;
+
+    provides com.openbravo.pos.spi.journal.JournalProvider with com.openbravo.pos.journal.JdbcJournalProvider;
 }
