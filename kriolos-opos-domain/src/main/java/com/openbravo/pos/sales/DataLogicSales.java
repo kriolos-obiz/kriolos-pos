@@ -38,13 +38,6 @@ import com.openbravo.format.Formats;
 import com.openbravo.pos.customers.CustomerInfoExt;
 import com.openbravo.pos.customers.CustomerTransaction;
 import com.openbravo.pos.customers.DataLogicCustomers;
-import com.openbravo.pos.docseries.AllocateDocumentNumberCommand;
-import com.openbravo.pos.docseries.DataLogicDocumentSeries;
-import com.openbravo.pos.docseries.DocumentSeriesInfo;
-import com.openbravo.pos.docseries.DocumentSeriesService;
-import com.openbravo.pos.docseries.DocumentType;
-import com.openbravo.pos.docseries.IssuedDocumentNumber;
-import com.openbravo.pos.docseries.TicketReference;
 import com.openbravo.pos.ticket.immutable.TicketCustomerSnapshot;
 import com.openbravo.pos.ticket.immutable.TicketLineSnapshot;
 import com.openbravo.pos.ticket.immutable.TicketSnapshot;
@@ -79,7 +72,9 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -110,7 +105,7 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
     private static final String PREPAY = "prepay";
     private static final Logger LOGGER = Logger.getLogger("com.openbravo.pos.forms.DataLogicSales");
     private TicketSecurityRegistry ticketSecurityRegistry = TicketSecurityRegistry.defaultRegistry();
-    private DocumentSeriesService documentSeriesService;
+    private final List<TicketLifecycleInterceptor> lifecycleInterceptors = new ArrayList<>();
 
     public TicketSecurityRegistry getTicketSecurityRegistry() {
         return ticketSecurityRegistry;
@@ -121,15 +116,26 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                 ticketSecurityRegistry, "ticketSecurityRegistry must not be null");
     }
 
-    public DocumentSeriesService getDocumentSeriesService() {
-        if (documentSeriesService == null && sessionDB != null) {
-            documentSeriesService = new DataLogicDocumentSeries(sessionDB);
-        }
-        return documentSeriesService;
+    public void addTicketLifecycleInterceptor(TicketLifecycleInterceptor interceptor) {
+        Objects.requireNonNull(interceptor, "interceptor must not be null");
+        lifecycleInterceptors.add(interceptor);
+        lifecycleInterceptors.sort(Comparator.comparingInt(TicketLifecycleInterceptor::order));
     }
 
-    public void setDocumentSeriesService(DocumentSeriesService documentSeriesService) {
-        this.documentSeriesService = documentSeriesService;
+    public void setTicketLifecycleInterceptors(List<TicketLifecycleInterceptor> interceptors) {
+        lifecycleInterceptors.clear();
+        if (interceptors != null) {
+            for (TicketLifecycleInterceptor interceptor : interceptors) {
+                if (interceptor != null) {
+                    lifecycleInterceptors.add(interceptor);
+                }
+            }
+            lifecycleInterceptors.sort(Comparator.comparingInt(TicketLifecycleInterceptor::order));
+        }
+    }
+
+    public List<TicketLifecycleInterceptor> getTicketLifecycleInterceptors() {
+        return Collections.unmodifiableList(lifecycleInterceptors);
     }
 
     /**
@@ -728,13 +734,9 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                 ticket.setSecurityRecords(securityRecords);
             }
 
-            // 6. Hydrate originating/linked document references from ticket_references
-            DocumentSeriesService seriesService = getDocumentSeriesService();
-            if (seriesService != null) {
-                List<TicketReference> references = seriesService.findTicketReferences(ticket.getId());
-                if (!references.isEmpty()) {
-                    ticket.setTicketReferences(references);
-                }
+            // 6. Execute registered lifecycle interceptors (e.g. document references)
+            for (TicketLifecycleInterceptor interceptor : lifecycleInterceptors) {
+                interceptor.afterLoad(ticket);
             }
         }
     }
@@ -780,33 +782,14 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                     }
                 }
 
-                // Ensure finalized timestamp is populated prior to series allocation & snapshot generation
+                // Ensure finalized timestamp is populated prior to pre-save interceptors & snapshot generation
                 if (ticket.getFinalizedAt() == null) {
                     ticket.setFinalizedAt(ticket.getDate() != null ? ticket.getDate().toInstant() : Instant.now());
                 }
 
-                // Atomic Document Number Series (#87) allocation inside the checkout transaction
-                // (idempotency guard: skip if docNumber is already assigned; graceful fallback if no series configured)
-                if (ticket.getDocNumber() == null || ticket.getDocNumber().isBlank()) {
-                    String resolvedDocType = resolveDocumentTypeForTicket(ticket);
-                    DocumentSeriesService seriesService = getDocumentSeriesService();
-                    if (resolvedDocType != null && seriesService != null) {
-                        var allocateCmd = new AllocateDocumentNumberCommand(
-                                resolvedDocType,
-                                DocumentSeriesInfo.DEFAULT_COMPANY,
-                                location,
-                                ticket.getHost(),
-                                ticket.getFinalizedAt(),
-                                ZoneId.systemDefault()
-                        );
-                        var maybeIssued = seriesService.tryAllocateNext(allocateCmd);
-                        if (maybeIssued.isPresent()) {
-                            IssuedDocumentNumber issued = maybeIssued.get();
-                            ticket.setDocSeriesId(issued.seriesId());
-                            ticket.setDocType(issued.docType());
-                            ticket.setDocNumber(issued.formattedNumber());
-                        }
-                    }
+                // Invoke ordered in-transaction pre-save interceptors (e.g. Document Series allocation)
+                for (TicketLifecycleInterceptor interceptor : lifecycleInterceptors) {
+                    interceptor.beforeSave(ticket, location);
                 }
 
                 // Resolve optional human-readable category names (best-effort)
@@ -1038,26 +1021,9 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                 }
                 ticket.setSecurityRecords(securityRecords);
 
-                // Persist linked document references (e.g. Ticket Preview / Consulta de Mesa -> Paid Invoice)
-                List<TicketReference> refs = ticket.getTicketReferences();
-                if (!refs.isEmpty()) {
-                    DocumentSeriesService seriesService = getDocumentSeriesService();
-                    if (seriesService != null) {
-                        for (TicketReference ref : refs) {
-                            TicketReference normalized = ticket.getId().equals(ref.ticketId())
-                                    ? ref
-                                    : new TicketReference(
-                                            ref.id(),
-                                            ticket.getId(),
-                                            ref.refTicketId(),
-                                            ref.refDocType(),
-                                            ref.refDocNumber(),
-                                            ref.refDocDate(),
-                                            ref.relationType(),
-                                            ref.createdAt());
-                            seriesService.addTicketReference(normalized);
-                        }
-                    }
+                // Invoke ordered in-transaction post-save interceptors (e.g. ticket_references, Audit Journal, Outbox)
+                for (TicketLifecycleInterceptor interceptor : lifecycleInterceptors) {
+                    interceptor.afterSave(ticket, snapshot, location);
                 }
 
                 return null;
@@ -1386,26 +1352,6 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
         }
     }
 
-    private static String resolveDocumentTypeForTicket(TicketInfo ticket) {
-        if (ticket.getDocType() != null && !ticket.getDocType().isBlank()) {
-            return ticket.getDocType().trim();
-        }
-        return switch (ticket.getTicketType()) {
-            case TicketInfo.RECEIPT_NORMAL -> {
-                boolean hasCustomerTaxId = ticket.getCustomer() != null
-                        && ticket.getCustomer().getTaxid() != null
-                        && !ticket.getCustomer().getTaxid().isBlank();
-                yield hasCustomerTaxId
-                        ? DocumentType.SALE_INVOICE.code()
-                        : DocumentType.SALE_SIMPLIFIED.code();
-            }
-            case TicketInfo.RECEIPT_REFUND -> DocumentType.SALE_CREDIT_NOTE.code();
-            case TicketInfo.RECEIPT_PAYMENT -> DocumentType.TREASURY_RECEIPT.code();
-            case TicketInfo.RECEIPT_PREVIEW -> DocumentType.SALE_TICKET_PREVIEW.code();
-            default -> null;
-        };
-    }
-
     private static Double toDouble(BigDecimal value) {
         return value != null ? value.doubleValue() : null;
     }
@@ -1500,10 +1446,12 @@ public class DataLogicSales extends BeanFactoryDataSingle implements TicketLifec
                     }
                 }
 
+                // Invoke pre-delete interceptors (e.g. cleanup of child tables / deletion audit)
+                for (TicketLifecycleInterceptor interceptor : lifecycleInterceptors) {
+                    interceptor.beforeDelete(ticket, location);
+                }
+
                 // and delete the receipt and immutable child rows (respecting ON DELETE RESTRICT FKs)
-                new StaticSentence(sessionDB,
-                        "DELETE FROM ticket_references WHERE TICKET_ID = ?",
-                        SerializerWriteString.INSTANCE).exec(ticket.getId());
                 new StaticSentence(sessionDB,
                         "DELETE FROM ticketsecurity WHERE TICKET = ?",
                         SerializerWriteString.INSTANCE).exec(ticket.getId());

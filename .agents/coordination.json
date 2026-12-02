@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-116",
+        "ticket": "KP-227",
+        "agent": "antigravity",
+        "branch": "feature/KP-227-ticket-lifecycle-interceptor",
+        "title": "Decouple DataLogicSales from DataLogicDocumentSeries via TicketLifecycleInterceptor pipeline",
+        "description": "Introduced ordered in-transaction TicketLifecycleInterceptor SPI (beforeSave, afterSave, afterLoad, beforeDelete), removed all DocumentSeriesService/DataLogicDocumentSeries/ticket_references coupling from DataLogicSales, extracted DocumentSeriesTicketInterceptor (order=10) with deleteTicketReferences cleanup, updated DocumentSeriesSalesIntegrationTest to register the interceptor externally, and verified full 34/34-module ./mvnw clean test BUILD SUCCESS.",
+        "completed_at": "2026-12-02T00:47:15Z"
+      },
+      {
         "id": "TASK-115",
         "ticket": "KP-226",
         "agent": "antigravity",

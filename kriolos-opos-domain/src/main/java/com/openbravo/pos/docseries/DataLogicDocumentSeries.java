@@ -471,6 +471,23 @@ public class DataLogicDocumentSeries extends BeanFactoryDataSingle implements Do
         }
     }
 
+    @Override
+    public void deleteTicketReferences(String ticketId) throws BasicException {
+        if (ticketId == null || ticketId.isBlank()) {
+            return;
+        }
+        inTransaction(() -> {
+            try (PreparedStatement ps = connection().prepareStatement(
+                    "DELETE FROM ticket_references WHERE ticket_id = ?")) {
+                ps.setString(1, ticketId.trim());
+                ps.executeUpdate();
+            } catch (SQLException ex) {
+                throw new BasicException("Failed to delete ticket references for ticket " + ticketId, ex);
+            }
+            return null;
+        });
+    }
+
     private Optional<DocumentSeriesInfo> findByIdInternal(String seriesId) throws BasicException {
         String sql = "SELECT " + SELECT_COLUMNS + " FROM doc_series WHERE id = ?";
         try (PreparedStatement ps = connection().prepareStatement(sql)) {

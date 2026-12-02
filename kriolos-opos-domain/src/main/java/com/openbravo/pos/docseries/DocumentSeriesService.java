@@ -114,4 +114,9 @@ public interface DocumentSeriesService {
      * Loads all document references attached to {@code ticketId}.
      */
     List<TicketReference> findTicketReferences(String ticketId) throws BasicException;
+
+    /**
+     * Removes document references attached to {@code ticketId} (used during ticket deletion cleanup).
+     */
+    void deleteTicketReferences(String ticketId) throws BasicException;
 }

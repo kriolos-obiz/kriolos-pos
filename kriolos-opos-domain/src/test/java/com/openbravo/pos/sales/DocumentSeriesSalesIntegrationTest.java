@@ -21,6 +21,7 @@ import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import com.openbravo.pos.docseries.BootstrapLocaleSeriesCommand;
 import com.openbravo.pos.docseries.DataLogicDocumentSeries;
 import com.openbravo.pos.docseries.DocumentSeriesInfo;
+import com.openbravo.pos.docseries.DocumentSeriesTicketInterceptor;
 import com.openbravo.pos.docseries.DocumentType;
 import com.openbravo.pos.docseries.RegisterDocumentSeriesCommand;
 import com.openbravo.pos.docseries.RegistrationStatus;
@@ -62,7 +63,7 @@ class DocumentSeriesSalesIntegrationTest extends AbstractLiquibaseDatabaseTest {
         dlSales = new DataLogicSales();
         dlSales.init(session());
         docSeriesService = new DataLogicDocumentSeries(session());
-        dlSales.setDocumentSeriesService(docSeriesService);
+        dlSales.addTicketLifecycleInterceptor(new DocumentSeriesTicketInterceptor(docSeriesService));
 
         Timestamp now = Timestamp.from(T_2026);
         try (Connection conn = openConnection()) {
