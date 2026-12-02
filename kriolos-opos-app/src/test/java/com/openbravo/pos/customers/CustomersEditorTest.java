@@ -107,7 +107,7 @@ class CustomersEditorTest {
         cust.setDiscount(0.15);
 
         view.writeValueEdit(cust);
-        assertTrue(view.isValid(), "Valid customer should pass SwingBinder validation");
+        assertTrue(view.isFormValid(), "Valid customer should pass SwingBinder validation");
         assertNotNull(view.getBinder());
         assertTrue(view.getBinder().getInvalidFields().isEmpty(), "No fields should be marked invalid");
     }
@@ -123,7 +123,7 @@ class CustomersEditorTest {
         cust.setEmail("contact@test.com");
 
         view.writeValueEdit(cust);
-        assertFalse(view.isValid(), "Customer with blank name must fail validation");
+        assertFalse(view.isFormValid(), "Customer with blank name must fail validation");
         assertFalse(view.getBinder().getInvalidFields().isEmpty(), "Name field should be marked invalid");
     }
 
@@ -138,7 +138,7 @@ class CustomersEditorTest {
         cust.setEmail("not-a-valid-email-string");
 
         view.writeValueEdit(cust);
-        assertFalse(view.isValid(), "Customer with invalid email syntax must fail validation");
+        assertFalse(view.isFormValid(), "Customer with invalid email syntax must fail validation");
         assertFalse(view.getBinder().getInvalidFields().isEmpty(), "Email field should be marked invalid");
     }
 }

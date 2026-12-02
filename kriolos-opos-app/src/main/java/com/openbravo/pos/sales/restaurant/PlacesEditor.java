@@ -116,7 +116,7 @@ public final class PlacesEditor extends JPanel implements EditorRecord<Place> {
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 

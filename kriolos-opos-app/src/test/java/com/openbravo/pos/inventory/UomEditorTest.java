@@ -101,7 +101,7 @@ class UomEditorTest {
         UomInfo uom = new UomInfo("uom-meter", "Meter");
         editor.writeValueEdit(uom);
 
-        assertTrue(editor.isValid(), "Valid UOM must pass SwingBinder validation");
+        assertTrue(editor.isFormValid(), "Valid UOM must pass SwingBinder validation");
         assertTrue(editor.isDataValid(), "isDataValid() must return true for valid UOM");
         assertNotNull(editor.getBinder(), "SwingBinder instance must be present");
         assertTrue(editor.getBinder().getInvalidFields().isEmpty(), "No fields should be marked as invalid");
@@ -122,7 +122,7 @@ class UomEditorTest {
         UomInfo uom = new UomInfo("uom-invalid", invalidName);
         editor.writeValueEdit(uom);
 
-        assertFalse(editor.isValid(), "UOM with missing or blank name must fail validation");
+        assertFalse(editor.isFormValid(), "UOM with missing or blank name must fail validation");
         assertFalse(editor.isDataValid(), "isDataValid() must return false when validation fails");
         assertFalse(editor.getBinder().getInvalidFields().isEmpty(), "Name field must be marked as invalid");
         assertTrue(editor.getBinder().getInvalidFields().contains(editor.getNameField()),

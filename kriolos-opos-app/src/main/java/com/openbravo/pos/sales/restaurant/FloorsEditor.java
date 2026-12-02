@@ -76,7 +76,7 @@ public final class FloorsEditor extends JPanel implements EditorRecord<FloorsInf
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 

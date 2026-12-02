@@ -92,7 +92,7 @@ class TaxCategoriesEditorTest {
         TaxCategoryInfo cat = new TaxCategoryInfo("tc-reduced", "Reduced VAT Rate");
         editor.writeValueEdit(cat);
 
-        assertTrue(editor.isValid(), "Valid tax category must pass SwingBinder validation");
+        assertTrue(editor.isFormValid(), "Valid tax category must pass SwingBinder validation");
         assertNotNull(editor.getBinder(), "SwingBinder instance must be present");
         assertTrue(editor.getBinder().getInvalidFields().isEmpty(), "No fields should be marked as invalid");
 
@@ -110,7 +110,7 @@ class TaxCategoriesEditorTest {
         TaxCustCategoryInfo custCat = new TaxCustCategoryInfo("tcc-exempt", "Diplomatic Exempt");
         editor.writeValueEdit(custCat);
 
-        assertTrue(editor.isValid(), "Valid customer tax category must pass SwingBinder validation");
+        assertTrue(editor.isFormValid(), "Valid customer tax category must pass SwingBinder validation");
         assertNotNull(editor.getBinder(), "SwingBinder instance must be present");
         assertTrue(editor.getBinder().getInvalidFields().isEmpty(), "No fields should be marked as invalid");
 
@@ -130,7 +130,7 @@ class TaxCategoriesEditorTest {
         TaxCategoryInfo cat = new TaxCategoryInfo("tc-invalid", invalidName);
         editor.writeValueEdit(cat);
 
-        assertFalse(editor.isValid(), "Tax category with missing or blank name must fail validation");
+        assertFalse(editor.isFormValid(), "Tax category with missing or blank name must fail validation");
         assertFalse(editor.getBinder().getInvalidFields().isEmpty(), "Name field must be marked as invalid");
         assertTrue(editor.getBinder().getInvalidFields().contains(editor.getNameField()),
                 "The invalid fields collection must contain m_jName component");
@@ -147,7 +147,7 @@ class TaxCategoriesEditorTest {
         TaxCustCategoryInfo custCat = new TaxCustCategoryInfo("tcc-invalid", invalidName);
         editor.writeValueEdit(custCat);
 
-        assertFalse(editor.isValid(), "Customer tax category with missing or blank name must fail validation");
+        assertFalse(editor.isFormValid(), "Customer tax category with missing or blank name must fail validation");
         assertFalse(editor.getBinder().getInvalidFields().isEmpty(), "Name field must be marked as invalid");
         assertTrue(editor.getBinder().getInvalidFields().contains(editor.getNameField()),
                 "The invalid fields collection must contain m_jName component");

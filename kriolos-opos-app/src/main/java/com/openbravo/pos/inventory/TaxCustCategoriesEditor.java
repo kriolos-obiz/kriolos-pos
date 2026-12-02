@@ -76,7 +76,7 @@ public final class TaxCustCategoriesEditor extends JPanel implements EditorRecor
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 

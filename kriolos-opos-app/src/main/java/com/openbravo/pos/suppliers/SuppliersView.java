@@ -609,7 +609,7 @@ public final class SuppliersView extends javax.swing.JPanel implements EditorRec
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 

@@ -206,12 +206,12 @@ public class BundleEditor extends javax.swing.JPanel implements EditorRecord {
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
     javax.swing.JTextField getProductField() {
@@ -401,7 +401,7 @@ public class BundleEditor extends javax.swing.JPanel implements EditorRecord {
             try {
                 binder.writeBean(toModel());
             } catch (SwingBinder.ValidationException ex) {
-                // validation status surfaced via isValid()
+                // validation status surfaced via isFormValid()
             }
         }
         return new Object[] {

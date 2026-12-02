@@ -82,7 +82,7 @@ class CategoriesEditorTest {
         cat.setCatalogEnabled(true);
         editor.writeValueEdit(cat);
 
-        assertTrue(editor.isValid(), "Valid category entity must pass SwingBinder validation");
+        assertTrue(editor.isFormValid(), "Valid category entity must pass SwingBinder validation");
         assertNotNull(editor.getBinder(), "SwingBinder instance must be present");
         assertTrue(editor.getBinder().getInvalidFields().isEmpty(), "No fields should be flagged as invalid");
 
@@ -107,7 +107,7 @@ class CategoriesEditorTest {
         CategoryInfo cat = new CategoryInfo("cat-invalid", invalidName, null, "Tip", true);
         editor.writeValueEdit(cat);
 
-        assertFalse(editor.isValid(), "Category with missing or blank name must fail validation");
+        assertFalse(editor.isFormValid(), "Category with missing or blank name must fail validation");
         assertFalse(editor.getBinder().getInvalidFields().isEmpty(), "Name field must be marked as invalid");
         assertTrue(editor.getBinder().getInvalidFields().contains(editor.getNameField()),
                 "The invalid fields collection must contain categoryNameText component");

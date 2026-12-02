@@ -152,7 +152,7 @@ public final class CategoriesEditor extends JPanel implements EditorRecord<Categ
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 

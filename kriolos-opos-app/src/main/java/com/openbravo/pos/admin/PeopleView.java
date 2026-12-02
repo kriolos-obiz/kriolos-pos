@@ -139,12 +139,12 @@ public class PeopleView extends JPanel implements EditorRecord<PeopleInfo> {
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
     public SwingBinder<PeopleInfo> getBinder() {

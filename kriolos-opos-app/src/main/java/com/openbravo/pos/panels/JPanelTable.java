@@ -88,49 +88,54 @@ public abstract class JPanelTable extends JPanel implements JPanelView, BeanFact
     private void startNavigation() {
         if (bd == null) {
             bd = new BrowsableEditableData(getListProvider(), getSaveProvider(), getEditor(), dirty);
-        }
 
-        Component c = getFilter();
-        if (c != null) {
-            c.applyComponentOrientation(getComponentOrientation());
-            add(c, BorderLayout.NORTH);
-        }
+            Component c = getFilter();
+            if (c != null) {
+                c.applyComponentOrientation(getComponentOrientation());
+                add(c, BorderLayout.NORTH);
+            }
 
-        c = getEditor().getComponent();
-        if (c != null) {
-            c.applyComponentOrientation(getComponentOrientation());
-            container.add(c, BorderLayout.CENTER);
-        }
+            c = getEditor().getComponent();
+            if (c != null) {
+                c.applyComponentOrientation(getComponentOrientation());
+                container.add(c, BorderLayout.CENTER);
+            }
 
-        ListCellRenderer cr = getListCellRenderer();
-        if (cr != null) {
-            var nl = new JListNavigator(bd);
-            nl.applyComponentOrientation(getComponentOrientation());
-            nl.setCellRenderer(cr);
-            container.add(nl, BorderLayout.LINE_START);
-        }
+            ListCellRenderer cr = getListCellRenderer();
+            if (cr != null) {
+                var nl = new JListNavigator(bd);
+                nl.applyComponentOrientation(getComponentOrientation());
+                nl.setCellRenderer(cr);
+                container.add(nl, BorderLayout.LINE_START);
+            }
 
-        c = getToolbarExtras();
-        if (c != null) {
+            c = getToolbarExtras();
+            if (c != null) {
+                c.applyComponentOrientation(getComponentOrientation());
+                toolbar.add(c);
+            }
+
+            c = new JLabelDirty(dirty);
             c.applyComponentOrientation(getComponentOrientation());
             toolbar.add(c);
+
+            c = new JCounter(bd);
+            c.applyComponentOrientation(getComponentOrientation());
+            toolbar.add(c);
+
+            c = new JNavigator(bd, getVectorer(), getComparatorCreator());
+            c.applyComponentOrientation(getComponentOrientation());
+            toolbar.add(c);
+
+            c = new JSaver(bd);
+            c.applyComponentOrientation(getComponentOrientation());
+            toolbar.add(c);
+
+            container.revalidate();
+            container.repaint();
+            revalidate();
+            repaint();
         }
-
-        c = new JLabelDirty(dirty);
-        c.applyComponentOrientation(getComponentOrientation());
-        toolbar.add(c);
-
-        c = new JCounter(bd);
-        c.applyComponentOrientation(getComponentOrientation());
-        toolbar.add(c);
-
-        c = new JNavigator(bd, getVectorer(), getComparatorCreator());
-        c.applyComponentOrientation(getComponentOrientation());
-        toolbar.add(c);
-
-        c = new JSaver(bd);
-        c.applyComponentOrientation(getComponentOrientation());
-        toolbar.add(c);
     }
 
     public Component getToolbarExtras() {

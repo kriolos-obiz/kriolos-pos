@@ -158,7 +158,7 @@ public class TaxEditor extends JPanel implements EditorRecord<TaxInfo> {
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 

@@ -114,12 +114,12 @@ public class AttributeValuesEditor extends javax.swing.JPanel implements EditorR
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
     javax.swing.JTextField getValueField() {
@@ -232,7 +232,7 @@ public class AttributeValuesEditor extends javax.swing.JPanel implements EditorR
             try {
                 binder.writeBean(model);
             } catch (SwingBinder.ValidationException ex) {
-                // validation status surfaced via isValid()
+                // validation status surfaced via isFormValid()
             }
         }
         return new Object[] {

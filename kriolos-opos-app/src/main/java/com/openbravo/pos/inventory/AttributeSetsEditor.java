@@ -68,12 +68,12 @@ public final class AttributeSetsEditor extends javax.swing.JPanel implements Edi
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
     javax.swing.JTextField getNameField() {
@@ -164,7 +164,7 @@ public final class AttributeSetsEditor extends javax.swing.JPanel implements Edi
             try {
                 binder.writeBean(info);
             } catch (SwingBinder.ValidationException ex) {
-                // validation status surfaced via isValid()
+                // validation status surfaced via isFormValid()
             }
         }
 

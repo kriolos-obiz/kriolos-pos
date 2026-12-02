@@ -75,7 +75,7 @@ public final class LocationsView extends javax.swing.JPanel implements EditorRec
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 
