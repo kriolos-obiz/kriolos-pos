@@ -7,6 +7,7 @@ import java.awt.Graphics;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import javax.swing.Icon;
+import javax.swing.UIManager;
 
 /**
  * High-resolution, vector-based SVG icon implementation designed for modern POS touch interfaces.
@@ -18,6 +19,7 @@ import javax.swing.Icon;
 public class SvgIcon implements Icon {
 
     private static final Map<String, FlatSVGIcon> CACHE = new ConcurrentHashMap<>();
+    private static final ThreadLocal<Component> PAINT_COMPONENT = new ThreadLocal<>();
 
     private final String resourcePath;
     private final FlatSVGIcon delegate;
@@ -45,6 +47,8 @@ public class SvgIcon implements Icon {
             FlatSVGIcon icon = new FlatSVGIcon(normalizedPath, width, height, SvgIcon.class.getClassLoader());
             if (color != null) {
                 icon.setColorFilter(new FlatSVGIcon.ColorFilter(c -> color));
+            } else {
+                icon.setColorFilter(new FlatSVGIcon.ColorFilter(SvgIcon::resolveAmbientColor));
             }
             return icon;
         });
@@ -82,13 +86,25 @@ public class SvgIcon implements Icon {
         this(resourcePath, size, size, color);
     }
 
+    private static Color resolveAmbientColor(Color fallback) {
+        Component component = PAINT_COMPONENT.get();
+        if (component != null && component.getForeground() != null) {
+            return component.getForeground();
+        }
+        Color uiForeground = UIManager.getColor("Button.foreground");
+        return uiForeground != null ? uiForeground : fallback;
+    }
+
     @Override
     public void paintIcon(Component c, Graphics g, int x, int y) {
         if (delegate != null) {
+            PAINT_COMPONENT.set(c);
             try {
                 delegate.paintIcon(c, g, x, y);
             } catch (Throwable ignored) {
                 // Defensive guard: prevent icon rendering exceptions from aborting Swing EDT repaint pipeline
+            } finally {
+                PAINT_COMPONENT.remove();
             }
         }
     }

@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-130",
+        "ticket": "KP-241",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-241-fix-svg-currentcolor",
+        "title": "Replace unsupported SVG currentColor with #6E6E6E and add ambient dark-mode ColorFilter in SvgIcon",
+        "description": "Replaced stroke=\"currentColor\" with stroke=\"#6E6E6E\" across all 20 SVG assets in kriolos-opos-assets-svg so svgSalamander parses without FileNotFoundException warnings. Added component-foreground ambient FlatSVGIcon.ColorFilter resolution in SvgIcon for seamless Light/Dark/Metal LaF theming when color is null. Added 21 regression tests in IconFactoryTest verifying all 20 SVGs render with zero SVGUniverse warnings and dynamically adapt to component foreground color (BUILD SUCCESS on kriolos-opos-assets-svg and kriolos-opos-ui; installed to local ~/.m2).",
+        "completed_at": "2026-12-02T22:59:30Z"
+      },
+      {
         "id": "TASK-126",
         "ticket": "KP-237",
         "agent": "antigravity",
