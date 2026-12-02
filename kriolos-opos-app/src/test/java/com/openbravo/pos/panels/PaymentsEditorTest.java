@@ -121,7 +121,7 @@ class PaymentsEditorTest {
 
         editor.writeValueEdit(validCashin);
 
-        assertTrue(editor.isValid(), "Valid payment movement must pass validation");
+        assertTrue(editor.isFormValid(), "Valid payment movement must pass validation");
         assertTrue(editor.isDataValid(), "isDataValid() must return true for valid payment");
         assertNotNull(editor.getBinder(), "SwingBinder instance must be present");
 
@@ -150,7 +150,7 @@ class PaymentsEditorTest {
 
         editor.writeValueEdit(invalidPayment);
 
-        assertFalse(editor.isValid(), "Payment movement with zero total must fail validation");
+        assertFalse(editor.isFormValid(), "Payment movement with zero total must fail validation");
         assertFalse(editor.isDataValid(), "isDataValid() must return false when validation fails");
     }
 
@@ -162,7 +162,7 @@ class PaymentsEditorTest {
 
         editor.writeValueInsert();
 
-        assertFalse(editor.isValid(), "Payment without amount must fail validation");
+        assertFalse(editor.isFormValid(), "Payment without amount must fail validation");
         assertFalse(editor.isDataValid(), "isDataValid() must return false for empty amount");
     }
 

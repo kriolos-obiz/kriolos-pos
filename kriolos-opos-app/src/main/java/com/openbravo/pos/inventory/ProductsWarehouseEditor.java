@@ -189,10 +189,9 @@ public class ProductsWarehouseEditor extends javax.swing.JPanel implements Edito
         });
     }
 
-    @Override
-    public boolean isValid() {
+    public boolean isFormValid() {
         if (m_jMinimum == null || m_jMaximum == null || binder == null) {
-            return super.isValid();
+            return true;
         }
         boolean valid = binder.validate();
         if (!valid) {
@@ -225,7 +224,7 @@ public class ProductsWarehouseEditor extends javax.swing.JPanel implements Edito
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
     private static Double parseDouble(String text) {
@@ -375,7 +374,7 @@ public class ProductsWarehouseEditor extends javax.swing.JPanel implements Edito
             try {
                 binder.writeBean(toModel());
             } catch (SwingBinder.ValidationException ex) {
-                // validation status surfaced via isValid()
+                // validation status surfaced via isFormValid()
             }
         }
 

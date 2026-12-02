@@ -141,12 +141,12 @@ public final class ResourcesView extends JPanel implements EditorRecord<Resource
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
     javax.swing.JTextField getNameField() {
@@ -333,7 +333,7 @@ public final class ResourcesView extends JPanel implements EditorRecord<Resource
             try {
                 binder.writeBean(resource);
             } catch (SwingBinder.ValidationException ex) {
-                // validation state is surfaced by binder.validate() / isValid()
+                // validation state is surfaced by binder.validate() / isFormValid()
             }
         }
 

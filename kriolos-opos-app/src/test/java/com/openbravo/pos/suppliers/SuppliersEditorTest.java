@@ -122,7 +122,7 @@ class SuppliersEditorTest {
 
         view.writeValueEdit(supplier);
 
-        assertTrue(view.isValid(), "Valid supplier entity must pass SwingBinder validation");
+        assertTrue(view.isFormValid(), "Valid supplier entity must pass SwingBinder validation");
         assertNotNull(view.getBinder(), "SwingBinder instance must be present");
         assertTrue(view.getBinder().getInvalidFields().isEmpty(), "No fields should be flagged as invalid");
 
@@ -146,7 +146,7 @@ class SuppliersEditorTest {
         supplier.setEmail("valid@supplier.com");
         view.writeValueEdit(supplier);
 
-        assertFalse(view.isValid(), "Supplier with missing or blank name must fail validation");
+        assertFalse(view.isFormValid(), "Supplier with missing or blank name must fail validation");
         assertFalse(view.getBinder().getInvalidFields().isEmpty(), "Name field must be marked as invalid");
         assertTrue(view.getBinder().getInvalidFields().contains(view.getNameField()),
                 "The invalid fields collection must contain m_jName component");
@@ -164,7 +164,7 @@ class SuppliersEditorTest {
         supplier.setEmail(invalidEmail);
         view.writeValueEdit(supplier);
 
-        assertFalse(view.isValid(), "Supplier with malformed email must fail validation");
+        assertFalse(view.isFormValid(), "Supplier with malformed email must fail validation");
         assertTrue(view.getBinder().getInvalidFields().contains(view.getEmailField()),
                 "The invalid fields collection must contain txtEmail component");
     }
@@ -182,7 +182,7 @@ class SuppliersEditorTest {
         supplier.setEmail(optionalEmail);
         view.writeValueEdit(supplier);
 
-        assertTrue(view.isValid(), "Optional email should pass when blank or null");
+        assertTrue(view.isFormValid(), "Optional email should pass when blank or null");
         assertFalse(view.getBinder().getInvalidFields().contains(view.getEmailField()),
                 "txtEmail should not be marked as invalid when empty");
     }

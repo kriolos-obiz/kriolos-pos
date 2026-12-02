@@ -173,7 +173,7 @@ public final class PaymentsEditor extends javax.swing.JPanel implements EditorRe
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         Double val = jTotal != null ? jTotal.getValue() : null;
         boolean totalValid = val != null && Math.abs(val) > 0.0001;
         if (!totalValid && jTotal != null) {
@@ -188,7 +188,7 @@ public final class PaymentsEditor extends javax.swing.JPanel implements EditorRe
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
     public SwingBinder<PaymentModel> getBinder() {

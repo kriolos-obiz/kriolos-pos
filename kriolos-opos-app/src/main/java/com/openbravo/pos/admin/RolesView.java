@@ -120,12 +120,12 @@ public final class RolesView extends javax.swing.JPanel implements EditorRecord<
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
     public SwingBinder<RoleInfo> getBinder() {

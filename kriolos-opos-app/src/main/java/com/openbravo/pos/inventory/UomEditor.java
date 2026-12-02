@@ -71,7 +71,7 @@ public final class UomEditor extends javax.swing.JPanel implements EditorRecord<
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 
@@ -225,6 +225,6 @@ public final class UomEditor extends javax.swing.JPanel implements EditorRecord<
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 }

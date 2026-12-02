@@ -225,7 +225,7 @@ public final class VoucherEditor extends javax.swing.JPanel implements EditorRec
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 
@@ -449,7 +449,7 @@ public final class VoucherEditor extends javax.swing.JPanel implements EditorRec
             try {
                 binder.writeBean(toModel());
             } catch (SwingBinder.ValidationException ex) {
-                // validation status surfaced via isValid()
+                // validation status surfaced via isFormValid()
             }
         }
 
@@ -704,7 +704,7 @@ public final class VoucherEditor extends javax.swing.JPanel implements EditorRec
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
     /** 

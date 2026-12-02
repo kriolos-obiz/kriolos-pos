@@ -113,17 +113,17 @@ class AuxiliarAndBundleEditorTest {
             editor.writeValueInsert();
 
             // Default insert has empty product -> invalid
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
             assertFalse(editor.isDataValid());
 
             // Assign valid product text -> valid
             editor.getProductField().setText("REF-100 - Spicy Sauce");
-            assertTrue(editor.isValid());
+            assertTrue(editor.isFormValid());
             assertTrue(editor.isDataValid());
 
             // Clear -> invalid
             editor.getProductField().setText("");
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
         }
 
         @Test
@@ -225,29 +225,29 @@ class AuxiliarAndBundleEditorTest {
             editor.writeValueInsert();
 
             // Missing both product and quantity
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
             assertFalse(editor.isDataValid());
 
             // Set product only
             editor.getProductField().setText("REF-B10 - Energy Bar");
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
 
             // Set zero quantity -> invalid
             editor.getQuantityField().setText(Formats.DOUBLE.formatValue(0.0));
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
 
             // Set negative quantity -> invalid
             editor.getQuantityField().setText(Formats.DOUBLE.formatValue(-2.0));
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
 
             // Set positive valid quantity -> valid
             editor.getQuantityField().setText(Formats.DOUBLE.formatValue(2.5));
-            assertTrue(editor.isValid());
+            assertTrue(editor.isFormValid());
             assertTrue(editor.isDataValid());
 
             // Clear product -> invalid
             editor.getProductField().setText("");
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
         }
 
         @Test

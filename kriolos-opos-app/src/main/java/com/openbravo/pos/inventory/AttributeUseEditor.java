@@ -164,12 +164,12 @@ public class AttributeUseEditor extends javax.swing.JPanel implements EditorReco
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
     javax.swing.JTextField getLinenoField() {
@@ -308,7 +308,7 @@ public class AttributeUseEditor extends javax.swing.JPanel implements EditorReco
             try {
                 binder.writeBean(model);
             } catch (SwingBinder.ValidationException ex) {
-                // validation state is surfaced via isValid()
+                // validation state is surfaced via isFormValid()
             }
         }
 

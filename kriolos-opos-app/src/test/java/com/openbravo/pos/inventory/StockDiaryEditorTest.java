@@ -117,20 +117,20 @@ class StockDiaryEditorTest {
         editor.writeValueInsert();
 
         // 1. Initial insert state (product is empty, units is empty) -> invalid
-        assertFalse(editor.isValid());
+        assertFalse(editor.isFormValid());
         assertFalse(editor.isDataValid());
 
         // 2. Set product but leave units empty -> invalid
         editor.getProductField().setText("Steel Bolt M8");
-        assertFalse(editor.isValid());
+        assertFalse(editor.isFormValid());
 
         // 3. Set units to zero -> invalid
         editor.getUnitsField().setText("0.0");
-        assertFalse(editor.isValid());
+        assertFalse(editor.isFormValid());
 
         // 4. Set valid units -> valid
         editor.getUnitsField().setText("25.0");
-        assertTrue(editor.isValid());
+        assertTrue(editor.isFormValid());
         assertTrue(editor.isDataValid());
     }
 

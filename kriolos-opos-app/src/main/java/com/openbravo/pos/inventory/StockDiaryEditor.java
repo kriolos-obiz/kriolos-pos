@@ -323,12 +323,12 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
     javax.swing.JTextField getDateField() {
@@ -679,7 +679,7 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
             try {
                 binder.writeBean(model);
             } catch (SwingBinder.ValidationException ex) {
-                // validation status surfaced via isValid()
+                // validation status surfaced via isFormValid()
             }
         }
 

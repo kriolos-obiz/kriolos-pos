@@ -76,7 +76,7 @@ public final class TaxCategoriesEditor extends JPanel implements EditorRecord<Ta
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 

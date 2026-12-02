@@ -36,6 +36,15 @@
     ],
     "completed": [
       {
+        "id": "TASK-129",
+        "ticket": "KP-240",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-240-editor-isvalid-awt-override",
+        "title": "Fix hidden JPanelTable editors by renaming Component.isValid() overrides to isFormValid()",
+        "description": "Renamed accidental java.awt.Component.isValid() overrides to isFormValid() across 27 Swing editor/view panels and updated 17 internal isDataValid() delegates plus 20 unit test suites so AWT Container.validateTree() lays out editors when navigating existing valid records. Guarded JPanelTable.startNavigation() against duplicate chrome on re-activation with explicit revalidate()/repaint(), and added headless EDT regression tests in JPanelTableTest (472/472 tests passing in kriolos-opos-app, BUILD SUCCESS).",
+        "completed_at": "2026-12-02T22:00:00Z"
+      },
+      {
         "id": "TASK-127",
         "ticket": "KP-238",
         "agent": "antigravity",

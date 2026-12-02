@@ -303,10 +303,9 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
         });
     }
 
-    @Override
-    public boolean isValid() {
+    public boolean isFormValid() {
         if (txtCustomer == null || m_jtxtChairs == null || binder == null) {
-            return super.isValid();
+            return true;
         }
 
         boolean valid = true;
@@ -341,7 +340,7 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
     ReservationModel toModel() {
@@ -580,7 +579,7 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
             try {
                 binder.writeBean(toModel());
             } catch (SwingBinder.ValidationException ex) {
-                // validation state surfaced via isValid()
+                // validation state surfaced via isFormValid()
             }
         }
         

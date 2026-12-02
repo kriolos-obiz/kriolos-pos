@@ -524,7 +524,7 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
      *
      * @return true if valid, false otherwise
      */
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.isValid();
     }
 

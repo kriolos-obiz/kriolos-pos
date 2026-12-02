@@ -77,7 +77,7 @@ class PlacesEditorTest {
         Place table = new Place("place-vip", "VIP Booth A", "6", 50, 100, "floor-vip");
         view.writeValueEdit(table);
 
-        assertTrue(view.isValid(), "Valid table entity must pass SwingBinder validation");
+        assertTrue(view.isFormValid(), "Valid table entity must pass SwingBinder validation");
         assertNotNull(view.getBinder(), "SwingBinder instance must be present");
         assertTrue(view.getBinder().getInvalidFields().isEmpty(), "No fields should be flagged as invalid");
 
@@ -101,7 +101,7 @@ class PlacesEditorTest {
         Place table = new Place("place-invalid", invalidName, "2", 10, 10, "floor-1");
         view.writeValueEdit(table);
 
-        assertFalse(view.isValid(), "Table with missing/blank name must fail validation");
+        assertFalse(view.isFormValid(), "Table with missing/blank name must fail validation");
         assertFalse(view.getBinder().getInvalidFields().isEmpty(), "Name field must be marked as invalid");
         assertTrue(view.getBinder().getInvalidFields().contains(view.getNameField()),
                 "The invalid fields collection must contain m_jName component");

@@ -112,7 +112,7 @@ class RolesEditorTest {
         RoleInfo role = new RoleInfo("role-supervisor", "Supervisor", supervisorPerm);
         view.writeValueEdit(role);
 
-        assertTrue(view.isValid(), "Valid role must pass SwingBinder validation");
+        assertTrue(view.isFormValid(), "Valid role must pass SwingBinder validation");
         assertTrue(view.isDataValid(), "isDataValid() must return true for valid role");
         assertNotNull(view.getBinder(), "SwingBinder instance must be present");
         assertTrue(view.getBinder().getInvalidFields().isEmpty(), "No fields should be marked as invalid");
@@ -134,7 +134,7 @@ class RolesEditorTest {
         RoleInfo role = new RoleInfo("role-invalid", invalidName);
         view.writeValueEdit(role);
 
-        assertFalse(view.isValid(), "Role with missing or blank name must fail validation");
+        assertFalse(view.isFormValid(), "Role with missing or blank name must fail validation");
         assertFalse(view.isDataValid(), "isDataValid() must return false when validation fails");
         assertFalse(view.getBinder().getInvalidFields().isEmpty(), "Name field must be marked as invalid");
         assertTrue(view.getBinder().getInvalidFields().contains(view.getNameField()),

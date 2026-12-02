@@ -129,12 +129,12 @@ public final class LeavesView extends javax.swing.JPanel implements EditorRecord
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
     javax.swing.JTextField getEmployeeNameField() {
@@ -290,7 +290,7 @@ public final class LeavesView extends javax.swing.JPanel implements EditorRecord
             try {
                 binder.writeBean(info);
             } catch (SwingBinder.ValidationException ex) {
-                // validation state is surfaced by binder.validate() / isValid()
+                // validation state is surfaced by binder.validate() / isFormValid()
             }
         }
         return info;
