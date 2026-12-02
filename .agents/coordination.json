@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-114",
+        "ticket": "KP-225",
+        "agent": "antigravity",
+        "branch": "feature/KP-225-doc-series-sales-integration",
+        "title": "Wire DocumentSeriesService and ticket_references atomically into DataLogicSales.saveTicket",
+        "description": "Added TicketInfo.RECEIPT_PREVIEW (4) and ticketReferences support on TicketInfo; wired DocumentSeriesService into DataLogicSales.saveTicket (atomic allocation inside checkout Transaction prior to TicketSnapshotFactory and WORM ticketsecurity signing, idempotency guard, graceful legacy ticketnum fallback, zero stock movement for previews, ticket_references persistence), hydrated ticketReferences in setTicketData, added FK-safe cleanup in deleteTicket, added DocumentSeriesSalesIntegrationTest (3/3 passing), and verified full 34/34-module ./mvnw clean test BUILD SUCCESS.",
+        "completed_at": "2026-12-02T00:13:00Z"
+      },
+      {
         "id": "TASK-113",
         "ticket": "KP-224",
         "agent": "antigravity",

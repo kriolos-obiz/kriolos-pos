@@ -23,6 +23,7 @@ import com.openbravo.data.loader.DataRead;
 import com.openbravo.data.loader.SerializableRead;
 import com.openbravo.format.Formats;
 import com.openbravo.pos.customers.CustomerInfoExt;
+import com.openbravo.pos.docseries.TicketReference;
 import com.openbravo.pos.config.AppConfig;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.payment.PaymentInfo;
@@ -58,6 +59,10 @@ public final class TicketInfo implements SerializableRead, Externalizable {
      * TICKET TYPES: RECEIPT NO SALES
      */
     public static final int RECEIPT_NOSALE = 3;
+    /**
+     * TICKET TYPES: TICKET PREVIEW (non-revenue working document, e.g. Consulta de Mesa)
+     */
+    public static final int RECEIPT_PREVIEW = 4;
 
     /**
      * REFOUND TYPES: NON-REFOUND
@@ -102,6 +107,7 @@ public final class TicketInfo implements SerializableRead, Externalizable {
     private String parentTicketId;
     private Instant finalizedAt;
     private List<TicketSecurityRecord> securityRecords = new ArrayList<>();
+    private List<TicketReference> ticketReferences = new ArrayList<>();
 
     /**
      * Creates new TicketModel
@@ -841,6 +847,23 @@ public final class TicketInfo implements SerializableRead, Externalizable {
 
     public void setSecurityRecords(List<TicketSecurityRecord> securityRecords) {
         this.securityRecords = securityRecords == null ? new ArrayList<>() : new ArrayList<>(securityRecords);
+    }
+
+    public List<TicketReference> getTicketReferences() {
+        return ticketReferences == null ? List.of() : Collections.unmodifiableList(ticketReferences);
+    }
+
+    public void setTicketReferences(List<TicketReference> ticketReferences) {
+        this.ticketReferences = ticketReferences == null ? new ArrayList<>() : new ArrayList<>(ticketReferences);
+    }
+
+    public void addTicketReference(TicketReference reference) {
+        if (reference != null) {
+            if (this.ticketReferences == null) {
+                this.ticketReferences = new ArrayList<>();
+            }
+            this.ticketReferences.add(reference);
+        }
     }
 
 }
