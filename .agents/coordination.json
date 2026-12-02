@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-113",
+        "ticket": "KP-224",
+        "agent": "antigravity",
+        "branch": "feature/KP-224-doc-series-engine",
+        "title": "Implement Document Number Series domain model, formatter, locale presets, fiscal registration SPI, and DocumentSeriesService",
+        "description": "Implemented com.openbravo.pos.docseries in kriolos-opos-domain: DocumentType (17 standard types including sale.ticket_preview, sale.invoice_receipt, sale.delivery_note, treasury.z_closure), ResetPolicy (NEVER/DAILY/MONTHLY/YEARLY), RegistrationStatus, TicketReferenceRelation, DocumentSeriesInfo, IssuedDocumentNumber, TicketReference, DocumentSeriesException, 6 Command Pattern records, DocumentSeriesFormatter, DocumentSeriesPresetProvider SPI + BuiltInDocumentSeriesPresets (pt-PT, pt-CV, default) + DocumentSeriesPresetRegistry, FiscalSeriesRegistrationPort SPI, DocumentSeriesService & DataLogicDocumentSeries (SELECT ... FOR UPDATE, hierarchical Terminal>Store>Company resolution, post-use immutability lock, one-step deactivate/activate, ACID rollback composability); exported/opened package in module-info.java and verified 241/241 passing in kriolos-opos-domain.",
+        "completed_at": "2026-12-02T00:05:10Z"
+      },
+      {
         "id": "TASK-112",
         "ticket": "KP-223",
         "agent": "antigravity",

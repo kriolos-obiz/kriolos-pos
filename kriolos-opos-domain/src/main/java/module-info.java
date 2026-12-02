@@ -37,6 +37,7 @@ module kriolos.opos.domain {
     exports com.openbravo.pos.config;
     exports com.openbravo.pos.container;
     exports com.openbravo.pos.customers;
+    exports com.openbravo.pos.docseries;
     exports com.openbravo.pos.domain.audit;
     exports com.openbravo.pos.domain.navigation;
     exports com.openbravo.pos.domain.utils;
@@ -57,7 +58,11 @@ module kriolos.opos.domain {
     exports com.openbravo.pos.ticket.security;
     exports com.openbravo.pos.voucher;
 
+    opens com.openbravo.pos.docseries to com.fasterxml.jackson.databind;
     opens com.openbravo.pos.domain.audit to com.fasterxml.jackson.databind;
     opens com.openbravo.pos.ticket.immutable to com.fasterxml.jackson.databind;
     opens com.openbravo.pos.ticket.security to com.fasterxml.jackson.databind;
+
+    uses com.openbravo.pos.docseries.DocumentSeriesPresetProvider;
+    uses com.openbravo.pos.docseries.FiscalSeriesRegistrationPort;
 }
