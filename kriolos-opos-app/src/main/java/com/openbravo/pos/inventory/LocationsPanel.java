@@ -36,6 +36,7 @@ import javax.swing.ListCellRenderer;
  * @author KriolOS
  */
 public class LocationsPanel extends JPanelTable {
+    private static final long serialVersionUID = 1L;
     
     private TableDefinition<LocationInfo> tlocations;
     private LocationsView jeditor;
@@ -102,7 +103,7 @@ public class LocationsPanel extends JPanelTable {
      * @return
      */
     @Override
-    public ComparatorCreator getComparatorCreator() {
+    public ComparatorCreator<?> getComparatorCreator() {
         return tlocations.getComparatorCreator(new int[] {1, 2});
     }
     

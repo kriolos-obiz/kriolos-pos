@@ -28,6 +28,7 @@ import com.openbravo.format.Formats;
  * poolborge 2023/04/23
  * 
  */
+@Deprecated
 public class VoucherPaymentInfo extends PaymentInfo implements SerializableRead {
 
     private static final long serialVersionUID = 8865238639097L;

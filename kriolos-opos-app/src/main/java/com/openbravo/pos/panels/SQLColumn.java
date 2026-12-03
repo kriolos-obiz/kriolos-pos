@@ -42,7 +42,7 @@ public class SQLColumn implements TreeNode {
     }
     
     @Override
-    public Enumeration children(){
+    public Enumeration<? extends TreeNode> children() {
         return null;
     }
     @Override

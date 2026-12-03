@@ -47,6 +47,7 @@ import javax.swing.JComponent;
  */
 
 public abstract class JTicketsBag extends JPanel {
+    private static final long serialVersionUID = 1L;
     
     protected final static System.Logger LOGGER = System.getLogger(JTicketsBag.class.getName());
     /**

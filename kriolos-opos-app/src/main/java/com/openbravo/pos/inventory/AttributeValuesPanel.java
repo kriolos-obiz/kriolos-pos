@@ -32,6 +32,7 @@ import java.awt.event.ActionListener;
  * @author adrianromero
  */
 public class AttributeValuesPanel extends JPanelTable2 {
+    private static final long serialVersionUID = 1L;
 
     private AttributeValuesEditor editor;
     private AttributeFilter filter;
@@ -89,7 +90,7 @@ public class AttributeValuesPanel extends JPanelTable2 {
      * @return
      */
     @Override
-    public EditorRecord getEditor() {
+    public EditorRecord<?> getEditor() {
         return editor;
     }
 

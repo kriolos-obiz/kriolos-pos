@@ -60,7 +60,9 @@ import javax.swing.BorderFactory;
  * @author JG uniCenta
  * @author KriolOS
  */
-public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements EditorRecord {
+@SuppressWarnings({"rawtypes", "unchecked"})
+public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements EditorRecord<Object> {
+    private static final long serialVersionUID = 1L;
 
     /**
      * Presentation model for two-way Swing data binding.
@@ -364,7 +366,7 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
         );
     }
     
-    private class MyDateFilter implements EditorCreator {
+    private class MyDateFilter implements EditorCreator<Object> {
         @Override
         public Object createValue() throws BasicException {           
             return new Object[] {m_dcurrentday, new Date(m_dcurrentday.getTime() + 3600000L)};

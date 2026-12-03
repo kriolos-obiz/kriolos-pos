@@ -29,6 +29,7 @@ import java.util.List;
  * @author JG uniCenta
  */
 public class JParamsComposed extends javax.swing.JPanel implements ReportEditorCreator {
+    private static final long serialVersionUID = 1L;
     
 // JG 16 May 12 use diamond inference
     private List<ReportEditorCreator> editors = new ArrayList<>();
@@ -65,7 +66,7 @@ public class JParamsComposed extends javax.swing.JPanel implements ReportEditorC
      * @return
      */
     @Override
-    public SerializerWrite getSerializerWrite() {
+    public SerializerWrite<?> getSerializerWrite() {
         
         SerializerWriteComposed sw = new SerializerWriteComposed();
         

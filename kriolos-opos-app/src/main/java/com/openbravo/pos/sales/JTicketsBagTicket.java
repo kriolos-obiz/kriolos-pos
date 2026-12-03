@@ -53,7 +53,9 @@ import com.openbravo.pos.sales.SalesServiceImpl;
  *
  * @author JG uniCenta
  */
+@SuppressWarnings({"deprecation", "rawtypes", "unchecked"})
 public class JTicketsBagTicket extends JTicketsBag {
+    private static final long serialVersionUID = 1L;
 
     private static final Logger LOGGER = Logger.getLogger(JTicketsBagTicket.class.getName());
     private ResourceService resourceService = null;

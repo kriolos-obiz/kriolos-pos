@@ -39,6 +39,7 @@ import javax.swing.JOptionPane;
 /**
  * Coordinates restaurant table state, tickets, persistence operations, and concurrency locks.
  */
+@SuppressWarnings("deprecation")
 public class RestaurantMapController {
 
     private static final System.Logger LOGGER = System.getLogger(RestaurantMapController.class.getName());

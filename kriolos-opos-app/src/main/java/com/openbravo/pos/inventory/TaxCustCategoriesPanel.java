@@ -79,7 +79,7 @@ public class TaxCustCategoriesPanel extends JPanelTable {
     }
     
     @Override
-    public ComparatorCreator getComparatorCreator() {
+    public ComparatorCreator<?> getComparatorCreator() {
         return ttaxcategories.getComparatorCreator(new int[]{1});
     }
     

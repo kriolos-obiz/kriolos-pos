@@ -52,13 +52,15 @@ import javax.swing.table.JTableHeader;
  * @author adrianromero
  * @author KriolOS
  */
+@SuppressWarnings({"rawtypes", "removal", "unchecked"})
 public final class CategoriesEditor extends JPanel implements EditorRecord<CategoryInfo> {
+    private static final long serialVersionUID = 1L;
 
     private final static Logger LOGGER = Logger.getLogger(CategoriesEditor.class.getName());
 
     private String categoryId;
 
-    private ComboBoxValModel categoryParentModel;
+    private ComboBoxValModel<Object> categoryParentModel;
     private List<CategoryStock> categoryStockList;
     private CategoriesEditor.StockTableModel stockModel;
     private final CatalogService catalogService;
@@ -108,7 +110,7 @@ public final class CategoriesEditor extends JPanel implements EditorRecord<Categ
         this.dirty = dirty;
         this.catalogService = catalogService;
         this.dataLogicPIM = (catalogService instanceof DataLogicPIM) ? (DataLogicPIM) catalogService : null;
-        this.categoryParentModel = new ComboBoxValModel(); 
+        this.categoryParentModel = new ComboBoxValModel<>(); 
 
         if (dirty != null) {
             categoryNameText.getDocument().addDocumentListener(dirty);
@@ -172,7 +174,7 @@ public final class CategoriesEditor extends JPanel implements EditorRecord<Categ
         if (catalogService != null) {
             List categories = catalogService.getCategoriesListAll();
             categories.add(0, null);
-            categoryParentModel = new ComboBoxValModel(categories);
+            categoryParentModel = new ComboBoxValModel<>(categories);
             categoryParentCombox.setModel(categoryParentModel);
         }
         jLblProdCount.setText(null);
@@ -396,6 +398,7 @@ public final class CategoriesEditor extends JPanel implements EditorRecord<Categ
     }
 
     class StockTableModel extends AbstractTableModel {
+        private static final long serialVersionUID = 1L;
 
         String nam = AppLocal.getIntString("label.prodname");
         String cod = AppLocal.getIntString("label.prodbarcode");
@@ -455,7 +458,7 @@ public final class CategoriesEditor extends JPanel implements EditorRecord<Categ
         jLblCatName = new javax.swing.JLabel();
         categoryNameText = new javax.swing.JTextField();
         jLblCatParent = new javax.swing.JLabel();
-        categoryParentCombox = new javax.swing.JComboBox();
+        categoryParentCombox = new javax.swing.JComboBox<>();
         jLblCatTextTip = new javax.swing.JLabel();
         categoryTipText = new javax.swing.JTextField();
         jLblCatShowName = new javax.swing.JLabel();
@@ -765,7 +768,7 @@ public final class CategoriesEditor extends JPanel implements EditorRecord<Categ
     private com.openbravo.data.gui.JColorPicker categoryColorPicker;
     private com.openbravo.data.gui.JImageEditor categoryImage;
     private javax.swing.JTextField categoryNameText;
-    private javax.swing.JComboBox categoryParentCombox;
+    private javax.swing.JComboBox<Object> categoryParentCombox;
     private javax.swing.JCheckBox categoryShowInCatalog;
     private javax.swing.JCheckBox categoryShowName;
     private javax.swing.JTextField categoryTipText;

@@ -17,7 +17,9 @@ import javax.swing.JComponent;
  *   JTicketsBag bag = new JTicketsBagMode(appView, ticketsEditor, BagMode.SIMPLE);
  * </pre>
  */
+@SuppressWarnings("deprecation")
 public class JTicketsBagMode extends JTicketsBag {
+    private static final long serialVersionUID = 1L;
 
     private final JTicketsBag delegate;
 

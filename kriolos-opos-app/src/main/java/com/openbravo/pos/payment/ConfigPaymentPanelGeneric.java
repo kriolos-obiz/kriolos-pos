@@ -34,6 +34,7 @@ import javax.swing.LayoutStyle;
  * @author  Mikel Irurita
  */
 public class ConfigPaymentPanelGeneric extends javax.swing.JPanel implements PaymentConfiguration {
+    private static final long serialVersionUID = 1L;
 
     public ConfigPaymentPanelGeneric() {
         initComponents();

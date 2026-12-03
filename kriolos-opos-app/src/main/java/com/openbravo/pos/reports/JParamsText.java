@@ -30,7 +30,9 @@ import java.awt.Component;
  *
  * @author  adrianromero
  */
+@SuppressWarnings({"rawtypes", "unchecked"})
 public final class JParamsText extends javax.swing.JPanel implements ReportEditorCreator {
+    private static final long serialVersionUID = 1L;
     
     private Datas datasvalue;
     private Formats formatsvalue;
@@ -165,8 +167,8 @@ public final class JParamsText extends javax.swing.JPanel implements ReportEdito
      * @return
      */
     @Override
-    public SerializerWrite getSerializerWrite() {
-        return new SerializerWriteBasic(new Datas[] {Datas.OBJECT, datasvalue});
+    public SerializerWrite<?> getSerializerWrite() {
+        return new SerializerWriteBasic(new Datas<?>[] {Datas.OBJECT, datasvalue});
     }
 
     /**

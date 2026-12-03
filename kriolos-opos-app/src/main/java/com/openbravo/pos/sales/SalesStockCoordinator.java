@@ -39,6 +39,7 @@ import java.util.Optional;
  * Coordinates product stock inspection, stock availability verification, and stock metadata
  * resolution for POS ticket lines.
  */
+@SuppressWarnings("removal")
 public class SalesStockCoordinator {
 
     private static final System.Logger LOGGER = System.getLogger(SalesStockCoordinator.class.getName());

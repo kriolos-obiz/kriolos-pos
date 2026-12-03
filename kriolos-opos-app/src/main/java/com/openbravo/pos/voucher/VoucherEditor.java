@@ -56,7 +56,7 @@ import javax.swing.SwingConstants;
  * @author KiolOS
  * @author KriolOS
  */
-public final class VoucherEditor extends javax.swing.JPanel implements EditorRecord {
+public final class VoucherEditor extends javax.swing.JPanel implements EditorRecord<Object> {
 
     private static final Logger LOGGER = Logger.getLogger(VoucherEditor.class.getName());
     private static final long serialVersionUID = 1L;
@@ -232,7 +232,7 @@ public final class VoucherEditor extends javax.swing.JPanel implements EditorRec
     VoucherModel toModel() {
         Double amt = null;
         try {
-            amt = (Double) Formats.DOUBLE.parseValue(voucherAmountTField.getText());
+            amt = Formats.DOUBLE.parseValue(voucherAmountTField.getText());
         } catch (BasicException e) {
             // keep null
         }
@@ -455,7 +455,7 @@ public final class VoucherEditor extends javax.swing.JPanel implements EditorRec
 
         Double amount = null;
         try {
-            amount = (Double) Formats.DOUBLE.parseValue(voucherAmountTField.getText());
+            amount = Formats.DOUBLE.parseValue(voucherAmountTField.getText());
         } catch (BasicException ex) {
             // fallback
         }

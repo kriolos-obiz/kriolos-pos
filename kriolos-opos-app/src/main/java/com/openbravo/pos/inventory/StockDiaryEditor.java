@@ -48,7 +48,9 @@ import java.util.UUID;
 import javax.swing.JOptionPane;
 import com.openbravo.ui.data.binding.SwingBinder;
 
+@SuppressWarnings({"deprecation", "rawtypes", "removal", "unchecked"})
 public final class StockDiaryEditor extends javax.swing.JPanel implements EditorRecord<StockDiaryInfo> {
+    private static final long serialVersionUID = 1L;
     
     private final AppView m_App;
     @Deprecated
@@ -60,13 +62,13 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
     private final TicketParser m_TTP;
     
     private final CatalogSelector m_cat;
-    private final ComboBoxValModel m_ReasonModel;
+    private final ComboBoxValModel<Object> m_ReasonModel;
 
-    private ComboBoxValModel m_LocationsModel;    
-    private ComboBoxValModel m_LocationsModelDes;
+    private ComboBoxValModel<Object> m_LocationsModel;    
+    private ComboBoxValModel<Object> m_LocationsModelDes;
     
     private final SentenceList m_sentsuppliers;
-    private ComboBoxValModel m_SuppliersModel;      
+    private ComboBoxValModel<Object> m_SuppliersModel;      
     private String m_sID;
     private String locationId;
 
@@ -220,13 +222,13 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
         user = (m_App != null && m_App.getAppUserView() != null && m_App.getAppUserView().getUser() != null)
                 ? m_App.getAppUserView().getUser().getName()
                 : "Administrator";        
-        m_LocationsModel = new ComboBoxValModel();        
-        m_LocationsModelDes = new ComboBoxValModel();  
+        m_LocationsModel = new ComboBoxValModel<>();        
+        m_LocationsModelDes = new ComboBoxValModel<>();  
         
         m_sentsuppliers = m_dlSuppliers != null ? m_dlSuppliers.getSupplierList() : null;
-        m_SuppliersModel = new ComboBoxValModel();
+        m_SuppliersModel = new ComboBoxValModel<>();
         
-        m_ReasonModel = new ComboBoxValModel();
+        m_ReasonModel = new ComboBoxValModel<>();
         m_ReasonModel.add(MovementReason.IN_PURCHASE);
         m_ReasonModel.add(MovementReason.IN_REFUND);
         m_ReasonModel.add(MovementReason.IN_MOVEMENT);
@@ -278,7 +280,7 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
                         return false;
                     }
                     try {
-                        Double val = (Double) Formats.DOUBLE.parseValue(s.trim());
+                        Double val = Formats.DOUBLE.parseValue(s.trim());
                         return val != null && Math.abs(val) > 0.0001;
                     } catch (Exception e) {
                         return false;
@@ -293,7 +295,7 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
                         return true;
                     }
                     try {
-                        Double val = (Double) Formats.CURRENCY.parseValue(s.trim());
+                        Double val = Formats.CURRENCY.parseValue(s.trim());
                         return val != null && val >= 0.0;
                     } catch (Exception e) {
                         return false;
@@ -355,11 +357,11 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
         return m_jcodebar;
     }
 
-    javax.swing.JComboBox getReasonCombo() {
+    javax.swing.JComboBox<Object> getReasonCombo() {
         return m_jreason;
     }
 
-    javax.swing.JComboBox getLocationCombo() {
+    javax.swing.JComboBox<Object> getLocationCombo() {
         return m_jLocation;
     }
     
@@ -373,13 +375,13 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
         }
          
         java.util.List<LocationInfo> l = inventoryService != null ? inventoryService.getLocationsList() : null;
-        m_LocationsModel = new ComboBoxValModel(l != null ? l : java.util.Collections.emptyList());
+        m_LocationsModel = new ComboBoxValModel<>(l != null ? l : java.util.Collections.emptyList());
         m_jLocation.setModel(m_LocationsModel);
-        m_LocationsModelDes = new ComboBoxValModel(l != null ? l : java.util.Collections.emptyList());
+        m_LocationsModelDes = new ComboBoxValModel<>(l != null ? l : java.util.Collections.emptyList());
         m_jLocationDes.setModel(m_LocationsModelDes);
         
         java.util.List sl = m_sentsuppliers != null ? m_sentsuppliers.list() : null;
-        m_SuppliersModel = new ComboBoxValModel(sl != null ? sl : java.util.Collections.emptyList());
+        m_SuppliersModel = new ComboBoxValModel<>(sl != null ? sl : java.util.Collections.emptyList());
         m_jSupplier.setModel(m_SuppliersModel);
         
     }
@@ -632,7 +634,7 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
     public StockDiaryInfo createValue() throws BasicException {
         String id = m_sID != null ? m_sID : UUID.randomUUID().toString();
         Date date = (m_jdate.getText() != null && !m_jdate.getText().isBlank())
-                ? (Date) Formats.TIMESTAMP.parseValue(m_jdate.getText())
+                ? Formats.TIMESTAMP.parseValue(m_jdate.getText())
                 : new Date();
         Integer reasonKey = (Integer) m_ReasonModel.getSelectedKey();
         int reason = reasonKey != null ? reasonKey : 1;
@@ -640,12 +642,12 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
                 ? (String) m_LocationsModel.getSelectedKey()
                 : (locationId != null ? locationId : "");
         Double rawUnits = (m_junits.getText() != null && !m_junits.getText().isBlank())
-                ? (Double) Formats.DOUBLE.parseValue(m_junits.getText())
+                ? Formats.DOUBLE.parseValue(m_junits.getText())
                 : 0.0;
         Double signedUnits = samesignum(rawUnits != null ? rawUnits : 0.0, reason);
         double units = signedUnits != null ? signedUnits : 0.0;
         Double parsedPrice = (m_jprice.getText() != null && !m_jprice.getText().isBlank())
-                ? (Double) Formats.CURRENCY.parseValue(m_jprice.getText())
+                ? Formats.CURRENCY.parseValue(m_jprice.getText())
                 : 0.0;
         double price = parsedPrice != null ? parsedPrice : 0.0;
         String currentUser = (m_App != null && m_App.getAppUserView() != null && m_App.getAppUserView().getUser() != null)
@@ -830,12 +832,12 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
         m_jdate = new javax.swing.JTextField();
         m_jbtndate = new javax.swing.JButton();
         jLblReason = new javax.swing.JLabel();
-        m_jreason = new javax.swing.JComboBox();
+        m_jreason = new javax.swing.JComboBox<>();
         jLblName = new javax.swing.JLabel();
         jproduct = new javax.swing.JTextField();
         jEditProduct = new javax.swing.JButton();
         jLblLocation = new javax.swing.JLabel();
-        m_jLocation = new javax.swing.JComboBox();
+        m_jLocation = new javax.swing.JComboBox<>();
         jLBCode = new javax.swing.JLabel();
         m_jcodebar = new javax.swing.JTextField();
         m_jEnter = new javax.swing.JButton();
@@ -850,9 +852,9 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
         jLblPrice = new javax.swing.JLabel();
         m_jprice = new javax.swing.JTextField();
         catcontainer = new javax.swing.JPanel();
-        m_jLocationDes = new javax.swing.JComboBox();
+        m_jLocationDes = new javax.swing.JComboBox<>();
         jLblMoveTo = new javax.swing.JLabel();
-        m_jSupplier = new javax.swing.JComboBox();
+        m_jSupplier = new javax.swing.JComboBox<>();
         jLblLocation1 = new javax.swing.JLabel();
 
         setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
@@ -1247,7 +1249,7 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
         
         Date date;
         try {
-            date = (Date) Formats.TIMESTAMP.parseValue(m_jdate.getText());
+            date = Formats.TIMESTAMP.parseValue(m_jdate.getText());
         } catch (BasicException e) {
             date = null;
         }        
@@ -1313,14 +1315,14 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
     private javax.swing.JTextField jproduct;
     private javax.swing.JButton m_jEnter;
     private javax.swing.JButton m_jEnter1;
-    private javax.swing.JComboBox m_jLocation;
-    private javax.swing.JComboBox m_jLocationDes;
-    private javax.swing.JComboBox m_jSupplier;
+    private javax.swing.JComboBox<Object> m_jLocation;
+    private javax.swing.JComboBox<Object> m_jLocationDes;
+    private javax.swing.JComboBox<Object> m_jSupplier;
     private javax.swing.JButton m_jbtndate;
     private javax.swing.JTextField m_jcodebar;
     private javax.swing.JTextField m_jdate;
     private javax.swing.JTextField m_jprice;
-    private javax.swing.JComboBox m_jreason;
+    private javax.swing.JComboBox<Object> m_jreason;
     private javax.swing.JTextField m_jreference;
     private javax.swing.JTextField m_junits;
     

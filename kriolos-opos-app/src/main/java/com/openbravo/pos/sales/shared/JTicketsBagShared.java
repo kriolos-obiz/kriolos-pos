@@ -79,6 +79,7 @@ import javax.swing.SwingUtilities;
  * Deprecated: Use {@link com.openbravo.pos.sales.JTicketsBagMode} with {@link com.openbravo.pos.sales.BagMode#SHARED}.
  */
 public class JTicketsBagShared extends JTicketsBag {
+    private static final long serialVersionUID = 1L;
 
     private SharedTicketService dlReceipts = null;
     private TicketLifecycleService ticketLifecycleService = null;

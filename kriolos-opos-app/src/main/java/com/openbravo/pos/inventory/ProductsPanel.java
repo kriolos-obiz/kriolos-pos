@@ -36,7 +36,9 @@ import javax.swing.JButton;
  * @author JG uniCenta
  *
  */
+@SuppressWarnings("removal")
 public class ProductsPanel extends JPanelTable2 implements EditorListener {
+    private static final long serialVersionUID = 1L;
 
     private ProductsEditor jeditor;
     private ProductFilter jproductfilter = null;        
@@ -72,7 +74,7 @@ public class ProductsPanel extends JPanelTable2 implements EditorListener {
      * @return value
      */
     @Override
-    public EditorRecord getEditor() {
+    public EditorRecord<?> getEditor() {
         return jeditor;
     }
     

@@ -131,6 +131,7 @@ public class JTicketsReprintPanel extends JPanel {
     }
 
     private class JButtonTicket extends JButton {
+        private static final long serialVersionUID = 1L;
 
         private final ReprintTicketInfo ticketInfo;
 

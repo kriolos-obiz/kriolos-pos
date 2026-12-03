@@ -38,7 +38,8 @@ import java.util.UUID;
  * @author jaroslawwozniak
  * @author KriolOS
  */
-public class AuxiliarEditor extends javax.swing.JPanel implements EditorRecord {
+@SuppressWarnings("removal")
+public class AuxiliarEditor extends javax.swing.JPanel implements EditorRecord<Object> {
 
     private static final long serialVersionUID = 1L;
 

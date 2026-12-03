@@ -35,9 +35,10 @@ import java.util.List;
  * @author adrianromero
  */
 public class AttributeFilter extends javax.swing.JPanel implements ReportEditorCreator {
+    private static final long serialVersionUID = 1L;
 
     private AttributeService attributeService;
-    private ComboBoxValModel attmodel;
+    private ComboBoxValModel<Object> attmodel;
 
     /** Creates new form AttributeUseFilter */
     public AttributeFilter() {
@@ -55,7 +56,7 @@ public class AttributeFilter extends javax.swing.JPanel implements ReportEditorC
         if (attributeService == null) {
             attributeService = app.getBean(DataLogicAttribute.class);
         }
-        attmodel = new ComboBoxValModel();
+        attmodel = new ComboBoxValModel<>();
     }
 
     /**
@@ -65,7 +66,7 @@ public class AttributeFilter extends javax.swing.JPanel implements ReportEditorC
     @Override
     public void activate() throws BasicException {
         List<AttributeInfo> a = attributeService != null ? attributeService.getAttributeList() : Collections.emptyList();
-        attmodel = new ComboBoxValModel(a);
+        attmodel = new ComboBoxValModel<>(a);
         attmodel.setSelectedFirst();
         jAttr.setModel(attmodel);
     }
@@ -75,7 +76,7 @@ public class AttributeFilter extends javax.swing.JPanel implements ReportEditorC
      * @return
      */
     @Override
-    public SerializerWrite getSerializerWrite() {
+    public SerializerWrite<?> getSerializerWrite() {
         return SerializerWriteString.INSTANCE;
     }
 
@@ -127,7 +128,7 @@ public class AttributeFilter extends javax.swing.JPanel implements ReportEditorC
         setName("kriolos:inventory:attribute-filter");
 
         jLabel8 = new javax.swing.JLabel();
-        jAttr = new javax.swing.JComboBox();
+        jAttr = new javax.swing.JComboBox<>();
 
         jLabel8.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel8.setText(AppLocal.getIntString("label.attribute")); // NOI18N
@@ -169,7 +170,7 @@ public class AttributeFilter extends javax.swing.JPanel implements ReportEditorC
         // TODO add your handling code here:
     }// GEN-LAST:event_jAttrActionPerformed
 
-    private javax.swing.JComboBox jAttr;
+    private javax.swing.JComboBox<Object> jAttr;
     private javax.swing.JLabel jLabel8;
 
 }

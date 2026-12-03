@@ -40,6 +40,7 @@ import javax.swing.UIManager;
  * @author JG uniCenta
  */
 public class JPaymentBank extends javax.swing.JPanel implements JPaymentInterface {
+    private static final long serialVersionUID = 1L;
     
     private JPaymentNotifier m_notifier;
 

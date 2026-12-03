@@ -25,9 +25,10 @@ import java.util.List;
  * @author adrian
  */
 public class JProductAttListItem extends javax.swing.JPanel implements JProductAttEditI {
+    private static final long serialVersionUID = 1L;
 
     private final String attid;
-    private ComboBoxValModel model;
+    private ComboBoxValModel<Object> model;
 
     /** Creates new form JProductAttListItem
      * @param attid
@@ -99,7 +100,7 @@ public class JProductAttListItem extends javax.swing.JPanel implements JProductA
         setName("kriolos:sales:product-att-list-item");
 
         jLabel1 = new javax.swing.JLabel();
-        jValues = new javax.swing.JComboBox();
+        jValues = new javax.swing.JComboBox<>();
 
         jLabel1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel1.setText("jLabel1");
@@ -144,6 +145,6 @@ public class JProductAttListItem extends javax.swing.JPanel implements JProductA
 
 
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JComboBox jValues;
+    private javax.swing.JComboBox<Object> jValues;
 
 }

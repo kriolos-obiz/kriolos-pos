@@ -37,9 +37,11 @@ import com.openbravo.pos.pim.DataLogicPIM;
  *
  * @author JG uniCenta
  */
-public class ProductFilterSales extends javax.swing.JPanel implements EditorCreator {
+@SuppressWarnings("removal")
+public class ProductFilterSales extends javax.swing.JPanel implements EditorCreator<Object> {
+    private static final long serialVersionUID = 1L;
     
-    private ComboBoxValModel m_CategoryModel;
+    private ComboBoxValModel<Object> m_CategoryModel;
     private CatalogService catalogService;
     private DataLogicPIM dataLogicPIM;
     
@@ -51,7 +53,7 @@ public class ProductFilterSales extends javax.swing.JPanel implements EditorCrea
 
         catalogService = app.getBean(CatalogService.class);
         dataLogicPIM = (catalogService instanceof DataLogicPIM) ? (DataLogicPIM) catalogService : null;
-        m_CategoryModel = new ComboBoxValModel();           
+        m_CategoryModel = new ComboBoxValModel<>();           
         
 //        m_jCboPriceBuy.setModel(new ListQBFModelNumber());
         m_jCboPriceBuy.setModel(ListQBFModelNumber.getMandatoryNumber());
@@ -80,7 +82,7 @@ public class ProductFilterSales extends javax.swing.JPanel implements EditorCrea
         
         List<CategoryInfo> catlist = catalogService.getCategoriesListAll();
         catlist.add(0, null);
-        m_CategoryModel = new ComboBoxValModel(catlist);
+        m_CategoryModel = new ComboBoxValModel<>(catlist);
         m_jCategory.setModel(m_CategoryModel);
     }
     
@@ -141,12 +143,12 @@ public class ProductFilterSales extends javax.swing.JPanel implements EditorCrea
         jLabel5 = new javax.swing.JLabel();
         m_jtxtName = new com.openbravo.editor.JEditorString();
         jLabel2 = new javax.swing.JLabel();
-        m_jCategory = new javax.swing.JComboBox();
+        m_jCategory = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
-        m_jCboPriceBuy = new javax.swing.JComboBox();
+        m_jCboPriceBuy = new javax.swing.JComboBox<>();
         m_jPriceBuy = new com.openbravo.editor.JEditorCurrency();
         jLabel3 = new javax.swing.JLabel();
-        m_jCboPriceSell = new javax.swing.JComboBox();
+        m_jCboPriceSell = new javax.swing.JComboBox<>();
         m_jPriceSell = new com.openbravo.editor.JEditorCurrency();
         m_jtxtBarCode = new com.openbravo.editor.JEditorString();
         jLabel1 = new javax.swing.JLabel();
@@ -307,7 +309,7 @@ public class ProductFilterSales extends javax.swing.JPanel implements EditorCrea
         m_jPriceSell.setDoubleValue(null);
     }
 
-    javax.swing.JComboBox getCategoryComboBox() {
+    javax.swing.JComboBox<Object> getCategoryComboBox() {
         return m_jCategory;
     }
 
@@ -334,9 +336,9 @@ public class ProductFilterSales extends javax.swing.JPanel implements EditorCrea
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JComboBox m_jCategory;
-    private javax.swing.JComboBox m_jCboPriceBuy;
-    private javax.swing.JComboBox m_jCboPriceSell;
+    private javax.swing.JComboBox<Object> m_jCategory;
+    private javax.swing.JComboBox<Object> m_jCboPriceBuy;
+    private javax.swing.JComboBox<Object> m_jCboPriceSell;
     private com.openbravo.editor.JEditorCurrency m_jPriceBuy;
     private com.openbravo.editor.JEditorCurrency m_jPriceSell;
     private com.openbravo.editor.JEditorString m_jtxtBarCode;

@@ -35,6 +35,7 @@ import java.util.List;
  * @author  adrian
  */
 public class SimpleReceipt extends javax.swing.JPanel {
+    private static final long serialVersionUID = 1L;
     
     protected CustomerService customerService;
 

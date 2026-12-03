@@ -45,6 +45,7 @@ import javax.swing.JPanel;
  * Controller managing customer selection, new customer registration,
  * and VIP discount checking for sales tickets.
  */
+@SuppressWarnings("deprecation")
 public class SalesCustomerController {
 
     private static final Logger LOGGER = System.getLogger(SalesCustomerController.class.getName());

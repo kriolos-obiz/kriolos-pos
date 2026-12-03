@@ -39,6 +39,7 @@ import javax.swing.JComponent;
  *
  * @author KriolOS Team
  */
+@SuppressWarnings("deprecation")
 public class CoreSaleLayoutFactory implements SaleLayoutFactory {
 
     public static final String SIMPLE = "simple";

@@ -81,7 +81,8 @@ import javax.swing.event.ListSelectionEvent;
  *
  * @author KriolOS
  */
-public class JTicketsFinderPanel extends JPanel implements EditorCreator {
+@SuppressWarnings({"rawtypes", "unchecked"})
+public class JTicketsFinderPanel extends JPanel implements EditorCreator<Object> {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -751,7 +752,7 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
 
         Date date;
         try {
-            date = (Date) Formats.TIMESTAMP.parseValue(jTxtStartDate.getText());
+            date = Formats.TIMESTAMP.parseValue(jTxtStartDate.getText());
         } catch (BasicException e) {
             date = null;
         }
@@ -767,7 +768,7 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
 
         Date date;
         try {
-            date = (Date) Formats.TIMESTAMP.parseValue(jTxtEndDate.getText());
+            date = Formats.TIMESTAMP.parseValue(jTxtEndDate.getText());
         } catch (BasicException e) {
             date = null;
         }
@@ -870,7 +871,7 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
         return jLblReturnCount;
     }
 
-    public ListProvider getListProvider() {
+    public ListProvider<?> getListProvider() {
         return lpr;
     }
 

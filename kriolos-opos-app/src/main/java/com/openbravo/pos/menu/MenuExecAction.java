@@ -28,6 +28,7 @@ import javax.swing.ImageIcon;
  * @author adrianromero
  */
 public class MenuExecAction extends AbstractAction {
+    private static final long serialVersionUID = 1L;
 
     private final AppUserView appUserView;
     private final String m_sMyView;

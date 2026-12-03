@@ -33,6 +33,7 @@ import java.util.Date;
  * @author JG uniCenta
  */
 public class JParamsDatesInterval extends javax.swing.JPanel implements ReportEditorCreator {
+    private static final long serialVersionUID = 1L;
 
     /** Creates new form JParamsClosedPos */
     public JParamsDatesInterval() {
@@ -76,8 +77,8 @@ public class JParamsDatesInterval extends javax.swing.JPanel implements ReportEd
      * @return
      */
     @Override
-    public SerializerWrite getSerializerWrite() {
-        return new SerializerWriteBasic(new Datas[] {Datas.OBJECT, Datas.TIMESTAMP, Datas.OBJECT, Datas.TIMESTAMP});
+    public SerializerWrite<?> getSerializerWrite() {
+        return new SerializerWriteBasic(new Datas<?>[] {Datas.OBJECT, Datas.TIMESTAMP, Datas.OBJECT, Datas.TIMESTAMP});
     }
 
     /**
@@ -204,7 +205,7 @@ public class JParamsDatesInterval extends javax.swing.JPanel implements ReportEd
 
         Date date;
         try {
-            date = (Date) Formats.TIMESTAMP.parseValue(jTxtStartDate.getText());
+            date = Formats.TIMESTAMP.parseValue(jTxtStartDate.getText());
         } catch (BasicException e) {
             date = null;
         }
@@ -218,7 +219,7 @@ public class JParamsDatesInterval extends javax.swing.JPanel implements ReportEd
 
         Date date;
         try {
-            date = (Date) Formats.TIMESTAMP.parseValue(jTxtEndDate.getText());
+            date = Formats.TIMESTAMP.parseValue(jTxtEndDate.getText());
         } catch (BasicException e) {
             date = null;
         }

@@ -28,6 +28,7 @@ import javax.swing.JPanel;
  * @author  Mikel Irurita
  */
 public class ConfigPaymentPanelEmpty extends javax.swing.JPanel implements PaymentConfiguration {
+    private static final long serialVersionUID = 1L;
 
     public ConfigPaymentPanelEmpty() {
         initComponents();

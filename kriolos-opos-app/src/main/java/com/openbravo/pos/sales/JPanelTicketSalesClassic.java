@@ -34,6 +34,7 @@ import javax.swing.event.ListSelectionListener;
  *
  * @author JG uniCenta, KriolOS Team
  */
+@SuppressWarnings("deprecation")
 public class JPanelTicketSalesClassic extends JPanelTicket {
 
     private static final long serialVersionUID = 1L;

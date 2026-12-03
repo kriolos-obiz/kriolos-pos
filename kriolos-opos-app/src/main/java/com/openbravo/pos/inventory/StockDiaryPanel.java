@@ -28,6 +28,7 @@ import com.openbravo.pos.panels.JPanelTable;
  * @author adrianromero
  */
 public class StockDiaryPanel extends JPanelTable {
+    private static final long serialVersionUID = 1L;
     
     private StockDiaryEditor jeditor;    
     private StockService stockService;

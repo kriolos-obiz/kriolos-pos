@@ -77,6 +77,7 @@ import com.openbravo.pos.sales.shared.JTicketsBagSharedPanel;
  *
  * @author KriolOS Team
  */
+@SuppressWarnings("removal")
 public class ModernOne extends JPanel implements JPanelView, TicketsEditor {
 
     private static final long serialVersionUID = 1L;

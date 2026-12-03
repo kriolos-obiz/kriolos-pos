@@ -75,7 +75,9 @@ import javax.swing.table.TableModel;
  * @author jack gerrard
  * @author KriolOS (Modernized Layout)
  */
+@SuppressWarnings({"deprecation", "removal"})
 public class StockManagement extends JPanel implements JPanelView {
+    private static final long serialVersionUID = 1L;
 
     private final static Logger LOGGER = Logger.getLogger(StockManagement.class.getName());
 
@@ -92,12 +94,12 @@ public class StockManagement extends JPanel implements JPanelView {
     private final TicketParser m_TTP;
 
     private final CatalogSelector m_cat;
-    private final ComboBoxValModel m_ReasonModel;
+    private final ComboBoxValModel<Object> m_ReasonModel;
 
-    private ComboBoxValModel m_LocationsModel;
-    private ComboBoxValModel m_LocationsModelDes;
+    private ComboBoxValModel<Object> m_LocationsModel;
+    private ComboBoxValModel<Object> m_LocationsModelDes;
 
-    private ComboBoxValModel m_SuppliersModel;
+    private ComboBoxValModel<Object> m_SuppliersModel;
 
     private final JInventoryLines m_invlines = new JInventoryLines();
 
@@ -151,10 +153,10 @@ public class StockManagement extends JPanel implements JPanelView {
         lblTotalQtyValue.setText(null);
         lbTotalValue.setText(null);
 
-        m_LocationsModel = new ComboBoxValModel();
-        m_LocationsModelDes = new ComboBoxValModel();
+        m_LocationsModel = new ComboBoxValModel<>();
+        m_LocationsModelDes = new ComboBoxValModel<>();
 
-        m_ReasonModel = new ComboBoxValModel();
+        m_ReasonModel = new ComboBoxValModel<>();
 
         m_ReasonModel.add(MovementReason.IN_PURCHASE);                          //Supplier Purchase
         m_ReasonModel.add(MovementReason.OUT_SALE);                             //Sale
@@ -171,7 +173,7 @@ public class StockManagement extends JPanel implements JPanelView {
 
         m_jreason.setModel(m_ReasonModel);
 
-        m_SuppliersModel = new ComboBoxValModel();
+        m_SuppliersModel = new ComboBoxValModel<>();
 
         m_cat = new JCatalog(app);
         m_cat.addActionListener(new CatalogListener());
@@ -194,13 +196,13 @@ public class StockManagement extends JPanel implements JPanelView {
 
         java.util.List<LocationInfo> l = stockService.getLocationsListAll();
 
-        m_LocationsModel = new ComboBoxValModel<LocationInfo>(l);
+        m_LocationsModel = new ComboBoxValModel<>(l);
         m_jLocation.setModel(m_LocationsModel);
-        m_LocationsModelDes = new ComboBoxValModel(l);
+        m_LocationsModelDes = new ComboBoxValModel<>(l);
         m_jLocationDes.setModel(m_LocationsModelDes);
 
         List<SupplierInfo> sl = m_dlSuppliers.getSupplierListAll();
-        m_SuppliersModel = new ComboBoxValModel<SupplierInfo>(sl);
+        m_SuppliersModel = new ComboBoxValModel<>(sl);
         m_jSupplier.setModel(m_SuppliersModel);
 
         stateToInsert();
@@ -913,7 +915,7 @@ public class StockManagement extends JPanel implements JPanelView {
     private void m_jbtndateActionPerformed(java.awt.event.ActionEvent evt) {                                           
         Date date;
         try {
-            date = (Date) Formats.TIMESTAMP.parseValue(m_jdate.getText());
+            date = Formats.TIMESTAMP.parseValue(m_jdate.getText());
         } catch (BasicException e) {
             date = null;
         }
@@ -1041,14 +1043,14 @@ public class StockManagement extends JPanel implements JPanelView {
     private javax.swing.JButton m_jEditLine;
     private javax.swing.JButton m_jEnter;
     private javax.swing.JButton m_jList;
-    private javax.swing.JComboBox m_jLocation;
-    private javax.swing.JComboBox m_jLocationDes;
-    private javax.swing.JComboBox m_jSupplier;
+    private javax.swing.JComboBox<Object> m_jLocation;
+    private javax.swing.JComboBox<Object> m_jLocationDes;
+    private javax.swing.JComboBox<Object> m_jSupplier;
     private javax.swing.JTextField m_jSupplierDoc;
     private javax.swing.JButton m_jbtndate;
     private javax.swing.JLabel m_jcodebar;
     private javax.swing.JTextField m_jdate;
-    private javax.swing.JComboBox m_jreason;
+    private javax.swing.JComboBox<Object> m_jreason;
     private javax.swing.JLabel webLblQty;
     private javax.swing.JLabel webLblValue;
     public CatalogService getCatalogService() {

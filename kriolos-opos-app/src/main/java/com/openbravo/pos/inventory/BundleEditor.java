@@ -40,7 +40,8 @@ import java.util.UUID;
  * @author jaroslawwozniak
  * @author KriolOS
  */
-public class BundleEditor extends javax.swing.JPanel implements EditorRecord {
+@SuppressWarnings("removal")
+public class BundleEditor extends javax.swing.JPanel implements EditorRecord<Object> {
 
     private static final long serialVersionUID = 1L;
 
@@ -236,7 +237,7 @@ public class BundleEditor extends javax.swing.JPanel implements EditorRecord {
         }
         String trimmed = text.trim();
         try {
-            return (Double) Formats.DOUBLE.parseValue(trimmed);
+            return Formats.DOUBLE.parseValue(trimmed);
         } catch (Exception e) {
             try {
                 return Double.parseDouble(trimmed.replace(',', '.'));

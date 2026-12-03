@@ -65,16 +65,17 @@ import javax.swing.filechooser.FileNameExtensionFilter;
  *
  * @author Jack Gerrard
  */
-public final class ProductsEditor extends javax.swing.JPanel implements EditorRecord {
+@SuppressWarnings({"deprecation", "removal"})
+public final class ProductsEditor extends javax.swing.JPanel implements EditorRecord<Object> {
 
     private static final Logger LOGGER = Logger.getLogger(ProductsEditor.class.getName());
     private static final long serialVersionUID = 1L;
 
-    private ComboBoxValModel m_CategoryModel;
-    private ComboBoxValModel taxcatmodel;
-    private ComboBoxValModel attmodel;
-    private ComboBoxValModel m_SuppliersModel;
-    private ComboBoxValModel m_UomModel;
+    private ComboBoxValModel<Object> m_CategoryModel;
+    private ComboBoxValModel<Object> taxcatmodel;
+    private ComboBoxValModel<Object> attmodel;
+    private ComboBoxValModel<Object> m_SuppliersModel;
+    private ComboBoxValModel<Object> m_UomModel;
 
     private String productId;
     private Double prodPricesell;
@@ -120,11 +121,11 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
 
         initComponents();
         
-        m_CategoryModel = new ComboBoxValModel();
-        taxcatmodel = new ComboBoxValModel();
-        attmodel = new ComboBoxValModel();
-        m_SuppliersModel = new ComboBoxValModel();
-        m_UomModel = new ComboBoxValModel();
+        m_CategoryModel = new ComboBoxValModel<>();
+        taxcatmodel = new ComboBoxValModel<>();
+        attmodel = new ComboBoxValModel<>();
+        m_SuppliersModel = new ComboBoxValModel<>();
+        m_UomModel = new ComboBoxValModel<>();
 
 // Tab General        
         m_jRef.getDocument().addDocumentListener(dirty);
@@ -284,20 +285,20 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
 
         taxeslogic = new TaxesLogic(taxService.getTaxListAll());
 
-        m_CategoryModel = new ComboBoxValModel(catalogService.getCategoriesListAll());
+        m_CategoryModel = new ComboBoxValModel<>(catalogService.getCategoriesListAll());
         m_jCategory.setModel(m_CategoryModel);
   
-        taxcatmodel = new ComboBoxValModel(taxService.getTaxCategoriesListAll());
+        taxcatmodel = new ComboBoxValModel<>(taxService.getTaxCategoriesListAll());
         m_jTax.setModel(taxcatmodel);
 
-        attmodel = new ComboBoxValModel(catalogService.getAttributeSetListAll());
+        attmodel = new ComboBoxValModel<>(catalogService.getAttributeSetListAll());
         attmodel.add(0, null);
         m_jAtt.setModel(attmodel);
 
-        m_SuppliersModel = new ComboBoxValModel(dlSuppliers.getSupplierListAll());
+        m_SuppliersModel = new ComboBoxValModel<>(dlSuppliers.getSupplierListAll());
         m_jSupplier.setModel(m_SuppliersModel);
 
-        m_UomModel = new ComboBoxValModel(catalogService.getUomListAll());
+        m_UomModel = new ComboBoxValModel<>(catalogService.getUomListAll());
         m_jUom.setModel(m_UomModel);
 
         String pId = null;
@@ -849,6 +850,7 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
     }
 
     class StockTableModel extends AbstractTableModel {
+        private static final long serialVersionUID = 1L;
 
         String loc = AppLocal.getIntString("label.tblProdHeaderCol1");
         String qty = AppLocal.getIntString("label.tblProdHeaderCol2");
@@ -1236,16 +1238,16 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         m_jRef = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
         m_jCode = new javax.swing.JTextField();
-        m_jCodetype = new javax.swing.JComboBox();
+        m_jCodetype = new javax.swing.JComboBox<>();
         jLabel2 = new javax.swing.JLabel();
         m_jName = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
-        m_jCategory = new javax.swing.JComboBox();
+        m_jCategory = new javax.swing.JComboBox<>();
         jLabel13 = new javax.swing.JLabel();
-        m_jAtt = new javax.swing.JComboBox();
+        m_jAtt = new javax.swing.JComboBox<>();
         m_jVerpatrib = new javax.swing.JCheckBox();
         jLabel17 = new javax.swing.JLabel();
-        m_jSupplier = new javax.swing.JComboBox();
+        m_jSupplier = new javax.swing.JComboBox<>();
         jBtnSupplier = new javax.swing.JButton();
         m_jTitle = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
@@ -1255,7 +1257,7 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         jLabel14 = new javax.swing.JLabel();
         m_jConstant = new javax.swing.JCheckBox();
         webLabel1 = new javax.swing.JLabel();
-        m_jPrintTo = new javax.swing.JComboBox();
+        m_jPrintTo = new javax.swing.JComboBox<>();
         m_jSendStatus = new javax.swing.JCheckBox();
         m_jPrintKB = new javax.swing.JCheckBox();
         pricePanel = new javax.swing.JPanel();
@@ -1265,9 +1267,9 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         m_jGrossProfit = new javax.swing.JTextField();
         jLabel22 = new javax.swing.JLabel();
         jLabel26 = new javax.swing.JLabel();
-        m_jUom = new javax.swing.JComboBox();
+        m_jUom = new javax.swing.JComboBox<>();
         jLabel7 = new javax.swing.JLabel();
-        m_jTax = new javax.swing.JComboBox();
+        m_jTax = new javax.swing.JComboBox<>();
         jLabel16 = new javax.swing.JLabel();
         m_jPriceSellTax = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
@@ -1363,7 +1365,7 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         });
 
         m_jCodetype.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        m_jCodetype.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "EAN-13", "EAN-8", "CODE128", "Upc-A", "Upc-E" }));
+        m_jCodetype.setModel(new javax.swing.DefaultComboBoxModel<Object>(new String[] { "EAN-13", "EAN-8", "CODE128", "Upc-A", "Upc-E" }));
         m_jCodetype.setPreferredSize(new java.awt.Dimension(80, 30));
 
         jLabel2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
@@ -1463,7 +1465,7 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         webLabel1.setPreferredSize(new java.awt.Dimension(130, 30));
 
         m_jPrintTo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        m_jPrintTo.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "0", "1", "2", "3", "4", "5", "6" }));
+        m_jPrintTo.setModel(new javax.swing.DefaultComboBoxModel<Object>(new String[] { "0", "1", "2", "3", "4", "5", "6" }));
         m_jPrintTo.setPreferredSize(new java.awt.Dimension(50, 30));
 
         m_jSendStatus.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
@@ -2346,7 +2348,7 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         dialog.setVisible(true);
 
         if (dialog.getSelectedSupplier() != null) {
-            m_SuppliersModel = new ComboBoxValModel(dlSuppliers.getSupplierListAll());
+            m_SuppliersModel = new ComboBoxValModel<>(dlSuppliers.getSupplierListAll());
             m_jSupplier.setModel(m_SuppliersModel);
         }
     }
@@ -2435,13 +2437,13 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTable jTableProductStock;
-    private javax.swing.JComboBox m_jAtt;
+    private javax.swing.JComboBox<Object> m_jAtt;
     private javax.swing.JCheckBox m_jCOM;
     private javax.swing.JTextField m_jCatalogOrder;
-    private javax.swing.JComboBox m_jCategory;
+    private javax.swing.JComboBox<Object> m_jCategory;
     private javax.swing.JCheckBox m_jCheckWarrantyReceipt;
     private javax.swing.JTextField m_jCode;
-    private javax.swing.JComboBox m_jCodetype;
+    private javax.swing.JComboBox<Object> m_jCodetype;
     private javax.swing.JCheckBox m_jConstant;
     private javax.swing.JTextArea m_jDisplay;
     private javax.swing.JTextField m_jGrossProfit;
@@ -2452,17 +2454,17 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
     private javax.swing.JTextField m_jPriceSell;
     private javax.swing.JTextField m_jPriceSellTax;
     private javax.swing.JCheckBox m_jPrintKB;
-    private javax.swing.JComboBox m_jPrintTo;
+    private javax.swing.JComboBox<Object> m_jPrintTo;
     private javax.swing.JTextField m_jRef;
     private javax.swing.JCheckBox m_jScale;
     private javax.swing.JCheckBox m_jSendStatus;
     private javax.swing.JCheckBox m_jService;
     private javax.swing.JTextField m_jStockUnits;
-    private javax.swing.JComboBox m_jSupplier;
-    private javax.swing.JComboBox m_jTax;
+    private javax.swing.JComboBox<Object> m_jSupplier;
+    private javax.swing.JComboBox<Object> m_jTax;
     private javax.swing.JTextField m_jTextTip;
     private javax.swing.JLabel m_jTitle;
-    private javax.swing.JComboBox m_jUom;
+    private javax.swing.JComboBox<Object> m_jUom;
     private javax.swing.JCheckBox m_jVerpatrib;
     private javax.swing.JCheckBox m_jVprice;
     private javax.swing.JButton m_jbtndate;

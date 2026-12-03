@@ -37,6 +37,7 @@ import javax.swing.event.DocumentListener;
  * @author  adrianromero
  */
 public class JParamsCustomer extends javax.swing.JPanel implements ReportEditorCreator {
+    private static final long serialVersionUID = 1L;
     
     private CustomerService customerService;
     @Deprecated
@@ -90,8 +91,8 @@ public class JParamsCustomer extends javax.swing.JPanel implements ReportEditorC
      * @return
      */
     @Override
-    public SerializerWrite getSerializerWrite() {
-        return new SerializerWriteBasic(new Datas[] {Datas.OBJECT, Datas.STRING, Datas.OBJECT, Datas.STRING});
+    public SerializerWrite<?> getSerializerWrite() {
+        return new SerializerWriteBasic(new Datas<?>[] {Datas.OBJECT, Datas.STRING, Datas.OBJECT, Datas.STRING});
     }
 
     /**

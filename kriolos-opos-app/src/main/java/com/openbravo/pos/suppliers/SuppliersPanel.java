@@ -101,7 +101,7 @@ public class SuppliersPanel extends JPanelTable {
     }
     
     @Override
-    public ComparatorCreator getComparatorCreator() {
+    public ComparatorCreator<?> getComparatorCreator() {
         return tsuppliers.getComparatorCreator(new int[]{1, 2, 3, 4});
     }
     
