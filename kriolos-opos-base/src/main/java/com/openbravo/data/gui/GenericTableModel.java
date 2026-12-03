@@ -17,7 +17,6 @@
 package com.openbravo.data.gui;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
@@ -67,7 +66,7 @@ public class GenericTableModel<T> extends AbstractTableModel {
          * @param source the source to retrieve the value from
          * @return the value provided by the source
          */
-        public TARGET apply(SOURCE source);
+        TARGET apply(SOURCE source);
     }
 
 }

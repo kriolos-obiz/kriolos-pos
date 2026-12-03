@@ -28,5 +28,5 @@ public interface JNumberEventListener extends EventListener {
      *
      * @param e
      */
-    public void keyPerformed(JNumberEvent e);
+    void keyPerformed(JNumberEvent e);
 }

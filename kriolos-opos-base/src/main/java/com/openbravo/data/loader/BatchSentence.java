@@ -80,7 +80,7 @@ public abstract class BatchSentence extends BaseSentence<BasicException> {
         }
 
         @Override
-        public java.util.Date getTimestamp(int columnIndex) throws BasicException {
+        public Date getTimestamp(int columnIndex) throws BasicException {
             throw new BasicException(AppLocal.getIntString(L10N_EXCEPTION_NODATASET));
         }
         

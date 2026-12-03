@@ -26,39 +26,31 @@ public interface SessionDB {
      *
      * @return
      */
-    public String TRUE();
+    String TRUE();
 
     /**
      *
      * @return
      */
-    public String FALSE();
+    String FALSE();
 
     /**
      *
      * @return
      */
-    public String INTEGER_NULL();
+    String INTEGER_NULL();
 
     /**
      *
      * @return
      */
-    public String CHAR_NULL();
+    String CHAR_NULL();
 
     /**
      *
      * @return
      */
-    public String getName();
-
-    /**
-     *
-     * @param s
-     * @param sequence
-     * @return
-     */
-    public SentenceFind<?> getSequenceSentence(Session s, String sequence);
+    String getName();
 
     /**
      *
@@ -66,7 +58,15 @@ public interface SessionDB {
      * @param sequence
      * @return
      */
-    public SentenceExec resetSequenceSentence(Session s, String sequence);
+    SentenceFind<?> getSequenceSentence(Session s, String sequence);
+
+    /**
+     *
+     * @param s
+     * @param sequence
+     * @return
+     */
+    SentenceExec resetSequenceSentence(Session s, String sequence);
     
 }
 

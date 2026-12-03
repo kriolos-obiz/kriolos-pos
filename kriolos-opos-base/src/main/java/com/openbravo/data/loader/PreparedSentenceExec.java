@@ -70,79 +70,6 @@ public class PreparedSentenceExec<W extends Object, T> extends JDBCBaseSentence<
         this.serread = serread;
     }
 
-    /**
-     *
-     * @return @throws BasicException
-     */
-    private int exec1() throws BasicException {
-        int rowsAffected = 0;
-        try (PreparedStatement preparedStatement = session.getConnection().prepareStatement(sql)) {
-            rowsAffected = preparedStatement.executeUpdate();
-        } catch (SQLException sqlex) {
-            LOGGER.log(System.Logger.Level.WARNING, "Exception while execute SQL: " + sql, sqlex);
-            throw new BasicException(sqlex);
-        } catch (Exception ex) {
-            LOGGER.log(System.Logger.Level.WARNING, "Exception while execute SQL: " + sql, ex);
-            throw new BasicException(ex);
-        }
-
-        return rowsAffected;
-    }
-
-    /**
-     *
-     * @param param
-     * @return
-     * @throws BasicException
-     */
-    @SuppressWarnings("unchecked")
-    private int exec2(Object param) throws BasicException {
-        int rowsAffected = 0;
-
-        if (param instanceof Object[]) {
-            rowsAffected = exec((Object[]) param);
-        } else {
-            try (PreparedStatement preparedStatement = session.getConnection().prepareStatement(sql)) {
-                //preBuilder.prepare(preparedStatement, param);
-                if (serwrite != null) {
-                    ((SerializerWrite<Object>) serwrite).writeValues(new PreparedSentenceDataWrite(preparedStatement), param);
-                }
-
-                rowsAffected = preparedStatement.executeUpdate();
-                preparedStatement.getConnection().commit();
-            } catch (SQLException sqlex) {
-                LOGGER.log(System.Logger.Level.WARNING, "Exception while execute SQL: " + sql, sqlex);
-                throw new BasicException(sqlex);
-            }
-        }
-
-        return rowsAffected;
-    }
-
-    /**
-     *
-     * @param params
-     * @return
-     * @throws BasicException
-     */
-    @SuppressWarnings("unchecked")
-    private int exec(Object[] params) throws BasicException {
-        int rowsAffected = 0;
-
-        LOGGER.log(System.Logger.Level.INFO, "SQL: " + sql);
-        try (PreparedStatement preparedStatement = session.getConnection().prepareStatement(sql)) {
-            if (serwrite != null) {
-                ((SerializerWrite<Object>) serwrite).writeValues(new PreparedSentenceDataWrite(preparedStatement), params);
-            }
-            rowsAffected = preparedStatement.executeUpdate();
-        } catch (SQLException sqlex) {
-            LOGGER.log(System.Logger.Level.WARNING, "Exception while execute SQL: " + sql, sqlex);
-            throw new BasicException(sqlex);
-        }
-
-        return rowsAffected;
-    }
-
     @Override
     public DataResultSet<T> moreResults() throws BasicException {
         DataResultSet<T> result = null;
@@ -235,8 +162,7 @@ public class PreparedSentenceExec<W extends Object, T> extends JDBCBaseSentence<
             int parameterCount = preparedStatement.getParameterMetaData().getParameterCount();
             LOGGER.log(System.Logger.Level.WARNING, "Prepare statement has params total: " + parameterCount);
             if (paramsSize != parameterCount) {
-                //TODO MUST COMPARE PARAMETER AND THROW EXCEPTION
-                //throw new BasicException("SQL statement missing paramters: ");
+                LOGGER.log(System.Logger.Level.WARNING, "SQL statement parameter mismatch: expected {0}, provided {1}", parameterCount, paramsSize);
             }
             for (int posi = 0; posi < parameterCount; posi++) {
 

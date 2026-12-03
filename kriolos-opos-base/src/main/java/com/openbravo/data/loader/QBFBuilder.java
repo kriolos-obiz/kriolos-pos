@@ -17,7 +17,6 @@ package com.openbravo.data.loader;
 
 import com.openbravo.basic.AppLocal;
 import com.openbravo.basic.BasicException;
-import java.util.logging.Logger;
 
 /**
  *
@@ -25,8 +24,6 @@ import java.util.logging.Logger;
  */
 public class QBFBuilder implements ISQLBuilderStatic {
 
-    private static final Logger LOGGER = Logger.getLogger("com.openbravo.data.loader.QBFBuilder");
-    
     private final String m_sSentNullFilter;     // For null filter
     private final String m_sSentBeginPart;      // m_sSentBeginPart + ( filtro ) + m_sSentEndPart
     private final String m_sSentEndPart;
@@ -203,12 +200,6 @@ public class QBFBuilder implements ISQLBuilderStatic {
             }
 
             return sFilter.toString();
-        }
-
-        private void logMissinQBF(int paramIndex, Object value) {
-            String valueS = value != null ? value.toString() : "null";
-            LOGGER.warning(String.format("Expected comparator for QBF on paramIndex: %d value: %s",
-                    paramIndex, valueS));
         }
 
         private String exceptionMessage(int paramIndex, Object value) {

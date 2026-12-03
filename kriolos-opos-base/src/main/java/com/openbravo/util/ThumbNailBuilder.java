@@ -229,7 +229,7 @@ public class ThumbNailBuilder {
      * @return Image
      */
     public static BufferedImage createImage(int width, int height) {
-        return ThumbNailBuilder.createImage(width, height, Color.WHITE);
+        return createImage(width, height, Color.WHITE);
     }
 
     public static BufferedImage createImage(int width, int height, Color color) {

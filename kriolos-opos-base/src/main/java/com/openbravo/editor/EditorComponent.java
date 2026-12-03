@@ -28,28 +28,28 @@ public interface EditorComponent {
      *
      * @param ed
      */
-    public void addEditorKeys(EditorKeys ed);    
+    void addEditorKeys(EditorKeys ed);    
 
     /**
      *
      * @return
      */
-    public Component getComponent();
+    Component getComponent();
     
     /**
      *
      */
-    public void deactivate();
+    void deactivate();
 
     /**
      *
      * @param c
      */
-    public void typeChar(char c);
+    void typeChar(char c);
 
     /**
      *
      * @param c
      */
-    public void transChar(char c);
+    void transChar(char c);
 }

@@ -22,5 +22,5 @@ package com.openbravo.data.user;
  */
 @FunctionalInterface
 public interface EditorListener extends java.util.EventListener {
-    public void updateValue(Object value); 
+    void updateValue(Object value); 
 }

@@ -22,5 +22,5 @@ package com.openbravo.data.loader;
  */
 @FunctionalInterface
 public interface IKeyGetter {
-    public Object getKey(Object value);
+    Object getKey(Object value);
 }

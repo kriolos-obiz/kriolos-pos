@@ -41,7 +41,7 @@ public class SerializerReadClass<T extends SerializableRead> implements Serializ
         try {
             sr = m_clazz.getDeclaredConstructor().newInstance();
             sr.readValues(dr);
-        } catch (java.lang.InstantiationException | IllegalAccessException | ClassCastException | NoSuchMethodException | SecurityException | IllegalArgumentException | InvocationTargetException ex) {
+        } catch (InstantiationException | IllegalAccessException | ClassCastException | NoSuchMethodException | SecurityException | IllegalArgumentException | InvocationTargetException ex) {
             LOGGER.log(Level.WARNING, "Exception on casting or read value ", ex);
         }
         

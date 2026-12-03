@@ -195,7 +195,7 @@ public abstract class Formats<T> {
      * ZoneId.systemDefault()).
      * @return A localized formatted String representation of the temporal mark.
      */
-    public String formatLegacyDate(java.util.Date legacyDate, DateTimeFormatter formatter, java.time.ZoneId zoneId) {
+    public String formatLegacyDate(Date legacyDate, DateTimeFormatter formatter, java.time.ZoneId zoneId) {
         if (legacyDate == null || formatter == null || zoneId == null) {
             return "";
         }
@@ -210,7 +210,7 @@ public abstract class Formats<T> {
         return formatter.format(zonedDateTime);
     }
 
-    public String formatLegacyDate(java.util.Date legacyDate, DateTimeFormatter formatter) {
+    public String formatLegacyDate(Date legacyDate, DateTimeFormatter formatter) {
         return formatLegacyDate(legacyDate, formatter, getZoneId());
     }
 
@@ -228,7 +228,7 @@ public abstract class Formats<T> {
      * @return A re-instantiated legacy java.util.Date object tracking the
      * mapped timestamp.
      */
-    protected java.util.Date parseToLegacyDate(String dateText, DateTimeFormatter formatter, java.time.ZoneId zoneId) throws ParseException {
+    protected Date parseToLegacyDate(String dateText, DateTimeFormatter formatter, java.time.ZoneId zoneId) throws ParseException {
         if (dateText == null || formatter == null || zoneId == null) {
             return null;
         }
@@ -245,18 +245,18 @@ public abstract class Formats<T> {
             java.time.Instant instant = zonedDateTime.toInstant();
 
             // 4. Feeds the instant factory into the legacy constructor to rebuild the historical Date object
-            return java.util.Date.from(instant);
+            return Date.from(instant);
         } catch (java.time.format.DateTimeParseException ex) {
             throw new ParseException(ex.getParsedString(), ex.getErrorIndex());
         }
     }
 
-    protected java.util.Date parseToLegacyDate(String dateText, DateTimeFormatter formatter) throws ParseException {
+    protected Date parseToLegacyDate(String dateText, DateTimeFormatter formatter) throws ParseException {
         return parseToLegacyDate(dateText, formatter, getZoneId());
     }
 
     public static double fixDecimals(Number value) {
-        return Math.rint((value).doubleValue() * 1000000.0) / 1000000.0;
+        return Math.rint(value.doubleValue() * 1000000.0) / 1000000.0;
     }
 
     public static int getCurrencyDecimals() {
@@ -416,7 +416,7 @@ public abstract class Formats<T> {
         @Override
         protected String formatValueInt(Double value) {
             synchronized (DOUBLE_LOCK) {
-                return m_doubleformat.format(Formats.fixDecimals((Number) value)); // quickfix for 3838
+                return m_doubleformat.format(fixDecimals((Number) value)); // quickfix for 3838
             }
         }
 
@@ -438,7 +438,7 @@ public abstract class Formats<T> {
         @Override
         protected String formatValueInt(Double value) {
             synchronized (PERCENT_LOCK) {
-                return m_percentformat.format(Formats.fixDecimals((Number) value)); // quickfix for 3838
+                return m_percentformat.format(fixDecimals((Number) value)); // quickfix for 3838
             }
         }
 
@@ -467,7 +467,7 @@ public abstract class Formats<T> {
         @Override
         protected String formatValueInt(Double value) {
             synchronized (CURRENCY_LOCK) {
-                return m_currencyformat.format(Formats.fixDecimals((Number) value));
+                return m_currencyformat.format(fixDecimals((Number) value));
             }
         }
 

@@ -133,6 +133,7 @@ public class ResultSetHelper {
             m_ResultSet.absolute(m_MaxRows);
             m_RowCount = m_ResultSet.getRow();
           } catch (Exception ex) {
+              java.util.logging.Logger.getLogger(ResultSetHelper.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", ex);
             // ignore it
           }
         } else {
@@ -143,7 +144,7 @@ public class ResultSetHelper {
         // sometimes, e.g. with a "desc <table>", we can't use absolute(int)
         // and getRow()???
         try {
-          if ((m_RowCount == 0) && (m_ResultSet.first())) {
+          if ((m_RowCount == 0) && m_ResultSet.first()) {
             m_RowCount = 1;
             while (m_ResultSet.next()) {
               m_RowCount++;
@@ -151,15 +152,16 @@ public class ResultSetHelper {
                 break;
               }
             }
-            ;
           }
         } catch (Exception e) {
+            java.util.logging.Logger.getLogger(ResultSetHelper.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", e);
           // ignore it
         }
       }
 
       m_Initialized = true;
     } catch (Exception ex) {
+        java.util.logging.Logger.getLogger(ResultSetHelper.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", ex);
       // ignore it
     }
   }
@@ -235,7 +237,7 @@ public class ResultSetHelper {
    * @return true if there's a limit
    */
   public boolean hasMaxRows() {
-    return (m_MaxRows > 0);
+    return m_MaxRows > 0;
   }
 
   /**

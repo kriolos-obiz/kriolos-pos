@@ -218,14 +218,14 @@ public class JEditorTextPanel extends JPanel {
      */
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
+        jPanel1 = new JPanel();
         jcmdCancel = new javax.swing.JButton();
         jcmdOK = new javax.swing.JButton();
-        jPanel2 = new javax.swing.JPanel();
-        jPanelGrid = new javax.swing.JPanel();
-        jPanelKe = new javax.swing.JPanel();
-        jPanelInput = new javax.swing.JPanel();
-        m_jPanelTitle = new javax.swing.JPanel();
+        jPanel2 = new JPanel();
+        jPanelGrid = new JPanel();
+        jPanelKe = new JPanel();
+        jPanelInput = new JPanel();
+        m_jPanelTitle = new JPanel();
         m_lblMessage = new javax.swing.JLabel();
 
         // Root size intentionally omitted: PosUIModal calls pack() which computes
@@ -239,8 +239,8 @@ public class JEditorTextPanel extends JPanel {
         jcmdCancel.setMargin(new java.awt.Insets(8, 16, 8, 16));
         jcmdCancel.setPreferredSize(new java.awt.Dimension(80, 45));
         jcmdCancel.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdCancelActionPerformed(evt);
+            public void actionPerformed(ActionEvent evt) {
+                jcmdCancelActionPerformed();
             }
         });
         jPanel1.add(jcmdCancel);
@@ -250,8 +250,8 @@ public class JEditorTextPanel extends JPanel {
         jcmdOK.setMargin(new java.awt.Insets(8, 16, 8, 16));
         jcmdOK.setPreferredSize(new java.awt.Dimension(80, 45));
         jcmdOK.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdOKActionPerformed(evt);
+            public void actionPerformed(ActionEvent evt) {
+                jcmdOKActionPerformed();
             }
         });
         jPanel1.add(jcmdOK);
@@ -292,21 +292,21 @@ public class JEditorTextPanel extends JPanel {
         add(m_jPanelTitle, java.awt.BorderLayout.NORTH);
     }
 
-    private void jcmdOKActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jcmdOKActionPerformed() {
         handleAccept();
     }
 
-    private void jcmdCancelActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jcmdCancelActionPerformed() {
         handleCancel();
     }
 
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanelGrid;
-    private javax.swing.JPanel jPanelInput;
-    private javax.swing.JPanel jPanelKe;
+    private JPanel jPanel1;
+    private JPanel jPanel2;
+    private JPanel jPanelGrid;
+    private JPanel jPanelInput;
+    private JPanel jPanelKe;
     private javax.swing.JButton jcmdCancel;
     private javax.swing.JButton jcmdOK;
-    private javax.swing.JPanel m_jPanelTitle;
+    private JPanel m_jPanelTitle;
     private javax.swing.JLabel m_lblMessage;
 }

@@ -24,5 +24,5 @@ import com.openbravo.basic.BasicException;
  */
 @FunctionalInterface
 public interface ISQLBuilderStatic {
-    public String getSQL(SerializerWrite<?> sw, Object params) throws BasicException;     
+    String getSQL(SerializerWrite<?> sw, Object params) throws BasicException;     
 }

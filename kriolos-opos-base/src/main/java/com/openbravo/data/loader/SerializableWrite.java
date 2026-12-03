@@ -24,5 +24,5 @@ import com.openbravo.basic.BasicException;
  */
 @FunctionalInterface
 public interface SerializableWrite {
-    public void writeValues(DataWrite dp) throws BasicException;   
+    void writeValues(DataWrite dp) throws BasicException;   
 }

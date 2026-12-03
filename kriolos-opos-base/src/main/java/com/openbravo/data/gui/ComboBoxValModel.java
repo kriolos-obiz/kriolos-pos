@@ -135,7 +135,7 @@ public class ComboBoxValModel<E> extends AbstractListModel<E> implements ComboBo
      *
      */
     public void setSelectedFirst() {
-        m_selected = (m_aData.isEmpty()) ? null : m_aData.get(0);
+        m_selected = m_aData.isEmpty() ? null : m_aData.get(0);
     }
     
     /**

@@ -22,5 +22,5 @@ package com.openbravo.data.loader;
  */
 @FunctionalInterface
 public interface SerializableBuilder {
-    public SerializableRead createNew();
+    SerializableRead createNew();
 }

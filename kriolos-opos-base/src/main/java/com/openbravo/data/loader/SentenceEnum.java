@@ -28,26 +28,26 @@ public interface SentenceEnum {
      *
      * @throws BasicException
      */
-    public void load() throws BasicException;
+    void load() throws BasicException;
 
     /**
      *
      * @param params
      * @throws BasicException
      */
-    public void load(Object[] params) throws BasicException;
+    void load(Object[] params) throws BasicException;
 
     /**
      *
      * @return
      * @throws BasicException
      */
-    public Object getCurrent() throws BasicException;
+    Object getCurrent() throws BasicException;
 
     /**
      *
      * @return
      * @throws BasicException
      */
-    public boolean next() throws BasicException;    
+    boolean next() throws BasicException;    
 }

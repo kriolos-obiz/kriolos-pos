@@ -68,7 +68,7 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
             jbtnFirst.setRequestFocusEnabled(false);
             jbtnFirst.addActionListener(new java.awt.event.ActionListener() {
                 public void actionPerformed(java.awt.event.ActionEvent evt) {
-                    jbtnFirstActionPerformed(evt);
+                    jbtnFirstActionPerformed();
                 }
             });
             add(jbtnFirst);
@@ -84,7 +84,7 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
             jbtnPrev.setRequestFocusEnabled(false);
             jbtnPrev.addActionListener(new java.awt.event.ActionListener() {
                 public void actionPerformed(java.awt.event.ActionEvent evt) {
-                    jbtnPrevActionPerformed(evt);
+                    jbtnPrevActionPerformed();
                 }
             });
             add(jbtnPrev);
@@ -99,7 +99,7 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
         jbtnRefresh.setRequestFocusEnabled(false);
         jbtnRefresh.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jbtnRefreshActionPerformed(evt);
+                jbtnRefreshActionPerformed();
             }
         });
         add(jbtnRefresh);
@@ -114,7 +114,7 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
             jbtnNext.setRequestFocusEnabled(false);
             jbtnNext.addActionListener(new java.awt.event.ActionListener() {
                 public void actionPerformed(java.awt.event.ActionEvent evt) {
-                    jbtnNextActionPerformed(evt);
+                    jbtnNextActionPerformed();
                 }
             });
             add(jbtnNext);
@@ -130,7 +130,7 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
             jbtnLast.setRequestFocusEnabled(false);
             jbtnLast.addActionListener(new java.awt.event.ActionListener() {
                 public void actionPerformed(java.awt.event.ActionEvent evt) {
-                    jbtnLastActionPerformed(evt);
+                    jbtnLastActionPerformed();
                 }
             });
             add(jbtnLast);
@@ -149,7 +149,7 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
             jbtnReload.addActionListener(new java.awt.event.ActionListener() {
                 @Override
                 public void actionPerformed(java.awt.event.ActionEvent evt) {
-                    jbtnReloadActionPerformed(evt);
+                    jbtnReloadActionPerformed();
                 }
             });
             add(jbtnReload);
@@ -170,7 +170,7 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
             jbtnFind.setRequestFocusEnabled(false);
             jbtnFind.addActionListener(new java.awt.event.ActionListener() {
                 public void actionPerformed(java.awt.event.ActionEvent evt) {
-                    jbtnFindActionPerformed(evt);
+                    jbtnFindActionPerformed();
                 }
             });
             add(jbtnFind);  
@@ -187,7 +187,7 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
             jbtnSort.setRequestFocusEnabled(false);
             jbtnSort.addActionListener(new java.awt.event.ActionListener() {
                 public void actionPerformed(java.awt.event.ActionEvent evt) {
-                    jbtnSortActionPerformed(evt);
+                    jbtnSortActionPerformed();
                 }
             });
             add(jbtnSort);
@@ -238,7 +238,7 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
     }   
     
     @SuppressWarnings("unchecked")
-    private void jbtnSortActionPerformed(java.awt.event.ActionEvent evt) {                                         
+    private void jbtnSortActionPerformed() {                                         
         try {
             Comparator<?> c = JSortPanel.showMessage(this, m_cc);
             if (c != null) {
@@ -251,7 +251,7 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
     }
     
     @SuppressWarnings("unchecked")
-    private void jbtnFindActionPerformed(java.awt.event.ActionEvent evt) {                                         
+    private void jbtnFindActionPerformed() {                                         
         
         try {
             FindInfo<?> newFindInfo = JFindPanel.showMessage(this, m_LastFindInfo);
@@ -272,12 +272,12 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
         }           
     }                                        
 
-    private void jbtnRefreshActionPerformed(java.awt.event.ActionEvent evt) {                                            
+    private void jbtnRefreshActionPerformed() {                                            
        
         m_bd.actionReloadCurrent(this);       
     }                                           
 
-    private void jbtnReloadActionPerformed(java.awt.event.ActionEvent evt) {                                           
+    private void jbtnReloadActionPerformed() {                                           
 
         try {
             m_bd.actionLoad();
@@ -287,7 +287,7 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
         }
     }                                          
 
-    private void jbtnLastActionPerformed(java.awt.event.ActionEvent evt) {                                         
+    private void jbtnLastActionPerformed() {                                         
 
         try {
             m_bd.moveLast();
@@ -297,7 +297,7 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
         }
     }                                        
 
-    private void jbtnFirstActionPerformed(java.awt.event.ActionEvent evt) {                                          
+    private void jbtnFirstActionPerformed() {                                          
 
         try{
             m_bd.moveFirst();
@@ -307,7 +307,7 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
         }
     }                                         
 
-    private void jbtnPrevActionPerformed(java.awt.event.ActionEvent evt) {                                         
+    private void jbtnPrevActionPerformed() {                                         
         try {
             m_bd.movePrev();
         } catch (BasicException eD) {
@@ -316,7 +316,7 @@ public class JNavigator extends javax.swing.JPanel implements BrowseListener, St
         }       
     }                                        
 
-    private void jbtnNextActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jbtnNextActionPerformed() {
         try {
             m_bd.moveNext();
         } catch (BasicException eD) {

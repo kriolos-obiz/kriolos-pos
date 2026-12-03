@@ -29,7 +29,7 @@ import javax.swing.border.LineBorder;
  *
  * @author JG uniCenta
  */
-public class JCalendarPanel extends javax.swing.JPanel {
+public class JCalendarPanel extends JPanel {
 
     private static final long serialVersionUID = 1L;
 
@@ -270,7 +270,7 @@ public class JCalendarPanel extends javax.swing.JPanel {
         for(int i = 0; i < 42; i++) {
             JButtonDate jAux = new JButtonDate(dateclick);
             // jAux.setFont(new Font("Dialog", 1, 24));
-            jAux.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            jAux.setHorizontalAlignment(SwingConstants.CENTER);
             jAux.setText(null);
             jAux.setOpaque(true);
             jAux.setForeground((Color)UIManager.getDefaults().get("TextPane.foreground"));
@@ -284,7 +284,7 @@ public class JCalendarPanel extends javax.swing.JPanel {
         for(int iHead = 0; iHead < 7; iHead++) {
             JLabel JAuxHeader = new JLabel();
             //JAuxHeader.setFont(new Font("Dialog", 1, 24));
-            JAuxHeader.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+            JAuxHeader.setHorizontalAlignment(SwingConstants.CENTER);
             m_jDays[iHead] = JAuxHeader;
             m_jWeekDays.add(JAuxHeader);
         }
@@ -311,57 +311,57 @@ public class JCalendarPanel extends javax.swing.JPanel {
     private void initComponents() {
         setName("kriolos:base:calendar-panel");
 
-        jPanel1 = new javax.swing.JPanel();
-        m_jMonth = new javax.swing.JPanel();
-        m_jWeekDays = new javax.swing.JPanel();
-        m_jDates = new javax.swing.JPanel();
-        jPanel2 = new javax.swing.JPanel();
-        m_jLblMonth = new javax.swing.JLabel();
-        jPanel3 = new javax.swing.JPanel();
-        m_jActions = new javax.swing.JPanel();
+        jPanel1 = new JPanel();
+        m_jMonth = new JPanel();
+        m_jWeekDays = new JPanel();
+        m_jDates = new JPanel();
+        jPanel2 = new JPanel();
+        m_jLblMonth = new JLabel();
+        jPanel3 = new JPanel();
+        m_jActions = new JPanel();
 
-        setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
-        setLayout(new java.awt.BorderLayout());
+        setFont(new Font("Tahoma", 0, 12)); // NOI18N
+        setLayout(new BorderLayout());
 
-        jPanel1.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        jPanel1.setLayout(new java.awt.BorderLayout());
+        jPanel1.setBorder(BorderFactory.createEtchedBorder());
+        jPanel1.setLayout(new BorderLayout());
 
-        m_jMonth.setLayout(new java.awt.BorderLayout());
+        m_jMonth.setLayout(new BorderLayout());
 
-        m_jWeekDays.setLayout(new java.awt.GridLayout(1, 7));
-        m_jMonth.add(m_jWeekDays, java.awt.BorderLayout.NORTH);
+        m_jWeekDays.setLayout(new GridLayout(1, 7));
+        m_jMonth.add(m_jWeekDays, BorderLayout.NORTH);
 
-        m_jDates.setBackground(javax.swing.UIManager.getDefaults().getColor("TextPane.background"));
-        m_jDates.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        m_jDates.setLayout(new java.awt.GridLayout(6, 7));
-        m_jMonth.add(m_jDates, java.awt.BorderLayout.CENTER);
+        m_jDates.setBackground(UIManager.getDefaults().getColor("TextPane.background"));
+        m_jDates.setFont(new Font("Arial", 0, 12)); // NOI18N
+        m_jDates.setLayout(new GridLayout(6, 7));
+        m_jMonth.add(m_jDates, BorderLayout.CENTER);
 
-        jPanel1.add(m_jMonth, java.awt.BorderLayout.CENTER);
+        jPanel1.add(m_jMonth, BorderLayout.CENTER);
 
-        m_jLblMonth.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
+        m_jLblMonth.setFont(new Font("Dialog", 1, 14)); // NOI18N
         jPanel2.add(m_jLblMonth);
 
-        jPanel1.add(jPanel2, java.awt.BorderLayout.NORTH);
+        jPanel1.add(jPanel2, BorderLayout.NORTH);
 
-        add(jPanel1, java.awt.BorderLayout.CENTER);
+        add(jPanel1, BorderLayout.CENTER);
 
-        jPanel3.setLayout(new java.awt.BorderLayout());
+        jPanel3.setLayout(new BorderLayout());
 
-        m_jActions.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 5, 0, 5));
-        m_jActions.setLayout(new java.awt.GridLayout(0, 1, 0, 5));
-        jPanel3.add(m_jActions, java.awt.BorderLayout.NORTH);
+        m_jActions.setBorder(BorderFactory.createEmptyBorder(0, 5, 0, 5));
+        m_jActions.setLayout(new GridLayout(0, 1, 0, 5));
+        jPanel3.add(m_jActions, BorderLayout.NORTH);
 
-        add(jPanel3, java.awt.BorderLayout.LINE_END);
+        add(jPanel3, BorderLayout.LINE_END);
     }
     
     
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel m_jActions;
-    private javax.swing.JPanel m_jDates;
-    private javax.swing.JLabel m_jLblMonth;
-    private javax.swing.JPanel m_jMonth;
-    private javax.swing.JPanel m_jWeekDays;
+    private JPanel jPanel1;
+    private JPanel jPanel2;
+    private JPanel jPanel3;
+    private JPanel m_jActions;
+    private JPanel m_jDates;
+    private JLabel m_jLblMonth;
+    private JPanel m_jMonth;
+    private JPanel m_jWeekDays;
     
 }

@@ -35,6 +35,7 @@ class LocaleResources {
             try {
                 resource = ResourceBundle.getBundle(bundlename);
             } catch (Exception ex1) {
+                java.util.logging.Logger.getLogger(LocaleResources.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", ex1);
             }
         }
         return resource;
@@ -55,6 +56,7 @@ class LocaleResources {
             try {
                 return r.getString(sKey);
             } catch (MissingResourceException missingResourceException) {
+                java.util.logging.Logger.getLogger(LocaleResources.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", missingResourceException);
             }
         }
         return "** " + sKey + " **";
@@ -68,6 +70,7 @@ class LocaleResources {
             try {
                 return MessageFormat.format(r.getString(sKey), sValues);
             } catch (MissingResourceException missingResourceException) {
+                java.util.logging.Logger.getLogger(LocaleResources.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", missingResourceException);
             }
         }
         StringBuilder sreturn = new StringBuilder();
@@ -89,6 +92,7 @@ class LocaleResources {
             try {
                 return r.getString(sKey);
             } catch (MissingResourceException missingResourceException) {
+                java.util.logging.Logger.getLogger(LocaleResources.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", missingResourceException);
             }
         }
         return defaultvalue;

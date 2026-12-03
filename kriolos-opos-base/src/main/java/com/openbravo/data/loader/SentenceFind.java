@@ -24,7 +24,7 @@ import com.openbravo.basic.BasicException;
  */
 public interface SentenceFind<T> {
 
-    public T find() throws BasicException;
+    T find() throws BasicException;
 
-    public T find(Object... params) throws BasicException;
+    T find(Object... params) throws BasicException;
 }

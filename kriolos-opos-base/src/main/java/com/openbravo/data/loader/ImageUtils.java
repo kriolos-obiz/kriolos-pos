@@ -24,7 +24,6 @@ import java.awt.image.*;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLConnection;
-import java.util.Objects;
 import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -57,25 +56,13 @@ public class ImageUtils {
         return resource;
     }
 
-    private static BufferedImage getImageFromInputStream(InputStream inputstream) {
-        BufferedImage image = null;
-        try {
-            if (inputstream != null) {
-                image = ImageIO.read(inputstream);
-            }
-        } catch (IOException ex) {
-            LOGGER.log(Level.WARNING, "Exception on get image: " + inputstream, ex);
-        }
-        return image;
-    }
-
     public static byte[] getBytesFromClasspath(String classPath) {
 
         byte[] image = new byte[0];
         if (classPath != null) {
             InputStream in = ImageUtils.class.getResourceAsStream(classPath);
             try {
-                image = ImageUtils.getBytesFromInputStream(in);
+                image = getBytesFromInputStream(in);
             } catch (IOException ex) {
                 LOGGER.log(Level.WARNING, "Exception on get image: " + classPath, ex);
             }
@@ -103,7 +90,7 @@ public class ImageUtils {
     }
 
     public static BufferedImage getImageFromUrl(String urlString) {
-        BufferedImage image = generateDefaultImage();;
+        BufferedImage image = generateDefaultImage();
         try {
             image = getImageFromUrl(new URL(urlString));
         } catch (MalformedURLException ex) {

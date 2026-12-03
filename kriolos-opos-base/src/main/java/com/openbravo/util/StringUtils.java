@@ -89,8 +89,8 @@ public class StringUtils {
         
         StringBuilder sb = new StringBuilder(binput.length * 2);
         for (int i = 0; i < binput.length; i++) {
-            int high = ((binput[i] & 0xF0) >> 4);
-            int low = (binput[i] & 0x0F);
+            int high = (binput[i] & 0xF0) >> 4;
+            int low = binput[i] & 0x0F;
             sb.append(hexchars[high]);
             sb.append(hexchars[low]);
         }
@@ -151,7 +151,7 @@ public class StringUtils {
      */
     public static boolean isNumber(String sCardNumber){
         
-        if ( (sCardNumber==null) || (sCardNumber.equals("")) ){
+        if ( (sCardNumber==null) || sCardNumber.equals("") ){
             return false;
         }
         

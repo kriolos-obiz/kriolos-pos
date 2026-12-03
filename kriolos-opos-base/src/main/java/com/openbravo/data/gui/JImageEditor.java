@@ -190,20 +190,21 @@ public class JImageEditor extends javax.swing.JPanel {
                 BufferedImage img = ImageIO.read(fc.getSelectedFile());
                 if (img != null) {
                     // compruebo que no exceda el tamano maximo.
-                    if (m_maxsize != null && (img.getHeight() > m_maxsize.height || img.getWidth() > m_maxsize.width)) {
-                        if (JOptionPane.showConfirmDialog(this, 
-                                AppLocal.getIntString("message.resizeimage"), 
-                                AppLocal.getIntString("title.editor"), 
-                                JOptionPane.YES_NO_OPTION, 
-                                JOptionPane.QUESTION_MESSAGE) == JOptionPane.YES_OPTION) {          
-                            // Redimensionamos la imagen para que se ajuste
-                            img = resizeImage(img);
-                        }                        
+                    if (m_maxsize != null
+                            && (img.getHeight() > m_maxsize.height || img.getWidth() > m_maxsize.width)
+                            && JOptionPane.showConfirmDialog(this,
+                                    AppLocal.getIntString("message.resizeimage"),
+                                    AppLocal.getIntString("title.editor"),
+                                    JOptionPane.YES_NO_OPTION,
+                                    JOptionPane.QUESTION_MESSAGE) == JOptionPane.YES_OPTION) {
+                        // Redimensionamos la imagen para que se ajuste
+                        img = resizeImage(img);
                     }
                     setImage(img);
                     m_fCurrentDirectory = fc.getCurrentDirectory();
                 }
             } catch (IOException eIO) {
+                java.util.logging.Logger.getLogger(JImageEditor.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", eIO);
             }
         }
     }
@@ -298,7 +299,7 @@ public class JImageEditor extends javax.swing.JPanel {
         }
         
         @Override
-        public boolean accept(java.io.File f) {
+        public boolean accept(File f) {
             if (f.isDirectory()) {
                 return true;
             } else {
@@ -340,60 +341,60 @@ public class JImageEditor extends javax.swing.JPanel {
         m_jPercent = new javax.swing.JLabel();
         m_jbtnzoomout = new javax.swing.JButton();
 
-        setBackground(new java.awt.Color(255, 255, 255));
+        setBackground(new Color(255, 255, 255));
         setOpaque(false);
         setLayout(new java.awt.BorderLayout());
 
-        m_jScr.setBackground(new java.awt.Color(255, 255, 255));
+        m_jScr.setBackground(new Color(255, 255, 255));
         m_jScr.setOpaque(false);
 
-        m_jImage.setBackground(new java.awt.Color(255, 255, 255));
+        m_jImage.setBackground(new Color(255, 255, 255));
         m_jImage.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        m_jImage.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/no_photo.png"))); // NOI18N
+        m_jImage.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/no_photo.png"))); // NOI18N
         m_jImage.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        m_jImage.setMaximumSize(new java.awt.Dimension(200, 200));
-        m_jImage.setMinimumSize(new java.awt.Dimension(120, 120));
-        m_jImage.setPreferredSize(new java.awt.Dimension(200, 200));
+        m_jImage.setMaximumSize(new Dimension(200, 200));
+        m_jImage.setMinimumSize(new Dimension(120, 120));
+        m_jImage.setPreferredSize(new Dimension(200, 200));
         m_jScr.setViewportView(m_jImage);
 
         add(m_jScr, java.awt.BorderLayout.CENTER);
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBackground(new Color(255, 255, 255));
         jPanel1.setOpaque(false);
         jPanel1.setLayout(new java.awt.BorderLayout());
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setBackground(new Color(255, 255, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 5, 0, 5));
         jPanel2.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jPanel2.setOpaque(false);
         jPanel2.setLayout(new java.awt.GridLayout(0, 1, 0, 2));
 
-        m_jbtnopen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/camera.png"))); // NOI18N
+        m_jbtnopen.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/camera.png"))); // NOI18N
         m_jbtnopen.setToolTipText("Open Folder");
-        m_jbtnopen.setPreferredSize(new java.awt.Dimension(50, 45));
+        m_jbtnopen.setPreferredSize(new Dimension(50, 45));
         m_jbtnopen.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jbtnopenActionPerformed(evt);
+                m_jbtnopenActionPerformed();
             }
         });
         jPanel2.add(m_jbtnopen);
 
-        m_jbtnclose.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/fileclose.png"))); // NOI18N
+        m_jbtnclose.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/fileclose.png"))); // NOI18N
         m_jbtnclose.setToolTipText("Remove Picture");
-        m_jbtnclose.setPreferredSize(new java.awt.Dimension(50, 45));
+        m_jbtnclose.setPreferredSize(new Dimension(50, 45));
         m_jbtnclose.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jbtncloseActionPerformed(evt);
+                m_jbtncloseActionPerformed();
             }
         });
         jPanel2.add(m_jbtnclose);
 
-        m_jbtnzoomin.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/viewmag+.png"))); // NOI18N
+        m_jbtnzoomin.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/viewmag+.png"))); // NOI18N
         m_jbtnzoomin.setToolTipText("Zoom In");
-        m_jbtnzoomin.setPreferredSize(new java.awt.Dimension(50, 45));
+        m_jbtnzoomin.setPreferredSize(new Dimension(50, 45));
         m_jbtnzoomin.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jbtnzoominActionPerformed(evt);
+                m_jbtnzoominActionPerformed();
             }
         });
         jPanel2.add(m_jbtnzoomin);
@@ -401,15 +402,15 @@ public class JImageEditor extends javax.swing.JPanel {
         m_jPercent.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         m_jPercent.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(javax.swing.UIManager.getDefaults().getColor("Button.darkShadow")), javax.swing.BorderFactory.createEmptyBorder(1, 4, 1, 4)));
         m_jPercent.setOpaque(true);
-        m_jPercent.setPreferredSize(new java.awt.Dimension(10, 30));
+        m_jPercent.setPreferredSize(new Dimension(10, 30));
         jPanel2.add(m_jPercent);
 
-        m_jbtnzoomout.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/viewmag-.png"))); // NOI18N
+        m_jbtnzoomout.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/viewmag-.png"))); // NOI18N
         m_jbtnzoomout.setToolTipText("Zoom Out");
-        m_jbtnzoomout.setPreferredSize(new java.awt.Dimension(50, 45));
+        m_jbtnzoomout.setPreferredSize(new Dimension(50, 45));
         m_jbtnzoomout.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jbtnzoomoutActionPerformed(evt);
+                m_jbtnzoomoutActionPerformed();
             }
         });
         jPanel2.add(m_jbtnzoomout);
@@ -419,25 +420,25 @@ public class JImageEditor extends javax.swing.JPanel {
         add(jPanel1, java.awt.BorderLayout.LINE_END);
     }
 
-    private void m_jbtnzoomoutActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jbtnzoomoutActionPerformed() {
 
         decZoom();
         
     }
 
-    private void m_jbtnzoominActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jbtnzoominActionPerformed() {
 
         incZoom();
         
     }
 
-    private void m_jbtncloseActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jbtncloseActionPerformed() {
         
         setImage(null);
         
     }
 
-    private void m_jbtnopenActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jbtnopenActionPerformed() {
         
         doLoad();
         

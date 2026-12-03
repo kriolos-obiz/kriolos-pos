@@ -23,5 +23,5 @@ package com.openbravo.data.user;
  */
 @FunctionalInterface
 public interface StateListener extends java.util.EventListener {
-    public void updateState(int iState);   
+    void updateState(int iState);   
 }

@@ -17,7 +17,6 @@
 
 package com.openbravo.util;
 
-import com.openbravo.util.StringUtils;
 
 /**
  *
@@ -29,7 +28,7 @@ public interface LuhnAlgorithm {
      * @param cardNumber
      * @return
      */
-    public static boolean checkCC(String cardNumber){
+    static boolean checkCC(String cardNumber){
         int sum = 0;
 
         int flip = 0;
@@ -50,7 +49,7 @@ public interface LuhnAlgorithm {
             }
             sum += k;
         }
-        return (sum % 10 == 0);
+        return sum % 10 == 0;
     }
 
 }

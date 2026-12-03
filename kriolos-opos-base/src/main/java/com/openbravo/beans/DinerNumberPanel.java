@@ -150,15 +150,15 @@ public class DinerNumberPanel extends JPanel {
      */
     private void initComponents() {
 
-        jPanel2 = new javax.swing.JPanel();
-        jPanelGrid = new javax.swing.JPanel();
-        jPanel3 = new javax.swing.JPanel();
+        jPanel2 = new JPanel();
+        jPanelGrid = new JPanel();
+        jPanel3 = new JPanel();
         m_jKeys = new com.openbravo.editor.JEditorKeys();
-        jPanel4 = new javax.swing.JPanel();
-        jPanel1 = new javax.swing.JPanel();
+        jPanel4 = new JPanel();
+        jPanel1 = new JPanel();
         m_jnumber = new com.openbravo.editor.JEditorDoublePositive();
         jcmdOK = new javax.swing.JButton();
-        m_jPanelTitle = new javax.swing.JPanel();
+        m_jPanelTitle = new JPanel();
         m_lblMessage = new javax.swing.JLabel();
 
         // Root size intentionally omitted: PosUIModal calls pack() which computes
@@ -172,7 +172,7 @@ public class DinerNumberPanel extends JPanel {
 
         m_jKeys.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jKeysActionPerformed(evt);
+                m_jKeysActionPerformed();
             }
         });
         jPanel3.add(m_jKeys);
@@ -209,7 +209,7 @@ public class DinerNumberPanel extends JPanel {
         jcmdOK.setPreferredSize(new java.awt.Dimension(80, 45));
         jcmdOK.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdOKActionPerformed(evt);
+                jcmdOKActionPerformed();
             }
         });
         jPanel4.add(jcmdOK, java.awt.BorderLayout.CENTER);
@@ -230,21 +230,21 @@ public class DinerNumberPanel extends JPanel {
         add(m_jPanelTitle, java.awt.BorderLayout.NORTH);
     }
 
-    private void jcmdOKActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jcmdOKActionPerformed() {
         handleAccept();
     }
 
-    private void m_jKeysActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jKeysActionPerformed() {
     }
 
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanelGrid;
+    private JPanel jPanel1;
+    private JPanel jPanel2;
+    private JPanel jPanel3;
+    private JPanel jPanel4;
+    private JPanel jPanelGrid;
     private javax.swing.JButton jcmdOK;
     private com.openbravo.editor.JEditorKeys m_jKeys;
-    private javax.swing.JPanel m_jPanelTitle;
+    private JPanel m_jPanelTitle;
     private com.openbravo.editor.JEditorDoublePositive m_jnumber;
     private javax.swing.JLabel m_lblMessage;
 }

@@ -45,6 +45,7 @@ public class AltEncrypter {
             cipherDecrypt = Cipher.getInstance("DESEDE/ECB/PKCS5Padding");
             cipherDecrypt.init(Cipher.DECRYPT_MODE, key);
         } catch (NoSuchPaddingException | NoSuchAlgorithmException | InvalidKeyException e) {
+            java.util.logging.Logger.getLogger(AltEncrypter.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", e);
         }
     }
     
@@ -57,6 +58,7 @@ public class AltEncrypter {
         try {
             return StringUtils.byte2hex(cipherEncrypt.doFinal(str.getBytes(StandardCharsets.UTF_8)));
         } catch (BadPaddingException | IllegalBlockSizeException e) {
+            java.util.logging.Logger.getLogger(AltEncrypter.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", e);
         }
         return null;
     }
@@ -70,6 +72,7 @@ public class AltEncrypter {
         try {
             return new String(cipherDecrypt.doFinal(StringUtils.hex2byte(str)),StandardCharsets.UTF_8);
         } catch (BadPaddingException | IllegalBlockSizeException e) {
+            java.util.logging.Logger.getLogger(AltEncrypter.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", e);
        
         }
         return null;
