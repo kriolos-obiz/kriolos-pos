@@ -77,11 +77,9 @@ public final class POSThemeManager {
      */
     public static void applyTheme(String themeId) {
         for (POSThemeFactory factory : FACTORY_LOADER) {
-            if (factory.hasTheme(themeId)) {
-                if (factory.applyTheme(themeId)) {
-                    LOGGER.log(Level.INFO, "Successfully initialized theme context configuration: {0}", themeId);
-                    return;
-                }
+            if (factory.hasTheme(themeId) && factory.applyTheme(themeId)) {
+                LOGGER.log(Level.INFO, "Successfully initialized theme context configuration: {0}", themeId);
+                return;
             }
         }
 

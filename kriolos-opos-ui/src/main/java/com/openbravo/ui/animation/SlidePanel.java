@@ -213,10 +213,8 @@ public class SlidePanel extends JPanel {
 
     @Override
     public void doLayout() {
-        if (animator == null || !animator.isRunning()) {
-            if (currentComponent != null) {
-                currentComponent.setBounds(0, 0, getWidth(), getHeight());
-            }
+        if ((animator == null || !animator.isRunning()) && currentComponent != null) {
+            currentComponent.setBounds(0, 0, getWidth(), getHeight());
         }
     }
 

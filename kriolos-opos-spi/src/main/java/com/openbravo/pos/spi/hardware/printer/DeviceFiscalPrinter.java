@@ -16,9 +16,6 @@
  */
 package com.openbravo.pos.spi.hardware.printer;
 
-import com.openbravo.pos.spi.hardware.printer.FiscalPrinterDevice;
-import com.openbravo.pos.spi.hardware.printer.PrinterException;
-
 /**
  * High-level contract for fiscal receipt printing operations.
  *
