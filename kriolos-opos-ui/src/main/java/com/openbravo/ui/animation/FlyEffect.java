@@ -107,7 +107,6 @@ public final class FlyEffect {
                     Point2D.Float pos = AnimationUtils.evaluateQuadraticBezier(p0, pCtrl, p1, fraction);
 
                     float scale = 1.0f - (fraction * IMPACT_SCALE_FACTOR);
-                    chip.setScale(scale);
                     chip.setOpacity(Math.max(0.1f, 1.0f - (fraction * fraction * 0.4f)));
 
                     Rectangle oldBounds = chip.getBounds();
@@ -138,7 +137,6 @@ public final class FlyEffect {
         private final String text;
         private final Color bg;
         private final Color fg;
-        private float scale = 1.0f;
         private float opacity = 1.0f;
 
         public FlyingChip(String text, Color bg, Color fg) {
@@ -147,10 +145,6 @@ public final class FlyEffect {
             this.fg = (fg != null) ? fg : Color.WHITE;
             setFont(new Font("SansSerif", Font.BOLD, 12));
             setOpaque(false);
-        }
-
-        public void setScale(float scale) {
-            this.scale = scale;
         }
 
         public void setOpacity(float opacity) {

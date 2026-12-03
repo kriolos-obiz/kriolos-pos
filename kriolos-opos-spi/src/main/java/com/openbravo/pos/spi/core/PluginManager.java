@@ -290,7 +290,7 @@ public final class PluginManager {
         for (ServiceLoader.Provider<T> provider : loader.stream().toList()) {
             Class<? extends T> clazz = provider.type();
 
-            if (filter != null & filter.matches(clazz)) {
+            if (filter != null && filter.matches(clazz)) {
                 try {
                     T instance = provider.get();
 

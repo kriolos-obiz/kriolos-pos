@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-132",
+        "ticket": "KP-243",
+        "agent": "antigravity",
+        "branch": "chore/KP-243-pmd-cleanup",
+        "title": "Eliminate all 50 PMD violations across 7 Phase-1 modules (29/34 modules clean)",
+        "description": "Audited PMD across all 34 modules (3,953 total violations; 22 modules already at 0) and eliminated all 50 PMD violations across 7 Phase-1 modules (kriolos-opos-spi [36, including real BrokenNullCheck NPE bug in PluginManager], kriolos-opos-ui [7], kriolos-opos-i18n-all [3], kriolos-opos-config [1], kriolos-opos-ui-api [1], kriolos-opos-ui-flatlaf [1], kriolos-opos-l10n-pt-cv [1]), bringing 29/34 modules to 0 PMD violations. Verified ./mvnw test pmd:check: PMD_VIOLATIONS=0, JAVAC_WARNINGS=0, 132/132 tests passing, BUILD SUCCESS.",
+        "completed_at": "2026-12-03T01:29:30Z"
+      },
+      {
         "id": "TASK-131",
         "ticket": "KP-242",
         "agent": "antigravity",

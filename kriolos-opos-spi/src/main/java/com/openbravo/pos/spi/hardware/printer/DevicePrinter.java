@@ -18,9 +18,6 @@ package com.openbravo.pos.spi.hardware.printer;
 
 import com.openbravo.pos.spi.hardware.PrinterTextUtils;
 import com.openbravo.pos.spi.hardware.PosImage;
-import com.openbravo.pos.spi.hardware.printer.PrinterDevice;
-import com.openbravo.pos.spi.hardware.printer.PrinterProtocol;
-import com.openbravo.pos.spi.hardware.printer.PrinterException;
 
 /**
  * High-level contract for receipt and ticket printer operations.
@@ -45,35 +42,35 @@ public interface DevicePrinter extends PrinterDevice {
     }
 
     // Font Sizes
-    public static final int SIZE_0 = 0;
-    public static final int SIZE_1 = 1;
-    public static final int SIZE_2 = 2;
-    public static final int SIZE_3 = 3;
+    int SIZE_0 = 0;
+    int SIZE_1 = 1;
+    int SIZE_2 = 2;
+    int SIZE_3 = 3;
 
     // Font Enhancers
-    public static final int STYLE_PLAIN = 0;
-    public static final int STYLE_BOLD = 1;
-    public static final int STYLE_UNDERLINE = 2;
+    int STYLE_PLAIN = 0;
+    int STYLE_BOLD = 1;
+    int STYLE_UNDERLINE = 2;
 
     // Layout
-    public static final int ALIGN_LEFT = 0;
-    public static final int ALIGN_RIGHT = 1;
-    public static final int ALIGN_CENTER = 2;
+    int ALIGN_LEFT = 0;
+    int ALIGN_RIGHT = 1;
+    int ALIGN_CENTER = 2;
 
-    public static final String POSITION_BOTTOM = "bottom";
-    public static final String POSITION_NONE = "none";
+    String POSITION_BOTTOM = "bottom";
+    String POSITION_NONE = "none";
 
     // Barcodes
-    public static final String BARCODE_EAN8 = "EAN8";
-    public static final String BARCODE_EAN13 = "EAN13";
-    public static final String BARCODE_UPCA = "UPC-A";
-    public static final String BARCODE_UPCE = "UPC-E";
-    public static final String BARCODE_CODE128 = "CODE128";
-    public static final String BARCODE_CODE39 = "CODE39";
+    String BARCODE_EAN8 = "EAN8";
+    String BARCODE_EAN13 = "EAN13";
+    String BARCODE_UPCA = "UPC-A";
+    String BARCODE_UPCE = "UPC-E";
+    String BARCODE_CODE128 = "CODE128";
+    String BARCODE_CODE39 = "CODE39";
 
     // QR Code
-    public static final int QRCODE_DEFAULT_SIZE = 4;
-    public static final char QRCODE_DEFAULT_ERROR_CODE = 'M';
+    int QRCODE_DEFAULT_SIZE = 4;
+    char QRCODE_DEFAULT_ERROR_CODE = 'M';
 
     @Override
     String getPrinterName();
@@ -161,7 +158,7 @@ public interface DevicePrinter extends PrinterDevice {
         }
 
         public static int getLineMultiplier(int iSize) {
-            return FontSize.fromInt(iSize).getLineMultiplier();
+            return fromInt(iSize).getLineMultiplier();
         }
     }
 }

@@ -47,7 +47,6 @@ public final class PulseEffect {
     private float currentExpansion = 0.0f;
     private float currentAlpha = 0.0f;
     private NativeAnimator animator;
-    private boolean repeating = false;
 
     private PulseEffect(JComponent component) {
         this.component = component;
@@ -93,7 +92,6 @@ public final class PulseEffect {
      */
     public void pulseOnce(int durationMs) {
         stop();
-        this.repeating = false;
         int duration = Math.max(MIN_PULSE_DURATION_MS, durationMs);
         animator = NativeAnimator.createWithInterpolator(
                 duration,
@@ -116,7 +114,6 @@ public final class PulseEffect {
      */
     public void start(int cycleDurationMs) {
         stop();
-        this.repeating = true;
         int duration = Math.max(MIN_PULSE_DURATION_MS, cycleDurationMs);
         animator = NativeAnimator.createLoop(
                 duration,
@@ -135,7 +132,6 @@ public final class PulseEffect {
      * Stops the active pulse animation and clears any residual halo.
      */
     public void stop() {
-        this.repeating = false;
         if (animator != null && animator.isRunning()) {
             animator.stop();
         }
