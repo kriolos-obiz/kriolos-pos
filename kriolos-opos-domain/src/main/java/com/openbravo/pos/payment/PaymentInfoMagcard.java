@@ -15,7 +15,6 @@
 //    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 package com.openbravo.pos.payment;
 
-import java.util.regex.Pattern;
 
 public class PaymentInfoMagcard extends PaymentInfo {
 
@@ -164,19 +163,19 @@ public class PaymentInfoMagcard extends PaymentInfo {
     }
 
     public String getTrack1(boolean framingChar) {
-        return (framingChar)
+        return framingChar
                 ? track1
                 : track1.substring(1, track1.length() - 2);
     }
 
     public String getTrack2(boolean framingChar) {
-        return (framingChar)
+        return framingChar
                 ? track2
                 : track2.substring(1, track2.length() - 2);
     }
 
     public String getTrack3(boolean framingChar) {
-        return (framingChar)
+        return framingChar
                 ? track3
                 : track3.substring(1, track3.length() - 2);
     }
@@ -240,7 +239,7 @@ public class PaymentInfoMagcard extends PaymentInfo {
 
     @Override
     public double getPaid() {
-        return (0.0);
+        return 0.0;
     }
 
     @Override

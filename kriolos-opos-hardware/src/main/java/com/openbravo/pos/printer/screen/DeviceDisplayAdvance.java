@@ -7,9 +7,9 @@ import javax.swing.JPanel;
 
 public interface DeviceDisplayAdvance extends DeviceDisplay {
 
-    public static final int PRODUCT_IMAGE = 1;
-    public static final int TICKETLINES = 2;
-    public static final int AD_IMAGE = 4;
+    int PRODUCT_IMAGE = 1;
+    int TICKETLINES = 2;
+    int AD_IMAGE = 4;
 
     boolean hasFeature(int paramInt);
 
@@ -17,7 +17,7 @@ public interface DeviceDisplayAdvance extends DeviceDisplay {
 
     boolean setTicketLines(JPanel paramJTicketLines);
     
-    public void setTitle(String title);
+    void setTitle(String title);
     
-    public void setCustomerImage(BufferedImage customerImage);
+    void setCustomerImage(BufferedImage customerImage);
 }

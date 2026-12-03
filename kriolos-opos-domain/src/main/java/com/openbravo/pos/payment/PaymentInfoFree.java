@@ -45,17 +45,17 @@ public class PaymentInfoFree extends PaymentInfo {
 
     @Override
     public double getPaid() {
-        return (0.0);
+        return 0.0;
     }
 
     @Override
     public double getChange() {
-        return (0.00);
+        return 0.00;
     }
 
     @Override
     public double getTendered() {
-        return (0.00);
+        return 0.00;
     }
 
     @Override

@@ -65,23 +65,18 @@ public class DeviceDisplayPDLED8 extends DeviceDisplaySerial {
         switch (status) {
             case 0 -> {
                 this.display.write(CODE.CMD_STATUS_CELAR);
-                return;
             }
             case 1 -> {
                 this.display.write(CODE.CMD_STATUS_PRICE);
-                return;
             }
             case 2 -> {
                 this.display.write(CODE.CMD_STATUS_TOTAL_AMOUNT);
-                return;
             }
             case 3 -> {
                 this.display.write(CODE.CMD_STATUS_TOTAL_TENDERED);
-                return;
             }
             case 4 -> {
                 this.display.write(CODE.CMD_STATUS_TOTAL_CHANGE);
-                return;
             }
             default -> {
                 this.display.write(CODE.CMD_STATUS_CELAR);

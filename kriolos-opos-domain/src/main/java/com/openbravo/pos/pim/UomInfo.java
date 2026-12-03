@@ -1,6 +1,5 @@
 package com.openbravo.pos.pim;
 
-import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.DataRead;
 import com.openbravo.data.loader.DataWrite;
 import com.openbravo.data.loader.IKeyed;

@@ -41,7 +41,6 @@ public class TicketLineInfo implements SerializableWrite, SerializableRead, Seri
     private int ticketLineNumber;
     private double multiply;
     private double price;
-    private double priceChanged = 0.0;
     private TaxInfo tax;
     private Properties attributes;
     private String productid;
@@ -312,7 +311,7 @@ public class TicketLineInfo implements SerializableWrite, SerializableRead, Seri
     }
 
     public String getProductCategoryID() {
-        return (attributes.getProperty("product.categoryid"));
+        return attributes.getProperty("product.categoryid");
     }
 
     public String getProductAttSetId() {
@@ -328,11 +327,11 @@ public class TicketLineInfo implements SerializableWrite, SerializableRead, Seri
     }
 
     public String getProductTaxCategoryID() {
-        return (attributes.getProperty("product.taxcategoryid"));
+        return attributes.getProperty("product.taxcategoryid");
     }
 
     public String getTicketUpdated() {
-        return (attributes.getProperty("ticket.updated"));
+        return attributes.getProperty("ticket.updated");
     }
 
     public TaxInfo getTaxInfo() {

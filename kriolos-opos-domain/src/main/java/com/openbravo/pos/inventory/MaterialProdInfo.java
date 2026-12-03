@@ -164,6 +164,6 @@ public class MaterialProdInfo implements SerializableRead, IKeyed<Object> {
     
     @Override
     public final String toString() {
-        return (m_sName +" - "+m_dAmount+" "+m_sUnit);
+        return m_sName + " - " + m_dAmount + " " + m_sUnit;
     }
 }

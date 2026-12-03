@@ -27,7 +27,6 @@ import com.openbravo.data.loader.Session;
 import com.openbravo.data.loader.StaticSentence;
 import com.openbravo.pos.container.BeanFactoryDataSingle;
 import java.util.List;
-import java.util.logging.Logger;
 
 /**
  * Data access logic for the {@code config_properties} table.
@@ -37,7 +36,6 @@ import java.util.logging.Logger;
  */
 public class DataLogicConfiguration extends BeanFactoryDataSingle {
 
-    private static final Logger LOGGER = Logger.getLogger(DataLogicConfiguration.class.getName());
 
     public record ConfigPropertyEntry(String posId, String key, String value) {}
 

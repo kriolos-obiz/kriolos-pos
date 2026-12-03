@@ -48,7 +48,7 @@ public enum ImageResources {
     
     private final String resourcePath;
 
-    private ImageResources(String resourcePath){
+    ImageResources(String resourcePath){
         this.resourcePath = resourcePath;
     }
 
@@ -74,7 +74,7 @@ public enum ImageResources {
     }
     
     public ImageIcon getIcon(int width, int height){
-        return ImageResources.getIcon(resourcePath,width, height);
+        return getIcon(resourcePath,width, height);
     }
     
     public URL getRsourceURL(){

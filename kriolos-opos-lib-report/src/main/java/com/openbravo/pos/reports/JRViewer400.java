@@ -102,7 +102,7 @@ import net.sf.jasperreports.view.save.JRPrintSaveContributor;
  * @author Teodor Danciu (teodord@users.sourceforge.net)
  * @version $Id: JRViewer400.java 2160 2008-04-29 11:31:51Z lucianc $
  */
-public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlinkListener {
+public final class JRViewer400 extends JPanel implements JRHyperlinkListener {
 
     private static final Logger LOGGER = Logger.getLogger(JRViewer400.class.getName());
 
@@ -169,7 +169,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
     private Map<JPanel, JRPrintHyperlink> linksMap = new HashMap<JPanel, JRPrintHyperlink>();
     private MouseListener mouseListener
             = new java.awt.event.MouseAdapter() {
-        public void mouseClicked(java.awt.event.MouseEvent evt) {
+        public void mouseClicked(MouseEvent evt) {
             hyperlinkClicked(evt);
         }
     };
@@ -633,32 +633,32 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
         txtGoTo = new javax.swing.JTextField();
         btnNext = new javax.swing.JButton();
         btnLast = new javax.swing.JButton();
-        pnlMain = new javax.swing.JPanel();
+        pnlMain = new JPanel();
         scrollPane = new javax.swing.JScrollPane();
         scrollPane.getHorizontalScrollBar().setUnitIncrement(5);
         scrollPane.getVerticalScrollBar().setUnitIncrement(5);
-        pnlInScroll = new javax.swing.JPanel();
-        pnlPage = new javax.swing.JPanel();
-        jPanel4 = new javax.swing.JPanel();
-        pnlLinks = new javax.swing.JPanel();
-        jPanel5 = new javax.swing.JPanel();
-        jPanel6 = new javax.swing.JPanel();
-        jPanel7 = new javax.swing.JPanel();
-        jPanel8 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jPanel9 = new javax.swing.JPanel();
+        pnlInScroll = new JPanel();
+        pnlPage = new JPanel();
+        jPanel4 = new JPanel();
+        pnlLinks = new JPanel();
+        jPanel5 = new JPanel();
+        jPanel6 = new JPanel();
+        jPanel7 = new JPanel();
+        jPanel8 = new JPanel();
+        jLabel1 = new JLabel();
+        jPanel9 = new JPanel();
         lblPage = new PageRenderer(this);
         pnlTabs = new javax.swing.JTabbedPane();
-        pnlStatus = new javax.swing.JPanel();
-        lblStatus = new javax.swing.JLabel();
+        pnlStatus = new JPanel();
+        lblStatus = new JLabel();
 
-        setMinimumSize(new java.awt.Dimension(450, 150));
-        setPreferredSize(new java.awt.Dimension(1000, 600));
-        setLayout(new java.awt.BorderLayout());
+        setMinimumSize(new Dimension(450, 150));
+        setPreferredSize(new Dimension(1000, 600));
+        setLayout(new BorderLayout());
 
         jToolBar.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
 
-        btnSave.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/filesave.png"))); // NOI18N
+        btnSave.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/filesave.png"))); // NOI18N
         btnSave.setToolTipText(getBundleString("save"));
         btnSave.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -667,7 +667,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
         });
         jToolBar.add(btnSave);
 
-        btnPrint.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/yast_printer.png"))); // NOI18N
+        btnPrint.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/yast_printer.png"))); // NOI18N
         btnPrint.setToolTipText(getBundleString("print"));
         btnPrint.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -676,7 +676,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
         });
         jToolBar.add(btnPrint);
 
-        btnReload.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/reload.png"))); // NOI18N
+        btnReload.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/reload.png"))); // NOI18N
         btnReload.setToolTipText(getBundleString("reload"));
         btnReload.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -686,7 +686,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
         jToolBar.add(btnReload);
         jToolBar.add(jSeparator1);
 
-        btnActualSize.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/mime.png"))); // NOI18N
+        btnActualSize.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/mime.png"))); // NOI18N
         btnActualSize.setToolTipText(getBundleString("actual.size"));
         btnActualSize.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -695,7 +695,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
         });
         jToolBar.add(btnActualSize);
 
-        btnFitPage.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/mime2.png"))); // NOI18N
+        btnFitPage.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/mime2.png"))); // NOI18N
         btnFitPage.setToolTipText(getBundleString("fit.page"));
         btnFitPage.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -704,7 +704,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
         });
         jToolBar.add(btnFitPage);
 
-        btnFitWidth.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/mime3.png"))); // NOI18N
+        btnFitWidth.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/mime3.png"))); // NOI18N
         btnFitWidth.setToolTipText(getBundleString("fit.width"));
         btnFitWidth.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -714,7 +714,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
         jToolBar.add(btnFitWidth);
         jToolBar.add(jSeparator2);
 
-        btnZoomIn.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/viewmag+.png"))); // NOI18N
+        btnZoomIn.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/viewmag+.png"))); // NOI18N
         btnZoomIn.setToolTipText(getBundleString("zoom.in"));
         btnZoomIn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -725,9 +725,9 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
 
         cmbZoom.setEditable(true);
         cmbZoom.setToolTipText(getBundleString("zoom.ratio"));
-        cmbZoom.setMaximumSize(new java.awt.Dimension(80, 23));
-        cmbZoom.setMinimumSize(new java.awt.Dimension(80, 23));
-        cmbZoom.setPreferredSize(new java.awt.Dimension(80, 23));
+        cmbZoom.setMaximumSize(new Dimension(80, 23));
+        cmbZoom.setMinimumSize(new Dimension(80, 23));
+        cmbZoom.setPreferredSize(new Dimension(80, 23));
         cmbZoom.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
                 cmbZoomItemStateChanged(evt);
@@ -740,7 +740,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
         });
         jToolBar.add(cmbZoom);
 
-        btnZoomOut.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/viewmag-.png"))); // NOI18N
+        btnZoomOut.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/viewmag-.png"))); // NOI18N
         btnZoomOut.setToolTipText(getBundleString("zoom.out"));
         btnZoomOut.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -750,7 +750,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
         jToolBar.add(btnZoomOut);
         jToolBar.add(jSeparator3);
 
-        btnFirst.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/2leftarrow.png"))); // NOI18N
+        btnFirst.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/2leftarrow.png"))); // NOI18N
         btnFirst.setToolTipText(getBundleString("first.page"));
         btnFirst.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -759,7 +759,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
         });
         jToolBar.add(btnFirst);
 
-        btnPrevious.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/1leftarrow.png"))); // NOI18N
+        btnPrevious.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/1leftarrow.png"))); // NOI18N
         btnPrevious.setToolTipText(getBundleString("previous.page"));
         btnPrevious.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -769,9 +769,9 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
         jToolBar.add(btnPrevious);
 
         txtGoTo.setToolTipText(getBundleString("go.to.page"));
-        txtGoTo.setMaximumSize(new java.awt.Dimension(40, 23));
-        txtGoTo.setMinimumSize(new java.awt.Dimension(40, 23));
-        txtGoTo.setPreferredSize(new java.awt.Dimension(40, 23));
+        txtGoTo.setMaximumSize(new Dimension(40, 23));
+        txtGoTo.setMinimumSize(new Dimension(40, 23));
+        txtGoTo.setPreferredSize(new Dimension(40, 23));
         txtGoTo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtGoToActionPerformed(evt);
@@ -779,7 +779,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
         });
         jToolBar.add(txtGoTo);
 
-        btnNext.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/1rightarrow.png"))); // NOI18N
+        btnNext.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/1rightarrow.png"))); // NOI18N
         btnNext.setToolTipText(getBundleString("next.page"));
         btnNext.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -788,7 +788,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
         });
         jToolBar.add(btnNext);
 
-        btnLast.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/2rightarrow.png"))); // NOI18N
+        btnLast.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/2rightarrow.png"))); // NOI18N
         btnLast.setToolTipText(getBundleString("last.page"));
         btnLast.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -797,41 +797,41 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
         });
         jToolBar.add(btnLast);
 
-        add(jToolBar, java.awt.BorderLayout.NORTH);
+        add(jToolBar, BorderLayout.NORTH);
 
         pnlMain.addComponentListener(new java.awt.event.ComponentAdapter() {
             public void componentResized(java.awt.event.ComponentEvent evt) {
                 pnlMainComponentResized(evt);
             }
         });
-        pnlMain.setLayout(new java.awt.BorderLayout());
+        pnlMain.setLayout(new BorderLayout());
 
         scrollPane.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS);
         scrollPane.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
 
         pnlInScroll.setLayout(new java.awt.GridBagLayout());
 
-        pnlPage.setMinimumSize(new java.awt.Dimension(100, 100));
-        pnlPage.setPreferredSize(new java.awt.Dimension(100, 100));
-        pnlPage.setLayout(new java.awt.BorderLayout());
+        pnlPage.setMinimumSize(new Dimension(100, 100));
+        pnlPage.setPreferredSize(new Dimension(100, 100));
+        pnlPage.setLayout(new BorderLayout());
 
-        jPanel4.setMinimumSize(new java.awt.Dimension(100, 120));
-        jPanel4.setPreferredSize(new java.awt.Dimension(100, 120));
+        jPanel4.setMinimumSize(new Dimension(100, 120));
+        jPanel4.setPreferredSize(new Dimension(100, 120));
         jPanel4.setLayout(new java.awt.GridBagLayout());
 
-        pnlLinks.setMinimumSize(new java.awt.Dimension(5, 5));
+        pnlLinks.setMinimumSize(new Dimension(5, 5));
         pnlLinks.setOpaque(false);
-        pnlLinks.setPreferredSize(new java.awt.Dimension(5, 5));
+        pnlLinks.setPreferredSize(new Dimension(5, 5));
         pnlLinks.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mousePressed(java.awt.event.MouseEvent evt) {
+            public void mousePressed(MouseEvent evt) {
                 pnlLinksMousePressed(evt);
             }
-            public void mouseReleased(java.awt.event.MouseEvent evt) {
+            public void mouseReleased(MouseEvent evt) {
                 pnlLinksMouseReleased(evt);
             }
         });
         pnlLinks.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
-            public void mouseDragged(java.awt.event.MouseEvent evt) {
+            public void mouseDragged(MouseEvent evt) {
                 pnlLinksMouseDragged(evt);
             }
         });
@@ -844,31 +844,31 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         jPanel4.add(pnlLinks, gridBagConstraints);
 
-        jPanel5.setMinimumSize(new java.awt.Dimension(5, 5));
-        jPanel5.setPreferredSize(new java.awt.Dimension(5, 5));
+        jPanel5.setMinimumSize(new Dimension(5, 5));
+        jPanel5.setPreferredSize(new Dimension(5, 5));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 1;
         gridBagConstraints.fill = java.awt.GridBagConstraints.VERTICAL;
         jPanel4.add(jPanel5, gridBagConstraints);
 
-        jPanel6.setMinimumSize(new java.awt.Dimension(5, 5));
-        jPanel6.setPreferredSize(new java.awt.Dimension(5, 5));
+        jPanel6.setMinimumSize(new Dimension(5, 5));
+        jPanel6.setPreferredSize(new Dimension(5, 5));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
         jPanel4.add(jPanel6, gridBagConstraints);
 
-        jPanel7.setMinimumSize(new java.awt.Dimension(5, 5));
-        jPanel7.setPreferredSize(new java.awt.Dimension(5, 5));
+        jPanel7.setMinimumSize(new Dimension(5, 5));
+        jPanel7.setPreferredSize(new Dimension(5, 5));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         jPanel4.add(jPanel7, gridBagConstraints);
 
-        jPanel8.setMinimumSize(new java.awt.Dimension(5, 5));
-        jPanel8.setPreferredSize(new java.awt.Dimension(5, 5));
+        jPanel8.setMinimumSize(new Dimension(5, 5));
+        jPanel8.setPreferredSize(new Dimension(5, 5));
 
         jLabel1.setText("jLabel1");
         jPanel8.add(jLabel1);
@@ -878,15 +878,15 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
         gridBagConstraints.gridy = 2;
         jPanel4.add(jPanel8, gridBagConstraints);
 
-        jPanel9.setMinimumSize(new java.awt.Dimension(5, 5));
-        jPanel9.setPreferredSize(new java.awt.Dimension(5, 5));
+        jPanel9.setMinimumSize(new Dimension(5, 5));
+        jPanel9.setPreferredSize(new Dimension(5, 5));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
         jPanel4.add(jPanel9, gridBagConstraints);
 
         lblPage.setFont(new java.awt.Font("Agency FB", 0, 12)); // NOI18N
-        lblPage.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lblPage.setBorder(javax.swing.BorderFactory.createLineBorder(new Color(0, 0, 0)));
         lblPage.setOpaque(true);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -898,7 +898,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
         gridBagConstraints.weighty = 1.0;
         jPanel4.add(lblPage, gridBagConstraints);
 
-        pnlPage.add(jPanel4, java.awt.BorderLayout.CENTER);
+        pnlPage.add(jPanel4, BorderLayout.CENTER);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
@@ -906,30 +906,30 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
 
         scrollPane.setViewportView(pnlInScroll);
 
-        pnlMain.add(scrollPane, java.awt.BorderLayout.CENTER);
+        pnlMain.add(scrollPane, BorderLayout.CENTER);
 
         pnlTabs.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
-                pnlTabsStateChanged(evt);
+                pnlTabsStateChanged();
             }
         });
-        pnlMain.add(pnlTabs, java.awt.BorderLayout.CENTER);
+        pnlMain.add(pnlTabs, BorderLayout.CENTER);
 
-        add(pnlMain, java.awt.BorderLayout.CENTER);
+        add(pnlMain, BorderLayout.CENTER);
 
         pnlStatus.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        pnlStatus.setPreferredSize(new java.awt.Dimension(59, 20));
+        pnlStatus.setPreferredSize(new Dimension(59, 20));
         pnlStatus.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 0, 0));
 
         lblStatus.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lblStatus.setText("Page i of n");
-        lblStatus.setMaximumSize(new java.awt.Dimension(59, 18));
+        lblStatus.setMaximumSize(new Dimension(59, 18));
         pnlStatus.add(lblStatus);
 
         jToolBar.setName("kriolos:report:jrviewer400:toolbar");
         pnlStatus.setName("kriolos:report:jrviewer400:status-panel");
         lblStatus.setName("kriolos:report:jrviewer400:status-label");
-        add(pnlStatus, java.awt.BorderLayout.SOUTH);
+        add(pnlStatus, BorderLayout.SOUTH);
         addKeyListener(keyNavigationListener);
     }
 
@@ -943,6 +943,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
                     refreshPage();
                 }
             } catch (NumberFormatException e) {
+                LOGGER.log(Level.FINE, "Invalid page number input", e);
             }
 	}//GEN-LAST:event_txtGoToActionPerformed
 
@@ -1056,7 +1057,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
             }
 	}//GEN-LAST:event_btnSaveActionPerformed
 
-	void pnlLinksMouseDragged(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlLinksMouseDragged
+	void pnlLinksMouseDragged(MouseEvent evt) {//GEN-FIRST:event_pnlLinksMouseDragged
             // Add your handling code here:
 
             Container container = pnlInScroll.getParent();
@@ -1086,12 +1087,12 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
             }
 	}//GEN-LAST:event_pnlLinksMouseDragged
 
-	void pnlLinksMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlLinksMouseReleased
+	void pnlLinksMouseReleased(MouseEvent evt) {//GEN-FIRST:event_pnlLinksMouseReleased
             // Add your handling code here:
             pnlLinks.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 	}//GEN-LAST:event_pnlLinksMouseReleased
 
-	void pnlLinksMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlLinksMousePressed
+	void pnlLinksMousePressed(MouseEvent evt) {//GEN-FIRST:event_pnlLinksMousePressed
             // Add your handling code here:
             pnlLinks.setCursor(new Cursor(Cursor.MOVE_CURSOR));
 
@@ -1233,7 +1234,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
             setZoomRatio(newZoom);
 	}//GEN-LAST:event_cmbZoomActionPerformed
 
-    private void pnlTabsStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_pnlTabsStateChanged
+    private void pnlTabsStateChanged() {//GEN-FIRST:event_pnlTabsStateChanged
         if (pnlTabsChangeListenerEnabled) {
             ((JPanel) pnlTabs.getSelectedComponent()).add(scrollPane);
 
@@ -1316,10 +1317,10 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
             if (index >= 0 && index < jasperPrint.getPages().size()) {
                 pageIndex = index;
                 pageError = false;
-                btnFirst.setEnabled((pageIndex > 0));
-                btnPrevious.setEnabled((pageIndex > 0));
-                btnNext.setEnabled((pageIndex < jasperPrint.getPages().size() - 1));
-                btnLast.setEnabled((pageIndex < jasperPrint.getPages().size() - 1));
+                btnFirst.setEnabled(pageIndex > 0);
+                btnPrevious.setEnabled(pageIndex > 0);
+                btnNext.setEnabled(pageIndex < jasperPrint.getPages().size() - 1);
+                btnLast.setEnabled(pageIndex < jasperPrint.getPages().size() - 1);
                 txtGoTo.setEnabled(btnFirst.isEnabled() || btnLast.isEnabled());
                 txtGoTo.setText("" + (pageIndex + 1));
                 lblStatus.setText(
@@ -1382,7 +1383,6 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
 		}
          */
         FileRepositoryService fileRepository = new FileRepositoryService(jasperReportsContext, new File(reportFileName).getParentFile().getAbsolutePath(), true);
-        FileRepositoryService currentRepository = new FileRepositoryService(jasperReportsContext, new File(".").getAbsolutePath(), true);
         jasperReportsContext.setExtensions(RepositoryService.class, Collections.singletonList(fileRepository));
         jasperReportsContext.setExtensions(PersistenceServiceFactory.class,
                 Collections.singletonList(FileRepositoryPersistenceServiceFactory.getInstance()));
@@ -1430,7 +1430,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
         pnlMain.removeAll();
 
         if (jasperPrint == null || !jasperPrint.hasParts()) {
-            pnlMain.add(scrollPane, java.awt.BorderLayout.CENTER);
+            pnlMain.add(scrollPane, BorderLayout.CENTER);
         } else {
             PrintParts parts = jasperPrint.getParts();
             if (!parts.startsAtZero()) {
@@ -1448,7 +1448,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
                 pnlTabs.add(partTab);
             }
 
-            pnlMain.add(pnlTabs, java.awt.BorderLayout.CENTER);
+            pnlMain.add(pnlTabs, BorderLayout.CENTER);
         }
 
         pnlTabsChangeListenerEnabled = true;
@@ -1539,7 +1539,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
                 pageError = true;
 
                 image = getPageErrorImage();
-                JOptionPane.showMessageDialog(this, java.util.ResourceBundle.getBundle("net/sf/jasperreports/view/viewer").getString("error.displaying"));
+                JOptionPane.showMessageDialog(this, ResourceBundle.getBundle("net/sf/jasperreports/view/viewer").getString("error.displaying"));
             }
         }
         ImageIcon imageIcon = new ImageIcon(image);
@@ -1812,6 +1812,7 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
                             String.valueOf(cmbZoom.getEditor().getItem())
                     ).floatValue() / 100f;
         } catch (ParseException e) {
+            LOGGER.log(Level.FINE, "Invalid zoom ratio input", e);
         }
 
         return newZoom;
@@ -2044,24 +2045,24 @@ public final class JRViewer400 extends javax.swing.JPanel implements JRHyperlink
     protected javax.swing.JButton btnZoomIn;
     protected javax.swing.JButton btnZoomOut;
     protected javax.swing.JComboBox<String> cmbZoom;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel6;
-    private javax.swing.JPanel jPanel7;
-    private javax.swing.JPanel jPanel8;
-    private javax.swing.JPanel jPanel9;
+    private JLabel jLabel1;
+    private JPanel jPanel4;
+    private JPanel jPanel5;
+    private JPanel jPanel6;
+    private JPanel jPanel7;
+    private JPanel jPanel8;
+    private JPanel jPanel9;
     private javax.swing.JToolBar.Separator jSeparator1;
     private javax.swing.JToolBar.Separator jSeparator2;
     private javax.swing.JToolBar.Separator jSeparator3;
     private javax.swing.JToolBar jToolBar;
-    private javax.swing.JLabel lblPage;
-    protected javax.swing.JLabel lblStatus;
-    private javax.swing.JPanel pnlInScroll;
-    private javax.swing.JPanel pnlLinks;
-    private javax.swing.JPanel pnlMain;
-    private javax.swing.JPanel pnlPage;
-    protected javax.swing.JPanel pnlStatus;
+    private JLabel lblPage;
+    protected JLabel lblStatus;
+    private JPanel pnlInScroll;
+    private JPanel pnlLinks;
+    private JPanel pnlMain;
+    private JPanel pnlPage;
+    protected JPanel pnlStatus;
     private javax.swing.JTabbedPane pnlTabs;
     private javax.swing.JScrollPane scrollPane;
     protected javax.swing.JTextField txtGoTo;

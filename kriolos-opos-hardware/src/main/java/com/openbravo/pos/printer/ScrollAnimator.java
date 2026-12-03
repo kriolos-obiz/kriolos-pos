@@ -43,7 +43,7 @@ public class ScrollAnimator extends BaseAnimator {
      */
     @Override
     public void setTiming(int i) {
-        int j = (i / 2) % (msglength + 20);
+        int j = i / 2 % (msglength + 20);
         if (j < 20) {
             currentLine1 = PrinterTextUtils.alignLeft(PrinterTextUtils.getPaddingString(20 - j) + baseLine1, 20);
             currentLine2 = PrinterTextUtils.alignLeft(PrinterTextUtils.getPaddingString(20 - j) + baseLine2, 20);

@@ -29,8 +29,6 @@ import com.openbravo.data.loader.SerializerWriteString;
 import com.openbravo.data.loader.Session;
 import com.openbravo.data.loader.StaticSentence;
 import com.openbravo.pos.container.BeanFactoryDataSingle;
-import com.openbravo.pos.inventory.AttributeInstInfo;
-import com.openbravo.pos.inventory.AttributeSetInfo;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;

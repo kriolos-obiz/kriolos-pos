@@ -178,7 +178,7 @@ public class CustomerInfoExt extends CustomerInfo {
     public void updateCurDebt(double amount, Date d) {
         
         accdebt = accdebt == null ? amount : accdebt + amount;
-        curdate =  (new Date());
+        curdate =  new Date();
 
         if (RoundUtils.compare(accdebt, 0.0) > 0) {
             if (curdate == null) {                
@@ -188,9 +188,7 @@ public class CustomerInfoExt extends CustomerInfo {
         } else if (RoundUtils.compare(accdebt, 0.0) == 0) {       
             accdebt = null;
             curdate = null;
-        } else { // < 0
-//            curdate = null;
-        }      
+        }
     }
 
     /**

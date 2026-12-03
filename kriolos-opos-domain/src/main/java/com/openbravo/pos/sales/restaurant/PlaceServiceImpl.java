@@ -79,7 +79,7 @@ public class PlaceServiceImpl implements PlaceService {
 
             oldTable = getTableMovedName(ticketID);
             boolean hasUpdated = oldTable == null ? newTable != null : !oldTable.equals(newTable);
-            if ((oldTable != null) && (hasUpdated)) {
+            if ((oldTable != null) && hasUpdated) {
                 clearCustomerNameInTable(oldTable);
                 clearWaiterNameInTable(oldTable);
                 clearTicketIdInTable(oldTable);

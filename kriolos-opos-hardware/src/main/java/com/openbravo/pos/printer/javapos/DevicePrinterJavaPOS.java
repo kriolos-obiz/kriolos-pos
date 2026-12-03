@@ -28,7 +28,6 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.swing.JComponent;
 import jpos.CashDrawer;
 import jpos.JposException;
 import jpos.POSPrinter;
@@ -180,7 +179,7 @@ public class DevicePrinterJavaPOS  implements DevicePrinter {
     public void printBarCode(String type, String position, String code) {
         try {
             if (m_printer.getCapRecBarCode()) { // si podemos imprimir codigos de barras
-                if (DevicePrinter.POSITION_NONE.equals(position)) {                
+                if (POSITION_NONE.equals(position)) {                
                     m_printer.printBarCode(POSPrinterConst.PTR_S_RECEIPT, code, POSPrinterConst.PTR_BCS_EAN13, 10 * 100, 60 * 100, POSPrinterConst.PTR_BC_CENTER, POSPrinterConst.PTR_BC_TEXT_NONE);
                 } else {
                     m_printer.printBarCode(POSPrinterConst.PTR_S_RECEIPT, code, POSPrinterConst.PTR_BCS_EAN13, 10 * 100, 60 * 100, POSPrinterConst.PTR_BC_CENTER, POSPrinterConst.PTR_BC_TEXT_BELOW);
@@ -203,13 +202,13 @@ public class DevicePrinterJavaPOS  implements DevicePrinter {
     @Override
     public void beginLine(int iTextSize) {
         m_sline = new StringBuilder();
-        if (iTextSize == DevicePrinter.SIZE_0) {
+        if (iTextSize == SIZE_0) {
             m_sline.append(JPOS_SIZE0);
-        } else if (iTextSize == DevicePrinter.SIZE_1) {
+        } else if (iTextSize == SIZE_1) {
             m_sline.append(JPOS_SIZE1);
-        } else if (iTextSize == DevicePrinter.SIZE_2) {
+        } else if (iTextSize == SIZE_2) {
             m_sline.append(JPOS_SIZE2);
-        } else if (iTextSize == DevicePrinter.SIZE_3) {
+        } else if (iTextSize == SIZE_3) {
             m_sline.append(JPOS_SIZE3);
         } else {
             m_sline.append(JPOS_SIZE0);
@@ -224,10 +223,10 @@ public class DevicePrinterJavaPOS  implements DevicePrinter {
     @Override
     public void printText(int iStyle, String sText) {
         
-        if ((iStyle & DevicePrinter.STYLE_BOLD) != 0) {
+        if ((iStyle & STYLE_BOLD) != 0) {
             m_sline.append(JPOS_BOLD);
         }
-        if ((iStyle & DevicePrinter.STYLE_UNDERLINE) != 0) {
+        if ((iStyle & STYLE_UNDERLINE) != 0) {
             m_sline.append(JPOS_UNDERLINE);
         }
         m_sline.append(sText);

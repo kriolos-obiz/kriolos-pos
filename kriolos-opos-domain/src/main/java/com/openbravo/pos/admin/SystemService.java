@@ -16,7 +16,6 @@
  */
 package com.openbravo.pos.admin;
 
-import com.openbravo.pos.admin.SecurityService;
 import com.openbravo.basic.BasicException;
 import com.openbravo.pos.resources.ResourceService;
 import java.util.Date;

@@ -108,6 +108,7 @@ public class DeviceDisplayJavaPOS implements DeviceDisplay {
             m_ld.displayTextAt(0, 0, deviceDisplayEngine.getLine1(), LineDisplayConst.DISP_DT_NORMAL);
             m_ld.displayTextAt(1, 0, deviceDisplayEngine.getLine2(), LineDisplayConst.DISP_DT_NORMAL);
         } catch (JposException e) {
+            java.util.logging.Logger.getLogger(DeviceDisplayJavaPOS.class.getName()).log(java.util.logging.Level.FINE, "Hardware I/O exception ignored", e);
         }
     }
     

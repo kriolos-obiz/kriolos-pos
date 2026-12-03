@@ -63,7 +63,7 @@ public class ScaleJavaPOS implements Scale {
         // [0] - net weight
         // [1] - gross weight
         // [2] - tare weight
-        Double result = (1.0 * weightData[0]) / 1000.0;
+        Double result = 1.0 * weightData[0] / 1000.0;
         return result;
     }
 

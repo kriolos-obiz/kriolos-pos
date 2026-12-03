@@ -159,7 +159,7 @@ public class TaxesLogic {
     private TaxesLogicElement getTaxesApplied(TaxInfo taxinfo) throws TaxesException {
         
         if (taxinfo == null) {
-            throw new TaxesException(new java.lang.NullPointerException("TaxInfo is null"));
+            throw new TaxesException(new NullPointerException("TaxInfo is null"));
         }
         
         return taxtrees.get(taxinfo.getId());

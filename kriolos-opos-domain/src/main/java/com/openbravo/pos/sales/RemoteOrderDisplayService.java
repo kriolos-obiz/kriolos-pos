@@ -62,7 +62,7 @@ public class RemoteOrderDisplayService {
 
     private String remoteOrderId() {
 
-        if ((ticketInfo.getCustomer() != null && ticketInfo.getCustomer().getName() != null)) {
+        if (ticketInfo.getCustomer() != null && ticketInfo.getCustomer().getName() != null) {
             return ticketInfo.getCustomer().getName();
         } else if (ticketExternalId != null) {
             return ticketExternalId;

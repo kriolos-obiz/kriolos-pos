@@ -20,7 +20,7 @@ package com.openbravo.pos.container;
  *
  * @author adrianromero
  */
-public class BeanFactoryException extends java.lang.RuntimeException {
+public class BeanFactoryException extends RuntimeException {
 
     private static final long serialVersionUID = 1L;
     

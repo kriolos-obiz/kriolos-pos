@@ -16,7 +16,6 @@
 
 package com.openbravo.pos.epm;
 
-import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.DataRead;
 import com.openbravo.data.loader.DataWrite;
 import com.openbravo.data.loader.IKeyed;
@@ -115,7 +114,7 @@ public class BreaksInfo implements Serializable, IKeyed<String> {
                     dr.getString(1),
                     dr.getString(2),
                     dr.getString(3),
-                    vis != null ? vis : true
+                    vis == null || vis
             );
         };
     }

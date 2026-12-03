@@ -22,7 +22,6 @@ package com.openbravo.pos.suppliers;
 import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.DataRead;
 import com.openbravo.data.loader.SerializerRead;
-import com.openbravo.format.Formats;
 import java.util.Date;
 
 /**
