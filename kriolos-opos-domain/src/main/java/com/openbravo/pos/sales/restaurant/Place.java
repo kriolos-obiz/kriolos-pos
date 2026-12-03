@@ -45,7 +45,6 @@ public class Place implements SerializableRead, Serializable, IKeyed<String> {
     private String m_customer;
     private String m_waiter;
     private String m_ticketId;
-    private Boolean m_tableMoved;
     private Boolean m_changed = false;
     private boolean m_bPeople;
 
@@ -90,7 +89,6 @@ public class Place implements SerializableRead, Serializable, IKeyed<String> {
         m_customer = dr.getString(7);
         m_waiter = dr.getString(8);
         m_ticketId = dr.getString(9);
-        m_tableMoved = dr.getBoolean(10);
         m_bPeople = false;
     }
 

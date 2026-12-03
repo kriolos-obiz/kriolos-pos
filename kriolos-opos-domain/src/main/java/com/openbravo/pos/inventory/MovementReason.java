@@ -83,37 +83,37 @@ public class MovementReason extends ComboItemLocal {
         MovementReason movReason = null;
         String s = String.valueOf(reason);
         if (s.equals("1")) {
-            movReason = MovementReason.IN_PURCHASE;
+            movReason = IN_PURCHASE;
         }
         if (s.equals("2")) {
-            movReason = MovementReason.IN_REFUND;
+            movReason = IN_REFUND;
         }
         if (s.equals("4")) {
-            movReason = MovementReason.IN_MOVEMENT;
+            movReason = IN_MOVEMENT;
         }
         if (s.equals("-1")) {
-            movReason = MovementReason.OUT_SALE;
+            movReason = OUT_SALE;
         }
         if (s.equals("-2")) {
-            movReason = MovementReason.OUT_REFUND;
+            movReason = OUT_REFUND;
         }
         if (s.equals("-3")) {
-            movReason = MovementReason.OUT_BREAK;
+            movReason = OUT_BREAK;
         }
         if (s.equals("-4")) {
-            movReason = MovementReason.OUT_MOVEMENT;
+            movReason = OUT_MOVEMENT;
         }
         if (s.equals("-5")) {
-            movReason = MovementReason.OUT_SAMPLE;
+            movReason = OUT_SAMPLE;
         }
         if (s.equals("-6")) {
-            movReason = MovementReason.OUT_FREE;
+            movReason = OUT_FREE;
         }
         if (s.equals("-7")) {
-            movReason = MovementReason.OUT_USED;
+            movReason = OUT_USED;
         }
         if (s.equals("-8")) {
-            movReason = MovementReason.OUT_SUBTRACT;
+            movReason = OUT_SUBTRACT;
         }
         
         return movReason;

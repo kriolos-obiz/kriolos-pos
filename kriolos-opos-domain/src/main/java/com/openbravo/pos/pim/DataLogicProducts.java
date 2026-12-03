@@ -235,7 +235,7 @@ public class DataLogicProducts extends BeanFactoryDataSingle {
                         .exec(params);
 
                 if (updated > 0) {
-                    if (((Boolean) params[30])) {
+                    if ((Boolean) params[30]) {
                         if (new PreparedSentence<>(sessionDB,
                                 "UPDATE products_cat SET CATORDER = ? WHERE PRODUCT = ?",
                                 new SerializerWriteBasicExt(PRODUCTS_ROW.getDatas(), new int[]{31, 0}))

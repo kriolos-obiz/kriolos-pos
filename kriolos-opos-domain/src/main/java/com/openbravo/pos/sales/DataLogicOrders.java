@@ -19,8 +19,6 @@ package com.openbravo.pos.sales;
 import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.*;
 import com.openbravo.pos.container.BeanFactoryDataSingle;
-import com.openbravo.pos.sales.RemoteOrder;
-import com.openbravo.pos.sales.RemoteOrderService;
 
 /**
  *

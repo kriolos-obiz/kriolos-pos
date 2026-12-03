@@ -3,7 +3,6 @@ package com.openbravo.pos.reports;
 import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
-import com.openbravo.pos.payment.PaymentInfo;
 
 /**
  * Domain object representing a financial report (e.g. for closing cash).

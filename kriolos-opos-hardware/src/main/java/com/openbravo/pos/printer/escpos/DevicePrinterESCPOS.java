@@ -24,7 +24,6 @@ import com.openbravo.pos.spi.hardware.printer.TicketPrinterException;
 import java.awt.image.BufferedImage;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.swing.JComponent;
 
 /**
  *
@@ -149,13 +148,13 @@ public class DevicePrinterESCPOS implements DevicePrinter {
 
         m_PrinterWriter.write(ESCPOS.SELECT_PRINTER);
 
-        if (iTextSize == DevicePrinter.SIZE_0) {
+        if (iTextSize == SIZE_0) {
             m_PrinterWriter.write(m_codes.getSize0());
-        } else if (iTextSize == DevicePrinter.SIZE_1) {
+        } else if (iTextSize == SIZE_1) {
             m_PrinterWriter.write(m_codes.getSize1());
-        } else if (iTextSize == DevicePrinter.SIZE_2) {
+        } else if (iTextSize == SIZE_2) {
             m_PrinterWriter.write(m_codes.getSize2());
-        } else if (iTextSize == DevicePrinter.SIZE_3) {
+        } else if (iTextSize == SIZE_3) {
             m_PrinterWriter.write(m_codes.getSize3());
         } else {
             m_PrinterWriter.write(m_codes.getSize0());
@@ -172,17 +171,17 @@ public class DevicePrinterESCPOS implements DevicePrinter {
 
         m_PrinterWriter.write(ESCPOS.SELECT_PRINTER);
 
-        if ((iStyle & DevicePrinter.STYLE_BOLD) != 0) {
+        if ((iStyle & STYLE_BOLD) != 0) {
             m_PrinterWriter.write(m_codes.getBoldSet());
         }
-        if ((iStyle & DevicePrinter.STYLE_UNDERLINE) != 0) {
+        if ((iStyle & STYLE_UNDERLINE) != 0) {
             m_PrinterWriter.write(m_codes.getUnderlineSet());
         }
         m_PrinterWriter.write(m_trans.transString(sText));
-        if ((iStyle & DevicePrinter.STYLE_UNDERLINE) != 0) {
+        if ((iStyle & STYLE_UNDERLINE) != 0) {
             m_PrinterWriter.write(m_codes.getUnderlineReset());
         }
-        if ((iStyle & DevicePrinter.STYLE_BOLD) != 0) {
+        if ((iStyle & STYLE_BOLD) != 0) {
             m_PrinterWriter.write(m_codes.getBoldReset());
         }
     }

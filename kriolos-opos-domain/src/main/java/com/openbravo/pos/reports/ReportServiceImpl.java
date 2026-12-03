@@ -1,7 +1,6 @@
 package com.openbravo.pos.reports;
 
 import com.openbravo.basic.BasicException;
-import com.openbravo.data.loader.BaseSentence;
 import com.openbravo.data.loader.Datas;
 import com.openbravo.data.loader.QBFBuilder;
 import com.openbravo.data.loader.SerializerReadBasic;

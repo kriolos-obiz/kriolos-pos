@@ -116,7 +116,7 @@ public class PrintReportUtils {
             Map<String, Object> reportParams)  throws BasicException {
 
         try {
-            JasperReport jasperReport = PrintReportUtils.createJasperReport(reportFilename);
+            JasperReport jasperReport = createJasperReport(reportFilename);
             if (jasperReport != null) {
 
                 JRDataSource data = new JRDataSourceBasic(statement, fields, params);

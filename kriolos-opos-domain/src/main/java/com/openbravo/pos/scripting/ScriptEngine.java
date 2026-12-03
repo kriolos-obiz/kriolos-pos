@@ -29,14 +29,14 @@ public interface ScriptEngine {
      * @param key
      * @param value
      */
-    public void put(String key, Object value);
+    void put(String key, Object value);
 
     /**
      *
      * @param key
      * @return
      */
-    public Object get(String key);
+    Object get(String key);
     
     /**
      *
@@ -44,6 +44,6 @@ public interface ScriptEngine {
      * @return
      * @throws ScriptException
      */
-    public Object eval(String src) throws ScriptException;
+    Object eval(String src) throws ScriptException;
     
 }

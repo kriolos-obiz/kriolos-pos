@@ -16,7 +16,6 @@
 
 package com.openbravo.pos.suppliers;
 
-import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.DataRead;
 import com.openbravo.data.loader.DataWrite;
 import com.openbravo.data.loader.SerializerRead;
@@ -219,7 +218,7 @@ public class SupplierInfo extends BusinessPartner {
             s.setFax(dr.getString(17));
             s.setNotes(dr.getString(18));
             Boolean vis = dr.getBoolean(19);
-            s.setVisible(vis != null ? vis : true);
+            s.setVisible(vis == null || vis);
             s.setCurdate(dr.getTimestamp(20));
             s.setCurdebt(dr.getDouble(21));
             s.setVatid(dr.getString(22));

@@ -161,7 +161,7 @@ public class DataLogicImport extends BeanFactoryDataSingle implements ImportServ
     }
 
     public final String getCustomerRecordType(Object[] myCustomer) throws BasicException {
-        final SerializerRead<String> customerIdRead = (DataRead dr) -> (dr.getString(1));
+        final SerializerRead<String> customerIdRead = (DataRead dr) -> dr.getString(1);
 
         final SentenceFind<String> m_getCustomerAllFields = new PreparedSentence<>(this.sessionDB,
                 "SELECT ID FROM customers WHERE SEARCHKEY=? AND NAME=? ",
@@ -207,5 +207,5 @@ public class DataLogicImport extends BeanFactoryDataSingle implements ImportServ
         public String readValues(DataRead dr) throws BasicException {
             return dr.getString(1);
         }
-    };
+    }
 }

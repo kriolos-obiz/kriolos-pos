@@ -38,14 +38,6 @@ public class DataLogicSuppliers extends BeanFactoryDataSingle implements Supplie
      */
     protected Session s;
     private TableDefinition<SupplierInfo> tsuppliers;
-    private static final Datas<?>[] supplierdatas = new Datas<?>[]{
-        Datas.STRING,
-        Datas.STRING,
-        Datas.STRING,
-        Datas.STRING,
-        Datas.STRING,
-        Datas.STRING,
-        Datas.STRING};
 
     public DataLogicSuppliers() {
     }

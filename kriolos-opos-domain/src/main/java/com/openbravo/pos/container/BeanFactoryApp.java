@@ -29,6 +29,6 @@ public interface BeanFactoryApp extends BeanFactory {
      * @param app
      * @throws BeanFactoryException
      */
-    public void init(AppView app) throws BeanFactoryException;
+    void init(AppView app) throws BeanFactoryException;
 
 }

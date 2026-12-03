@@ -19,10 +19,8 @@ package com.openbravo.pos.printer.escpos;
 import com.openbravo.pos.spi.hardware.printer.DevicePrinter;
 import com.openbravo.pos.spi.hardware.PosImage;
 import com.openbravo.pos.spi.hardware.printer.TicketPrinterException;
-import java.awt.image.BufferedImage;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.swing.JComponent;
 
 /**
  *
@@ -103,7 +101,7 @@ public class DevicePrinterPlain implements DevicePrinter  {
      */
     @Override
     public void printBarCode(String type, String position, String code) {        
-        if (! DevicePrinter.POSITION_NONE.equals(position)) {                
+        if (! POSITION_NONE.equals(position)) {                
             out.write(code);
             out.write(NEW_LINE);
         }

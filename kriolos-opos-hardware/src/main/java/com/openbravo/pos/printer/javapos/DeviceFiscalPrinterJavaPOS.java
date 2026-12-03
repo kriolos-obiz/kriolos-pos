@@ -16,7 +16,6 @@
  */
 package com.openbravo.pos.printer.javapos;
 
-import com.openbravo.pos.spi.hardware.printer.DeviceFiscalPrinter;
 import com.openbravo.pos.spi.hardware.printer.VirtualFiscalPrinter;
 import com.openbravo.pos.spi.hardware.printer.TicketPrinterException;
 import com.openbravo.util.RoundUtils;
@@ -96,6 +95,7 @@ public class DeviceFiscalPrinterJavaPOS extends javax.swing.JPanel implements Vi
         try {
             m_fiscal.beginFiscalReceipt(true);
         } catch (JposException e) {
+            java.util.logging.Logger.getLogger(DeviceFiscalPrinterJavaPOS.class.getName()).log(java.util.logging.Level.FINE, "Hardware I/O exception ignored", e);
         }
     }
 
@@ -107,6 +107,7 @@ public class DeviceFiscalPrinterJavaPOS extends javax.swing.JPanel implements Vi
         try {
             m_fiscal.endFiscalReceipt(false);
         } catch (JposException e) {
+            java.util.logging.Logger.getLogger(DeviceFiscalPrinterJavaPOS.class.getName()).log(java.util.logging.Level.FINE, "Hardware I/O exception ignored", e);
         }        
     }
     
@@ -122,6 +123,7 @@ public class DeviceFiscalPrinterJavaPOS extends javax.swing.JPanel implements Vi
         try {
             m_fiscal.printRecItem(sproduct, roundFiscal(dprice * dunits), (int)(dunits * 1000), taxinfo, roundFiscal(dprice), "");
         } catch (JposException e) {
+            java.util.logging.Logger.getLogger(DeviceFiscalPrinterJavaPOS.class.getName()).log(java.util.logging.Level.FINE, "Hardware I/O exception ignored", e);
         }             
     }
     
@@ -134,6 +136,7 @@ public class DeviceFiscalPrinterJavaPOS extends javax.swing.JPanel implements Vi
         try {
             m_fiscal.printRecMessage(smessage);
         } catch (JposException e) {
+            java.util.logging.Logger.getLogger(DeviceFiscalPrinterJavaPOS.class.getName()).log(java.util.logging.Level.FINE, "Hardware I/O exception ignored", e);
         } 
     }
     
@@ -149,6 +152,7 @@ public class DeviceFiscalPrinterJavaPOS extends javax.swing.JPanel implements Vi
             // al poner 0 no se debe chequear: CAPCHECKTOTAL = false.
             m_fiscal.printRecTotal(0, roundFiscal(dpaid), sPayment);
         } catch (JposException e) {
+            java.util.logging.Logger.getLogger(DeviceFiscalPrinterJavaPOS.class.getName()).log(java.util.logging.Level.FINE, "Hardware I/O exception ignored", e);
         }          
     }
     
@@ -160,6 +164,7 @@ public class DeviceFiscalPrinterJavaPOS extends javax.swing.JPanel implements Vi
         try {
             m_fiscal.printZReport();
         } catch (JposException e) {
+            java.util.logging.Logger.getLogger(DeviceFiscalPrinterJavaPOS.class.getName()).log(java.util.logging.Level.FINE, "Hardware I/O exception ignored", e);
         }          
     }
     
@@ -171,6 +176,7 @@ public class DeviceFiscalPrinterJavaPOS extends javax.swing.JPanel implements Vi
         try {
             m_fiscal.printXReport();
         } catch (JposException e) {
+            java.util.logging.Logger.getLogger(DeviceFiscalPrinterJavaPOS.class.getName()).log(java.util.logging.Level.FINE, "Hardware I/O exception ignored", e);
         }     
     }
     

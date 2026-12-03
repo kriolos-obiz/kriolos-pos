@@ -105,7 +105,7 @@ public class CashManagementServiceImpl implements CashManagementService {
         Integer result = new StaticSentence<Object[], Integer>(session,
                 "SELECT COUNT(*) FROM draweropened WHERE TICKETID = 'No Sale' AND OPENDATE > ?",
                 new SerializerWriteBasic(new Datas<?>[]{Datas.TIMESTAMP}),
-                com.openbravo.data.loader.SerializerReadInteger.INSTANCE)
+                SerializerReadInteger.INSTANCE)
                 .find(new Object[]{startDate});
         return result == null ? 0 : result;
     }
@@ -116,7 +116,7 @@ public class CashManagementServiceImpl implements CashManagementService {
         Integer result = new StaticSentence<Object[], Integer>(session,
                 "SELECT COUNT(*) FROM lineremoved WHERE REMOVEDDATE > ?",
                 new SerializerWriteBasic(new Datas<?>[]{Datas.TIMESTAMP}),
-                com.openbravo.data.loader.SerializerReadInteger.INSTANCE)
+                SerializerReadInteger.INSTANCE)
                 .find(new Object[]{startDate});
         return result == null ? 0 : result;
     }
@@ -127,7 +127,7 @@ public class CashManagementServiceImpl implements CashManagementService {
         Integer result = new StaticSentence<Object[], Integer>(session,
                 "SELECT COUNT(*) FROM lineremoved WHERE TICKETID = 'Void' AND REMOVEDDATE >= ?",
                 new SerializerWriteBasic(new Datas<?>[]{Datas.TIMESTAMP}),
-                com.openbravo.data.loader.SerializerReadInteger.INSTANCE)
+                SerializerReadInteger.INSTANCE)
                 .find(new Object[]{startDate});
         return result == null ? 0 : result;
     }

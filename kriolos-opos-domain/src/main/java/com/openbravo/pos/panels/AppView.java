@@ -35,33 +35,33 @@ import java.util.Date;
  */
 public interface AppView {
     
-    public DeviceTicket getDeviceTicket();
+    DeviceTicket getDeviceTicket();
 
     /**
      * Checks if a hardware scale is configured and operational.
      *
      * @return true if scale is available
      */
-    public boolean hasScale();
+    boolean hasScale();
 
     /**
      * Reads weight from the configured hardware scale.
      *
      * @return the measured weight or null if unavailable
      */
-    public Double readWeight();
+    Double readWeight();
 
     /**
      * Checks if a handheld scanner is configured.
      *
      * @return true if scanner device is configured
      */
-    public boolean hasScanner();
+    boolean hasScanner();
 
-    public Session getSession();
-    public AppProperties getProperties();
+    Session getSession();
+    AppProperties getProperties();
     
-    public BootstrapConfig getBootstrapConfig();
+    BootstrapConfig getBootstrapConfig();
 
     /**
      *
@@ -69,28 +69,28 @@ public interface AppView {
      * @return
      * @throws BeanFactoryException
      */
-    public Object getBean(String beanfactory) throws BeanFactoryException;
-    public <T> T getBean(Class<T> beanClass) throws BeanFactoryException;
+    Object getBean(String beanfactory) throws BeanFactoryException;
+    <T> T getBean(Class<T> beanClass) throws BeanFactoryException;
      
     /*ActiveCash*/
-    public void setActiveCash(String value, int iSeq, Date dStart, Date dEnd);
-    public String getActiveCashIndex();
-    public int getActiveCashSequence();
-    public Date getActiveCashDateStart();
-    public Date getActiveCashDateEnd();
+    void setActiveCash(String value, int iSeq, Date dStart, Date dEnd);
+    String getActiveCashIndex();
+    int getActiveCashSequence();
+    Date getActiveCashDateStart();
+    Date getActiveCashDateEnd();
 
 
-    public String getInventoryLocation();
+    String getInventoryLocation();
     
-    public void waitCursorBegin();
-    public void waitCursorEnd();
-    public AppUserView getAppUserView();
+    void waitCursorBegin();
+    void waitCursorEnd();
+    AppUserView getAppUserView();
     
-    public boolean hasPermission(String permission);
+    boolean hasPermission(String permission);
     
-    public boolean closeAppView();
+    boolean closeAppView();
     
-    public void switchDatabase() throws BasicException;
+    void switchDatabase() throws BasicException;
 
     /**
      * Creates a {@link TicketParser} bound to this application's ticket device

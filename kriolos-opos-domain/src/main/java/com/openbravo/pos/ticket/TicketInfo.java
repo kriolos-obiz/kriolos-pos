@@ -28,7 +28,6 @@ import com.openbravo.pos.config.AppConfig;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.payment.PaymentInfo;
 import com.openbravo.pos.payment.PaymentInfoMagcard;
-import com.openbravo.pos.payment.PaymentInfoTicket;
 import com.openbravo.pos.ticket.security.TicketSecurityRecord;
 import com.openbravo.util.StringUtils;
 import java.io.*;
@@ -85,19 +84,15 @@ public final class TicketInfo implements SerializableRead, Externalizable {
     private Date creationDate;
     private Properties attributes;
     private UserInfo userInfo;
-    private Double multiply;
     private CustomerInfoExt customer;
     private String m_sActiveCash;
     private List<TicketLineInfo> ticketLines;
     private List<PaymentInfo> payments;
     private List<TicketTaxInfo> taxes;
-    private final String response;
     private String loyaltyCardNumber;
     private Boolean isOldTicket;
     private boolean isTip;
-    private PaymentInfoTicket m_paymentInfo;
     private boolean isProcessed;
-    private final String locked;
     private int ticketStatus;
     private double discountTotal;
     private String currencyCode;
@@ -124,12 +119,10 @@ public final class TicketInfo implements SerializableRead, Externalizable {
         ticketLines = new ArrayList<>();
         payments = new ArrayList<>();
         taxes = null;
-        response = null;
         isOldTicket = false;
 
         isTip = Boolean.valueOf(getConfig().getProperty("machine.showTip"));
         isProcessed = false;
-        locked = null;
         ticketStatus = 0;
         this.host = getConfig().getProperty("machine.hostname");
     }
@@ -181,6 +174,8 @@ public final class TicketInfo implements SerializableRead, Externalizable {
                 attributes.loadFromXML(new ByteArrayInputStream(attByteArray));
             }
         } catch (IOException e) {
+            java.util.logging.Logger.getLogger(TicketInfo.class.getName())
+                    .log(java.util.logging.Level.FINE, "Could not load ticket XML attributes", e);
         }
         userInfo = new UserInfo(dr.getString(7), dr.getString(8));
         customer = new CustomerInfoExt(dr.getString(9));
@@ -307,11 +302,11 @@ public final class TicketInfo implements SerializableRead, Externalizable {
         return getName(null);
     }
 
-    public java.util.Date getDate() {
+    public Date getDate() {
         return creationDate;
     }
 
-    public void setDate(java.util.Date dDate) {
+    public void setDate(Date dDate) {
         creationDate = dDate;
     }
 
@@ -345,13 +340,13 @@ public final class TicketInfo implements SerializableRead, Externalizable {
 
     public String getTransactionID() {
         return (!getPayments().isEmpty())
-                ? (getPayments().get(getPayments().size() - 1)).getTransactionID()
+                ? getPayments().get(getPayments().size() - 1).getTransactionID()
                 : StringUtils.getCardNumber(); //random transaction ID
     }
 
     public String getReturnMessage() {
-        return ((getPayments().get(getPayments().size() - 1)) instanceof PaymentInfoMagcard)
-                ? ((PaymentInfoMagcard) (getPayments().get(getPayments().size() - 1))).getReturnMessage()
+        return (getPayments().get(getPayments().size() - 1) instanceof PaymentInfoMagcard)
+                ? ((PaymentInfoMagcard) getPayments().get(getPayments().size() - 1)).getReturnMessage()
                 : AppLocal.getIntString("button.ok");
     }
 
@@ -455,7 +450,7 @@ public final class TicketInfo implements SerializableRead, Externalizable {
     }
 
     public double getServiceCharge() {
-        return (getTotal() + getTax());
+        return getTotal() + getTax();
 
     }
 
@@ -467,7 +462,7 @@ public final class TicketInfo implements SerializableRead, Externalizable {
     public double getTotalPaid() {
         double sum = 0.0;
         sum = payments.stream().filter((p)
-                -> (!"debtpaid".equals(p.getName()))).map((p)
+                -> !"debtpaid".equals(p.getName())).map((p)
                 -> p.getTotal()).reduce(sum, (accumulator, _item)
                 -> accumulator + _item);
         return sum;
@@ -525,6 +520,10 @@ public final class TicketInfo implements SerializableRead, Externalizable {
         isProcessed = isP;
     }
 
+    public boolean isProcessed() {
+        return isProcessed;
+    }
+
     public TicketTaxInfo getTaxLine(TaxInfo tax) {
 
         for (TicketTaxInfo taxline : taxes) {
@@ -557,8 +556,8 @@ public final class TicketInfo implements SerializableRead, Externalizable {
 
     public String printId() {
         String tmpTicketId = "";
-        String receiptSize = (getConfig().getProperty("till.receiptsize"));
-        String receiptPrefix = (getConfig().getProperty("till.receiptprefix"));
+        String receiptSize = getConfig().getProperty("till.receiptsize");
+        String receiptPrefix = getConfig().getProperty("till.receiptprefix");
 
         if (ticketId > 0) {
             tmpTicketId = Integer.toString(ticketId);
@@ -605,7 +604,7 @@ public final class TicketInfo implements SerializableRead, Externalizable {
      * @return
      */
     public String getLoyaltyCardNumber() {
-        return (loyaltyCardNumber);
+        return loyaltyCardNumber;
     }
 
     public String printCustomer() {
@@ -641,7 +640,7 @@ public final class TicketInfo implements SerializableRead, Externalizable {
     }
 
     public boolean getOldTicket() {
-        return (isOldTicket);
+        return isOldTicket;
     }
 
     public void setOldTicket(Boolean otState) {
@@ -649,7 +648,7 @@ public final class TicketInfo implements SerializableRead, Externalizable {
     }
 
     public String getTicketHeaderFooterData(String data) {
-        String row = (getConfig().getProperty("tkt." + data));
+        String row = getConfig().getProperty("tkt." + data);
         return row;
     }
 

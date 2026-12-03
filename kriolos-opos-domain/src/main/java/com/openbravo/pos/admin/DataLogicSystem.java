@@ -17,13 +17,11 @@ package com.openbravo.pos.admin;
 
 import com.openbravo.pos.container.BeanFactoryDataSingle;
 import com.openbravo.pos.container.BeanFactoryException;
-import com.openbravo.pos.admin.AppUser;
 import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.*;
 import com.openbravo.data.user.DefaultSaveProvider;
 import com.openbravo.data.user.SaveProvider;
 import com.openbravo.format.Formats;
-import com.openbravo.pos.admin.ResourceInfo;
 import com.openbravo.pos.resources.SetResourceCommand;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.util.ThumbNailBuilder;
@@ -103,7 +101,7 @@ public class DataLogicSystem extends BeanFactoryDataSingle implements SystemServ
     }
 
     public final String getUser() throws BasicException {
-        return ("");
+        return "";
     }
 
 
@@ -237,8 +235,7 @@ public class DataLogicSystem extends BeanFactoryDataSingle implements SystemServ
 
         try {
             resource = m_resourcebytes.find(name);
-            if (resource != null) {
-            } else {
+            if (resource == null) {
                 LOGGER.log(Level.WARNING, "Resource NOT found name: {0}", name);
             }
         } catch (Exception e) {
@@ -441,7 +438,7 @@ public class DataLogicSystem extends BeanFactoryDataSingle implements SystemServ
      */
     @Deprecated
     public final void updatePlaces(com.openbravo.pos.sales.restaurant.UpdatePlacePositionCommand command) throws BasicException {
-        java.util.Objects.requireNonNull(command, "command must not be null");
+        Objects.requireNonNull(command, "command must not be null");
         if (app != null) {
             try {
                 com.openbravo.pos.sales.restaurant.RestaurantService restService =
@@ -519,5 +516,5 @@ public class DataLogicSystem extends BeanFactoryDataSingle implements SystemServ
         public String readValues(DataRead dr) throws BasicException {
             return dr.getString(1);
         }
-    };
+    }
 }

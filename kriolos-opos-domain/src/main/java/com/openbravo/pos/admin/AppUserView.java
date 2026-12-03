@@ -24,27 +24,27 @@ public interface AppUserView {
     /**
      *
      */
-    public static final String ACTION_TASKNAME = "taskname";
+    String ACTION_TASKNAME = "taskname";
 
     /**
      *  Current User
      * 
      * @return AppUser
      */
-    public AppUser getUser();
+    AppUser getUser();
 
     /**
      * Show Panel
      * 
      * @param sTaskClass
      */
-    public void showTask(String sTaskClass);
+    void showTask(String sTaskClass);
 
     /**
      *
      * @param sTaskClass
      */
-    public void executeTask(String sTaskClass);
+    void executeTask(String sTaskClass);
     
-    public void exitToLogin();
+    void exitToLogin();
 }

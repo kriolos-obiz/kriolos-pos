@@ -178,7 +178,6 @@ public abstract class Codes {
         
         // Raw data
         // JG note: nested ++'s  and var assignments not good construct need change later
-        int iRGB;
         int p;
         for (int i = 0; i < centeredimage.getHeight(); i++) {
             for (int j = 0; j < centeredimage.getWidth(); j = j + 8) {

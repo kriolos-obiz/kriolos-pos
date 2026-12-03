@@ -35,16 +35,8 @@ import java.nio.charset.StandardCharsets;
  */
 public class PrintItemGraphicCode implements PrintItem {
 
-    private static final double DEFAULT_SCALE = 2.0;
-    private static final int DEFAULT_SIZE = 100;
-    private static final char DEFAULT_CORRECTION_LEVEL = 'M';
-    
-    private static final String DEFAULT_HUMAM_TEXT_POSITION = "NONE";
-
     private final String textCode;
     private final double scale;
-    private final int width;
-    private final int height;
     private BitMatrix bitMatrix;
 
     /**
@@ -70,8 +62,6 @@ public class PrintItemGraphicCode implements PrintItem {
     public PrintItemGraphicCode(String code, double scale, int width, int height, char ecLevel, String humPosition) {
         this.textCode = code;
         this.scale = scale;
-        this.width = width;
-        this.height = height;
 
         try {
             Map<EncodeHintType, Object> hints = new HashMap<>();

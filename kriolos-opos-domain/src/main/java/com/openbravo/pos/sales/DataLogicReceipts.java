@@ -180,7 +180,9 @@ public class DataLogicReceipts extends BeanFactoryDataSingle implements SharedTi
             pstmt.setString(1, sharedId);
 
             try (ResultSet rs = pstmt.executeQuery()) {
-                rs.next();
+                if (!rs.next()) {
+                    return null;
+                }
 
                 sTicketInfo = new SharedTicketInfo();
 

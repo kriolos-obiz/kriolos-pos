@@ -16,7 +16,6 @@
  */
 package com.openbravo.pos.admin;
 
-import com.openbravo.pos.admin.AppUser;
 import com.openbravo.basic.BasicException;
 import java.util.List;
 

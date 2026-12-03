@@ -27,8 +27,6 @@ import java.util.logging.Level;
 public class ScaleAcomPC100 extends AbstractSerialScale implements Scale, SerialPortEventListener {
 
     private static final int SCALE_READY = 0;
-    private static final int SCALE_READING = 1;
-    private static final int SCALE_READINGDECIMALS = 2;
 
     private double m_dWeightBuffer;
     private double m_dWeightDecimals;
