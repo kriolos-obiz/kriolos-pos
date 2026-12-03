@@ -110,15 +110,15 @@ public final class BreaksView extends javax.swing.JPanel implements EditorRecord
         return isFormValid();
     }
 
-    javax.swing.JTextField getBreakNameField() {
+    JTextField getBreakNameField() {
         return m_jBreakName;
     }
 
-    javax.swing.JTextArea getBreakDescriptionArea() {
+    JTextArea getBreakDescriptionArea() {
         return m_jBreakDescription;
     }
 
-    javax.swing.JCheckBox getVisibleCheckBox() {
+    JCheckBox getVisibleCheckBox() {
         return m_jVisible;
     }
 
@@ -240,6 +240,7 @@ public final class BreaksView extends javax.swing.JPanel implements EditorRecord
             try {
                 binder.writeBean(info);
             } catch (SwingBinder.ValidationException ex) {
+                java.util.logging.Logger.getLogger(BreaksView.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", ex);
                 // validation state is surfaced by binder.validate() / isFormValid()
             }
         }

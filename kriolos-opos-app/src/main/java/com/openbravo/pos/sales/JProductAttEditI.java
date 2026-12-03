@@ -28,22 +28,22 @@ public interface JProductAttEditI {
      *
      * @return
      */
-    public String getAttribute();
+    String getAttribute();
 
     /**
      *
      * @return
      */
-    public String getValue();
+    String getValue();
 
     /**
      *
      * @return
      */
-    public Component getComponent();
+    Component getComponent();
 
     /**
      *
      */
-    public void assignSelection();
+    void assignSelection();
 }

@@ -269,7 +269,7 @@ public class JPanelConfigGeneral extends javax.swing.JPanel implements PanelConf
         jcboLAF.setPreferredSize(new java.awt.Dimension(200, 30));
         jcboLAF.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcboLAFActionPerformed(evt);
+                jcboLAFActionPerformed();
             }
         });
 
@@ -319,12 +319,12 @@ public class JPanelConfigGeneral extends javax.swing.JPanel implements PanelConf
         jtxtStartupText.setPreferredSize(new java.awt.Dimension(400, 30));
         jtxtStartupText.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent evt) {
-                jtxtStartupTextFocusGained(evt);
+                jtxtStartupTextFocusGained();
             }
         });
         jtxtStartupText.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jtxtStartupTextActionPerformed(evt);
+                jtxtStartupTextActionPerformed();
             }
         });
 
@@ -336,7 +336,7 @@ public class JPanelConfigGeneral extends javax.swing.JPanel implements PanelConf
         jbtnLogo.setPreferredSize(new java.awt.Dimension(80, 45));
         jbtnLogo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jbtnLogoActionPerformed(evt);
+                jbtnLogoActionPerformed();
             }
         });
 
@@ -348,7 +348,7 @@ public class JPanelConfigGeneral extends javax.swing.JPanel implements PanelConf
         jbtnText.setPreferredSize(new java.awt.Dimension(80, 45));
         jbtnText.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jbtnTextActionPerformed(evt);
+                jbtnTextActionPerformed();
             }
         });
 
@@ -357,7 +357,7 @@ public class JPanelConfigGeneral extends javax.swing.JPanel implements PanelConf
         jbtnTextClear.setText("X");
         jbtnTextClear.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jbtnTextClearActionPerformed(evt);
+                jbtnTextClearActionPerformed();
             }
         });
 
@@ -391,7 +391,7 @@ public class JPanelConfigGeneral extends javax.swing.JPanel implements PanelConf
         jLblURL.setPreferredSize(new java.awt.Dimension(150, 30));
         jLblURL.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jLblURLMouseClicked(evt);
+                jLblURLMouseClicked();
             }
         });
 
@@ -402,12 +402,12 @@ public class JPanelConfigGeneral extends javax.swing.JPanel implements PanelConf
         jtxtStartupHTML.setPreferredSize(new java.awt.Dimension(400, 30));
         jtxtStartupHTML.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent evt) {
-                jtxtStartupHTMLFocusGained(evt);
+                jtxtStartupHTMLFocusGained();
             }
         });
         jtxtStartupHTML.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jtxtStartupHTMLActionPerformed(evt);
+                jtxtStartupHTMLActionPerformed();
             }
         });
 
@@ -419,7 +419,7 @@ public class JPanelConfigGeneral extends javax.swing.JPanel implements PanelConf
         jbtnHTML.setPreferredSize(new java.awt.Dimension(80, 45));
         jbtnHTML.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jbtnHTMLActionPerformed(evt);
+                jbtnHTMLActionPerformed();
             }
         });
 
@@ -428,13 +428,13 @@ public class JPanelConfigGeneral extends javax.swing.JPanel implements PanelConf
         jbtnClearHTML.setText("X");
         jbtnClearHTML.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jbtnClearHTMLActionPerformed(evt);
+                jbtnClearHTMLActionPerformed();
             }
         });
 
         previewButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                previewButtonActionPerformed(evt);
+                previewButtonActionPerformed();
             }
         });
 
@@ -569,54 +569,54 @@ public class JPanelConfigGeneral extends javax.swing.JPanel implements PanelConf
         getAccessibleContext().setAccessibleName("");
     }
 
-    private void jbtnClearHTMLActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jbtnClearHTMLActionPerformed() {
         jtxtStartupHTML.setText("");
     }//GEN-LAST:event_jbtnClearHTMLActionPerformed
 
-    private void jbtnHTMLActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbtnHTMLActionPerformed
+    private void jbtnHTMLActionPerformed() {//GEN-FIRST:event_jbtnHTMLActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jbtnHTMLActionPerformed
 
-    private void jtxtStartupHTMLActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jtxtStartupHTMLActionPerformed
+    private void jtxtStartupHTMLActionPerformed() {//GEN-FIRST:event_jtxtStartupHTMLActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jtxtStartupHTMLActionPerformed
 
-    private void jtxtStartupHTMLFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jtxtStartupHTMLFocusGained
+    private void jtxtStartupHTMLFocusGained() {//GEN-FIRST:event_jtxtStartupHTMLFocusGained
         // TODO add your handling code here:
     }//GEN-LAST:event_jtxtStartupHTMLFocusGained
 
-    private void jLblURLMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLblURLMouseClicked
+    private void jLblURLMouseClicked() {//GEN-FIRST:event_jLblURLMouseClicked
         JOptionPane.showMessageDialog(this,
             AppLocal.getIntString("message.URL"),
             "URL",
             JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_jLblURLMouseClicked
 
-    private void jbtnTextClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbtnTextClearActionPerformed
+    private void jbtnTextClearActionPerformed() {//GEN-FIRST:event_jbtnTextClearActionPerformed
         jtxtStartupText.setText("");
     }//GEN-LAST:event_jbtnTextClearActionPerformed
 
-    private void jbtnTextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbtnTextActionPerformed
+    private void jbtnTextActionPerformed() {//GEN-FIRST:event_jbtnTextActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jbtnTextActionPerformed
 
-    private void jbtnLogoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbtnLogoActionPerformed
+    private void jbtnLogoActionPerformed() {//GEN-FIRST:event_jbtnLogoActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jbtnLogoActionPerformed
 
-    private void jtxtStartupTextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jtxtStartupTextActionPerformed
+    private void jtxtStartupTextActionPerformed() {//GEN-FIRST:event_jtxtStartupTextActionPerformed
 
     }//GEN-LAST:event_jtxtStartupTextActionPerformed
 
-    private void jtxtStartupTextFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jtxtStartupTextFocusGained
+    private void jtxtStartupTextFocusGained() {//GEN-FIRST:event_jtxtStartupTextFocusGained
 
     }//GEN-LAST:event_jtxtStartupTextFocusGained
 
-    private void jcboLAFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcboLAFActionPerformed
+    private void jcboLAFActionPerformed() {//GEN-FIRST:event_jcboLAFActionPerformed
 
     }//GEN-LAST:event_jcboLAFActionPerformed
 
-    private void previewButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_previewButtonActionPerformed
+    private void previewButtonActionPerformed() {//GEN-FIRST:event_previewButtonActionPerformed
 
         changeLAF();
     }//GEN-LAST:event_previewButtonActionPerformed

@@ -20,7 +20,6 @@ import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.admin.AppUserView;
 import java.awt.event.ActionEvent;
 import javax.swing.AbstractAction;
-import javax.swing.Action;
 import javax.swing.ImageIcon;
 
 /**
@@ -34,8 +33,8 @@ public class MenuExecAction extends AbstractAction {
     private final String m_sMyView;
 
     public MenuExecAction(AppUserView app, String icon, String keytext, String sMyView) {
-        this.putValue(Action.SMALL_ICON, new ImageIcon(MenuExecAction.class.getResource(icon)));
-        this.putValue(Action.NAME, AppLocal.getIntString(keytext));
+        this.putValue(SMALL_ICON, new ImageIcon(MenuExecAction.class.getResource(icon)));
+        this.putValue(NAME, AppLocal.getIntString(keytext));
         this.putValue(AppUserView.ACTION_TASKNAME, sMyView);
         this.appUserView = app;
         this.m_sMyView = sMyView;

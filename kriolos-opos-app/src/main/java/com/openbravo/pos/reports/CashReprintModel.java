@@ -28,23 +28,12 @@ import java.util.Date;
 import java.util.List;
 import java.util.logging.Logger;
 
-import com.openbravo.pos.container.BeanFactoryException;
 import com.openbravo.pos.cash.CashManagementService;
 import com.openbravo.pos.cash.CashManagementServiceImpl;
 import com.openbravo.pos.cash.CashRegister;
-import com.openbravo.pos.reports.CategorySalesLine;
-import com.openbravo.pos.reports.DrawerOpenedLines;
-import com.openbravo.pos.reports.FinancialReport;
-import com.openbravo.pos.reports.FinancialReportService;
-import com.openbravo.pos.reports.FinancialReportServiceImpl;
-import com.openbravo.pos.reports.PaymentsListLine;
-import com.openbravo.pos.reports.ProductSalesLine;
-import com.openbravo.pos.reports.RemovedProductLines;
-import com.openbravo.pos.reports.SalesLine;
 
 public class CashReprintModel {
 
-    private static final Logger LOGGER = Logger.getLogger(CashReprintModel.class.getName());
     private String host;
     private String user;
     private int hostSequence;
@@ -75,7 +64,6 @@ public class CashReprintModel {
     private Integer salesNum;
     private Double salesBase;
     private Double salesTaxes;
-    private Double salesTaxNet;
     private List<SalesLine> salesLines;
 
     private final static String[] SALEHEADERS = { "label.taxcategory", "label.totaltax", "label.totalnet" };
@@ -99,7 +87,6 @@ public class CashReprintModel {
         p.salesNum = 0;
         p.salesBase = 0.0;
         p.salesTaxes = 0.0;
-        p.salesTaxNet = 0.0;
 
         p.productSalesRows = 0;
         p.productSalesTotalUnits = 0.0;
@@ -136,6 +123,7 @@ public class CashReprintModel {
                 sequence = Integer.parseInt(sequenceStr);
                 p.hostSequence = sequence;
             } catch (NumberFormatException e) {
+                Logger.getLogger(CashReprintModel.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", e);
                 // Ignore or handle
             }
         } else {

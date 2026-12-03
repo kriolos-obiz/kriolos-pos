@@ -25,7 +25,6 @@ import com.openbravo.pos.panels.AppView;
 import com.openbravo.pos.container.BeanFactoryException;
 import com.openbravo.pos.inventory.MovementReason;
 import com.openbravo.pos.util.FormatsCurrencyConverter;
-import com.openbravo.ui.data.binding.Converter;
 import com.openbravo.ui.data.binding.EmailValidator;
 import com.openbravo.ui.data.binding.SwingBinder;
 import java.awt.Component;
@@ -65,7 +64,6 @@ public final class SuppliersView extends javax.swing.JPanel implements EditorRec
     private SwingBinder<SupplierInfo> binder;
 
     private AppView appView;
-    private SupplierInfo supplierInfo;
 
     /**
      * Headless constructor for testing without active AppView session.
@@ -712,47 +710,47 @@ public final class SuppliersView extends javax.swing.JPanel implements EditorRec
         jPanel5 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
-        m_jVATID = new javax.swing.JTextField();
-        m_jTaxID = new javax.swing.JTextField();
+        m_jVATID = new JTextField();
+        m_jTaxID = new JTextField();
         m_jSearchkey_Label = new javax.swing.JLabel();
-        m_jSearchkey = new javax.swing.JTextField();
+        m_jSearchkey = new JTextField();
         m_jName_Label = new javax.swing.JLabel();
-        m_jName = new javax.swing.JTextField();
+        m_jName = new JTextField();
         jLabel4 = new javax.swing.JLabel();
         m_jVisible = new javax.swing.JCheckBox();
         lblMaxdebt = new javax.swing.JLabel();
-        txtMaxdebt = new javax.swing.JTextField();
+        txtMaxdebt = new JTextField();
         jLabel2 = new javax.swing.JLabel();
-        txtCurdebt = new javax.swing.JTextField();
+        txtCurdebt = new JTextField();
         jLabel6 = new javax.swing.JLabel();
-        txtCurdate = new javax.swing.JTextField();
+        txtCurdate = new JTextField();
         jPanel1 = new javax.swing.JPanel();
         jLabel19 = new javax.swing.JLabel();
-        txtFirstName = new javax.swing.JTextField();
+        txtFirstName = new JTextField();
         jLabel15 = new javax.swing.JLabel();
-        txtLastName = new javax.swing.JTextField();
+        txtLastName = new JTextField();
         jLabel16 = new javax.swing.JLabel();
-        txtEmail = new javax.swing.JTextField();
+        txtEmail = new JTextField();
         jLabel17 = new javax.swing.JLabel();
-        txtPhone = new javax.swing.JTextField();
+        txtPhone = new JTextField();
         jLabel18 = new javax.swing.JLabel();
-        txtPhone2 = new javax.swing.JTextField();
+        txtPhone2 = new JTextField();
         jLabel14 = new javax.swing.JLabel();
-        txtFax = new javax.swing.JTextField();
+        txtFax = new JTextField();
         webBtnMail = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jLabel13 = new javax.swing.JLabel();
-        txtAddress = new javax.swing.JTextField();
+        txtAddress = new JTextField();
         jLabel20 = new javax.swing.JLabel();
-        txtCountry = new javax.swing.JTextField();
+        txtCountry = new JTextField();
         jLabel21 = new javax.swing.JLabel();
-        txtAddress2 = new javax.swing.JTextField();
+        txtAddress2 = new JTextField();
         jLabel22 = new javax.swing.JLabel();
-        txtPostal = new javax.swing.JTextField();
+        txtPostal = new JTextField();
         jLabel23 = new javax.swing.JLabel();
-        txtCity = new javax.swing.JTextField();
+        txtCity = new JTextField();
         jLabel24 = new javax.swing.JLabel();
-        txtRegion = new javax.swing.JTextField();
+        txtRegion = new JTextField();
         jPanel4 = new javax.swing.JPanel();
         jBtnShowTrans = new javax.swing.JButton();
         jScrollPane3 = new javax.swing.JScrollPane();
@@ -773,14 +771,14 @@ public final class SuppliersView extends javax.swing.JPanel implements EditorRec
         txtCurdebt.setName("kriolos:suppliers:suppliers-current-debt");
         jTableSupplierTransactions.setName("kriolos:suppliers:suppliers-transactions-table");
 
-        setFont(new java.awt.Font("Arial", 0, 14));
+        setFont(new Font("Arial", 0, 14));
         setPreferredSize(new java.awt.Dimension(680, 320));
         setLayout(new java.awt.BorderLayout());
 
-        formTabbedPane.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        formTabbedPane.setFont(new Font("Arial", 0, 14)); // NOI18N
         formTabbedPane.setPreferredSize(new java.awt.Dimension(650, 300));
 
-        jLabel7.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel7.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabel7.setText(AppLocal.getIntString("label.taxid")); // NOI18N
         jLabel7.setMaximumSize(new java.awt.Dimension(150, 30));
         jLabel7.setMinimumSize(new java.awt.Dimension(140, 25));
@@ -791,73 +789,73 @@ public final class SuppliersView extends javax.swing.JPanel implements EditorRec
             }
         });
 
-        jLabel9.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel9.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabel9.setText(AppLocal.getIntString("label.suppliervatid")); // NOI18N
         jLabel9.setMaximumSize(new java.awt.Dimension(150, 30));
         jLabel9.setMinimumSize(new java.awt.Dimension(140, 25));
         jLabel9.setPreferredSize(new java.awt.Dimension(150, 30));
 
-        m_jVATID.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        m_jVATID.setFont(new Font("Arial", 0, 14)); // NOI18N
         m_jVATID.setPreferredSize(new java.awt.Dimension(150, 30));
 
-        m_jTaxID.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        m_jTaxID.setFont(new Font("Arial", 0, 14)); // NOI18N
         m_jTaxID.setPreferredSize(new java.awt.Dimension(150, 30));
 
-        m_jSearchkey_Label.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        m_jSearchkey_Label.setFont(new Font("Arial", 0, 14)); // NOI18N
         m_jSearchkey_Label.setText(AppLocal.getIntString("label.searchkeym")); // NOI18N
 
-        m_jSearchkey.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        m_jSearchkey.setFont(new Font("Arial", 0, 14)); // NOI18N
         m_jSearchkey.setName(m_jSearchkey_Label.getText());
         m_jSearchkey.setPreferredSize(new java.awt.Dimension(0, 30));
 
-        m_jName_Label.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        m_jName_Label.setFont(new Font("Arial", 0, 14)); // NOI18N
         m_jName_Label.setText(AppLocal.getIntString("label.supplier")); // NOI18N
         m_jName_Label.setMaximumSize(new java.awt.Dimension(140, 25));
         m_jName_Label.setMinimumSize(new java.awt.Dimension(140, 25));
         m_jName_Label.setPreferredSize(new java.awt.Dimension(150, 30));
 
-        m_jName.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        m_jName.setFont(new Font("Arial", 0, 14)); // NOI18N
         m_jName.setName(m_jName_Label.getText());
         m_jName.setPreferredSize(new java.awt.Dimension(0, 30));
 
-        jLabel4.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel4.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         jLabel4.setText(AppLocal.getIntString("label.visible")); // NOI18N
         jLabel4.setMaximumSize(new java.awt.Dimension(140, 25));
         jLabel4.setMinimumSize(new java.awt.Dimension(140, 25));
         jLabel4.setPreferredSize(new java.awt.Dimension(150, 30));
 
-        m_jVisible.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        m_jVisible.setFont(new Font("Arial", 0, 12)); // NOI18N
 
-        lblMaxdebt.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lblMaxdebt.setFont(new Font("Arial", 0, 14)); // NOI18N
         lblMaxdebt.setText(AppLocal.getIntString("label.maxdebt")); // NOI18N
         lblMaxdebt.setMaximumSize(new java.awt.Dimension(140, 25));
         lblMaxdebt.setMinimumSize(new java.awt.Dimension(140, 25));
         lblMaxdebt.setPreferredSize(new java.awt.Dimension(150, 30));
 
-        txtMaxdebt.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        txtMaxdebt.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
+        txtMaxdebt.setFont(new Font("Arial", 0, 14)); // NOI18N
+        txtMaxdebt.setHorizontalAlignment(JTextField.RIGHT);
         txtMaxdebt.setName(lblMaxdebt.getText());
         txtMaxdebt.setPreferredSize(new java.awt.Dimension(150, 30));
 
-        jLabel2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel2.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabel2.setText(AppLocal.getIntString("label.curdebt")); // NOI18N
         jLabel2.setMaximumSize(new java.awt.Dimension(140, 25));
         jLabel2.setMinimumSize(new java.awt.Dimension(140, 25));
         jLabel2.setPreferredSize(new java.awt.Dimension(150, 30));
 
         txtCurdebt.setEditable(false);
-        txtCurdebt.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        txtCurdebt.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
+        txtCurdebt.setFont(new Font("Arial", 0, 14)); // NOI18N
+        txtCurdebt.setHorizontalAlignment(JTextField.RIGHT);
         txtCurdebt.setPreferredSize(new java.awt.Dimension(150, 30));
 
-        jLabel6.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel6.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabel6.setText(AppLocal.getIntString("label.curdate")); // NOI18N
         jLabel6.setPreferredSize(new java.awt.Dimension(150, 30));
 
         txtCurdate.setEditable(false);
-        txtCurdate.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        txtCurdate.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
+        txtCurdate.setFont(new Font("Arial", 0, 14)); // NOI18N
+        txtCurdate.setHorizontalAlignment(JTextField.RIGHT);
         txtCurdate.setPreferredSize(new java.awt.Dimension(150, 30));
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
@@ -946,59 +944,59 @@ public final class SuppliersView extends javax.swing.JPanel implements EditorRec
 
         formTabbedPane.addTab(AppLocal.getIntString("label.general"), jPanel5); // NOI18N
 
-        jPanel1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jPanel1.setFont(new Font("Arial", 0, 12)); // NOI18N
 
-        jLabel19.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel19.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabel19.setText(AppLocal.getIntString("label.firstname")); // NOI18N
         jLabel19.setAlignmentX(0.5F);
         jLabel19.setPreferredSize(new java.awt.Dimension(0, 30));
 
-        txtFirstName.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtFirstName.setFont(new Font("Arial", 0, 14)); // NOI18N
         txtFirstName.setPreferredSize(new java.awt.Dimension(200, 30));
 
-        jLabel15.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel15.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabel15.setText(AppLocal.getIntString("label.lastname")); // NOI18N
         jLabel15.setPreferredSize(new java.awt.Dimension(0, 30));
 
-        txtLastName.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtLastName.setFont(new Font("Arial", 0, 14)); // NOI18N
         txtLastName.setPreferredSize(new java.awt.Dimension(200, 30));
 
-        jLabel16.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel16.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabel16.setText(AppLocal.getIntString("label.email")); // NOI18N
         jLabel16.setPreferredSize(new java.awt.Dimension(0, 30));
 
-        txtEmail.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtEmail.setFont(new Font("Arial", 0, 14)); // NOI18N
         txtEmail.setPreferredSize(new java.awt.Dimension(200, 30));
 
-        jLabel17.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel17.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabel17.setText(AppLocal.getIntString("label.phone")); // NOI18N
         jLabel17.setPreferredSize(new java.awt.Dimension(0, 30));
 
-        txtPhone.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtPhone.setFont(new Font("Arial", 0, 14)); // NOI18N
         txtPhone.setPreferredSize(new java.awt.Dimension(200, 30));
 
-        jLabel18.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel18.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabel18.setText(AppLocal.getIntString("label.phone2")); // NOI18N
         jLabel18.setPreferredSize(new java.awt.Dimension(0, 30));
 
-        txtPhone2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtPhone2.setFont(new Font("Arial", 0, 14)); // NOI18N
         txtPhone2.setPreferredSize(new java.awt.Dimension(200, 30));
 
-        jLabel14.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel14.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabel14.setText(AppLocal.getIntString("label.fax")); // NOI18N
         jLabel14.setPreferredSize(new java.awt.Dimension(0, 30));
 
-        txtFax.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtFax.setFont(new Font("Arial", 0, 14)); // NOI18N
         txtFax.setPreferredSize(new java.awt.Dimension(200, 30));
 
-        webBtnMail.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        webBtnMail.setFont(new Font("Arial", 0, 12)); // NOI18N
         webBtnMail.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/mail24.png"))); // NOI18N
         java.util.ResourceBundle bundle = java.util.ResourceBundle.getBundle("pos_messages"); // NOI18N
         webBtnMail.setText(bundle.getString("button.email")); // NOI18N
         webBtnMail.setPreferredSize(new java.awt.Dimension(90, 30));
         webBtnMail.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                webBtnMailActionPerformed(evt);
+                webBtnMailActionPerformed();
             }
         });
 
@@ -1068,47 +1066,47 @@ public final class SuppliersView extends javax.swing.JPanel implements EditorRec
 
         formTabbedPane.addTab(AppLocal.getIntString("label.contact"), jPanel1); // NOI18N
 
-        jLabel13.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel13.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabel13.setText(AppLocal.getIntString("label.address")); // NOI18N
         jLabel13.setPreferredSize(new java.awt.Dimension(110, 30));
 
-        txtAddress.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtAddress.setFont(new Font("Arial", 0, 14)); // NOI18N
         txtAddress.setPreferredSize(new java.awt.Dimension(200, 30));
 
-        jLabel20.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel20.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabel20.setText(AppLocal.getIntString("label.country")); // NOI18N
         jLabel20.setPreferredSize(new java.awt.Dimension(110, 30));
 
-        txtCountry.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtCountry.setFont(new Font("Arial", 0, 14)); // NOI18N
         txtCountry.setPreferredSize(new java.awt.Dimension(200, 30));
 
-        jLabel21.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel21.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabel21.setText(AppLocal.getIntString("label.address2")); // NOI18N
         jLabel21.setPreferredSize(new java.awt.Dimension(110, 30));
 
-        txtAddress2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtAddress2.setFont(new Font("Arial", 0, 14)); // NOI18N
         txtAddress2.setPreferredSize(new java.awt.Dimension(200, 30));
 
-        jLabel22.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel22.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabel22.setText(AppLocal.getIntString("label.postal")); // NOI18N
         jLabel22.setHorizontalTextPosition(javax.swing.SwingConstants.LEADING);
         jLabel22.setPreferredSize(new java.awt.Dimension(110, 30));
 
-        txtPostal.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtPostal.setFont(new Font("Arial", 0, 14)); // NOI18N
         txtPostal.setPreferredSize(new java.awt.Dimension(0, 30));
 
-        jLabel23.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel23.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabel23.setText(AppLocal.getIntString("label.city")); // NOI18N
         jLabel23.setPreferredSize(new java.awt.Dimension(110, 30));
 
-        txtCity.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtCity.setFont(new Font("Arial", 0, 14)); // NOI18N
         txtCity.setPreferredSize(new java.awt.Dimension(200, 30));
 
-        jLabel24.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel24.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabel24.setText(AppLocal.getIntString("label.region")); // NOI18N
         jLabel24.setPreferredSize(new java.awt.Dimension(110, 30));
 
-        txtRegion.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        txtRegion.setFont(new Font("Arial", 0, 14)); // NOI18N
         txtRegion.setPreferredSize(new java.awt.Dimension(200, 30));
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -1166,23 +1164,23 @@ public final class SuppliersView extends javax.swing.JPanel implements EditorRec
 
         formTabbedPane.addTab(AppLocal.getIntString("label.locationaddress"), jPanel2); // NOI18N
 
-        jPanel4.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jPanel4.setFont(new Font("Arial", 0, 12)); // NOI18N
         jPanel4.setPreferredSize(new java.awt.Dimension(535, 0));
 
-        jBtnShowTrans.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jBtnShowTrans.setFont(new Font("Arial", 0, 14)); // NOI18N
         jBtnShowTrans.setText(bundle.getString("button.SupplierTrans")); // NOI18N
         jBtnShowTrans.setToolTipText("");
         jBtnShowTrans.setPreferredSize(new java.awt.Dimension(140, 30));
         jBtnShowTrans.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBtnShowTransActionPerformed(evt);
+                jBtnShowTransActionPerformed();
             }
         });
 
-        jScrollPane3.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        jScrollPane3.setFont(new Font("Arial", 0, 12)); // NOI18N
 
         jTableSupplierTransactions.setAutoCreateRowSorter(true);
-        jTableSupplierTransactions.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jTableSupplierTransactions.setFont(new Font("Arial", 0, 14)); // NOI18N
         jTableSupplierTransactions.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
@@ -1296,7 +1294,7 @@ public final class SuppliersView extends javax.swing.JPanel implements EditorRec
         jTableSupplierTransactions.setRowHeight(25);
         jScrollPane3.setViewportView(jTableSupplierTransactions);
 
-        jLblTranCount.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLblTranCount.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLblTranCount.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLblTranCount.setOpaque(true);
         jLblTranCount.setPreferredSize(new java.awt.Dimension(50, 30));
@@ -1330,7 +1328,7 @@ public final class SuppliersView extends javax.swing.JPanel implements EditorRec
 
         formTabbedPane.addTab(bundle.getString("label.SupplierTransactions"), jPanel4); // NOI18N
 
-        m_jNotes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        m_jNotes.setFont(new Font("Arial", 0, 14)); // NOI18N
         m_jNotes.setPreferredSize(new java.awt.Dimension(0, 0));
         jScrollPane1.setViewportView(m_jNotes);
 
@@ -1356,7 +1354,7 @@ public final class SuppliersView extends javax.swing.JPanel implements EditorRec
         add(formTabbedPane, java.awt.BorderLayout.CENTER);
     }
 
-    private void webBtnMailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_webBtnMailActionPerformed
+    private void webBtnMailActionPerformed() {//GEN-FIRST:event_webBtnMailActionPerformed
 
         if (!"".equals(txtEmail.getText())) {
             Desktop desktop;
@@ -1378,7 +1376,7 @@ public final class SuppliersView extends javax.swing.JPanel implements EditorRec
 
     }//GEN-LAST:event_webBtnMailActionPerformed
 
-    private void jBtnShowTransActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBtnShowTransActionPerformed
+    private void jBtnShowTransActionPerformed() {//GEN-FIRST:event_jBtnShowTransActionPerformed
         
         if (m_oId != null) {
             String cId = m_oId.toString();
@@ -1444,29 +1442,29 @@ public final class SuppliersView extends javax.swing.JPanel implements EditorRec
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JTable jTableSupplierTransactions;
     private javax.swing.JLabel lblMaxdebt;
-    private javax.swing.JTextField m_jName;
+    private JTextField m_jName;
     private javax.swing.JLabel m_jName_Label;
     private javax.swing.JTextArea m_jNotes;
-    private javax.swing.JTextField m_jSearchkey;
+    private JTextField m_jSearchkey;
     private javax.swing.JLabel m_jSearchkey_Label;
-    private javax.swing.JTextField m_jTaxID;
-    private javax.swing.JTextField m_jVATID;
+    private JTextField m_jTaxID;
+    private JTextField m_jVATID;
     private javax.swing.JCheckBox m_jVisible;
-    private javax.swing.JTextField txtAddress;
-    private javax.swing.JTextField txtAddress2;
-    private javax.swing.JTextField txtCity;
-    private javax.swing.JTextField txtCountry;
-    private javax.swing.JTextField txtCurdate;
-    private javax.swing.JTextField txtCurdebt;
-    private javax.swing.JTextField txtEmail;
-    private javax.swing.JTextField txtFax;
-    private javax.swing.JTextField txtFirstName;
-    private javax.swing.JTextField txtLastName;
-    private javax.swing.JTextField txtMaxdebt;
-    private javax.swing.JTextField txtPhone;
-    private javax.swing.JTextField txtPhone2;
-    private javax.swing.JTextField txtPostal;
-    private javax.swing.JTextField txtRegion;
+    private JTextField txtAddress;
+    private JTextField txtAddress2;
+    private JTextField txtCity;
+    private JTextField txtCountry;
+    private JTextField txtCurdate;
+    private JTextField txtCurdebt;
+    private JTextField txtEmail;
+    private JTextField txtFax;
+    private JTextField txtFirstName;
+    private JTextField txtLastName;
+    private JTextField txtMaxdebt;
+    private JTextField txtPhone;
+    private JTextField txtPhone2;
+    private JTextField txtPostal;
+    private JTextField txtRegion;
     private javax.swing.JButton webBtnMail;
 
 }

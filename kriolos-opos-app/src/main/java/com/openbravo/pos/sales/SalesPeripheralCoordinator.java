@@ -65,7 +65,6 @@ public class SalesPeripheralCoordinator {
     private final AppView app;
     @Deprecated
     private final DataLogicSystem dlSystem;
-    private final ResourceService resourceService;
     private final TicketParser ticketParser;
     private final Function<String, String> textResourceResolver;
     private final Function<String, String> xmlResourceResolver;
@@ -86,7 +85,6 @@ public class SalesPeripheralCoordinator {
                                Function<String, String> textResourceResolver,
                                Function<String, String> xmlResourceResolver) {
         this.app = Objects.requireNonNull(app, "AppView cannot be null");
-        this.resourceService = resourceService;
         this.dlSystem = (resourceService instanceof DataLogicSystem) ? (DataLogicSystem) resourceService : null;
         this.ticketParser = ticketParser;
         this.textResourceResolver = textResourceResolver != null ? textResourceResolver : (resourceService != null ? resourceService::getResourceAsText : key -> null);
@@ -443,19 +441,18 @@ public class SalesPeripheralCoordinator {
                     TicketInfo currentTicket = ticketSupplier.get();
 
                     // Feature 1: Product Image display
-                    if (PosHardwareManager.hasFeature(currentDisplay, 1) && !e.getValueIsAdjusting()) {
-                        if (ticketLineIndex >= 0 && currentTicket != null && ticketLineIndex < currentTicket.getLinesCount()) {
-                            try {
-                                String sProductId = currentTicket.getLine(ticketLineIndex).getProductID();
-                                if (sProductId != null) {
-                                    ProductInfoExt prod = productResolver.apply(sProductId);
-                                    if (prod != null) {
-                                        PosHardwareManager.setProductImage(currentDisplay, prod.getImage());
-                                    }
+                    if (PosHardwareManager.hasFeature(currentDisplay, 1) && !e.getValueIsAdjusting()
+                            && ticketLineIndex >= 0 && currentTicket != null && ticketLineIndex < currentTicket.getLinesCount()) {
+                        try {
+                            String sProductId = currentTicket.getLine(ticketLineIndex).getProductID();
+                            if (sProductId != null) {
+                                ProductInfoExt prod = productResolver.apply(sProductId);
+                                if (prod != null) {
+                                    PosHardwareManager.setProductImage(currentDisplay, prod.getImage());
                                 }
-                            } catch (Exception ex) {
-                                LOGGER.log(Level.WARNING, "Error setting product image on customer display: ", ex);
                             }
+                        } catch (Exception ex) {
+                            LOGGER.log(Level.WARNING, "Error setting product image on customer display: ", ex);
                         }
                     }
 

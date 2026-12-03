@@ -86,14 +86,14 @@ public class JPanelConfigSystem extends javax.swing.JPanel implements PanelConfi
     @Override
     public void loadProperties(AppConfig config) {
      
-        String timerCheck =(config.getProperty("till.autotimer"));
+        String timerCheck =config.getProperty("till.autotimer");
         if (timerCheck == null){
             config.setProperty("till.autotimer","100");
         } else {                
             jTextAutoLogoffTime.setText(config.getProperty("till.autotimer"));
         }
 
-        String autoRefreshtimerCheck =(config.getProperty("till.autoRefreshTimer"));
+        String autoRefreshtimerCheck =config.getProperty("till.autoRefreshTimer");
         if (autoRefreshtimerCheck == null){
             config.setProperty("till.autoRefreshTableMap","true");                        
             config.setProperty("till.autoRefreshTimer","5");
@@ -113,7 +113,7 @@ public class JPanelConfigSystem extends javax.swing.JPanel implements PanelConfi
         jchkPriceUpdate.setSelected(AppConfig.getInstance().getBoolean("db.prodpriceupdate"));
         jchkBarcodetype.setSelected(Boolean.parseBoolean(config.getProperty("machine.barcodetype")));  
         
-        String txtPIN =(config.getProperty("override.pin"));
+        String txtPIN =config.getProperty("override.pin");
         if (txtPIN == null){
             config.setProperty("override.check","true");                        
             config.setProperty("override.pin","1234");
@@ -122,7 +122,7 @@ public class JPanelConfigSystem extends javax.swing.JPanel implements PanelConfi
         jtxtPIN.setText(config.getProperty("override.pin"));         
         
 /** Added: JG 23 July 13 */      
-        String SCCheck =(config.getProperty("till.SCRate"));
+        String SCCheck =config.getProperty("till.SCRate");
         if (SCCheck == null){
             config.setProperty("till.SCRate","0");
         }                
@@ -160,7 +160,7 @@ public class JPanelConfigSystem extends javax.swing.JPanel implements PanelConfi
                 jTxtautoRefreshTimer.setVisible(false);
         }
 
-        String customerCheck =(config.getProperty("table.showcustomerdetails"));
+        String customerCheck =config.getProperty("table.showcustomerdetails");
         if (customerCheck == null) {
             config.setProperty("table.showcustomerdetails","true");                      
         }
@@ -171,7 +171,7 @@ public class JPanelConfigSystem extends javax.swing.JPanel implements PanelConfi
             CustomerColour.setColor(config.getProperty("table.customercolour"));
         }
 
-        String waiterCheck =(config.getProperty("table.showwaiterdetails"));
+        String waiterCheck =config.getProperty("table.showwaiterdetails");
         if (waiterCheck == null) {
             config.setProperty("table.showwaiterdetails","true");                      
         }
@@ -276,259 +276,259 @@ public class JPanelConfigSystem extends javax.swing.JPanel implements PanelConfi
         jtxtPIN = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
 
-        setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        setFont(new Font("Arial", 0, 14)); // NOI18N
         setOpaque(false);
-        setPreferredSize(new java.awt.Dimension(800, 600));
+        setPreferredSize(new Dimension(800, 600));
 
-        jLabel1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        jLabel1.setFont(new Font("Arial", 1, 14)); // NOI18N
         java.util.ResourceBundle bundle = java.util.ResourceBundle.getBundle("pos_messages"); // NOI18N
         jLabel1.setText(bundle.getString("label.configOptionStartup")); // NOI18N
-        jLabel1.setPreferredSize(new java.awt.Dimension(250, 30));
+        jLabel1.setPreferredSize(new Dimension(250, 30));
 
-        jLabel2.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        jLabel2.setFont(new Font("Arial", 1, 14)); // NOI18N
         jLabel2.setText(bundle.getString("label.configOptionKeypad")); // NOI18N
-        jLabel2.setPreferredSize(new java.awt.Dimension(250, 30));
+        jLabel2.setPreferredSize(new Dimension(250, 30));
 
-        jLabel3.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        jLabel3.setFont(new Font("Arial", 1, 14)); // NOI18N
         jLabel3.setText(bundle.getString("label.configOptionLogOff")); // NOI18N
-        jLabel3.setPreferredSize(new java.awt.Dimension(100, 30));
+        jLabel3.setPreferredSize(new Dimension(100, 30));
 
-        jLabel4.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        jLabel4.setFont(new Font("Arial", 1, 14)); // NOI18N
         jLabel4.setText(bundle.getString("label.configOptionRestaurant")); // NOI18N
-        jLabel4.setPreferredSize(new java.awt.Dimension(250, 30));
+        jLabel4.setPreferredSize(new Dimension(250, 30));
 
-        jchkInstance.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jchkInstance.setFont(new Font("Arial", 0, 14)); // NOI18N
         jchkInstance.setSelected(true);
         jchkInstance.setText(bundle.getString("label.instance")); // NOI18N
-        jchkInstance.setMaximumSize(new java.awt.Dimension(0, 25));
-        jchkInstance.setMinimumSize(new java.awt.Dimension(0, 0));
-        jchkInstance.setPreferredSize(new java.awt.Dimension(250, 25));
+        jchkInstance.setMaximumSize(new Dimension(0, 25));
+        jchkInstance.setMinimumSize(new Dimension(0, 0));
+        jchkInstance.setPreferredSize(new Dimension(250, 25));
 
-        jTextAutoLogoffTime.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jTextAutoLogoffTime.setFont(new Font("Arial", 0, 14)); // NOI18N
         jTextAutoLogoffTime.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
         jTextAutoLogoffTime.setText("0");
-        jTextAutoLogoffTime.setMaximumSize(new java.awt.Dimension(0, 25));
-        jTextAutoLogoffTime.setMinimumSize(new java.awt.Dimension(0, 0));
-        jTextAutoLogoffTime.setPreferredSize(new java.awt.Dimension(0, 30));
+        jTextAutoLogoffTime.setMaximumSize(new Dimension(0, 25));
+        jTextAutoLogoffTime.setMinimumSize(new Dimension(0, 0));
+        jTextAutoLogoffTime.setPreferredSize(new Dimension(0, 30));
 
-        jLabelTimedMessage.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabelTimedMessage.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabelTimedMessage.setText(bundle.getString("label.autologoffzero")); // NOI18N
-        jLabelTimedMessage.setMaximumSize(new java.awt.Dimension(0, 25));
-        jLabelTimedMessage.setMinimumSize(new java.awt.Dimension(0, 0));
-        jLabelTimedMessage.setPreferredSize(new java.awt.Dimension(200, 30));
+        jLabelTimedMessage.setMaximumSize(new Dimension(0, 25));
+        jLabelTimedMessage.setMinimumSize(new Dimension(0, 0));
+        jLabelTimedMessage.setPreferredSize(new Dimension(200, 30));
 
-        jchkAutoLogoff.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jchkAutoLogoff.setFont(new Font("Arial", 0, 14)); // NOI18N
         jchkAutoLogoff.setText(bundle.getString("label.autologonoff")); // NOI18N
-        jchkAutoLogoff.setMaximumSize(new java.awt.Dimension(0, 25));
-        jchkAutoLogoff.setMinimumSize(new java.awt.Dimension(0, 0));
-        jchkAutoLogoff.setPreferredSize(new java.awt.Dimension(200, 30));
+        jchkAutoLogoff.setMaximumSize(new Dimension(0, 25));
+        jchkAutoLogoff.setMinimumSize(new Dimension(0, 0));
+        jchkAutoLogoff.setPreferredSize(new Dimension(200, 30));
         jchkAutoLogoff.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jchkAutoLogoffActionPerformed(evt);
+                jchkAutoLogoffActionPerformed();
             }
         });
 
-        jchkAutoLogoffToTables.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jchkAutoLogoffToTables.setFont(new Font("Arial", 0, 14)); // NOI18N
         jchkAutoLogoffToTables.setText(bundle.getString("label.autoloffrestaurant")); // NOI18N
-        jchkAutoLogoffToTables.setMaximumSize(new java.awt.Dimension(0, 25));
-        jchkAutoLogoffToTables.setMinimumSize(new java.awt.Dimension(0, 0));
-        jchkAutoLogoffToTables.setPreferredSize(new java.awt.Dimension(0, 30));
+        jchkAutoLogoffToTables.setMaximumSize(new Dimension(0, 25));
+        jchkAutoLogoffToTables.setMinimumSize(new Dimension(0, 0));
+        jchkAutoLogoffToTables.setPreferredSize(new Dimension(0, 30));
         jchkAutoLogoffToTables.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jchkAutoLogoffToTablesActionPerformed(evt);
+                jchkAutoLogoffToTablesActionPerformed();
             }
         });
 
-        jchkShowCustomerDetails.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jchkShowCustomerDetails.setFont(new Font("Arial", 0, 14)); // NOI18N
         jchkShowCustomerDetails.setSelected(true);
         jchkShowCustomerDetails.setText(bundle.getString("label.tableshowcustomerdetails")); // NOI18N
-        jchkShowCustomerDetails.setMaximumSize(new java.awt.Dimension(0, 25));
-        jchkShowCustomerDetails.setMinimumSize(new java.awt.Dimension(0, 0));
-        jchkShowCustomerDetails.setPreferredSize(new java.awt.Dimension(350, 30));
+        jchkShowCustomerDetails.setMaximumSize(new Dimension(0, 25));
+        jchkShowCustomerDetails.setMinimumSize(new Dimension(0, 0));
+        jchkShowCustomerDetails.setPreferredSize(new Dimension(350, 30));
         jchkShowCustomerDetails.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jchkShowCustomerDetailsActionPerformed(evt);
+                jchkShowCustomerDetailsActionPerformed();
             }
         });
 
-        jchkShowWaiterDetails.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jchkShowWaiterDetails.setFont(new Font("Arial", 0, 14)); // NOI18N
         jchkShowWaiterDetails.setSelected(true);
         jchkShowWaiterDetails.setText(bundle.getString("label.tableshowwaiterdetails")); // NOI18N
-        jchkShowWaiterDetails.setMaximumSize(new java.awt.Dimension(0, 25));
-        jchkShowWaiterDetails.setMinimumSize(new java.awt.Dimension(0, 0));
-        jchkShowWaiterDetails.setPreferredSize(new java.awt.Dimension(350, 30));
+        jchkShowWaiterDetails.setMaximumSize(new Dimension(0, 25));
+        jchkShowWaiterDetails.setMinimumSize(new Dimension(0, 0));
+        jchkShowWaiterDetails.setPreferredSize(new Dimension(350, 30));
 
-        jLabelTableNameTextColour.setBackground(new java.awt.Color(255, 255, 255));
-        jLabelTableNameTextColour.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabelTableNameTextColour.setBackground(new Color(255, 255, 255));
+        jLabelTableNameTextColour.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabelTableNameTextColour.setText(bundle.getString("label.textclourtablename")); // NOI18N
-        jLabelTableNameTextColour.setMaximumSize(new java.awt.Dimension(0, 25));
-        jLabelTableNameTextColour.setMinimumSize(new java.awt.Dimension(0, 0));
-        jLabelTableNameTextColour.setPreferredSize(new java.awt.Dimension(350, 30));
+        jLabelTableNameTextColour.setMaximumSize(new Dimension(0, 25));
+        jLabelTableNameTextColour.setMinimumSize(new Dimension(0, 0));
+        jLabelTableNameTextColour.setPreferredSize(new Dimension(350, 30));
 
-        jCheckPrice00.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jCheckPrice00.setFont(new Font("Arial", 0, 14)); // NOI18N
         jCheckPrice00.setText(bundle.getString("label.pricewith00")); // NOI18N
         jCheckPrice00.setToolTipText("");
-        jCheckPrice00.setMaximumSize(new java.awt.Dimension(0, 25));
-        jCheckPrice00.setMinimumSize(new java.awt.Dimension(0, 0));
-        jCheckPrice00.setPreferredSize(new java.awt.Dimension(250, 25));
+        jCheckPrice00.setMaximumSize(new Dimension(0, 25));
+        jCheckPrice00.setMinimumSize(new Dimension(0, 0));
+        jCheckPrice00.setPreferredSize(new Dimension(250, 25));
         jCheckPrice00.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCheckPrice00ActionPerformed(evt);
+                jCheckPrice00ActionPerformed();
             }
         });
 
-        jTaxIncluded.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jTaxIncluded.setFont(new Font("Arial", 0, 14)); // NOI18N
         jTaxIncluded.setText(bundle.getString("label.taxincluded")); // NOI18N
-        jTaxIncluded.setMaximumSize(new java.awt.Dimension(0, 25));
-        jTaxIncluded.setMinimumSize(new java.awt.Dimension(0, 0));
-        jTaxIncluded.setPreferredSize(new java.awt.Dimension(250, 25));
+        jTaxIncluded.setMaximumSize(new Dimension(0, 25));
+        jTaxIncluded.setMinimumSize(new Dimension(0, 0));
+        jTaxIncluded.setPreferredSize(new Dimension(250, 25));
 
-        jCloseCashbtn.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jCloseCashbtn.setFont(new Font("Arial", 0, 14)); // NOI18N
         jCloseCashbtn.setText(bundle.getString("message.systemclosecash")); // NOI18N
         jCloseCashbtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jCloseCashbtn.setMaximumSize(new java.awt.Dimension(0, 25));
-        jCloseCashbtn.setMinimumSize(new java.awt.Dimension(0, 0));
-        jCloseCashbtn.setPreferredSize(new java.awt.Dimension(250, 25));
+        jCloseCashbtn.setMaximumSize(new Dimension(0, 25));
+        jCloseCashbtn.setMinimumSize(new Dimension(0, 0));
+        jCloseCashbtn.setPreferredSize(new Dimension(250, 25));
 
-        jMoveAMountBoxToTop.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jMoveAMountBoxToTop.setFont(new Font("Arial", 0, 14)); // NOI18N
         jMoveAMountBoxToTop.setSelected(true);
         jMoveAMountBoxToTop.setText(bundle.getString("label.inputamount")); // NOI18N
-        jMoveAMountBoxToTop.setMaximumSize(new java.awt.Dimension(0, 25));
-        jMoveAMountBoxToTop.setMinimumSize(new java.awt.Dimension(0, 0));
-        jMoveAMountBoxToTop.setPreferredSize(new java.awt.Dimension(250, 25));
+        jMoveAMountBoxToTop.setMaximumSize(new Dimension(0, 25));
+        jMoveAMountBoxToTop.setMinimumSize(new Dimension(0, 0));
+        jMoveAMountBoxToTop.setPreferredSize(new Dimension(250, 25));
 
-        jchkTextOverlay.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jchkTextOverlay.setFont(new Font("Arial", 0, 14)); // NOI18N
         jchkTextOverlay.setText(bundle.getString("label.currencybutton")); // NOI18N
         jchkTextOverlay.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jchkTextOverlay.setMaximumSize(new java.awt.Dimension(0, 25));
-        jchkTextOverlay.setMinimumSize(new java.awt.Dimension(0, 0));
-        jchkTextOverlay.setPreferredSize(new java.awt.Dimension(250, 25));
+        jchkTextOverlay.setMaximumSize(new Dimension(0, 25));
+        jchkTextOverlay.setMinimumSize(new Dimension(0, 0));
+        jchkTextOverlay.setPreferredSize(new Dimension(250, 25));
 
-        jchkautoRefreshTableMap.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jchkautoRefreshTableMap.setFont(new Font("Arial", 0, 14)); // NOI18N
         jchkautoRefreshTableMap.setSelected(true);
         jchkautoRefreshTableMap.setText(bundle.getString("label.autoRefreshTableMap")); // NOI18N
-        jchkautoRefreshTableMap.setMaximumSize(new java.awt.Dimension(0, 25));
-        jchkautoRefreshTableMap.setMinimumSize(new java.awt.Dimension(0, 0));
-        jchkautoRefreshTableMap.setPreferredSize(new java.awt.Dimension(200, 30));
+        jchkautoRefreshTableMap.setMaximumSize(new Dimension(0, 25));
+        jchkautoRefreshTableMap.setMinimumSize(new Dimension(0, 0));
+        jchkautoRefreshTableMap.setPreferredSize(new Dimension(200, 30));
         jchkautoRefreshTableMap.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jchkautoRefreshTableMapActionPerformed(evt);
+                jchkautoRefreshTableMapActionPerformed();
             }
         });
 
-        jTxtautoRefreshTimer.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jTxtautoRefreshTimer.setFont(new Font("Arial", 0, 14)); // NOI18N
         jTxtautoRefreshTimer.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
         jTxtautoRefreshTimer.setText("0");
-        jTxtautoRefreshTimer.setMaximumSize(new java.awt.Dimension(0, 25));
-        jTxtautoRefreshTimer.setMinimumSize(new java.awt.Dimension(0, 0));
-        jTxtautoRefreshTimer.setPreferredSize(new java.awt.Dimension(0, 30));
+        jTxtautoRefreshTimer.setMaximumSize(new Dimension(0, 25));
+        jTxtautoRefreshTimer.setMinimumSize(new Dimension(0, 0));
+        jTxtautoRefreshTimer.setPreferredSize(new Dimension(0, 30));
 
-        jLblautoRefresh.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLblautoRefresh.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLblautoRefresh.setText(bundle.getString("label.autoRefreshTableMapTimer")); // NOI18N
-        jLblautoRefresh.setMaximumSize(new java.awt.Dimension(0, 25));
-        jLblautoRefresh.setMinimumSize(new java.awt.Dimension(0, 0));
-        jLblautoRefresh.setPreferredSize(new java.awt.Dimension(200, 30));
+        jLblautoRefresh.setMaximumSize(new Dimension(0, 25));
+        jLblautoRefresh.setMinimumSize(new Dimension(0, 0));
+        jLblautoRefresh.setPreferredSize(new Dimension(200, 30));
 
-        jchkSCOnOff.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jchkSCOnOff.setFont(new Font("Arial", 0, 14)); // NOI18N
         jchkSCOnOff.setText(bundle.getString("label.SCOnOff")); // NOI18N
-        jchkSCOnOff.setMaximumSize(new java.awt.Dimension(0, 25));
-        jchkSCOnOff.setMinimumSize(new java.awt.Dimension(0, 0));
-        jchkSCOnOff.setPreferredSize(new java.awt.Dimension(0, 25));
+        jchkSCOnOff.setMaximumSize(new Dimension(0, 25));
+        jchkSCOnOff.setMinimumSize(new Dimension(0, 0));
+        jchkSCOnOff.setPreferredSize(new Dimension(0, 25));
         jchkSCOnOff.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jchkSCOnOffActionPerformed(evt);
+                jchkSCOnOffActionPerformed();
             }
         });
 
-        jLabelSCRate.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabelSCRate.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabelSCRate.setText(bundle.getString("label.SCRate")); // NOI18N
-        jLabelSCRate.setMaximumSize(new java.awt.Dimension(0, 25));
-        jLabelSCRate.setMinimumSize(new java.awt.Dimension(0, 0));
-        jLabelSCRate.setPreferredSize(new java.awt.Dimension(190, 30));
+        jLabelSCRate.setMaximumSize(new Dimension(0, 25));
+        jLabelSCRate.setMinimumSize(new Dimension(0, 0));
+        jLabelSCRate.setPreferredSize(new Dimension(190, 30));
 
-        jTextSCRate.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jTextSCRate.setFont(new Font("Arial", 0, 14)); // NOI18N
         jTextSCRate.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
         jTextSCRate.setText("0");
-        jTextSCRate.setMaximumSize(new java.awt.Dimension(0, 25));
-        jTextSCRate.setMinimumSize(new java.awt.Dimension(0, 0));
-        jTextSCRate.setPreferredSize(new java.awt.Dimension(0, 30));
+        jTextSCRate.setMaximumSize(new Dimension(0, 25));
+        jTextSCRate.setMinimumSize(new Dimension(0, 0));
+        jTextSCRate.setPreferredSize(new Dimension(0, 30));
         jTextSCRate.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextSCRateActionPerformed(evt);
+                jTextSCRateActionPerformed();
             }
         });
 
-        jLabelSCRatePerCent.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabelSCRatePerCent.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabelSCRatePerCent.setText(bundle.getString("label.SCZero")); // NOI18N
-        jLabelSCRatePerCent.setMaximumSize(new java.awt.Dimension(0, 25));
-        jLabelSCRatePerCent.setMinimumSize(new java.awt.Dimension(0, 0));
-        jLabelSCRatePerCent.setPreferredSize(new java.awt.Dimension(0, 30));
+        jLabelSCRatePerCent.setMaximumSize(new Dimension(0, 25));
+        jLabelSCRatePerCent.setMinimumSize(new Dimension(0, 0));
+        jLabelSCRatePerCent.setPreferredSize(new Dimension(0, 30));
 
-        jchkSCRestaurant.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jchkSCRestaurant.setFont(new Font("Arial", 0, 14)); // NOI18N
         jchkSCRestaurant.setText(bundle.getString("label.SCRestaurant")); // NOI18N
-        jchkSCRestaurant.setMaximumSize(new java.awt.Dimension(0, 25));
-        jchkSCRestaurant.setMinimumSize(new java.awt.Dimension(0, 0));
-        jchkSCRestaurant.setPreferredSize(new java.awt.Dimension(0, 25));
+        jchkSCRestaurant.setMaximumSize(new Dimension(0, 25));
+        jchkSCRestaurant.setMinimumSize(new Dimension(0, 0));
+        jchkSCRestaurant.setPreferredSize(new Dimension(0, 25));
 
-        jchkPriceUpdate.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jchkPriceUpdate.setFont(new Font("Arial", 0, 14)); // NOI18N
         jchkPriceUpdate.setText(bundle.getString("label.priceupdate")); // NOI18N
         jchkPriceUpdate.setToolTipText(bundle.getString("tooltip.priceupdate")); // NOI18N
         jchkPriceUpdate.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jchkPriceUpdate.setMaximumSize(new java.awt.Dimension(0, 25));
-        jchkPriceUpdate.setMinimumSize(new java.awt.Dimension(0, 0));
-        jchkPriceUpdate.setPreferredSize(new java.awt.Dimension(250, 25));
+        jchkPriceUpdate.setMaximumSize(new Dimension(0, 25));
+        jchkPriceUpdate.setMinimumSize(new Dimension(0, 0));
+        jchkPriceUpdate.setPreferredSize(new Dimension(250, 25));
 
-        jchkBarcodetype.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jchkBarcodetype.setFont(new Font("Arial", 0, 14)); // NOI18N
         jchkBarcodetype.setText(bundle.getString("label.barcodetype")); // NOI18N
         jchkBarcodetype.setToolTipText(bundle.getString("tooltip.barcodetype")); // NOI18N
         jchkBarcodetype.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jchkBarcodetype.setMaximumSize(new java.awt.Dimension(0, 25));
-        jchkBarcodetype.setMinimumSize(new java.awt.Dimension(0, 0));
-        jchkBarcodetype.setPreferredSize(new java.awt.Dimension(250, 25));
+        jchkBarcodetype.setMaximumSize(new Dimension(0, 25));
+        jchkBarcodetype.setMinimumSize(new Dimension(0, 0));
+        jchkBarcodetype.setPreferredSize(new Dimension(250, 25));
 
-        jchkTransBtn.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jchkTransBtn.setFont(new Font("Arial", 0, 14)); // NOI18N
         jchkTransBtn.setText(bundle.getString("label.tabletransbutton")); // NOI18N
-        jchkTransBtn.setMaximumSize(new java.awt.Dimension(0, 25));
-        jchkTransBtn.setMinimumSize(new java.awt.Dimension(0, 0));
-        jchkTransBtn.setPreferredSize(new java.awt.Dimension(350, 30));
+        jchkTransBtn.setMaximumSize(new Dimension(0, 25));
+        jchkTransBtn.setMinimumSize(new Dimension(0, 0));
+        jchkTransBtn.setPreferredSize(new Dimension(350, 30));
         jchkTransBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jchkTransBtnActionPerformed(evt);
+                jchkTransBtnActionPerformed();
             }
         });
 
         WaiterColour.setToolTipText(bundle.getString("tooltip.prodhtmldisplayColourChooser")); // NOI18N
-        WaiterColour.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        WaiterColour.setMaximumSize(new java.awt.Dimension(71, 30));
-        WaiterColour.setMinimumSize(new java.awt.Dimension(71, 30));
-        WaiterColour.setPreferredSize(new java.awt.Dimension(71, 30));
+        WaiterColour.setFont(new Font("Arial", 0, 14)); // NOI18N
+        WaiterColour.setMaximumSize(new Dimension(71, 30));
+        WaiterColour.setMinimumSize(new Dimension(71, 30));
+        WaiterColour.setPreferredSize(new Dimension(71, 30));
 
         TableNameColour.setToolTipText(bundle.getString("tooltip.prodhtmldisplayColourChooser")); // NOI18N
-        TableNameColour.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        TableNameColour.setMaximumSize(new java.awt.Dimension(71, 30));
-        TableNameColour.setMinimumSize(new java.awt.Dimension(71, 30));
-        TableNameColour.setPreferredSize(new java.awt.Dimension(71, 30));
+        TableNameColour.setFont(new Font("Arial", 0, 14)); // NOI18N
+        TableNameColour.setMaximumSize(new Dimension(71, 30));
+        TableNameColour.setMinimumSize(new Dimension(71, 30));
+        TableNameColour.setPreferredSize(new Dimension(71, 30));
 
         CustomerColour.setToolTipText(bundle.getString("tooltip.prodhtmldisplayColourChooser")); // NOI18N
-        CustomerColour.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        CustomerColour.setMaximumSize(new java.awt.Dimension(71, 30));
-        CustomerColour.setMinimumSize(new java.awt.Dimension(71, 30));
-        CustomerColour.setPreferredSize(new java.awt.Dimension(71, 30));
+        CustomerColour.setFont(new Font("Arial", 0, 14)); // NOI18N
+        CustomerColour.setMaximumSize(new Dimension(71, 30));
+        CustomerColour.setMinimumSize(new Dimension(71, 30));
+        CustomerColour.setPreferredSize(new Dimension(71, 30));
 
-        jchkOverride.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jchkOverride.setFont(new Font("Arial", 0, 14)); // NOI18N
         jchkOverride.setText(bundle.getString("label.override")); // NOI18N
-        jchkOverride.setMaximumSize(new java.awt.Dimension(0, 25));
-        jchkOverride.setMinimumSize(new java.awt.Dimension(0, 0));
-        jchkOverride.setPreferredSize(new java.awt.Dimension(200, 30));
+        jchkOverride.setMaximumSize(new Dimension(0, 25));
+        jchkOverride.setMinimumSize(new Dimension(0, 0));
+        jchkOverride.setPreferredSize(new Dimension(200, 30));
 
-        jtxtPIN.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jtxtPIN.setFont(new Font("Arial", 0, 14)); // NOI18N
         jtxtPIN.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
         jtxtPIN.setToolTipText("");
-        jtxtPIN.setMaximumSize(new java.awt.Dimension(0, 25));
-        jtxtPIN.setMinimumSize(new java.awt.Dimension(0, 0));
-        jtxtPIN.setPreferredSize(new java.awt.Dimension(60, 30));
+        jtxtPIN.setMaximumSize(new Dimension(0, 25));
+        jtxtPIN.setMinimumSize(new Dimension(0, 0));
+        jtxtPIN.setPreferredSize(new Dimension(60, 30));
 
-        jLabel5.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLabel5.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLabel5.setText("PIN");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -695,7 +695,7 @@ public class JPanelConfigSystem extends javax.swing.JPanel implements PanelConfi
         jTaxIncluded.setName("kriolos:config:system:tax-included");
     }
 
-    private void jchkAutoLogoffActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jchkAutoLogoffActionPerformed() {
         if (jchkAutoLogoff.isSelected()){
                 jchkAutoLogoffToTables.setVisible(true);
                 jLabelTimedMessage.setVisible(true);
@@ -707,19 +707,19 @@ public class JPanelConfigSystem extends javax.swing.JPanel implements PanelConfi
         }
     }//GEN-LAST:event_jchkAutoLogoffActionPerformed
 
-    private void jCheckPrice00ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckPrice00ActionPerformed
+    private void jCheckPrice00ActionPerformed() {//GEN-FIRST:event_jCheckPrice00ActionPerformed
 
     }//GEN-LAST:event_jCheckPrice00ActionPerformed
 
-    private void jchkAutoLogoffToTablesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jchkAutoLogoffToTablesActionPerformed
+    private void jchkAutoLogoffToTablesActionPerformed() {//GEN-FIRST:event_jchkAutoLogoffToTablesActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jchkAutoLogoffToTablesActionPerformed
 
-    private void jchkShowCustomerDetailsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jchkShowCustomerDetailsActionPerformed
+    private void jchkShowCustomerDetailsActionPerformed() {//GEN-FIRST:event_jchkShowCustomerDetailsActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jchkShowCustomerDetailsActionPerformed
 
-    private void jchkautoRefreshTableMapActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jchkautoRefreshTableMapActionPerformed
+    private void jchkautoRefreshTableMapActionPerformed() {//GEN-FIRST:event_jchkautoRefreshTableMapActionPerformed
         if (jchkautoRefreshTableMap.isSelected()){
             jLblautoRefresh.setVisible(true);
             jTxtautoRefreshTimer.setVisible(true);
@@ -729,7 +729,7 @@ public class JPanelConfigSystem extends javax.swing.JPanel implements PanelConfi
         }  
     }//GEN-LAST:event_jchkautoRefreshTableMapActionPerformed
 
-    private void jchkSCOnOffActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jchkSCOnOffActionPerformed
+    private void jchkSCOnOffActionPerformed() {//GEN-FIRST:event_jchkSCOnOffActionPerformed
         if (jchkSCOnOff.isSelected()){
             jchkSCRestaurant.setVisible(true);
             jLabelSCRate.setVisible(true);
@@ -743,11 +743,11 @@ public class JPanelConfigSystem extends javax.swing.JPanel implements PanelConfi
         }
     }//GEN-LAST:event_jchkSCOnOffActionPerformed
 
-    private void jTextSCRateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextSCRateActionPerformed
+    private void jTextSCRateActionPerformed() {//GEN-FIRST:event_jTextSCRateActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextSCRateActionPerformed
 
-    private void jchkTransBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jchkTransBtnActionPerformed
+    private void jchkTransBtnActionPerformed() {//GEN-FIRST:event_jchkTransBtnActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jchkTransBtnActionPerformed
     

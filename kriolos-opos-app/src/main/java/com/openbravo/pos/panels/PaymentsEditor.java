@@ -48,7 +48,7 @@ import javax.swing.LayoutStyle;
  * @author adrianromero
  * @author KriolOS
  */
-public final class PaymentsEditor extends javax.swing.JPanel implements EditorRecord<PaymentMovement> {
+public final class PaymentsEditor extends JPanel implements EditorRecord<PaymentMovement> {
 
     private static final long serialVersionUID = 1L;
     private static final System.Logger LOGGER = System.getLogger(PaymentsEditor.class.getName());

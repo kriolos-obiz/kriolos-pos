@@ -17,14 +17,8 @@
 package com.openbravo.pos.forms;
 
 import com.openbravo.pos.config.AppConfig;
-import com.openbravo.format.Formats;
 import com.openbravo.pos.spi.config.BootstrapConfig;
-import com.openbravo.pos.spi.localization.LocalizationFactory;
-import com.openbravo.pos.spi.localization.LocalizationProvider;
 import com.openbravo.pos.ui.api.POSThemeManager;
-import java.util.Locale;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 /**
  *
@@ -32,7 +26,6 @@ import java.util.logging.Logger;
  */
 public class SystemSettings {
 
-    private static final Logger LOGGER = Logger.getLogger(SystemSettings.class.getName());
 
     public static void applySystemProperties(BootstrapConfig config) {
         // Set the look and feel.

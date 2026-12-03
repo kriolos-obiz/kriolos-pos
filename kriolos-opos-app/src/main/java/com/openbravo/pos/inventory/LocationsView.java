@@ -225,9 +225,9 @@ public final class LocationsView extends javax.swing.JPanel implements EditorRec
         setName("kriolos:inventory:locations-view");
 
         jLabel2 = new javax.swing.JLabel();
-        m_jName = new javax.swing.JTextField();
+        m_jName = new JTextField();
         jLabel3 = new javax.swing.JLabel();
-        m_jAddress = new javax.swing.JTextField();
+        m_jAddress = new JTextField();
 
         jLabel2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/info.png"))); // NOI18N
@@ -294,7 +294,7 @@ public final class LocationsView extends javax.swing.JPanel implements EditorRec
     
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JTextField m_jAddress;
-    private javax.swing.JTextField m_jName;
+    private JTextField m_jAddress;
+    private JTextField m_jName;
     
 }

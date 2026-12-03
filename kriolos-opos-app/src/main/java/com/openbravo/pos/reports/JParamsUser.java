@@ -155,7 +155,7 @@ public class JParamsUser extends javax.swing.JPanel implements ReportEditorCreat
         btnUser.setMaximumSize(new java.awt.Dimension(48, 30));
         btnUser.setMinimumSize(new java.awt.Dimension(48, 30));
         btnUser.setPreferredSize(new java.awt.Dimension(48, 30));
-        btnUser.addActionListener(evt -> btnUserActionPerformed(evt));
+        btnUser.addActionListener(evt -> btnUserActionPerformed());
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -183,7 +183,7 @@ public class JParamsUser extends javax.swing.JPanel implements ReportEditorCreat
         );
     }
 
-    private void btnUserActionPerformed(java.awt.event.ActionEvent evt) {
+    private void btnUserActionPerformed() {
 
         JPeopleFinder finder = JPeopleFinder.getPeopleFinder(this, dlPeople);
         finder.search(currentpeople);

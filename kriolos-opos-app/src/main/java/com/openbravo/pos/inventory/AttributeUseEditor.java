@@ -308,6 +308,7 @@ public class AttributeUseEditor extends javax.swing.JPanel implements EditorReco
             try {
                 binder.writeBean(model);
             } catch (SwingBinder.ValidationException ex) {
+                java.util.logging.Logger.getLogger(AttributeUseEditor.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", ex);
                 // validation state is surfaced via isFormValid()
             }
         }

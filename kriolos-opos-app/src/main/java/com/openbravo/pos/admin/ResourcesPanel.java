@@ -54,11 +54,6 @@ public class ResourcesPanel extends JPanelTable {
     }
 
     @Override
-    public boolean deactivate() {
-        return super.deactivate();    
-    }
-
-    @Override
     public ListProvider<ResourceInfo> getListProvider() {
         return new ListProviderCreator<>(tresources);
     }

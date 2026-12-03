@@ -97,7 +97,7 @@ public class JFrmConfig extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(new Runnable() {
             @Override
             public void run() {
-                File configFile = (args.length > 0 ? new File(args[0]) : null);
+                File configFile = args.length > 0 ? new File(args[0]) : null;
                 AppConfig config = new AppConfig(configFile);
                 config.load();
 
@@ -115,7 +115,7 @@ public class JFrmConfig extends javax.swing.JFrame {
     private void initComponents() {
 
         setName("kriolos:config:frame");
-        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(800, 600));
         setSize(new java.awt.Dimension(808, 794));
     }

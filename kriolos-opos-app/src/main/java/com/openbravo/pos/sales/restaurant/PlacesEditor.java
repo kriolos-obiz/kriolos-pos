@@ -346,18 +346,18 @@ public final class PlacesEditor extends JPanel implements EditorRecord<Place> {
     private void initComponents() {
         setName("kriolos:sales:restaurant:places-editor");
 
-        jPanel1 = new javax.swing.JPanel();
+        jPanel1 = new JPanel();
         jLabel2 = new javax.swing.JLabel();
-        m_jName = new javax.swing.JTextField();
+        m_jName = new JTextField();
         jLabel1 = new javax.swing.JLabel();
         m_jFloor = new javax.swing.JComboBox<>();
         jLabel6 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        m_jX = new javax.swing.JTextField();
-        m_jY = new javax.swing.JTextField();
+        m_jX = new JTextField();
+        m_jY = new JTextField();
         jLabel8 = new javax.swing.JLabel();
-        m_jSeats = new javax.swing.JTextField();
+        m_jSeats = new JTextField();
 
         setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
@@ -481,11 +481,11 @@ public final class PlacesEditor extends JPanel implements EditorRecord<Place> {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel8;
-    private javax.swing.JPanel jPanel1;
+    private JPanel jPanel1;
     private javax.swing.JComboBox<Object> m_jFloor;
-    private javax.swing.JTextField m_jName;
-    private javax.swing.JTextField m_jSeats;
-    private javax.swing.JTextField m_jX;
-    private javax.swing.JTextField m_jY;
+    private JTextField m_jName;
+    private JTextField m_jSeats;
+    private JTextField m_jX;
+    private JTextField m_jY;
     
 }

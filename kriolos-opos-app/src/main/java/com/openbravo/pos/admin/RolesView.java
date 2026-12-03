@@ -248,7 +248,7 @@ public final class RolesView extends javax.swing.JPanel implements EditorRecord<
      */
     private void initComponents() {
         jLabel2 = new javax.swing.JLabel();
-        m_jName = new javax.swing.JTextField();
+        m_jName = new JTextField();
 
         setName("kriolos:admin:roles-view");
         jLabel2.setName("kriolos:admin:roles-view:name-label");
@@ -286,6 +286,6 @@ public final class RolesView extends javax.swing.JPanel implements EditorRecord<
     }
 
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JTextField m_jName;
+    private JTextField m_jName;
 
 }

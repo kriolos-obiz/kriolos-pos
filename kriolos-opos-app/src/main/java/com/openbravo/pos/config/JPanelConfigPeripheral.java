@@ -603,7 +603,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
     private String unifySerialInterface(String sparam) {
 
         // for backward compatibility
-        return ("rxtx".equals(sparam))
+        return "rxtx".equals(sparam)
                 ? "serial"
                 : sparam;
     }
@@ -824,7 +824,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboMachineDisplay.setPreferredSize(new java.awt.Dimension(200, 30));
         jcboMachineDisplay.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcboMachineDisplayActionPerformed(evt);
+                jcboMachineDisplayActionPerformed();
             }
         });
 
@@ -833,7 +833,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboMachinePrinter.setPreferredSize(new java.awt.Dimension(200, 30));
         jcboMachinePrinter.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcboMachinePrinterActionPerformed(evt);
+                jcboMachinePrinterActionPerformed();
             }
         });
 
@@ -842,7 +842,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboMachinePrinter2.setPreferredSize(new java.awt.Dimension(200, 30));
         jcboMachinePrinter2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcboMachinePrinter2ActionPerformed(evt);
+                jcboMachinePrinter2ActionPerformed();
             }
         });
 
@@ -851,7 +851,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboMachinePrinter3.setPreferredSize(new java.awt.Dimension(200, 30));
         jcboMachinePrinter3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcboMachinePrinter3ActionPerformed(evt);
+                jcboMachinePrinter3ActionPerformed();
             }
         });
 
@@ -860,7 +860,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboMachinePrinter4.setPreferredSize(new java.awt.Dimension(200, 30));
         jcboMachinePrinter4.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcboMachinePrinter4ActionPerformed(evt);
+                jcboMachinePrinter4ActionPerformed();
             }
         });
 
@@ -869,7 +869,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboMachinePrinter5.setPreferredSize(new java.awt.Dimension(200, 30));
         jcboMachinePrinter5.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcboMachinePrinter5ActionPerformed(evt);
+                jcboMachinePrinter5ActionPerformed();
             }
         });
 
@@ -878,7 +878,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboMachinePrinter6.setPreferredSize(new java.awt.Dimension(200, 30));
         jcboMachinePrinter6.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcboMachinePrinter6ActionPerformed(evt);
+                jcboMachinePrinter6ActionPerformed();
             }
         });
 
@@ -887,7 +887,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboMachineScale.setPreferredSize(new java.awt.Dimension(200, 30));
         jcboMachineScale.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcboMachineScaleActionPerformed(evt);
+                jcboMachineScaleActionPerformed();
             }
         });
 
@@ -896,7 +896,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboMachineScanner.setPreferredSize(new java.awt.Dimension(200, 30));
         jcboMachineScanner.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcboMachineScannerActionPerformed(evt);
+                jcboMachineScannerActionPerformed();
             }
         });
 
@@ -905,7 +905,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         cboPrinters.setPreferredSize(new java.awt.Dimension(200, 30));
 
         m_jDisplayParams.setPreferredSize(new java.awt.Dimension(400, 30));
-        m_jDisplayParams.setLayout(new java.awt.CardLayout());
+        m_jDisplayParams.setLayout(new CardLayout());
 
         jPanel2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jPanel2.setOpaque(false);
@@ -967,7 +967,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         m_jtxtJPOSName.setPreferredSize(new java.awt.Dimension(120, 25));
         m_jtxtJPOSName.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jtxtJPOSNameActionPerformed(evt);
+                m_jtxtJPOSNameActionPerformed();
             }
         });
 
@@ -995,7 +995,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
 
         m_jPrinterParams1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         m_jPrinterParams1.setPreferredSize(new java.awt.Dimension(400, 30));
-        m_jPrinterParams1.setLayout(new java.awt.CardLayout());
+        m_jPrinterParams1.setLayout(new CardLayout());
 
         jPanel5.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jPanel5.setOpaque(false);
@@ -1014,7 +1014,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboConnPrinter.setPreferredSize(new java.awt.Dimension(80, 30));
         jcboConnPrinter.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcboConnPrinterActionPerformed(evt);
+                jcboConnPrinterActionPerformed();
             }
         });
 
@@ -1097,7 +1097,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         m_jPrinterParams1.add(jPanel4, "javapos");
 
         m_jPrinterParams2.setPreferredSize(new java.awt.Dimension(400, 30));
-        m_jPrinterParams2.setLayout(new java.awt.CardLayout());
+        m_jPrinterParams2.setLayout(new CardLayout());
 
         jPanel7.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jPanel7.setOpaque(false);
@@ -1116,7 +1116,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboConnPrinter2.setPreferredSize(new java.awt.Dimension(80, 30));
         jcboConnPrinter2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcboConnPrinter2ActionPerformed(evt);
+                jcboConnPrinter2ActionPerformed();
             }
         });
 
@@ -1199,7 +1199,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         m_jPrinterParams2.add(jPanel11, "javapos");
 
         m_jPrinterParams3.setPreferredSize(new java.awt.Dimension(400, 30));
-        m_jPrinterParams3.setLayout(new java.awt.CardLayout());
+        m_jPrinterParams3.setLayout(new CardLayout());
 
         jPanel9.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jPanel9.setOpaque(false);
@@ -1218,7 +1218,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboConnPrinter3.setPreferredSize(new java.awt.Dimension(80, 30));
         jcboConnPrinter3.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcboConnPrinter3ActionPerformed(evt);
+                jcboConnPrinter3ActionPerformed();
             }
         });
 
@@ -1301,7 +1301,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         m_jPrinterParams3.add(jPanel12, "javapos");
 
         m_jPrinterParams4.setPreferredSize(new java.awt.Dimension(400, 30));
-        m_jPrinterParams4.setLayout(new java.awt.CardLayout());
+        m_jPrinterParams4.setLayout(new CardLayout());
 
         jPanel14.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jPanel14.setOpaque(false);
@@ -1320,7 +1320,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboConnPrinter4.setPreferredSize(new java.awt.Dimension(80, 30));
         jcboConnPrinter4.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcboConnPrinter4ActionPerformed(evt);
+                jcboConnPrinter4ActionPerformed();
             }
         });
 
@@ -1403,7 +1403,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         m_jPrinterParams4.add(jPanel18, "javapos");
 
         m_jPrinterParams5.setPreferredSize(new java.awt.Dimension(400, 30));
-        m_jPrinterParams5.setLayout(new java.awt.CardLayout());
+        m_jPrinterParams5.setLayout(new CardLayout());
 
         jPanel20.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jPanel20.setOpaque(false);
@@ -1422,7 +1422,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboConnPrinter5.setPreferredSize(new java.awt.Dimension(80, 30));
         jcboConnPrinter5.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcboConnPrinter5ActionPerformed(evt);
+                jcboConnPrinter5ActionPerformed();
             }
         });
 
@@ -1505,7 +1505,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         m_jPrinterParams5.add(jPanel22, "javapos");
 
         m_jPrinterParams6.setPreferredSize(new java.awt.Dimension(400, 30));
-        m_jPrinterParams6.setLayout(new java.awt.CardLayout());
+        m_jPrinterParams6.setLayout(new CardLayout());
 
         jPanel23.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jPanel23.setOpaque(false);
@@ -1523,7 +1523,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboConnPrinter6.setPreferredSize(new java.awt.Dimension(80, 30));
         jcboConnPrinter6.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcboConnPrinter6ActionPerformed(evt);
+                jcboConnPrinter6ActionPerformed();
             }
         });
 
@@ -1606,7 +1606,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         m_jPrinterParams6.add(jPanel26, "javapos");
 
         m_jScaleParams.setPreferredSize(new java.awt.Dimension(400, 30));
-        m_jScaleParams.setLayout(new java.awt.CardLayout());
+        m_jScaleParams.setLayout(new CardLayout());
 
         jPanel16.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jPanel16.setOpaque(false);
@@ -1647,7 +1647,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         m_jScaleParams.add(jPanel17, "comm");
 
         m_jScannerParams.setPreferredSize(new java.awt.Dimension(400, 30));
-        m_jScannerParams.setLayout(new java.awt.CardLayout());
+        m_jScannerParams.setLayout(new CardLayout());
 
         jPanel24.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jPanel24.setOpaque(false);
@@ -1693,7 +1693,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         webSwtch_iButton.setPreferredSize(new java.awt.Dimension(80, 30));
         webSwtch_iButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                webSwtch_iButtonActionPerformed(evt);
+                webSwtch_iButtonActionPerformed();
             }
         });
 
@@ -1712,7 +1712,7 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         webSlider.setPreferredSize(new java.awt.Dimension(270, 47));
         webSlider.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
-                webSliderStateChanged(evt);
+                webSliderStateChanged();
             }
         });
 
@@ -1924,8 +1924,8 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboMachineScanner.setName("kriolos:config:peripheral:scanner");
     }
 
-    private void jcboMachinePrinter3ActionPerformed(java.awt.event.ActionEvent evt) {
-        CardLayout cl = (CardLayout) (m_jPrinterParams3.getLayout());
+    private void jcboMachinePrinter3ActionPerformed() {
+        CardLayout cl = (CardLayout) m_jPrinterParams3.getLayout();
 
         if ("epson".equals(jcboMachinePrinter3.getSelectedItem()) || 
                 "ODP1000".equals(jcboMachinePrinter3.getSelectedItem()) || 
@@ -1943,8 +1943,8 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         }
     }//GEN-LAST:event_jcboMachinePrinter3ActionPerformed
 
-    private void jcboMachinePrinter2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcboMachinePrinter2ActionPerformed
-        CardLayout cl = (CardLayout) (m_jPrinterParams2.getLayout());
+    private void jcboMachinePrinter2ActionPerformed() {//GEN-FIRST:event_jcboMachinePrinter2ActionPerformed
+        CardLayout cl = (CardLayout) m_jPrinterParams2.getLayout();
 
         if ("epson".equals(jcboMachinePrinter2.getSelectedItem()) || 
                 "ODP1000".equals(jcboMachinePrinter2.getSelectedItem()) || 
@@ -1962,8 +1962,8 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         }
     }//GEN-LAST:event_jcboMachinePrinter2ActionPerformed
 
-    private void jcboMachinePrinterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcboMachinePrinterActionPerformed
-        CardLayout cl = (CardLayout) (m_jPrinterParams1.getLayout());
+    private void jcboMachinePrinterActionPerformed() {//GEN-FIRST:event_jcboMachinePrinterActionPerformed
+        CardLayout cl = (CardLayout) m_jPrinterParams1.getLayout();
 
         if ("epson".equals(jcboMachinePrinter.getSelectedItem()) || 
                 "ODP1000".equals(jcboMachinePrinter.getSelectedItem()) || 
@@ -1981,8 +1981,8 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         }
     }//GEN-LAST:event_jcboMachinePrinterActionPerformed
 
-    private void jcboMachinePrinter4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcboMachinePrinter4ActionPerformed
-       CardLayout cl = (CardLayout) (m_jPrinterParams4.getLayout());
+    private void jcboMachinePrinter4ActionPerformed() {//GEN-FIRST:event_jcboMachinePrinter4ActionPerformed
+       CardLayout cl = (CardLayout) m_jPrinterParams4.getLayout();
 
         if ("epson".equals(jcboMachinePrinter4.getSelectedItem()) || 
                 "ODP1000".equals(jcboMachinePrinter4.getSelectedItem()) || 
@@ -2000,8 +2000,8 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         }
     }//GEN-LAST:event_jcboMachinePrinter4ActionPerformed
 
-    private void jcboMachinePrinter5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcboMachinePrinter5ActionPerformed
-       CardLayout cl = (CardLayout) (m_jPrinterParams5.getLayout());
+    private void jcboMachinePrinter5ActionPerformed() {//GEN-FIRST:event_jcboMachinePrinter5ActionPerformed
+       CardLayout cl = (CardLayout) m_jPrinterParams5.getLayout();
 
         if ("epson".equals(jcboMachinePrinter5.getSelectedItem()) || 
                 "ODP1000".equals(jcboMachinePrinter5.getSelectedItem()) || 
@@ -2019,8 +2019,8 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         }
     }//GEN-LAST:event_jcboMachinePrinter5ActionPerformed
 
-    private void jcboMachinePrinter6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcboMachinePrinter6ActionPerformed
-        CardLayout cl = (CardLayout) (m_jPrinterParams6.getLayout());
+    private void jcboMachinePrinter6ActionPerformed() {//GEN-FIRST:event_jcboMachinePrinter6ActionPerformed
+        CardLayout cl = (CardLayout) m_jPrinterParams6.getLayout();
 
         if ("epson".equals(jcboMachinePrinter6.getSelectedItem()) || 
                 "ODP1000".equals(jcboMachinePrinter6.getSelectedItem()) || 
@@ -2038,12 +2038,12 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         }
     }//GEN-LAST:event_jcboMachinePrinter6ActionPerformed
 
-    private void m_jtxtJPOSNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_m_jtxtJPOSNameActionPerformed
+    private void m_jtxtJPOSNameActionPerformed() {//GEN-FIRST:event_m_jtxtJPOSNameActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_m_jtxtJPOSNameActionPerformed
 
-    private void jcboMachineScannerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcboMachineScannerActionPerformed
-        CardLayout cl = (CardLayout) (m_jScannerParams.getLayout());
+    private void jcboMachineScannerActionPerformed() {//GEN-FIRST:event_jcboMachineScannerActionPerformed
+        CardLayout cl = (CardLayout) m_jScannerParams.getLayout();
 
         if ("scanpal2".equals(jcboMachineScanner.getSelectedItem())) {
             cl.show(m_jScannerParams, "comm");
@@ -2052,8 +2052,8 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         }
     }//GEN-LAST:event_jcboMachineScannerActionPerformed
 
-    private void jcboMachineScaleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcboMachineScaleActionPerformed
-        CardLayout cl = (CardLayout) (m_jScaleParams.getLayout());
+    private void jcboMachineScaleActionPerformed() {//GEN-FIRST:event_jcboMachineScaleActionPerformed
+        CardLayout cl = (CardLayout) m_jScaleParams.getLayout();
 
         // JG 29 Aug 13 - Add Casio PD1 Scale
         if ("casiopd1".equals(jcboMachineScale.getSelectedItem()) ||
@@ -2069,8 +2069,8 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         }
     }//GEN-LAST:event_jcboMachineScaleActionPerformed
 
-    private void jcboMachineDisplayActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcboMachineDisplayActionPerformed
-        CardLayout cl = (CardLayout) (m_jDisplayParams.getLayout());
+    private void jcboMachineDisplayActionPerformed() {//GEN-FIRST:event_jcboMachineDisplayActionPerformed
+        CardLayout cl = (CardLayout) m_jDisplayParams.getLayout();
 
         if ("epson".equals(jcboMachineDisplay.getSelectedItem()) ||
                 "led".equals(jcboMachineDisplay.getSelectedItem()) ||
@@ -2085,24 +2085,19 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         }
     }//GEN-LAST:event_jcboMachineDisplayActionPerformed
 
-    private void webSwtch_iButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_webSwtch_iButtonActionPerformed
-        if (webSwtch_iButton.isSelected()) {
-
-        } else {
-          
-        }
-           
+    private void webSwtch_iButtonActionPerformed() {//GEN-FIRST:event_webSwtch_iButtonActionPerformed
+        // No-op: state is read directly from webSwtch_iButton on save
     }//GEN-LAST:event_webSwtch_iButtonActionPerformed
 
-    private void webSliderStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_webSliderStateChanged
+    private void webSliderStateChanged() {//GEN-FIRST:event_webSliderStateChanged
         webSlider.getValue();
 
     }//GEN-LAST:event_webSliderStateChanged
 
-    private void jcboConnPrinterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcboConnPrinterActionPerformed
+    private void jcboConnPrinterActionPerformed() {//GEN-FIRST:event_jcboConnPrinterActionPerformed
         jcboSerialPrinter.removeAllItems();
-        if (("raw".equals(jcboConnPrinter.getSelectedItem())) 
-                || ("usb".equals(jcboConnPrinter.getSelectedItem()))) {
+        if ("raw".equals(jcboConnPrinter.getSelectedItem()) 
+                || "usb".equals(jcboConnPrinter.getSelectedItem())) {
             jlblPrinterPort.setText("Printer");
             addRegisteredPrinters(jcboSerialPrinter);
         } else {
@@ -2112,10 +2107,10 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboSerialPrinter.setSelectedItem(null);
     }//GEN-LAST:event_jcboConnPrinterActionPerformed
 
-    private void jcboConnPrinter2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcboConnPrinter2ActionPerformed
+    private void jcboConnPrinter2ActionPerformed() {//GEN-FIRST:event_jcboConnPrinter2ActionPerformed
         jcboSerialPrinter2.removeAllItems();
-        if (("raw".equals(jcboConnPrinter2.getSelectedItem())) 
-                || ("usb".equals(jcboConnPrinter2.getSelectedItem()))) {
+        if ("raw".equals(jcboConnPrinter2.getSelectedItem()) 
+                || "usb".equals(jcboConnPrinter2.getSelectedItem())) {
             jlblPrinterPort2.setText("Printer");
             addRegisteredPrinters(jcboSerialPrinter2);
         } else {
@@ -2126,10 +2121,10 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
 
     }//GEN-LAST:event_jcboConnPrinter2ActionPerformed
 
-    private void jcboConnPrinter3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcboConnPrinter3ActionPerformed
+    private void jcboConnPrinter3ActionPerformed() {//GEN-FIRST:event_jcboConnPrinter3ActionPerformed
         jcboSerialPrinter3.removeAllItems();
-        if (("raw".equals(jcboConnPrinter3.getSelectedItem())) 
-                || ("usb".equals(jcboConnPrinter3.getSelectedItem()))) {
+        if ("raw".equals(jcboConnPrinter3.getSelectedItem()) 
+                || "usb".equals(jcboConnPrinter3.getSelectedItem())) {
             jlblPrinterPort3.setText("Printer");
             addRegisteredPrinters(jcboSerialPrinter3);
         } else {
@@ -2139,10 +2134,10 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboSerialPrinter2.setSelectedItem(null);
     }//GEN-LAST:event_jcboConnPrinter3ActionPerformed
 
-    private void jcboConnPrinter4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcboConnPrinter4ActionPerformed
+    private void jcboConnPrinter4ActionPerformed() {//GEN-FIRST:event_jcboConnPrinter4ActionPerformed
         jcboSerialPrinter4.removeAllItems();
-        if (("raw".equals(jcboConnPrinter4.getSelectedItem())) 
-                || ("usb".equals(jcboConnPrinter4.getSelectedItem()))) {
+        if ("raw".equals(jcboConnPrinter4.getSelectedItem()) 
+                || "usb".equals(jcboConnPrinter4.getSelectedItem())) {
             jlblPrinterPort4.setText("Printer");
             addRegisteredPrinters(jcboSerialPrinter4);
         } else {
@@ -2152,10 +2147,10 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboSerialPrinter4.setSelectedItem(null);
     }//GEN-LAST:event_jcboConnPrinter4ActionPerformed
 
-    private void jcboConnPrinter5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcboConnPrinter5ActionPerformed
+    private void jcboConnPrinter5ActionPerformed() {//GEN-FIRST:event_jcboConnPrinter5ActionPerformed
         jcboSerialPrinter5.removeAllItems();
-        if (("raw".equals(jcboConnPrinter5.getSelectedItem())) 
-                || ("usb".equals(jcboConnPrinter5.getSelectedItem()))) {
+        if ("raw".equals(jcboConnPrinter5.getSelectedItem()) 
+                || "usb".equals(jcboConnPrinter5.getSelectedItem())) {
             jlblPrinterPort5.setText("Printer");
             addRegisteredPrinters(jcboSerialPrinter5);
         } else {
@@ -2165,10 +2160,10 @@ public class JPanelConfigPeripheral extends javax.swing.JPanel implements PanelC
         jcboSerialPrinter5.setSelectedItem(null);
     }//GEN-LAST:event_jcboConnPrinter5ActionPerformed
 
-    private void jcboConnPrinter6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jcboConnPrinter6ActionPerformed
+    private void jcboConnPrinter6ActionPerformed() {//GEN-FIRST:event_jcboConnPrinter6ActionPerformed
         jcboSerialPrinter6.removeAllItems();
-        if (("raw".equals(jcboConnPrinter.getSelectedItem())) 
-                || ("usb".equals(jcboConnPrinter6.getSelectedItem()))) {
+        if ("raw".equals(jcboConnPrinter.getSelectedItem()) 
+                || "usb".equals(jcboConnPrinter6.getSelectedItem())) {
             jlblPrinterPort6.setText("Printer");
             addRegisteredPrinters(jcboSerialPrinter6);
         } else {

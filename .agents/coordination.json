@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-135",
+        "ticket": "KP-246",
+        "agent": "antigravity",
+        "branch": "chore/KP-246-pmd-phase4-app",
+        "title": "Eliminate all 3,121 PMD violations in kriolos-opos-app (34/34 modules clean)",
+        "description": "Eliminated all 3,121 PMD violations in kriolos-opos-app (including src/main/java-templates/com/openbravo/pos/generated/Version.java), bringing all 34 of 34 reactor modules to 0 PMD violations. Cleaned redundant qualifiers/modifiers/semicolons/imports, useless parentheses, 30 empty catch blocks (with FINE logging), 310 unused private event-handler/method parameters, 60+ unused private fields, 16 dead private methods, 7 unused local variables, 19 collapsible if statements, useless overriding method, hardcoded loopback IP in InstanceManager, and simplified ternaries. Verified ./mvnw clean test pmd:check -pl kriolos-opos-app: PMD_FAILURES=0, JAVAC_WARNINGS=0, 481/481 tests passing, BUILD SUCCESS.",
+        "completed_at": "2026-12-03T11:17:00Z"
+      },
+      {
         "id": "TASK-134",
         "ticket": "KP-245",
         "agent": "antigravity",

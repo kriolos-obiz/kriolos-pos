@@ -24,7 +24,6 @@ import com.openbravo.data.user.EditorRecord;
 import com.openbravo.format.Formats;
 import com.openbravo.ui.data.binding.SwingBinder;
 import java.awt.Component;
-import java.awt.image.BufferedImage;
 import java.util.UUID;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
@@ -199,9 +198,9 @@ public final class FloorsEditor extends JPanel implements EditorRecord<FloorsInf
     private void initComponents() {
         setName("kriolos:sales:restaurant:floors-editor");
 
-        m_jName = new javax.swing.JTextField();
+        m_jName = new JTextField();
         jLabel2 = new javax.swing.JLabel();
-        m_jImage = new com.openbravo.data.gui.JImageEditor();
+        m_jImage = new JImageEditor();
 
         setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
 
@@ -240,7 +239,7 @@ public final class FloorsEditor extends JPanel implements EditorRecord<FloorsInf
     }
     
     private javax.swing.JLabel jLabel2;
-    private com.openbravo.data.gui.JImageEditor m_jImage;
-    private javax.swing.JTextField m_jName;
+    private JImageEditor m_jImage;
+    private JTextField m_jName;
     
 }

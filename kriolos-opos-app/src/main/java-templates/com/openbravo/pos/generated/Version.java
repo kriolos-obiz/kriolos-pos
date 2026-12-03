@@ -124,7 +124,7 @@ public class Version implements Serializable {
         boolean idDouble;
         try {
             double number = Double.parseDouble(str);
-            idDouble = (number != Double.MIN_VALUE);
+            idDouble = number != Double.MIN_VALUE;
         } catch (NumberFormatException nfe) {
             idDouble = false;
         }

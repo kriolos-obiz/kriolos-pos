@@ -26,7 +26,6 @@ import com.openbravo.ui.data.binding.SwingBinder;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.UUID;
 import javax.swing.GroupLayout;
@@ -51,8 +50,6 @@ public final class LeavesView extends javax.swing.JPanel implements EditorRecord
 
     private String leaveId;
     private String m_employeeid;
-    private Date beginDate;
-    private Date endDate;
 
     private DirtyManager m_Dirty;
     private ShiftService shiftService;
@@ -137,23 +134,23 @@ public final class LeavesView extends javax.swing.JPanel implements EditorRecord
         return isFormValid();
     }
 
-    javax.swing.JTextField getEmployeeNameField() {
+    JTextField getEmployeeNameField() {
         return m_jEmployeeName;
     }
 
-    javax.swing.JTextField getStartDateField() {
+    JTextField getStartDateField() {
         return m_jStartDate;
     }
 
-    javax.swing.JTextField getEndDateField() {
+    JTextField getEndDateField() {
         return m_jEndDate;
     }
 
-    javax.swing.JTextArea getLeaveNoteArea() {
+    JTextArea getLeaveNoteArea() {
         return m_jLeaveNote;
     }
 
-    javax.swing.JButton getBtnEmployee() {
+    JButton getBtnEmployee() {
         return btnEmployee;
     }
 
@@ -290,6 +287,7 @@ public final class LeavesView extends javax.swing.JPanel implements EditorRecord
             try {
                 binder.writeBean(info);
             } catch (SwingBinder.ValidationException ex) {
+                java.util.logging.Logger.getLogger(LeavesView.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", ex);
                 // validation state is surfaced by binder.validate() / isFormValid()
             }
         }
@@ -297,54 +295,8 @@ public final class LeavesView extends javax.swing.JPanel implements EditorRecord
     }
 // TODO - rewrite IsValidEndDate using Apache commons or Calendar 
 
-    private boolean IsValidEndDate(Date date) {
-        Date systemDate = new Date();
-        if (!m_jStartDate.getText().equals("")) {
-            Date startdate;
-            try {
-                startdate = Formats.TIMESTAMP.parseValue(m_jStartDate.getText());
-                return (startdate.before(date)
-                        || isSameDay(systemDate, date));
-
-            } catch (BasicException ex) {
-            }
-        }
-        return (systemDate.before(date)
-                || isSameDay(systemDate, date));
-    }
 
 // TODO - rewrite IsValidStartDate using Apache commons or Calendar 
-    private boolean IsValidStartDate(Date date) {
-        Date systemDate = new Date();
-        boolean validEndDate = true;
-        if (!m_jEndDate.getText().equals("")) {
-            try {
-                Date enddate = Formats.TIMESTAMP.parseValue(m_jEndDate.getText());
-                validEndDate = (enddate.after(date)
-                        || isSameDay(systemDate, date));
-            } catch (BasicException ex) {
-            }
-        }
-        return validEndDate && (systemDate.before(date)
-                || isSameDay(systemDate, date));
-    }
-
-    /**
-     * Compare two date by Day/Month/Year
-     *
-     * @param date1
-     * @param date2
-     * @return true is two date is same day in time
-     */
-    private boolean isSameDay(Date date1, Date date2) {
-        Calendar cal1 = Calendar.getInstance();
-        Calendar cal2 = Calendar.getInstance();
-
-        cal1.setTime(date1);
-        cal2.setTime(date2);
-        return cal1.get(Calendar.DAY_OF_YEAR) == cal2.get(Calendar.DAY_OF_YEAR)
-                && cal1.get(Calendar.YEAR) == cal2.get(Calendar.YEAR);
-    }
 
     private JButton btnEmployee;
     private JButton btnEndDate;

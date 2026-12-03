@@ -43,7 +43,7 @@ import javax.swing.*;
  *
  * @author JG uniCenta
  */
-public class JTicketsBagRestaurant extends javax.swing.JPanel {
+public class JTicketsBagRestaurant extends JPanel {
     private static final long serialVersionUID = 1L;
 
     private static final Logger LOGGER = Logger.getLogger(JTicketsBagRestaurant.class.getName());
@@ -91,7 +91,7 @@ public class JTicketsBagRestaurant extends javax.swing.JPanel {
             return "0";
         }
         String tmpPickupId = "" + pTicket.getPickupId();
-        String pickupSize = (appView.getProperties().getProperty("till.pickupsize"));
+        String pickupSize = appView.getProperties().getProperty("till.pickupsize");
         if (pickupSize != null) {
             int numberSize = Integer.parseInt(pickupSize);
             if (numberSize > 0) {
@@ -148,17 +148,17 @@ public class JTicketsBagRestaurant extends javax.swing.JPanel {
     private void initComponents() {
         setName("kriolos:sales:restaurant:tickets-bag-restaurant");
 
-        m_TablePlan = new javax.swing.JButton();
-        m_MoveTable = new javax.swing.JButton();
-        m_DelTicket = new javax.swing.JButton();
-        j_btnKitchen = new javax.swing.JButton();
+        m_TablePlan = new JButton();
+        m_MoveTable = new JButton();
+        m_DelTicket = new JButton();
+        j_btnKitchen = new JButton();
 
         setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         setMinimumSize(new java.awt.Dimension(250, 50));
         setPreferredSize(new java.awt.Dimension(350, 50));
         setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
-        m_TablePlan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/tables.png"))); // NOI18N
+        m_TablePlan.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/tables.png"))); // NOI18N
         m_TablePlan.setToolTipText("Go to Table Plan");
         m_TablePlan.setFocusPainted(false);
         m_TablePlan.setFocusable(false);
@@ -169,12 +169,12 @@ public class JTicketsBagRestaurant extends javax.swing.JPanel {
         m_TablePlan.setRequestFocusEnabled(false);
         m_TablePlan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_TablePlanActionPerformed(evt);
+                m_TablePlanActionPerformed();
             }
         });
         add(m_TablePlan);
 
-        m_MoveTable.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/movetable.png"))); // NOI18N
+        m_MoveTable.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/movetable.png"))); // NOI18N
         m_MoveTable.setToolTipText("Move Table");
         m_MoveTable.setFocusPainted(false);
         m_MoveTable.setFocusable(false);
@@ -185,12 +185,12 @@ public class JTicketsBagRestaurant extends javax.swing.JPanel {
         m_MoveTable.setRequestFocusEnabled(false);
         m_MoveTable.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_MoveTableActionPerformed(evt);
+                m_MoveTableActionPerformed();
             }
         });
         add(m_MoveTable);
 
-        m_DelTicket.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/sale_delete.png"))); // NOI18N
+        m_DelTicket.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/sale_delete.png"))); // NOI18N
         m_DelTicket.setToolTipText("Delete Current Order");
         m_DelTicket.setFocusPainted(false);
         m_DelTicket.setFocusable(false);
@@ -201,12 +201,12 @@ public class JTicketsBagRestaurant extends javax.swing.JPanel {
         m_DelTicket.setRequestFocusEnabled(false);
         m_DelTicket.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_DelTicketActionPerformed(evt);
+                m_DelTicketActionPerformed();
             }
         });
         add(m_DelTicket);
 
-        j_btnKitchen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/printer24.png"))); // NOI18N
+        j_btnKitchen.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/printer24.png"))); // NOI18N
         j_btnKitchen.setToolTipText("Send to Kichen Printer");
         j_btnKitchen.setMargin(new java.awt.Insets(0, 4, 0, 4));
         j_btnKitchen.setMaximumSize(new java.awt.Dimension(50, 40));
@@ -214,14 +214,14 @@ public class JTicketsBagRestaurant extends javax.swing.JPanel {
         j_btnKitchen.setPreferredSize(new java.awt.Dimension(80, 45));
         j_btnKitchen.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                j_btnKitchenActionPerformed(evt);
+                j_btnKitchenActionPerformed();
             }
         });
         add(j_btnKitchen);
         j_btnKitchen.getAccessibleContext().setAccessibleDescription("Send to Remote Printer");
     }
 
-    private void m_MoveTableActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_MoveTableActionPerformed() {
 
         LOGGER.log(Level.INFO, "Move table");
         restDB.clearCustomerNameInTableById(ticketsBagRestaurantMap.getTable());
@@ -232,7 +232,7 @@ public class JTicketsBagRestaurant extends javax.swing.JPanel {
 
     }
 
-    private void m_DelTicketActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_DelTicketActionPerformed() {
 
         LOGGER.log(Level.INFO, "Delete ticket");
         boolean allowDeleteTicket = true;
@@ -264,13 +264,13 @@ public class JTicketsBagRestaurant extends javax.swing.JPanel {
         }
     }
 
-    private void m_TablePlanActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_TablePlanActionPerformed() {
 
         LOGGER.log(Level.INFO, "Open Table Plan");
         ticketsBagRestaurantMap.newTicket();
     }
 
-    private void j_btnKitchenActionPerformed(java.awt.event.ActionEvent evt) {
+    private void j_btnKitchenActionPerformed() {
 
         LOGGER.log(Level.INFO, "Kitchen Button");
 
@@ -278,7 +278,7 @@ public class JTicketsBagRestaurant extends javax.swing.JPanel {
 
         String scriptId = "script.SendOrder";
         try {
-            String rScript = (resourceService.getResourceAsText(scriptId));
+            String rScript = resourceService.getResourceAsText(scriptId);
             ScriptEngine scriptEngine = ScriptFactory.getScriptEngine(ScriptFactory.BEANSHELL);
             scriptEngine.put("ticket", ticketInfo);
             scriptEngine.put("place", ticketsBagRestaurantMap.getTableName());
@@ -292,8 +292,8 @@ public class JTicketsBagRestaurant extends javax.swing.JPanel {
             LOGGER.log(Level.WARNING, "Exception on executing script: " + scriptId, ex);
         }
         // Autologoff after sales            
-        String autoLogoff = (appView.getProperties().getProperty("till.autoLogoff"));
-        String autoLogoffRestaurant = (appView.getProperties().getProperty("till.autoLogoffrestaurant"));
+        String autoLogoff = appView.getProperties().getProperty("till.autoLogoff");
+        String autoLogoffRestaurant = appView.getProperties().getProperty("till.autoLogoffrestaurant");
         if (autoLogoff != null && autoLogoff.equals("true")) {
             // check how far to logoof to ie tables or application
             if (autoLogoffRestaurant != null && autoLogoffRestaurant.equals("true")) {
@@ -305,9 +305,9 @@ public class JTicketsBagRestaurant extends javax.swing.JPanel {
     }
 
 
-    private javax.swing.JButton j_btnKitchen;
-    private javax.swing.JButton m_DelTicket;
-    private javax.swing.JButton m_MoveTable;
-    private javax.swing.JButton m_TablePlan;
+    private JButton j_btnKitchen;
+    private JButton m_DelTicket;
+    private JButton m_MoveTable;
+    private JButton m_TablePlan;
 
 }

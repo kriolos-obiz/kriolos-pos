@@ -69,7 +69,7 @@ import org.apache.commons.lang3.StringUtils;
  *
  * @author adrianromero
  */
-public class CustomersPayment extends javax.swing.JPanel implements JPanelView, BeanFactoryApp {
+public class CustomersPayment extends JPanel implements JPanelView, BeanFactoryApp {
 
     private static final long serialVersionUID = 1L;
 
@@ -345,7 +345,7 @@ public class CustomersPayment extends javax.swing.JPanel implements JPanelView, 
         btnCustomer.setMargin(new Insets(8, 14, 8, 14));
         btnCustomer.setPreferredSize(new Dimension(110, 45));
         btnCustomer.setRequestFocusEnabled(false);
-        btnCustomer.addActionListener(this::btnCustomerActionPerformed);
+        btnCustomer.addActionListener(e -> btnCustomerActionPerformed());
         jPanel6.add(btnCustomer);
 
         btnSave.setName("kriolos:customers:payment-save-button");
@@ -356,7 +356,7 @@ public class CustomersPayment extends javax.swing.JPanel implements JPanelView, 
         btnSave.setMargin(new Insets(8, 14, 8, 14));
         btnSave.setPreferredSize(new Dimension(110, 45));
         btnSave.setRequestFocusEnabled(false);
-        btnSave.addActionListener(this::btnSaveActionPerformed);
+        btnSave.addActionListener(e -> btnSaveActionPerformed());
         jPanel6.add(btnSave);
         jPanel6.add(jSeparator1);
 
@@ -372,7 +372,7 @@ public class CustomersPayment extends javax.swing.JPanel implements JPanelView, 
         btnPay.setMinimumSize(new Dimension(110, 44));
         btnPay.setPreferredSize(new Dimension(110, 45));
         btnPay.setRequestFocusEnabled(false);
-        btnPay.addActionListener(this::btnPayActionPerformed);
+        btnPay.addActionListener(e -> btnPayActionPerformed());
         jPanel6.add(btnPay);
 
         btnPrePay.setName("kriolos:customers:payment-prepay-button");
@@ -387,7 +387,7 @@ public class CustomersPayment extends javax.swing.JPanel implements JPanelView, 
         btnPrePay.setMinimumSize(new Dimension(110, 44));
         btnPrePay.setPreferredSize(new Dimension(110, 45));
         btnPrePay.setRequestFocusEnabled(false);
-        btnPrePay.addActionListener(this::btnPrePayActionPerformed);
+        btnPrePay.addActionListener(e -> btnPrePayActionPerformed());
         jPanel6.add(btnPrePay);
 
         jPanel2.add(jPanel6, BorderLayout.LINE_START);
@@ -581,7 +581,7 @@ public class CustomersPayment extends javax.swing.JPanel implements JPanelView, 
         m_jKeys.setName("kriolos:customers:payment-keys");
         m_jKeys.setMaximumSize(new Dimension(300, 300));
         m_jKeys.setMinimumSize(new Dimension(300, 300));
-        m_jKeys.addActionListener(this::m_jKeysActionPerformed);
+        m_jKeys.addActionListener(e -> m_jKeysActionPerformed());
         jPanel4.add(m_jKeys);
 
         editorcard.setName("kriolos:customers:payment-card-editor");
@@ -601,25 +601,25 @@ public class CustomersPayment extends javax.swing.JPanel implements JPanelView, 
         jButton1.setMinimumSize(new Dimension(104, 44));
         jButton1.setPreferredSize(new Dimension(110, 45));
         jButton1.setRequestFocusEnabled(false);
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        jButton1.addActionListener(e -> jButton1ActionPerformed());
         jPanel4.add(jButton1);
 
         add(jPanel4, BorderLayout.EAST);
     }
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_jButton1ActionPerformed
+    private void jButton1ActionPerformed() {// GEN-FIRST:event_jButton1ActionPerformed
 
         readCustomer();
 
     }// GEN-LAST:event_jButton1ActionPerformed
 
-    private void m_jKeysActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_m_jKeysActionPerformed
+    private void m_jKeysActionPerformed() {// GEN-FIRST:event_m_jKeysActionPerformed
 
         readCustomer();
 
     }// GEN-LAST:event_m_jKeysActionPerformed
 
-    private void btnCustomerActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnCustomerActionPerformed
+    private void btnCustomerActionPerformed() {// GEN-FIRST:event_btnCustomerActionPerformed
 
         CustomerInfo customer = JCustomerFinderPanel.show(this, customerService);
         if (customer != null) {
@@ -643,7 +643,7 @@ public class CustomersPayment extends javax.swing.JPanel implements JPanelView, 
 
     }// GEN-LAST:event_btnCustomerActionPerformed
 
-    private void btnPayActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnPayActionPerformed
+    private void btnPayActionPerformed() {// GEN-FIRST:event_btnPayActionPerformed
 
         paymentdialog.setPrintSelected(true);
 
@@ -705,7 +705,7 @@ public class CustomersPayment extends javax.swing.JPanel implements JPanelView, 
 
     }// GEN-LAST:event_btnPayActionPerformed
 
-    private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnSaveActionPerformed
+    private void btnSaveActionPerformed() {// GEN-FIRST:event_btnSaveActionPerformed
 
         if (dirty.isDirty()) {
             save();
@@ -716,7 +716,7 @@ public class CustomersPayment extends javax.swing.JPanel implements JPanelView, 
 
     }// GEN-LAST:event_btnSaveActionPerformed
 
-    private void btnPrePayActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnPrePayActionPerformed
+    private void btnPrePayActionPerformed() {// GEN-FIRST:event_btnPrePayActionPerformed
 
         txtPrePay.setFocusable(true);
         txtPrePay.requestFocusInWindow();
@@ -757,7 +757,6 @@ public class CustomersPayment extends javax.swing.JPanel implements JPanelView, 
                 }
 
                 CustomerInfoExt c = null;
-                ;
                 try {
                     c = customerService.findCustomerInfoExtById(customerext.getId());
                     if (c == null) {
@@ -781,9 +780,6 @@ public class CustomersPayment extends javax.swing.JPanel implements JPanelView, 
 
             editorcard.reset();
             editorcard.activate();
-        } else {
-            MessageInf msg = new MessageInf(MessageInf.SGN_WARNING,
-                    AppLocal.getIntString("customerspayment.prepay.empty"));
         }
     }// GEN-LAST:event_btnPrePayActionPerformed
 

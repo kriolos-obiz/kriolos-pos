@@ -32,15 +32,12 @@ import com.openbravo.data.gui.MessageInf;
 import com.openbravo.data.loader.SentenceList;
 import com.openbravo.format.Formats;
 import com.openbravo.pos.catalog.CatalogSelector;
-import com.openbravo.pos.catalog.JCatalog;
 import com.openbravo.pos.catalog.CatalogService;
 import com.openbravo.pos.pim.DataLogicPIM;
 import com.openbravo.pos.panels.JProductFinderPanel;
-import com.openbravo.pos.ticket.TicketParser;
 import com.openbravo.pos.sales.JProductAttEdit;
 import com.openbravo.pos.ticket.ProductInfoExt;
 import java.awt.BorderLayout;
-import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Date;
@@ -59,7 +56,6 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
     private final SupplierService m_dlSuppliers;    
     private final CatalogService catalogService;
     private DataLogicPIM dataLogicPIM;
-    private final TicketParser m_TTP;
     
     private final CatalogSelector m_cat;
     private final ComboBoxValModel<Object> m_ReasonModel;
@@ -215,7 +211,6 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
         m_dlSuppliers = m_App != null ? m_App.getBean(SupplierService.class) : null;   
         catalogService = m_App != null ? m_App.getBean(CatalogService.class) : null;
         dataLogicPIM = (catalogService instanceof DataLogicPIM) ? (DataLogicPIM) catalogService : null;
-        m_TTP = m_App != null ? m_App.createTicketParser() : null;
         
         initComponents();
         
@@ -681,6 +676,7 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
             try {
                 binder.writeBean(model);
             } catch (SwingBinder.ValidationException ex) {
+                java.util.logging.Logger.getLogger(StockDiaryEditor.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", ex);
                 // validation status surfaced via isFormValid()
             }
         }
@@ -860,7 +856,7 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
         setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         setMinimumSize(new java.awt.Dimension(550, 250));
         setPreferredSize(new java.awt.Dimension(1000, 550));
-        setLayout(new java.awt.BorderLayout());
+        setLayout(new BorderLayout());
 
         jPanel1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jPanel1.setMaximumSize(new java.awt.Dimension(2147483647, 2147483647));
@@ -880,9 +876,9 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
         m_jbtndate.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/date.png"))); // NOI18N
         m_jbtndate.setToolTipText("Open Calendar");
         m_jbtndate.setPreferredSize(new java.awt.Dimension(64, 45));
-        m_jbtndate.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jbtndateActionPerformed(evt);
+        m_jbtndate.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                m_jbtndateActionPerformed();
             }
         });
 
@@ -894,9 +890,9 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
 
         m_jreason.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         m_jreason.setPreferredSize(new java.awt.Dimension(170, 30));
-        m_jreason.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jreasonActionPerformed(evt);
+        m_jreason.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                m_jreasonActionPerformed();
             }
         });
 
@@ -910,18 +906,18 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
         jproduct.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jproduct.setText("  ");
         jproduct.setPreferredSize(new java.awt.Dimension(170, 30));
-        jproduct.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jproductActionPerformed(evt);
+        jproduct.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                jproductActionPerformed();
             }
         });
 
         jEditProduct.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/search24.png"))); // NOI18N
         jEditProduct.setToolTipText("Search Product List");
         jEditProduct.setPreferredSize(new java.awt.Dimension(64, 45));
-        jEditProduct.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jEditProductActionPerformed(evt);
+        jEditProduct.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                jEditProductActionPerformed();
             }
         });
 
@@ -941,9 +937,9 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
 
         m_jcodebar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         m_jcodebar.setPreferredSize(new java.awt.Dimension(170, 30));
-        m_jcodebar.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jcodebarActionPerformed(evt);
+        m_jcodebar.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                m_jcodebarActionPerformed();
             }
         });
 
@@ -955,9 +951,9 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
         m_jEnter.setMinimumSize(new java.awt.Dimension(54, 33));
         m_jEnter.setPreferredSize(new java.awt.Dimension(64, 45));
         m_jEnter.setRequestFocusEnabled(false);
-        m_jEnter.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jEnterActionPerformed(evt);
+        m_jEnter.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                m_jEnterActionPerformed();
             }
         });
 
@@ -969,9 +965,9 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
 
         m_jreference.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         m_jreference.setPreferredSize(new java.awt.Dimension(170, 30));
-        m_jreference.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jreferenceActionPerformed(evt);
+        m_jreference.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                m_jreferenceActionPerformed();
             }
         });
 
@@ -983,9 +979,9 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
         m_jEnter1.setMinimumSize(new java.awt.Dimension(64, 33));
         m_jEnter1.setPreferredSize(new java.awt.Dimension(64, 45));
         m_jEnter1.setRequestFocusEnabled(false);
-        m_jEnter1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jEnter1ActionPerformed(evt);
+        m_jEnter1.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                m_jEnter1ActionPerformed();
             }
         });
 
@@ -998,9 +994,9 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
         jattributes.setEditable(false);
         jattributes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jattributes.setPreferredSize(new java.awt.Dimension(170, 30));
-        jattributes.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jattributesActionPerformed(evt);
+        jattributes.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                jattributesActionPerformed();
             }
         });
 
@@ -1009,9 +1005,9 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
         jEditAttributes.setMaximumSize(new java.awt.Dimension(65, 33));
         jEditAttributes.setMinimumSize(new java.awt.Dimension(65, 33));
         jEditAttributes.setPreferredSize(new java.awt.Dimension(64, 45));
-        jEditAttributes.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jEditAttributesActionPerformed(evt);
+        jEditAttributes.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                jEditAttributesActionPerformed();
             }
         });
 
@@ -1038,14 +1034,14 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
         catcontainer.setMaximumSize(new java.awt.Dimension(2147483647, 2147483647));
         catcontainer.setMinimumSize(new java.awt.Dimension(0, 250));
         catcontainer.setPreferredSize(new java.awt.Dimension(600, 0));
-        catcontainer.setLayout(new java.awt.BorderLayout());
+        catcontainer.setLayout(new BorderLayout());
 
         m_jLocationDes.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         m_jLocationDes.setEnabled(false);
         m_jLocationDes.setPreferredSize(new java.awt.Dimension(170, 30));
-        m_jLocationDes.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jLocationDesActionPerformed(evt);
+        m_jLocationDes.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                m_jLocationDesActionPerformed();
             }
         });
 
@@ -1195,34 +1191,34 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
 
         catcontainer.getAccessibleContext().setAccessibleParent(jPanel1);
 
-        add(jPanel1, java.awt.BorderLayout.PAGE_START);
+        add(jPanel1, BorderLayout.PAGE_START);
     }
 
-    private void m_jEnter1ActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jEnter1ActionPerformed() {
 
         assignProductByReference();
         
     }
 
-    private void m_jreferenceActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jreferenceActionPerformed() {
 
         assignProductByReference();
 
     }
 
-    private void m_jcodebarActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jcodebarActionPerformed() {
        
         assignProductByCode();
 
     }
 
-    private void m_jEnterActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jEnterActionPerformed() {
             
         assignProductByCode();
    
     }
 
-    private void jEditAttributesActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jEditAttributesActionPerformed() {
 
         if (productid == null) {
             MessageInf msg = new MessageInf(MessageInf.SGN_WARNING, AppLocal.getIntString("message.productnotselected"));
@@ -1245,7 +1241,7 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
         }      
 }
 
-    private void m_jbtndateActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jbtndateActionPerformed() {
         
         Date date;
         try {
@@ -1260,25 +1256,25 @@ public final class StockDiaryEditor extends javax.swing.JPanel implements Editor
         
     }
 
-    private void jEditProductActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jEditProductActionPerformed() {
         
         assignProduct(JProductFinderPanel.showMessage(this, m_App));
 
 }
 
-    private void jattributesActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jattributesActionPerformed() {
         // TODO add your handling code here:
     }
 
-    private void m_jLocationDesActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jLocationDesActionPerformed() {
         
     }
 
-    private void jproductActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jproductActionPerformed() {
         // TODO add your handling code here:
     }
 
-    private void m_jreasonActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jreasonActionPerformed() {
 /*
 * JG May 2017 for FUTURE - moved out of StockManagement
 * for time being just let's show a message        

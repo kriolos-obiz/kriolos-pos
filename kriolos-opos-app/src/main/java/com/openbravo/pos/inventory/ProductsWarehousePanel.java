@@ -116,6 +116,7 @@ public class ProductsWarehousePanel extends JPanelTable2 {
             try {
                 ProductsWarehousePanel.this.bd.actionLoad();
             } catch (BasicException w) {
+                java.util.logging.Logger.getLogger(ReloadActionListener.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", w);
             }
         }
     }

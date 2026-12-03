@@ -232,6 +232,7 @@ public class AttributeValuesEditor extends javax.swing.JPanel implements EditorR
             try {
                 binder.writeBean(model);
             } catch (SwingBinder.ValidationException ex) {
+                java.util.logging.Logger.getLogger(AttributeValuesEditor.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", ex);
                 // validation status surfaced via isFormValid()
             }
         }

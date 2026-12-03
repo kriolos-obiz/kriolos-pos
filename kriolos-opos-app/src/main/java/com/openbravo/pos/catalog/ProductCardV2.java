@@ -17,7 +17,6 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 
@@ -180,8 +179,8 @@ public class ProductCardV2 extends JButton {
     }
 
     private void setupCompactMode() {
-        setHorizontalTextPosition(SwingConstants.CENTER);
-        setVerticalTextPosition(SwingConstants.BOTTOM);
+        setHorizontalTextPosition(CENTER);
+        setVerticalTextPosition(BOTTOM);
         setFont(config.titleFont());
         setMargin(config.padding());
 
@@ -223,8 +222,8 @@ public class ProductCardV2 extends JButton {
 
         // 1. Center Image or Text Placeholder
         JLabel imageLabel = new JLabel();
-        imageLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        imageLabel.setVerticalAlignment(SwingConstants.CENTER);
+        imageLabel.setHorizontalAlignment(CENTER);
+        imageLabel.setVerticalAlignment(CENTER);
 
         if (item.getImage() != null) {
             Image scaled = scaleImage(item.getImage(), config.imageBoxSize(), config.imageBoxSize());
@@ -242,12 +241,12 @@ public class ProductCardV2 extends JButton {
         JPanel textPanel = new JPanel(new BorderLayout(0, 2));
         textPanel.setOpaque(false);
 
-        JLabel nameLabel = new JLabel("<html><center>" + sanitizeHtml(item.getText()) + "</center></html>", SwingConstants.CENTER);
+        JLabel nameLabel = new JLabel("<html><center>" + sanitizeHtml(item.getText()) + "</center></html>", CENTER);
         nameLabel.setFont(config.titleFont());
         textPanel.add(nameLabel, BorderLayout.CENTER);
 
         String priceText = item.getPrice() != null ? item.getPrice() : "";
-        JLabel priceLabel = new JLabel(priceText, SwingConstants.CENTER);
+        JLabel priceLabel = new JLabel(priceText, CENTER);
         priceLabel.setFont(config.priceFont());
         priceLabel.setForeground(config.priceColor());
         textPanel.add(priceLabel, BorderLayout.SOUTH);

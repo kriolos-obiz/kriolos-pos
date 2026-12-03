@@ -151,7 +151,7 @@ public class JParamsDatesInterval extends javax.swing.JPanel implements ReportEd
         btnDateStart.setMaximumSize(new java.awt.Dimension(40, 33));
         btnDateStart.setMinimumSize(new java.awt.Dimension(40, 33));
         btnDateStart.setPreferredSize(new java.awt.Dimension(80, 45));
-        btnDateStart.addActionListener(evt -> btnDateStartActionPerformed(evt));
+        btnDateStart.addActionListener(evt -> btnDateStartActionPerformed());
 
         btnDateEnd.setName("kriolos:reports:params-dates-interval:btn-end-date");
         btnDateEnd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/date.png")));
@@ -159,7 +159,7 @@ public class JParamsDatesInterval extends javax.swing.JPanel implements ReportEd
         btnDateEnd.setMaximumSize(new java.awt.Dimension(40, 33));
         btnDateEnd.setMinimumSize(new java.awt.Dimension(40, 33));
         btnDateEnd.setPreferredSize(new java.awt.Dimension(80, 45));
-        btnDateEnd.addActionListener(evt -> btnDateEndActionPerformed(evt));
+        btnDateEnd.addActionListener(evt -> btnDateEndActionPerformed());
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -201,7 +201,7 @@ public class JParamsDatesInterval extends javax.swing.JPanel implements ReportEd
         );
     }
 
-    private void btnDateStartActionPerformed(java.awt.event.ActionEvent evt) {
+    private void btnDateStartActionPerformed() {
 
         Date date;
         try {
@@ -215,7 +215,7 @@ public class JParamsDatesInterval extends javax.swing.JPanel implements ReportEd
         }
     }
 
-    private void btnDateEndActionPerformed(java.awt.event.ActionEvent evt) {
+    private void btnDateEndActionPerformed() {
 
         Date date;
         try {

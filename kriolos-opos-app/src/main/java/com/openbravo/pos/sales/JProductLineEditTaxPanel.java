@@ -229,8 +229,8 @@ public class JProductLineEditTaxPanel extends JPanel {
      */
     private void initComponents() {
 
-        jPanel5 = new javax.swing.JPanel();
-        jPanel2 = new javax.swing.JPanel();
+        jPanel5 = new JPanel();
+        jPanel2 = new JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
@@ -247,10 +247,10 @@ public class JProductLineEditTaxPanel extends JPanel {
         m_jSubtotal = new javax.swing.JLabel();
         m_jBtnPriceUpdate = new javax.swing.JButton();
         m_jTaxrate = new com.openbravo.editor.JEditorDouble();
-        jPanel3 = new javax.swing.JPanel();
-        jPanel4 = new javax.swing.JPanel();
+        jPanel3 = new JPanel();
+        jPanel4 = new JPanel();
         m_jKeys = new com.openbravo.editor.JEditorKeys();
-        jPanel1 = new javax.swing.JPanel();
+        jPanel1 = new JPanel();
         m_jButtonCancel = new javax.swing.JButton();
         m_jButtonOK = new javax.swing.JButton();
 
@@ -350,7 +350,7 @@ public class JProductLineEditTaxPanel extends JPanel {
         m_jBtnPriceUpdate.setRequestFocusEnabled(false);
         m_jBtnPriceUpdate.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jBtnPriceUpdateActionPerformed(evt);
+                m_jBtnPriceUpdateActionPerformed();
             }
         });
 
@@ -535,7 +535,7 @@ public class JProductLineEditTaxPanel extends JPanel {
 
         m_jKeys.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jKeysActionPerformed(evt);
+                m_jKeysActionPerformed();
             }
         });
         jPanel4.add(m_jKeys);
@@ -554,7 +554,7 @@ public class JProductLineEditTaxPanel extends JPanel {
         m_jButtonCancel.setRequestFocusEnabled(false);
         m_jButtonCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jButtonCancelActionPerformed(evt);
+                m_jButtonCancelActionPerformed();
             }
         });
         jPanel1.add(m_jButtonCancel);
@@ -569,7 +569,7 @@ public class JProductLineEditTaxPanel extends JPanel {
         m_jButtonOK.setRequestFocusEnabled(false);
         m_jButtonOK.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jButtonOKActionPerformed(evt);
+                m_jButtonOKActionPerformed();
             }
         });
         jPanel1.add(m_jButtonOK);
@@ -579,7 +579,7 @@ public class JProductLineEditTaxPanel extends JPanel {
         add(jPanel3, java.awt.BorderLayout.EAST);
     }
 
-    private void m_jButtonCancelActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_m_jButtonCancelActionPerformed
+    private void m_jButtonCancelActionPerformed() {// GEN-FIRST:event_m_jButtonCancelActionPerformed
 
         returnLine = null;
         accepted = false;
@@ -589,7 +589,7 @@ public class JProductLineEditTaxPanel extends JPanel {
 
     }// GEN-LAST:event_m_jButtonCancelActionPerformed
 
-    private void m_jButtonOKActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_m_jButtonOKActionPerformed
+    private void m_jButtonOKActionPerformed() {// GEN-FIRST:event_m_jButtonOKActionPerformed
 
         returnLine = m_oLine;
         accepted = true;
@@ -600,11 +600,11 @@ public class JProductLineEditTaxPanel extends JPanel {
 
     }// GEN-LAST:event_m_jButtonOKActionPerformed
 
-    private void m_jKeysActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_m_jKeysActionPerformed
+    private void m_jKeysActionPerformed() {// GEN-FIRST:event_m_jKeysActionPerformed
         // TODO add your handling code here:
     }// GEN-LAST:event_m_jKeysActionPerformed
 
-    private void m_jBtnPriceUpdateActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_m_jBtnPriceUpdateActionPerformed
+    private void m_jBtnPriceUpdateActionPerformed() {// GEN-FIRST:event_m_jBtnPriceUpdateActionPerformed
 
         try {
             CatalogService catalogService = appView.getBean(CatalogService.class); 
@@ -626,11 +626,11 @@ public class JProductLineEditTaxPanel extends JPanel {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
+    private JPanel jPanel1;
+    private JPanel jPanel2;
+    private JPanel jPanel3;
+    private JPanel jPanel4;
+    private JPanel jPanel5;
     private javax.swing.JButton m_jBtnPriceUpdate;
     private javax.swing.JButton m_jButtonCancel;
     private javax.swing.JButton m_jButtonOK;

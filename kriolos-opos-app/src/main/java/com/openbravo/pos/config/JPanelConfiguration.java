@@ -257,19 +257,19 @@ public class JPanelConfiguration extends JPanel implements JPanelView {
 
         setName("kriolos:config:configuration");
 
-        jTabbedPane1 = new javax.swing.JTabbedPane();
-        jPanelGeneral = new javax.swing.JPanel();
-        jPanelLocale = new javax.swing.JPanel();
-        jPanelPayment = new javax.swing.JPanel();
-        jPanelPeripheral = new javax.swing.JPanel();
-        jPanelSystem = new javax.swing.JPanel();
-        jPanelTicketSetup = new javax.swing.JPanel();
-        jPanelCompany = new javax.swing.JPanel();
-        jPanelDatabase = new javax.swing.JPanel();
-        jPanel1 = new javax.swing.JPanel();
-        jbtnRestore = new javax.swing.JButton();
-        jbtnExit = new javax.swing.JButton();
-        jbtnSave = new javax.swing.JButton();
+        jTabbedPane1 = new JTabbedPane();
+        jPanelGeneral = new JPanel();
+        jPanelLocale = new JPanel();
+        jPanelPayment = new JPanel();
+        jPanelPeripheral = new JPanel();
+        jPanelSystem = new JPanel();
+        jPanelTicketSetup = new JPanel();
+        jPanelCompany = new JPanel();
+        jPanelDatabase = new JPanel();
+        jPanel1 = new JPanel();
+        jbtnRestore = new JButton();
+        jbtnExit = new JButton();
+        jbtnSave = new JButton();
 
         setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         setMinimumSize(new java.awt.Dimension(0, 0));
@@ -282,42 +282,42 @@ public class JPanelConfiguration extends JPanel implements JPanelView {
 
         jPanelGeneral.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jPanelGeneral.setPreferredSize(new java.awt.Dimension(0, 400));
-        jPanelGeneral.setLayout(new javax.swing.BoxLayout(jPanelGeneral, javax.swing.BoxLayout.LINE_AXIS));
+        jPanelGeneral.setLayout(new BoxLayout(jPanelGeneral, BoxLayout.LINE_AXIS));
         java.util.ResourceBundle bundle = java.util.ResourceBundle.getBundle("pos_messages"); // NOI18N
         jTabbedPane1.addTab(bundle.getString("jpanelconfiguration.tab.general.title"), jPanelGeneral); // NOI18N
 
         jPanelLocale.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jPanelLocale.setPreferredSize(new java.awt.Dimension(0, 400));
-        jPanelLocale.setLayout(new javax.swing.BoxLayout(jPanelLocale, javax.swing.BoxLayout.LINE_AXIS));
+        jPanelLocale.setLayout(new BoxLayout(jPanelLocale, BoxLayout.LINE_AXIS));
         jTabbedPane1.addTab(bundle.getString("jpanelconfiguration.tab.locale.title"), jPanelLocale); // NOI18N
 
         jPanelPayment.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jPanelPayment.setPreferredSize(new java.awt.Dimension(0, 400));
-        jPanelPayment.setLayout(new javax.swing.BoxLayout(jPanelPayment, javax.swing.BoxLayout.LINE_AXIS));
+        jPanelPayment.setLayout(new BoxLayout(jPanelPayment, BoxLayout.LINE_AXIS));
         jTabbedPane1.addTab(bundle.getString("jpanelconfiguration.tab.payment_method.title"), jPanelPayment); // NOI18N
 
         jPanelPeripheral.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jPanelPeripheral.setPreferredSize(new java.awt.Dimension(0, 400));
-        jPanelPeripheral.setLayout(new javax.swing.BoxLayout(jPanelPeripheral, javax.swing.BoxLayout.LINE_AXIS));
+        jPanelPeripheral.setLayout(new BoxLayout(jPanelPeripheral, BoxLayout.LINE_AXIS));
         jTabbedPane1.addTab(bundle.getString("jpanelconfiguration.tab.peripherals.title"), jPanelPeripheral); // NOI18N
 
         jPanelSystem.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jPanelSystem.setPreferredSize(new java.awt.Dimension(0, 400));
-        jPanelSystem.setLayout(new javax.swing.BoxLayout(jPanelSystem, javax.swing.BoxLayout.LINE_AXIS));
+        jPanelSystem.setLayout(new BoxLayout(jPanelSystem, BoxLayout.LINE_AXIS));
         jTabbedPane1.addTab(bundle.getString("jpanelconfiguration.tab.system_options.title"), jPanelSystem); // NOI18N
 
         jPanelTicketSetup.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jPanelTicketSetup.setPreferredSize(new java.awt.Dimension(0, 400));
-        jPanelTicketSetup.setLayout(new javax.swing.BoxLayout(jPanelTicketSetup, javax.swing.BoxLayout.LINE_AXIS));
+        jPanelTicketSetup.setLayout(new BoxLayout(jPanelTicketSetup, BoxLayout.LINE_AXIS));
         jTabbedPane1.addTab(bundle.getString("jpanelconfiguration.tab.ticket_setup.title"), jPanelTicketSetup); // NOI18N
 
         jPanelCompany.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        jPanelCompany.setLayout(new javax.swing.BoxLayout(jPanelCompany, javax.swing.BoxLayout.LINE_AXIS));
+        jPanelCompany.setLayout(new BoxLayout(jPanelCompany, BoxLayout.LINE_AXIS));
         jTabbedPane1.addTab(bundle.getString("jpanelconfiguration.tab.company.title"), jPanelCompany); // NOI18N
 
         jPanelDatabase.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jPanelDatabase.setPreferredSize(new java.awt.Dimension(0, 400));
-        jPanelDatabase.setLayout(new javax.swing.BoxLayout(jPanelDatabase, javax.swing.BoxLayout.LINE_AXIS));
+        jPanelDatabase.setLayout(new BoxLayout(jPanelDatabase, BoxLayout.LINE_AXIS));
         jTabbedPane1.addTab(bundle.getString("jpanelconfiguration.tab.database.title"), jPanelDatabase); // NOI18N
 
         jbtnRestore.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
@@ -328,7 +328,7 @@ public class JPanelConfiguration extends JPanel implements JPanelView {
         jbtnRestore.setPreferredSize(new java.awt.Dimension(110, 45));
         jbtnRestore.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jbtnRestoreActionPerformed(evt);
+                jbtnRestoreActionPerformed();
             }
         });
 
@@ -340,7 +340,7 @@ public class JPanelConfiguration extends JPanel implements JPanelView {
         jbtnExit.setPreferredSize(new java.awt.Dimension(110, 45));
         jbtnExit.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jbtnExitActionPerformed(evt);
+                jbtnExitActionPerformed();
             }
         });
 
@@ -352,48 +352,48 @@ public class JPanelConfiguration extends JPanel implements JPanelView {
         jbtnSave.setPreferredSize(new java.awt.Dimension(110, 45));
         jbtnSave.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jbtnSaveActionPerformed(evt);
+                jbtnSaveActionPerformed();
             }
         });
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        GroupLayout jPanel1Layout = new GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addComponent(jbtnSave, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jbtnSave, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jbtnRestore, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jbtnRestore, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(jbtnExit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jbtnExit, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(31, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                .addComponent(jbtnRestore, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(jbtnExit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addComponent(jbtnSave, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+            jPanel1Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+                .addComponent(jbtnRestore, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                .addComponent(jbtnExit, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                .addComponent(jbtnSave, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
         );
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        GroupLayout layout = new GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+            layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+            .addGroup(GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jTabbedPane1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+            layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+            .addGroup(GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jTabbedPane1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jPanel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         jTabbedPane1.setName("kriolos:config:configuration:tabs");
@@ -402,7 +402,7 @@ public class JPanelConfiguration extends JPanel implements JPanelView {
         jbtnExit.setName("kriolos:config:configuration:btn-exit");
     }
 
-    private void jbtnRestoreActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jbtnRestoreActionPerformed() {
 
         if (JOptionPane.showConfirmDialog(this,
                 AppLocal.getIntString("message.configfactory"),
@@ -414,36 +414,36 @@ public class JPanelConfiguration extends JPanel implements JPanelView {
 
     }
 
-    private void jbtnSaveActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jbtnSaveActionPerformed() {
 
         saveProperties();
 
     }
 
-    private void jbtnExitActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jbtnExitActionPerformed() {
         if (deactivate() && closeEventListener != null) {
             closeEventListener.windowClosed(new CloseEvent(this));
         }
 
     }
 
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanelCompany;
-    private javax.swing.JPanel jPanelDatabase;
-    private javax.swing.JPanel jPanelGeneral;
-    private javax.swing.JPanel jPanelLocale;
-    private javax.swing.JPanel jPanelPayment;
-    private javax.swing.JPanel jPanelPeripheral;
-    private javax.swing.JPanel jPanelSystem;
-    private javax.swing.JPanel jPanelTicketSetup;
-    private javax.swing.JTabbedPane jTabbedPane1;
-    private javax.swing.JButton jbtnExit;
-    private javax.swing.JButton jbtnRestore;
-    private javax.swing.JButton jbtnSave;
+    private JPanel jPanel1;
+    private JPanel jPanelCompany;
+    private JPanel jPanelDatabase;
+    private JPanel jPanelGeneral;
+    private JPanel jPanelLocale;
+    private JPanel jPanelPayment;
+    private JPanel jPanelPeripheral;
+    private JPanel jPanelSystem;
+    private JPanel jPanelTicketSetup;
+    private JTabbedPane jTabbedPane1;
+    private JButton jbtnExit;
+    private JButton jbtnRestore;
+    private JButton jbtnSave;
 
     public interface CloseEventListener extends EventListener {
 
-        public void windowClosed(CloseEvent e);
+        void windowClosed(CloseEvent e);
     }
 
     public class CloseEvent extends java.util.EventObject {

@@ -200,18 +200,14 @@ public class ProductsWarehouseEditor extends javax.swing.JPanel implements Edito
 
         String minText = m_jMinimum.getText().trim();
         Double min = parseDouble(minText);
-        if (!minText.isEmpty()) {
-            if (minText.startsWith("-") || min == null || Double.compare(min, 0.0) < 0) {
-                return false;
-            }
+        if (!minText.isEmpty() && (minText.startsWith("-") || min == null || Double.compare(min, 0.0) < 0)) {
+            return false;
         }
 
         String maxText = m_jMaximum.getText().trim();
         Double max = parseDouble(maxText);
-        if (!maxText.isEmpty()) {
-            if (maxText.startsWith("-") || max == null || Double.compare(max, 0.0) < 0) {
-                return false;
-            }
+        if (!maxText.isEmpty() && (maxText.startsWith("-") || max == null || Double.compare(max, 0.0) < 0)) {
+            return false;
         }
 
         if (min != null && max != null && max < min) {
@@ -374,6 +370,7 @@ public class ProductsWarehouseEditor extends javax.swing.JPanel implements Edito
             try {
                 binder.writeBean(toModel());
             } catch (SwingBinder.ValidationException ex) {
+                java.util.logging.Logger.getLogger(ProductsWarehouseEditor.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", ex);
                 // validation status surfaced via isFormValid()
             }
         }
@@ -427,13 +424,13 @@ public class ProductsWarehouseEditor extends javax.swing.JPanel implements Edito
     private void initComponents() {
         setName("kriolos:inventory:products-warehouse-editor");
 
-        m_jTitle = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        m_jQuantity = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        m_jMinimum = new javax.swing.JTextField();
-        jLabel5 = new javax.swing.JLabel();
-        m_jMaximum = new javax.swing.JTextField();
+        m_jTitle = new JLabel();
+        jLabel3 = new JLabel();
+        m_jQuantity = new JTextField();
+        jLabel4 = new JLabel();
+        m_jMinimum = new JTextField();
+        jLabel5 = new JLabel();
+        m_jMaximum = new JTextField();
 
         m_jTitle.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         m_jTitle.setPreferredSize(new java.awt.Dimension(300, 30));
@@ -443,7 +440,7 @@ public class ProductsWarehouseEditor extends javax.swing.JPanel implements Edito
         jLabel3.setPreferredSize(new java.awt.Dimension(110, 30));
 
         m_jQuantity.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        m_jQuantity.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
+        m_jQuantity.setHorizontalAlignment(JTextField.RIGHT);
         m_jQuantity.setEnabled(false);
         m_jQuantity.setPreferredSize(new java.awt.Dimension(0, 30));
 
@@ -452,7 +449,7 @@ public class ProductsWarehouseEditor extends javax.swing.JPanel implements Edito
         jLabel4.setPreferredSize(new java.awt.Dimension(110, 30));
 
         m_jMinimum.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        m_jMinimum.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
+        m_jMinimum.setHorizontalAlignment(JTextField.RIGHT);
         m_jMinimum.setPreferredSize(new java.awt.Dimension(0, 30));
 
         jLabel5.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
@@ -460,7 +457,7 @@ public class ProductsWarehouseEditor extends javax.swing.JPanel implements Edito
         jLabel5.setPreferredSize(new java.awt.Dimension(110, 30));
 
         m_jMaximum.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        m_jMaximum.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
+        m_jMaximum.setHorizontalAlignment(JTextField.RIGHT);
         m_jMaximum.setPreferredSize(new java.awt.Dimension(0, 30));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -511,12 +508,12 @@ public class ProductsWarehouseEditor extends javax.swing.JPanel implements Edito
     }
     
     
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JTextField m_jMaximum;
-    private javax.swing.JTextField m_jMinimum;
-    private javax.swing.JTextField m_jQuantity;
-    private javax.swing.JLabel m_jTitle;
+    private JLabel jLabel3;
+    private JLabel jLabel4;
+    private JLabel jLabel5;
+    private JTextField m_jMaximum;
+    private JTextField m_jMinimum;
+    private JTextField m_jQuantity;
+    private JLabel m_jTitle;
     
 }

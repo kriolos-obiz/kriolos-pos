@@ -23,15 +23,6 @@ import com.openbravo.util.StringUtils;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import com.openbravo.pos.reports.CategorySalesLine;
-import com.openbravo.pos.reports.DrawerOpenedLines;
-import com.openbravo.pos.reports.FinancialReport;
-import com.openbravo.pos.reports.FinancialReportService;
-import com.openbravo.pos.reports.FinancialReportServiceImpl;
-import com.openbravo.pos.reports.PaymentsListLine;
-import com.openbravo.pos.reports.ProductSalesLine;
-import com.openbravo.pos.reports.RemovedProductLines;
-import com.openbravo.pos.reports.SalesLine;
 import javax.swing.table.AbstractTableModel;
 
 /**
@@ -46,39 +37,36 @@ public class CashReport {
     private int sequenceNumber;
     private Date startDate;
     private Date endDate;
-    private Date generatedDate;
-    private Date printDate;
 
     private Integer paymentsCount;
     private Double paymentsTotal;
-    private java.util.List<PaymentsListLine> paymentLines;
+    private List<PaymentsListLine> paymentLines;
 
     // JG 9 Nov 12
     private Integer categorySalesRows;
     private Double categorySalesTotalUnits;
     private Double categorySalesTotal;
-    private java.util.List<CategorySalesLine> categorySalesLines;
+    private List<CategorySalesLine> categorySalesLines;
     // end
 
     // by janar153 @ 01.12.2013
     private Integer productSalesCount;
     private Double productSalesTotalUnits;
     private Double productSalesTotal;
-    private java.util.List<ProductSalesLine> productSalesLines;
+    private List<ProductSalesLine> productSalesLines;
     // end
 
     // added by janar153 @ 29.12.2013
-    private java.util.List<RemovedProductLines> removedProductLines;
+    private List<RemovedProductLines> removedProductLines;
 
-    private java.util.List<DrawerOpenedLines> drawerOpenedLines;
+    private List<DrawerOpenedLines> drawerOpenedLines;
 
     private final static String[] PAYMENTHEADERS = { "label.Payment", "label.paymenttotal", "label.qty" };
 
     private Integer salesCount;
     private Double salesBaseValue;
     private Double salesTaxes;
-    private Double salesTaxNet;
-    private java.util.List<SalesLine> salesLines;
+    private List<SalesLine> salesLines;
 
     private final static String[] SALEHEADERS = { "label.taxcategory", "label.totaltax", "label.totalnet" };
 
@@ -107,7 +95,6 @@ public class CashReport {
         p.salesCount = null;
         p.salesBaseValue = null;
         p.salesTaxes = null;
-        p.salesTaxNet = null;
 
         // JG 16 May 2013 use diamond inference
         // by janar153 @ 01.12.2013
@@ -130,7 +117,7 @@ public class CashReport {
      */
     public static CashReport loadInstance(AppView app) throws BasicException {
 
-        CashReport p = CashReport.emptyInstance();
+        CashReport p = emptyInstance();
 
         // Global Properties
         p.machineName = app.getProperties().getHost();

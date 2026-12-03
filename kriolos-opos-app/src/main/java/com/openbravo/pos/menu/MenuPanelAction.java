@@ -20,7 +20,6 @@ import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.admin.AppUserView;
 import java.awt.event.ActionEvent;
 import javax.swing.AbstractAction;
-import javax.swing.Action;
 import javax.swing.ImageIcon;
 
 /**
@@ -34,9 +33,9 @@ public class MenuPanelAction extends AbstractAction {
     private final String m_sMyView;
 
     public MenuPanelAction(AppUserView app, String icon, String keytext, String sMyView) {
-        putValue(Action.SMALL_ICON, new ImageIcon(MenuPanelAction.class.getResource(icon)));
-        putValue(Action.NAME, AppLocal.getIntString(keytext));
-        putValue(Action.SHORT_DESCRIPTION, AppLocal.getIntString(keytext)); //used for tooltip text.
+        putValue(SMALL_ICON, new ImageIcon(MenuPanelAction.class.getResource(icon)));
+        putValue(NAME, AppLocal.getIntString(keytext));
+        putValue(SHORT_DESCRIPTION, AppLocal.getIntString(keytext)); //used for tooltip text.
         putValue(AppUserView.ACTION_TASKNAME, sMyView);
         m_App = app;
         m_sMyView = sMyView;

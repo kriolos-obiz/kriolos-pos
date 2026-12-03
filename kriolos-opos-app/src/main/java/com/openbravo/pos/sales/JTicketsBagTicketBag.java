@@ -49,7 +49,7 @@ public class JTicketsBagTicketBag extends javax.swing.JPanel {
     }
     
     private void showView(String view) {
-        CardLayout cl = (CardLayout)(getLayout());
+        CardLayout cl = (CardLayout)getLayout();
         cl.show(this, view);  
     }    
     
@@ -67,7 +67,7 @@ public class JTicketsBagTicketBag extends javax.swing.JPanel {
         jPanRefund = new javax.swing.JPanel();
         m_jBtnCancel1 = new javax.swing.JButton();
 
-        setLayout(new java.awt.CardLayout());
+        setLayout(new CardLayout());
 
         jPanEdit.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
@@ -84,7 +84,7 @@ public class JTicketsBagTicketBag extends javax.swing.JPanel {
         m_jBtnDelete.setRequestFocusEnabled(false);
         m_jBtnDelete.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jBtnDeleteActionPerformed(evt);
+                m_jBtnDeleteActionPerformed();
             }
         });
         jPanEdit.add(m_jBtnDelete);
@@ -102,7 +102,7 @@ public class JTicketsBagTicketBag extends javax.swing.JPanel {
         m_jBtnCancel.setRequestFocusEnabled(false);
         m_jBtnCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jBtnCancelActionPerformed(evt);
+                m_jBtnCancelActionPerformed();
             }
         });
         jPanEdit.add(m_jBtnCancel);
@@ -119,7 +119,7 @@ public class JTicketsBagTicketBag extends javax.swing.JPanel {
         m_jBtnCancel1.setRequestFocusEnabled(false);
         m_jBtnCancel1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jBtnCancel1ActionPerformed(evt);
+                m_jBtnCancel1ActionPerformed();
             }
         });
         jPanRefund.add(m_jBtnCancel1);
@@ -127,13 +127,13 @@ public class JTicketsBagTicketBag extends javax.swing.JPanel {
         add(jPanRefund, "refund");
     }
 
-    private void m_jBtnCancel1ActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jBtnCancel1ActionPerformed() {
 
         m_ticketsbagticket.canceleditionTicket();
 
     }
 
-    private void m_jBtnDeleteActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jBtnDeleteActionPerformed() {
         
         int res = JOptionPane.showConfirmDialog(this, 
                 AppLocal.getIntString("message.wannadelete"), 
@@ -147,7 +147,7 @@ public class JTicketsBagTicketBag extends javax.swing.JPanel {
       
     }
 
-    private void m_jBtnCancelActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jBtnCancelActionPerformed() {
 
         m_ticketsbagticket.canceleditionTicket();
         

@@ -34,7 +34,7 @@ import jpos.events.DataListener;
 import jpos.events.ErrorEvent;
 import jpos.events.ErrorListener;
 
-public class PaymentPanelMagCard extends javax.swing.JPanel implements PaymentPanel,
+public class PaymentPanelMagCard extends JPanel implements PaymentPanel,
         DataListener, ErrorListener {
 
     private static final long serialVersionUID = 1L;
@@ -96,45 +96,6 @@ public class PaymentPanelMagCard extends javax.swing.JPanel implements PaymentPa
         msr.addErrorListener(this);
     }
     
-    private void processMSRSession() {
-
-
-        if ((this.logicalDeviceName != null) && (!"".equals(this.logicalDeviceName))) {
-            if (this.openDevice) {
-                try {
-                    msr.close();
-                } catch (JposException localJposException1) {
-                    JMessagePanel.showMessage(this, new MessageInf(MessageInf.SGN_WARNING, "Error Occurred: " + localJposException1.getMessage()));
-                }
-            }
-            try {
-                msr.open(this.logicalDeviceName);
-                this.openDevice = true;
-            } catch (JposException localJposException2) {
-                JMessagePanel.showMessage(this, new MessageInf(MessageInf.SGN_WARNING, "Error Occurred: " + localJposException2.getMessage()));
-            }
-            //Clear the field data.
-            clear();
-
-            try {
-                this.msr.claim(1000);
-            } catch (JposException localJposException3) {
-                JMessagePanel.showMessage(this, new MessageInf(MessageInf.SGN_WARNING, "Error Occurred: " + localJposException3.getMessage()));
-            }
-            try {
-                this.msr.setDataEventEnabled(true);
-            } catch (JposException localJposException5) {
-                JMessagePanel.showMessage(this, new MessageInf(MessageInf.SGN_WARNING, "Error Occurred: " + localJposException5.getMessage()));
-            }
-            try {
-                this.msr.setDeviceEnabled(true);
-                this.enabled = true;
-            } catch (JposException localJposException4) {
-                this.enabled = false;
-                JMessagePanel.showMessage(this, new MessageInf(MessageInf.SGN_WARNING, "Error Occurred: " + localJposException4.getMessage()));
-            }
-        }
-    }
 
     public void clear() {
         this.track1DataTextField = "";
@@ -212,7 +173,7 @@ public class PaymentPanelMagCard extends javax.swing.JPanel implements PaymentPa
                 }
             }
         } catch (JposException localJposException) {
-            processJposException(localJposException, "");
+            processJposException(localJposException);
         }
     }
 
@@ -227,7 +188,7 @@ public class PaymentPanelMagCard extends javax.swing.JPanel implements PaymentPa
                 "ErrorEvent: EC=" + str1 + ", ECE=" + str2 + ", EL=" + str3 + ", ER=" + str4));
     }
 
-    private void processJposException(JposException paramJposException, String paramString) {
+    private void processJposException(JposException paramJposException) {
         JMessagePanel.showMessage(this, new MessageInf(MessageInf.SGN_DANGER,
                 "Exception: " + paramJposException.getMessage() + " with errorCode = "
                 + paramJposException.getErrorCode() + ", errorCodeExtended = "

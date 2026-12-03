@@ -36,7 +36,6 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.event.ActionEvent;
 import java.io.Serial;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -169,13 +168,13 @@ public class JPanelCSVCleardb extends JPanel implements JPanelView {
         jBtnCleardb.setActionCommand(AppLocal.getIntString("button.exit"));
         jBtnCleardb.setEnabled(false);
         jBtnCleardb.setPreferredSize(new Dimension(218, 45));
-        jBtnCleardb.addActionListener(this::jBtnCleardbActionPerformed);
+        jBtnCleardb.addActionListener(e -> jBtnCleardbActionPerformed());
         actionsPanel.add(jBtnCleardb);
 
         add(actionsPanel, BorderLayout.SOUTH);
     }
 
-    private void jBtnCleardbActionPerformed(ActionEvent evt) {
+    private void jBtnCleardbActionPerformed() {
         if (stmt == null) {
             return;
         }

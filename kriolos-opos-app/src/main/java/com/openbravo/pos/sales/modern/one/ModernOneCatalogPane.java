@@ -139,10 +139,9 @@ public class ModernOneCatalogPane extends JPanel {
         List<ProductInfoExt> filtered = allProducts.stream()
                 .filter(p -> {
                     // Category filter
-                    if (currentCategory != null && currentCategory.getID() != null) {
-                        if (!currentCategory.getID().equals(p.getCategoryID())) {
-                            return false;
-                        }
+                    if (currentCategory != null && currentCategory.getID() != null
+                            && !currentCategory.getID().equals(p.getCategoryID())) {
+                        return false;
                     }
                     // Text search filter
                     if (!currentSearchFilter.isEmpty()) {

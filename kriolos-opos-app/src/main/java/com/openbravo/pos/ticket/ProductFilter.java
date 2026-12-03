@@ -237,7 +237,7 @@ public class ProductFilter extends javax.swing.JPanel implements ReportEditorCre
         jBtnReset.setMaximumSize(new java.awt.Dimension(40, 30));
         jBtnReset.setMinimumSize(new java.awt.Dimension(40, 30));
         jBtnReset.setPreferredSize(new java.awt.Dimension(80, 45));
-        jBtnReset.addActionListener(evt -> jBtnResetActionPerformed(evt));
+        jBtnReset.addActionListener(evt -> jBtnResetActionPerformed());
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -308,7 +308,7 @@ public class ProductFilter extends javax.swing.JPanel implements ReportEditorCre
         );
     }
 
-    private void jBtnResetActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnResetActionPerformed() {
         m_jBarcode.setText(null);
         m_jCategory.setSelectedIndex(0);
         m_jCboName.setSelectedIndex(0);

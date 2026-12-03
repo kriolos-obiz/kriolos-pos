@@ -53,7 +53,7 @@ import javax.swing.UIManager;
  *
  * @author adrianromero
  */
-public class JPaymentCashPos extends javax.swing.JPanel implements JPaymentInterface {
+public class JPaymentCashPos extends JPanel implements JPaymentInterface {
 
     private static final long serialVersionUID = 1L;
 
@@ -79,7 +79,7 @@ public class JPaymentCashPos extends javax.swing.JPanel implements JPaymentInter
 
         AppConfig m_config = AppConfig.getInstance();
         m_config.load();
-        priceWith00 = ("true".equals(m_config.getProperty("till.pricewith00")));
+        priceWith00 = "true".equals(m_config.getProperty("till.pricewith00"));
         if (priceWith00) {
             // use '00' instead of '.'
             m_jKeys.dotIs00(true);
@@ -180,7 +180,7 @@ public class JPaymentCashPos extends javax.swing.JPanel implements JPaymentInter
         public void addButton(String image, double amount) {
             JButton btn = new JButton();
             try {
-                if ((m_config.getProperty("payments.textoverlay")).equals("false")) {
+                if (m_config.getProperty("payments.textoverlay").equals("false")) {
                     btn.setIcon(new ImageIcon(tnbbutton.getThumbNail(resourceService.getResourceAsImage(image))));
                 } else {
                     btn.setIcon(new ImageIcon(tnbbutton.getThumbNail(resourceService.getResourceAsImage(image), Formats.CURRENCY.formatValue(amount))));

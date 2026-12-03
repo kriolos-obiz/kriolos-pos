@@ -34,7 +34,6 @@ import java.awt.Font;
 import java.awt.Insets;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -228,7 +227,7 @@ public class JProductAttEditPanel extends JPanel {
         m_jButtonCancel.setRequestFocusEnabled(false);
         m_jButtonCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jButtonCancelActionPerformed(evt);
+                m_jButtonCancelActionPerformed();
             }
         });
         jPanel1.add(m_jButtonCancel);
@@ -243,7 +242,7 @@ public class JProductAttEditPanel extends JPanel {
         m_jButtonOK.setRequestFocusEnabled(false);
         m_jButtonOK.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jButtonOKActionPerformed(evt);
+                m_jButtonOKActionPerformed();
             }
         });
         jPanel1.add(m_jButtonOK);
@@ -253,7 +252,7 @@ public class JProductAttEditPanel extends JPanel {
         add(jPanel3, BorderLayout.EAST);
     }
 
-    private void m_jButtonOKActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jButtonOKActionPerformed() {
         StringBuilder description = new StringBuilder();
 
         for (JProductAttEditI item : itemslist) {
@@ -277,6 +276,7 @@ public class JProductAttEditPanel extends JPanel {
                 id = attributeService.findOrCreateAttributeSetInstance(
                         CreateAttributeSetInstanceCommand.of(attsetid, description.toString(), entries));
             } catch (BasicException ex) {
+                java.util.logging.Logger.getLogger(JProductAttEditPanel.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", ex);
             }
         }
 
@@ -290,7 +290,7 @@ public class JProductAttEditPanel extends JPanel {
         }
     }
 
-    private void m_jButtonCancelActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jButtonCancelActionPerformed() {
         ok = false;
         if (modalContext != null) {
             modalContext.close();

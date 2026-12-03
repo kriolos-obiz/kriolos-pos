@@ -21,7 +21,6 @@ import com.openbravo.format.Formats;
 import com.openbravo.pos.catalog.CatalogSelector;
 import com.openbravo.pos.catalog.JCatalog;
 import com.openbravo.pos.catalog.CatalogService;
-import com.openbravo.pos.forms.*;
 import com.openbravo.pos.panels.JProductFinderPanel;
 import com.openbravo.pos.pim.DataLogicPIM;
 import com.openbravo.pos.ticket.TicketParser;
@@ -82,7 +81,6 @@ public class StockManagement extends JPanel implements JPanelView {
     private final static Logger LOGGER = Logger.getLogger(StockManagement.class.getName());
 
     private final AppView m_App;
-    private final String user;
 
     private final ResourceService resourceService;
     @Deprecated
@@ -112,23 +110,6 @@ public class StockManagement extends JPanel implements JPanelView {
     private List<ProductStock> productStockList;
     private ProductStockTableModel stockModel;
 
-    private final static int NUMBERZERO = 0;
-    private final static int NUMBERVALID = 1;
-
-    private final static int NUMBER_INPUTZERO = 0;
-    private final static int NUMBER_INPUTZERODEC = 1;
-    private final static int NUMBER_INPUTINT = 2;
-    private final static int NUMBER_INPUTDEC = 3;
-    private final static int NUMBER_PORZERO = 4;
-    private final static int NUMBER_PORZERODEC = 5;
-    private final static int NUMBER_PORINT = 6;
-    private final static int NUMBER_PORDEC = 7;
-
-    private int m_iNumberStatus;
-    private int m_iNumberStatusInput;
-    private int m_iNumberStatusPor;
-    private StringBuffer m_sBarcode;
-
     public StockManagement(AppView app) {
 
         m_App = app;
@@ -145,8 +126,6 @@ public class StockManagement extends JPanel implements JPanelView {
 
         jTableProductStock.setModel(stockModel);
         jTableProductStock.setVisible(false);
-
-        user = m_App.getAppUserView().getUser().getName();
 
         jNumberKeys.setEnabled(true);
 
@@ -194,7 +173,7 @@ public class StockManagement extends JPanel implements JPanelView {
     public void activate() throws BasicException {
         m_cat.loadCatalog();
 
-        java.util.List<LocationInfo> l = stockService.getLocationsListAll();
+        List<LocationInfo> l = stockService.getLocationsListAll();
 
         m_LocationsModel = new ComboBoxValModel<>(l);
         m_jLocation.setModel(m_LocationsModel);
@@ -686,13 +665,6 @@ public class StockManagement extends JPanel implements JPanelView {
         addLine(prod, dPor, prod.getPriceBuy());
     }
 
-    private void stateToZero() {
-        m_sBarcode = new StringBuffer();
-        m_iNumberStatus = NUMBER_INPUTZERO;
-        m_iNumberStatusInput = NUMBERZERO;
-        m_iNumberStatusPor = NUMBERZERO;
-        repaint();
-    }
 
     private void initComponents() {
         java.util.ResourceBundle bundle = java.util.ResourceBundle.getBundle("pos_messages");
@@ -717,19 +689,19 @@ public class StockManagement extends JPanel implements JPanelView {
         m_jdate = new JTextField(15);
         m_jbtndate = new JButton(new ImageIcon(getClass().getResource("/com/openbravo/images/date.png")));
         m_jbtndate.setToolTipText("Open Calendar");
-        m_jbtndate.addActionListener(this::m_jbtndateActionPerformed);
+        m_jbtndate.addActionListener(e -> m_jbtndateActionPerformed());
         datePanel.add(m_jdate, BorderLayout.CENTER);
         datePanel.add(m_jbtndate, BorderLayout.EAST);
         addFormField(formPanel, AppLocal.getIntString("label.stockdate"), datePanel, gbc, row++);
 
         // Reason
         m_jreason = new JComboBox<>();
-        m_jreason.addActionListener(this::m_jreasonActionPerformed);
+        m_jreason.addActionListener(e -> m_jreasonActionPerformed());
         addFormField(formPanel, AppLocal.getIntString("label.stockreason"), m_jreason, gbc, row++);
 
         // Location
         m_jLocation = new JComboBox<>();
-        m_jLocation.addActionListener(this::m_jLocationActionPerformed);
+        m_jLocation.addActionListener(e -> m_jLocationActionPerformed());
         addFormField(formPanel, AppLocal.getIntString("label.locationplace"), m_jLocation, gbc, row++);
 
         // Location Dest
@@ -738,7 +710,7 @@ public class StockManagement extends JPanel implements JPanelView {
 
         // Supplier
         m_jSupplier = new JComboBox<>();
-        m_jSupplier.addActionListener(this::m_jSupplierActionPerformed);
+        m_jSupplier.addActionListener(e -> m_jSupplierActionPerformed());
         addFormField(formPanel, AppLocal.getIntString("label.supplier"), m_jSupplier, gbc, row++);
 
         // Supplier Doc
@@ -768,7 +740,7 @@ public class StockManagement extends JPanel implements JPanelView {
         JPanel totalsBar = new JPanel(new FlowLayout(FlowLayout.LEFT, 15, 5));
         m_jBtnShowStock = new JButton(new ImageIcon(getClass().getResource("/com/openbravo/images/pay.png")));
         m_jBtnShowStock.setToolTipText(AppLocal.getIntString("tooltip.salecheckstock"));
-        m_jBtnShowStock.addActionListener(this::m_jBtnShowStockActionPerformed);
+        m_jBtnShowStock.addActionListener(e -> m_jBtnShowStockActionPerformed());
 
         webLblQty = new JLabel(AppLocal.getIntString("label.stock.quantity") + ":");
         lblTotalQtyValue = new JLabel("0.0");
@@ -800,11 +772,11 @@ public class StockManagement extends JPanel implements JPanelView {
 
         // Action Buttons
         JPanel actionButtons = new JPanel(new GridLayout(0, 1, 0, 5));
-        m_jDelete = createActionButton("/com/openbravo/images/editdelete.png", bundle.getString("tooltip.saleremoveline"), this::m_jDeleteActionPerformed);
-        m_jList = createActionButton("/com/openbravo/images/search32.png", bundle.getString("tooltip.saleproductfind"), this::m_jListActionPerformed);
-        m_jEditLine = createActionButton("/com/openbravo/images/sale_editline.png", bundle.getString("tooltip.saleeditline"), this::m_jEditLineActionPerformed);
-        m_jEditAttributes = createActionButton("/com/openbravo/images/attributes.png", bundle.getString("tooltip.saleattributes"), this::m_jEditAttributesActionPerformed);
-        m_jBtnDelete = createActionButton("/com/openbravo/images/sale_delete.png", AppLocal.getIntString("button.delete"), this::m_jBtnDeleteActionPerformed);
+        m_jDelete = createActionButton("/com/openbravo/images/editdelete.png", bundle.getString("tooltip.saleremoveline"), e -> m_jDeleteActionPerformed());
+        m_jList = createActionButton("/com/openbravo/images/search32.png", bundle.getString("tooltip.saleproductfind"), e -> m_jListActionPerformed());
+        m_jEditLine = createActionButton("/com/openbravo/images/sale_editline.png", bundle.getString("tooltip.saleeditline"), e -> m_jEditLineActionPerformed());
+        m_jEditAttributes = createActionButton("/com/openbravo/images/attributes.png", bundle.getString("tooltip.saleattributes"), e -> m_jEditAttributesActionPerformed());
+        m_jBtnDelete = createActionButton("/com/openbravo/images/sale_delete.png", AppLocal.getIntString("button.delete"), e -> m_jBtnDeleteActionPerformed());
 
         actionButtons.add(m_jDelete);
         actionButtons.add(m_jList);
@@ -836,13 +808,13 @@ public class StockManagement extends JPanel implements JPanelView {
         m_jcodebar.setPreferredSize(new Dimension(130, 35));
         m_jcodebar.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                m_jcodebarMouseClicked(evt);
+                m_jcodebarMouseClicked();
             }
         });
 
         m_jEnter = new JButton(new ImageIcon(getClass().getResource("/com/openbravo/images/barcode.png")));
         m_jEnter.setFocusPainted(false);
-        m_jEnter.addActionListener(this::m_jEnterActionPerformed);
+        m_jEnter.addActionListener(e -> m_jEnterActionPerformed());
 
         barcodePanel.add(m_jcodebar, BorderLayout.CENTER);
         barcodePanel.add(m_jEnter, BorderLayout.EAST);
@@ -908,11 +880,11 @@ public class StockManagement extends JPanel implements JPanelView {
         stateTransition(evt.getKey());
     }                                        
 
-    private void m_jreasonActionPerformed(java.awt.event.ActionEvent evt) {                                          
+    private void m_jreasonActionPerformed() {                                          
         m_jLocationDes.setEnabled(m_ReasonModel.getSelectedItem() == MovementReason.OUT_CROSSING);
     }                                         
 
-    private void m_jbtndateActionPerformed(java.awt.event.ActionEvent evt) {                                           
+    private void m_jbtndateActionPerformed() {                                           
         Date date;
         try {
             date = Formats.TIMESTAMP.parseValue(m_jdate.getText());
@@ -925,7 +897,7 @@ public class StockManagement extends JPanel implements JPanelView {
         }
     }                                          
 
-    private void m_jEnterActionPerformed(java.awt.event.ActionEvent evt) {                                         
+    private void m_jEnterActionPerformed() {                                         
         incProductByCode(m_jcodebar.getText());
         m_jcodebar.setText(null);
         if (m_jSupplier.getSelectedItem() == null) {
@@ -936,14 +908,14 @@ public class StockManagement extends JPanel implements JPanelView {
         }
     }                                        
 
-    private void m_jSupplierActionPerformed(java.awt.event.ActionEvent evt) {                                            
+    private void m_jSupplierActionPerformed() {                                            
     }                                           
 
-    private void m_jBtnShowStockActionPerformed(java.awt.event.ActionEvent evt) {                                                
+    private void m_jBtnShowStockActionPerformed() {                                                
         showStockTable();
     }                                               
 
-    private void m_jDeleteActionPerformed(java.awt.event.ActionEvent evt) {                                          
+    private void m_jDeleteActionPerformed() {                                          
         int i = m_invlines.getSelectedRow();
         if (i < 0) {
             com.openbravo.util.NotifyUtils.beep();
@@ -952,14 +924,14 @@ public class StockManagement extends JPanel implements JPanelView {
         }
     }                                         
 
-    private void m_jListActionPerformed(java.awt.event.ActionEvent evt) {                                        
-        ProductInfoExt prod = JProductFinderPanel.showMessage(StockManagement.this, m_App);
+    private void m_jListActionPerformed() {                                        
+        ProductInfoExt prod = JProductFinderPanel.showMessage(this, m_App);
         if (prod != null) {
             buttonTransition(prod);
         }
     }                                       
 
-    private void m_jEditLineActionPerformed(java.awt.event.ActionEvent evt) {                                            
+    private void m_jEditLineActionPerformed() {                                            
         int i = m_invlines.getSelectedRow();
         if (i < 0) {
             com.openbravo.util.NotifyUtils.beep();
@@ -978,7 +950,7 @@ public class StockManagement extends JPanel implements JPanelView {
         }
     }                                           
 
-    private void m_jEditAttributesActionPerformed(java.awt.event.ActionEvent evt) {                                                  
+    private void m_jEditAttributesActionPerformed() {                                                  
         int i = m_invlines.getSelectedRow();
         if (i < 0) {
             com.openbravo.util.NotifyUtils.beep();
@@ -1001,7 +973,7 @@ public class StockManagement extends JPanel implements JPanelView {
         }
     }                                                 
 
-    private void m_jBtnDeleteActionPerformed(java.awt.event.ActionEvent evt) {                                             
+    private void m_jBtnDeleteActionPerformed() {                                             
         int res = JOptionPane.showConfirmDialog(this,
                 AppLocal.getIntString("message.wannadelete"),
                 AppLocal.getIntString("title.editor"),
@@ -1019,40 +991,40 @@ public class StockManagement extends JPanel implements JPanelView {
         }
     }                                            
 
-    private void m_jcodebarMouseClicked(java.awt.event.MouseEvent evt) {                                        
+    private void m_jcodebarMouseClicked() {                                        
         m_jcodebar.requestFocusInWindow();
         jTextField1.requestFocus();
         m_jcodebar.setEnabled(true);
         m_jcodebar.setText(null);
     }                                       
 
-    private void m_jLocationActionPerformed(java.awt.event.ActionEvent evt) {                                            
+    private void m_jLocationActionPerformed() {                                            
     }                                           
 
     // Variables declaration
-    private javax.swing.JPanel catcontainer;
+    private JPanel catcontainer;
     private com.openbravo.beans.JNumberKeys jNumberKeys;
-    private javax.swing.JTable jTableProductStock;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JLabel lbTotalValue;
-    private javax.swing.JLabel lblTotalQtyValue;
-    private javax.swing.JButton m_jBtnDelete;
-    private javax.swing.JButton m_jBtnShowStock;
-    private javax.swing.JButton m_jDelete;
-    private javax.swing.JButton m_jEditAttributes;
-    private javax.swing.JButton m_jEditLine;
-    private javax.swing.JButton m_jEnter;
-    private javax.swing.JButton m_jList;
-    private javax.swing.JComboBox<Object> m_jLocation;
-    private javax.swing.JComboBox<Object> m_jLocationDes;
-    private javax.swing.JComboBox<Object> m_jSupplier;
-    private javax.swing.JTextField m_jSupplierDoc;
-    private javax.swing.JButton m_jbtndate;
-    private javax.swing.JLabel m_jcodebar;
-    private javax.swing.JTextField m_jdate;
-    private javax.swing.JComboBox<Object> m_jreason;
-    private javax.swing.JLabel webLblQty;
-    private javax.swing.JLabel webLblValue;
+    private JTable jTableProductStock;
+    private JTextField jTextField1;
+    private JLabel lbTotalValue;
+    private JLabel lblTotalQtyValue;
+    private JButton m_jBtnDelete;
+    private JButton m_jBtnShowStock;
+    private JButton m_jDelete;
+    private JButton m_jEditAttributes;
+    private JButton m_jEditLine;
+    private JButton m_jEnter;
+    private JButton m_jList;
+    private JComboBox<Object> m_jLocation;
+    private JComboBox<Object> m_jLocationDes;
+    private JComboBox<Object> m_jSupplier;
+    private JTextField m_jSupplierDoc;
+    private JButton m_jbtndate;
+    private JLabel m_jcodebar;
+    private JTextField m_jdate;
+    private JComboBox<Object> m_jreason;
+    private JLabel webLblQty;
+    private JLabel webLblValue;
     public CatalogService getCatalogService() {
         return catalogService;
     }

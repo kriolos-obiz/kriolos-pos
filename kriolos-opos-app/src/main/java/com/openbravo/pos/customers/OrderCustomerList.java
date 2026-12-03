@@ -61,7 +61,6 @@ public class OrderCustomerList extends JPanel implements TicketSelector {
     private static final long serialVersionUID = 1L;
 
     protected AppView application;
-    private String currentTicket;
     protected TicketsEditor panelticket;
     protected EventListenerList listeners = new EventListenerList();
     private final CustomerService customerService;
@@ -122,13 +121,13 @@ public class OrderCustomerList extends JPanel implements TicketSelector {
 
             long currentTime = System.currentTimeMillis();
             try {
-                LOGGER.log(Level.INFO, "Time of getCustomersWithOutImage {0}", (System.currentTimeMillis() - currentTime));
+                LOGGER.log(Level.INFO, "Time of getCustomersWithOutImage {0}", System.currentTimeMillis() - currentTime);
                 currentTime = System.currentTimeMillis();
 
                 if (sharedTicketService != null) {
                     ticketList = sharedTicketService.getSharedTicketList();
                 }
-                LOGGER.log(Level.INFO, "Time of getSharedTicketList {0}", (System.currentTimeMillis() - currentTime));
+                LOGGER.log(Level.INFO, "Time of getSharedTicketList {0}", System.currentTimeMillis() - currentTime);
                 currentTime = System.currentTimeMillis();
             } catch (BasicException ex) {
                 LOGGER.log(Level.SEVERE, null, ex);
@@ -166,7 +165,7 @@ public class OrderCustomerList extends JPanel implements TicketSelector {
                             ticketName);
                 }
             }
-            LOGGER.log(Level.INFO, "Time of finished loadCustomerOrders {0}", (System.currentTimeMillis() - currentTime));
+            LOGGER.log(Level.INFO, "Time of finished loadCustomerOrders {0}", System.currentTimeMillis() - currentTime);
         });
     }
 
@@ -223,14 +222,11 @@ public class OrderCustomerList extends JPanel implements TicketSelector {
     }
 
     private void setActiveTicket(String id) throws BasicException {
-        currentTicket = panelticket.getActiveTicket().getId();
-
         TicketInfo ticket = sharedTicketService.getSharedTicket(id);
         if (ticket == null) {
             throw new BasicException(AppLocal.getIntString("message.noticket"));
         } else {
             sharedTicketService.deleteSharedTicket(id);
-            currentTicket = id;
             panelticket.setActiveTicket(ticket, null);
             fireTicketSelectionChanged(ticket.getId());
         }

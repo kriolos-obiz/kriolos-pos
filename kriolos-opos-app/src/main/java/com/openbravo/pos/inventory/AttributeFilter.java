@@ -21,9 +21,6 @@ import com.openbravo.data.gui.ComboBoxValModel;
 import com.openbravo.data.loader.*;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.panels.AppView;
-import com.openbravo.pos.inventory.AttributeInfo;
-import com.openbravo.pos.inventory.AttributeService;
-import com.openbravo.pos.inventory.DataLogicAttribute;
 import com.openbravo.pos.reports.ReportEditorCreator;
 import java.awt.Component;
 import java.awt.event.ActionListener;
@@ -136,9 +133,9 @@ public class AttributeFilter extends javax.swing.JPanel implements ReportEditorC
 
         jAttr.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jAttr.setPreferredSize(new java.awt.Dimension(220, 30));
-        jAttr.addActionListener(new java.awt.event.ActionListener() {
+        jAttr.addActionListener(new ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jAttrActionPerformed(evt);
+                jAttrActionPerformed();
             }
         });
 
@@ -166,7 +163,7 @@ public class AttributeFilter extends javax.swing.JPanel implements ReportEditorC
                                 .addContainerGap(17, Short.MAX_VALUE)));
     }
 
-    private void jAttrActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_jAttrActionPerformed
+    private void jAttrActionPerformed() {// GEN-FIRST:event_jAttrActionPerformed
         // TODO add your handling code here:
     }// GEN-LAST:event_jAttrActionPerformed
 

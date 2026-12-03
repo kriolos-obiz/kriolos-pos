@@ -30,24 +30,24 @@ public interface ParametersConfig {
      *
      * @return
      */
-    public Component getComponent();
+    Component getComponent();
     
     /**
      *
      * @param dirty
      */
-    public void addDirtyManager(DirtyManager dirty);
+    void addDirtyManager(DirtyManager dirty);
 
     /**
      *
      * @param p
      */
-    public void setParameters(StringParser p);
+    void setParameters(StringParser p);
 
     /**
      *
      * @return
      */
-    public String getParameters();
+    String getParameters();
 
 }

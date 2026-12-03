@@ -50,7 +50,7 @@ import javax.swing.UIManager;
  *
  * @author JG uniCenta
  */
-public class JPaymentVoucher extends javax.swing.JPanel implements JPaymentInterface {
+public class JPaymentVoucher extends JPanel implements JPaymentInterface {
     private static final long serialVersionUID = 1L;
     
     private static final Logger LOGGER = Logger.getLogger(JPaymentVoucher.class.getName());

@@ -16,7 +16,6 @@
 
 package com.openbravo.pos.util;
 
-import com.openbravo.basic.BasicException;
 import com.openbravo.format.Formats;
 import com.openbravo.ui.data.binding.Converter;
 import java.util.Objects;

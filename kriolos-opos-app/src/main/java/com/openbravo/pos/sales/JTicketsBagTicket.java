@@ -24,12 +24,10 @@ import java.util.ArrayList;
 import javax.swing.*;
 import com.openbravo.basic.BasicException;
 import com.openbravo.data.gui.JMessagePanel;
-import com.openbravo.data.gui.ListKeyed;
 import com.openbravo.data.gui.MessageInf;
 import com.openbravo.pos.cash.CashManagementService;
 import com.openbravo.pos.cash.CashManagementServiceImpl;
 import com.openbravo.basic.AppLocal;
-import com.openbravo.pos.spi.config.AppProperties;
 import com.openbravo.pos.panels.AppView;
 import com.openbravo.pos.admin.DataLogicSystem;
 import com.openbravo.pos.resources.ResourceService;
@@ -48,8 +46,6 @@ import com.openbravo.pos.ticket.immutable.TicketSnapshotFactory;
 import com.openbravo.pos.ticket.TicketLineInfo;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import com.openbravo.pos.sales.SalesService;
-import com.openbravo.pos.sales.SalesServiceImpl;
 
 /**
  *
@@ -71,7 +67,6 @@ public class JTicketsBagTicket extends JTicketsBag {
 
     private SalesService salesService;
     // private TaxesLogic taxeslogic;
-    private ListKeyed taxcollection;
 
     private final DeviceTicket previewDeviceTicket;
     private final TicketParser previewTicketParser;
@@ -105,7 +100,6 @@ public class JTicketsBagTicket extends JTicketsBag {
         taxService = m_App.getBean(TaxService.class);
         customerService = m_App.getBean(CustomerService.class);
         dlCustomers = (customerService instanceof DataLogicCustomers) ? (DataLogicCustomers) customerService : m_App.getBean(DataLogicCustomers.class);
-        AppProperties props = null;
 
         previewDeviceTicket = PosHardwareManager.createPreviewTicketDevice();
 
@@ -299,7 +293,7 @@ public class JTicketsBagTicket extends JTicketsBag {
         try {
             if(m_ticket != null){
                 boolean activeCAsh = cashManagementService.isCashActive(m_ticket.getActiveCash());
-                boolean ticketAllow = (m_ticket.getTicketType() == TicketInfo.RECEIPT_NORMAL && m_ticket.getTicketStatus() == 0);
+                boolean ticketAllow = m_ticket.getTicketType() == TicketInfo.RECEIPT_NORMAL && m_ticket.getTicketStatus() == 0;
             
                 m_jEdit.setEnabled(ticketAllow && activeCAsh);
             }
@@ -311,8 +305,8 @@ public class JTicketsBagTicket extends JTicketsBag {
         }
 
         if (m_ticket != null
-                && (m_ticket.getTicketType() == TicketInfo.RECEIPT_NORMAL
-                        && m_ticket.getTicketStatus() == 0)) {
+                && m_ticket.getTicketType() == TicketInfo.RECEIPT_NORMAL
+                && m_ticket.getTicketStatus() == 0) {
             m_jRefund.setEnabled(true);
         }
 
@@ -371,211 +365,211 @@ public class JTicketsBagTicket extends JTicketsBag {
      */
     private void initComponents() {
         setName("kriolos:sales:tickets-bag-ticket");
-        java.awt.GridBagConstraints gridBagConstraints;
+        GridBagConstraints gridBagConstraints;
 
-        buttonGroup1 = new javax.swing.ButtonGroup();
-        m_jOptions = new javax.swing.JPanel();
-        m_jButtons = new javax.swing.JPanel();
-        m_jTicketId = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
-        m_jEdit = new javax.swing.JButton();
-        m_jRefund = new javax.swing.JButton();
-        m_jPrint = new javax.swing.JButton();
-        jPanel2 = new javax.swing.JPanel();
-        m_jPanelTicket = new javax.swing.JPanel();
-        jPanel3 = new javax.swing.JPanel();
-        jPanel4 = new javax.swing.JPanel();
+        buttonGroup1 = new ButtonGroup();
+        m_jOptions = new JPanel();
+        m_jButtons = new JPanel();
+        m_jTicketId = new JLabel();
+        jButton2 = new JButton();
+        m_jEdit = new JButton();
+        m_jRefund = new JButton();
+        m_jPrint = new JButton();
+        jPanel2 = new JPanel();
+        m_jPanelTicket = new JPanel();
+        jPanel3 = new JPanel();
+        jPanel4 = new JPanel();
         m_jKeys = new com.openbravo.editor.JEditorKeys();
-        jPanel5 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
+        jPanel5 = new JPanel();
+        jButton1 = new JButton();
         m_jTicketEditor = new com.openbravo.editor.JEditorIntegerPositive();
-        jPanel1 = new javax.swing.JPanel();
-        jrbSales = new javax.swing.JRadioButton();
-        jrbRefunds = new javax.swing.JRadioButton();
+        jPanel1 = new JPanel();
+        jrbSales = new JRadioButton();
+        jrbRefunds = new JRadioButton();
 
-        setLayout(new java.awt.BorderLayout());
+        setLayout(new BorderLayout());
 
-        m_jTicketId.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        m_jTicketId.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        m_jTicketId.setBorder(javax.swing.BorderFactory.createCompoundBorder(
-                javax.swing.BorderFactory
-                        .createLineBorder(javax.swing.UIManager.getDefaults().getColor("Button.darkShadow")),
-                javax.swing.BorderFactory.createEmptyBorder(1, 4, 1, 4)));
+        m_jTicketId.setFont(new Font("Arial", 0, 14)); // NOI18N
+        m_jTicketId.setHorizontalAlignment(SwingConstants.CENTER);
+        m_jTicketId.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory
+                        .createLineBorder(UIManager.getDefaults().getColor("Button.darkShadow")),
+                BorderFactory.createEmptyBorder(1, 4, 1, 4)));
         m_jTicketId.setOpaque(true);
-        m_jTicketId.setPreferredSize(new java.awt.Dimension(200, 30));
+        m_jTicketId.setPreferredSize(new Dimension(200, 30));
         m_jTicketId.setRequestFocusEnabled(false);
 
-        jButton2.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/search24.png"))); // NOI18N
+        jButton2.setFont(new Font("Arial", 0, 11)); // NOI18N
+        jButton2.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/search24.png"))); // NOI18N
         jButton2.setToolTipText(AppLocal.getIntString("tooltip.ticketsearch")); // NOI18N
         jButton2.setFocusPainted(false);
         jButton2.setFocusable(false);
-        jButton2.setMargin(new java.awt.Insets(0, 4, 0, 4));
-        jButton2.setMaximumSize(new java.awt.Dimension(50, 40));
-        jButton2.setMinimumSize(new java.awt.Dimension(50, 40));
-        jButton2.setPreferredSize(new java.awt.Dimension(80, 45));
+        jButton2.setMargin(new Insets(0, 4, 0, 4));
+        jButton2.setMaximumSize(new Dimension(50, 40));
+        jButton2.setMinimumSize(new Dimension(50, 40));
+        jButton2.setPreferredSize(new Dimension(80, 45));
         jButton2.setRequestFocusEnabled(false);
         jButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+                jButton2ActionPerformed();
             }
         });
 
-        m_jEdit.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
-        m_jEdit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/sale_editline.png"))); // NOI18N
+        m_jEdit.setFont(new Font("Arial", 0, 11)); // NOI18N
+        m_jEdit.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/sale_editline.png"))); // NOI18N
         m_jEdit.setToolTipText(AppLocal.getIntString("tooltip.ticketedit")); // NOI18N
         m_jEdit.setFocusPainted(false);
         m_jEdit.setFocusable(false);
-        m_jEdit.setMargin(new java.awt.Insets(0, 4, 0, 4));
-        m_jEdit.setMaximumSize(new java.awt.Dimension(50, 40));
-        m_jEdit.setMinimumSize(new java.awt.Dimension(50, 40));
-        m_jEdit.setPreferredSize(new java.awt.Dimension(80, 45));
+        m_jEdit.setMargin(new Insets(0, 4, 0, 4));
+        m_jEdit.setMaximumSize(new Dimension(50, 40));
+        m_jEdit.setMinimumSize(new Dimension(50, 40));
+        m_jEdit.setPreferredSize(new Dimension(80, 45));
         m_jEdit.setRequestFocusEnabled(false);
         m_jEdit.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jEditActionPerformed(evt);
+                m_jEditActionPerformed();
             }
         });
 
-        m_jRefund.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
-        m_jRefund.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/inbox.png"))); // NOI18N
+        m_jRefund.setFont(new Font("Arial", 0, 11)); // NOI18N
+        m_jRefund.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/inbox.png"))); // NOI18N
         m_jRefund.setToolTipText(AppLocal.getIntString("tooltip.ticketrefund")); // NOI18N
         m_jRefund.setFocusPainted(false);
         m_jRefund.setFocusable(false);
-        m_jRefund.setMargin(new java.awt.Insets(0, 4, 0, 4));
-        m_jRefund.setMaximumSize(new java.awt.Dimension(50, 40));
-        m_jRefund.setMinimumSize(new java.awt.Dimension(50, 40));
-        m_jRefund.setPreferredSize(new java.awt.Dimension(80, 45));
+        m_jRefund.setMargin(new Insets(0, 4, 0, 4));
+        m_jRefund.setMaximumSize(new Dimension(50, 40));
+        m_jRefund.setMinimumSize(new Dimension(50, 40));
+        m_jRefund.setPreferredSize(new Dimension(80, 45));
         m_jRefund.setRequestFocusEnabled(false);
         m_jRefund.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jRefundActionPerformed(evt);
+                m_jRefundActionPerformed();
             }
         });
 
-        m_jPrint.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
-        m_jPrint.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/printer24.png"))); // NOI18N
+        m_jPrint.setFont(new Font("Arial", 0, 11)); // NOI18N
+        m_jPrint.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/printer24.png"))); // NOI18N
         m_jPrint.setToolTipText(AppLocal.getIntString("tooltip.ticketreprint")); // NOI18N
         m_jPrint.setFocusPainted(false);
         m_jPrint.setFocusable(false);
-        m_jPrint.setMargin(new java.awt.Insets(0, 4, 0, 4));
-        m_jPrint.setMaximumSize(new java.awt.Dimension(50, 40));
-        m_jPrint.setMinimumSize(new java.awt.Dimension(50, 40));
-        m_jPrint.setPreferredSize(new java.awt.Dimension(80, 45));
+        m_jPrint.setMargin(new Insets(0, 4, 0, 4));
+        m_jPrint.setMaximumSize(new Dimension(50, 40));
+        m_jPrint.setMinimumSize(new Dimension(50, 40));
+        m_jPrint.setPreferredSize(new Dimension(80, 45));
         m_jPrint.setRequestFocusEnabled(false);
         m_jPrint.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jPrintActionPerformed(evt);
+                m_jPrintActionPerformed();
             }
         });
 
-        javax.swing.GroupLayout m_jButtonsLayout = new javax.swing.GroupLayout(m_jButtons);
+        GroupLayout m_jButtonsLayout = new GroupLayout(m_jButtons);
         m_jButtons.setLayout(m_jButtonsLayout);
         m_jButtonsLayout.setHorizontalGroup(
-                m_jButtonsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                m_jButtonsLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
                         .addGroup(m_jButtonsLayout.createSequentialGroup()
                                 .addContainerGap()
-                                .addComponent(m_jTicketId, javax.swing.GroupLayout.PREFERRED_SIZE,
-                                        javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12,
+                                .addComponent(m_jTicketId, GroupLayout.PREFERRED_SIZE,
+                                        GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 12,
                                         Short.MAX_VALUE)
-                                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE,
-                                        javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jButton2, GroupLayout.PREFERRED_SIZE,
+                                        GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
                                 .addGap(5, 5, 5)
-                                .addComponent(m_jEdit, javax.swing.GroupLayout.PREFERRED_SIZE,
-                                        javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(m_jEdit, GroupLayout.PREFERRED_SIZE,
+                                        GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
                                 .addGap(5, 5, 5)
-                                .addComponent(m_jRefund, javax.swing.GroupLayout.PREFERRED_SIZE,
-                                        javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(m_jRefund, GroupLayout.PREFERRED_SIZE,
+                                        GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
                                 .addGap(5, 5, 5)
-                                .addComponent(m_jPrint, javax.swing.GroupLayout.PREFERRED_SIZE,
-                                        javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)));
+                                .addComponent(m_jPrint, GroupLayout.PREFERRED_SIZE,
+                                        GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)));
         m_jButtonsLayout.setVerticalGroup(
-                m_jButtonsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                m_jButtonsLayout.createParallelGroup(GroupLayout.Alignment.TRAILING)
                         .addGroup(m_jButtonsLayout.createSequentialGroup()
                                 .addGap(5, 5, 5)
                                 .addGroup(m_jButtonsLayout
-                                        .createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE,
-                                                javax.swing.GroupLayout.DEFAULT_SIZE,
-                                                javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(m_jEdit, javax.swing.GroupLayout.PREFERRED_SIZE,
-                                                javax.swing.GroupLayout.DEFAULT_SIZE,
-                                                javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(m_jRefund, javax.swing.GroupLayout.PREFERRED_SIZE,
-                                                javax.swing.GroupLayout.DEFAULT_SIZE,
-                                                javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(m_jPrint, javax.swing.GroupLayout.PREFERRED_SIZE,
-                                                javax.swing.GroupLayout.DEFAULT_SIZE,
-                                                javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, m_jButtonsLayout
+                                        .createParallelGroup(GroupLayout.Alignment.LEADING)
+                                        .addComponent(jButton2, GroupLayout.PREFERRED_SIZE,
+                                                GroupLayout.DEFAULT_SIZE,
+                                                GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(m_jEdit, GroupLayout.PREFERRED_SIZE,
+                                                GroupLayout.DEFAULT_SIZE,
+                                                GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(m_jRefund, GroupLayout.PREFERRED_SIZE,
+                                                GroupLayout.DEFAULT_SIZE,
+                                                GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(m_jPrint, GroupLayout.PREFERRED_SIZE,
+                                                GroupLayout.DEFAULT_SIZE,
+                                                GroupLayout.PREFERRED_SIZE)
+                                        .addGroup(GroupLayout.Alignment.TRAILING, m_jButtonsLayout
                                                 .createSequentialGroup()
-                                                .addComponent(m_jTicketId, javax.swing.GroupLayout.PREFERRED_SIZE,
-                                                        javax.swing.GroupLayout.DEFAULT_SIZE,
-                                                        javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(m_jTicketId, GroupLayout.PREFERRED_SIZE,
+                                                        GroupLayout.DEFAULT_SIZE,
+                                                        GroupLayout.PREFERRED_SIZE)
                                                 .addContainerGap()))));
 
         m_jOptions.add(m_jButtons);
 
-        jPanel2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+        jPanel2.setLayout(new FlowLayout(FlowLayout.LEFT));
         m_jOptions.add(jPanel2);
 
-        add(m_jOptions, java.awt.BorderLayout.NORTH);
+        add(m_jOptions, BorderLayout.NORTH);
 
-        m_jPanelTicket.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
-        m_jPanelTicket.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
-        m_jPanelTicket.setLayout(new java.awt.BorderLayout());
-        add(m_jPanelTicket, java.awt.BorderLayout.CENTER);
+        m_jPanelTicket.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        m_jPanelTicket.setFont(new Font("Tahoma", 0, 12)); // NOI18N
+        m_jPanelTicket.setLayout(new BorderLayout());
+        add(m_jPanelTicket, BorderLayout.CENTER);
 
-        jPanel3.setLayout(new java.awt.BorderLayout());
+        jPanel3.setLayout(new BorderLayout());
 
-        jPanel4.setLayout(new javax.swing.BoxLayout(jPanel4, javax.swing.BoxLayout.Y_AXIS));
+        jPanel4.setLayout(new BoxLayout(jPanel4, BoxLayout.Y_AXIS));
 
         m_jKeys.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jKeysActionPerformed(evt);
+                m_jKeysActionPerformed();
             }
         });
         jPanel4.add(m_jKeys);
 
-        jPanel5.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
-        jPanel5.setLayout(new java.awt.GridBagLayout());
+        jPanel5.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        jPanel5.setLayout(new GridBagLayout());
 
-        jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/ok.png"))); // NOI18N
+        jButton1.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/ok.png"))); // NOI18N
         jButton1.setToolTipText(AppLocal.getIntString("tooltip.edit.findticket")); // NOI18N
         jButton1.setFocusPainted(false);
         jButton1.setFocusable(false);
-        jButton1.setMargin(new java.awt.Insets(8, 14, 8, 14));
-        jButton1.setPreferredSize(new java.awt.Dimension(80, 45));
+        jButton1.setMargin(new Insets(8, 14, 8, 14));
+        jButton1.setPreferredSize(new Dimension(80, 45));
         jButton1.setRequestFocusEnabled(false);
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                jButton1ActionPerformed();
             }
         });
-        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints = new GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.fill = GridBagConstraints.BOTH;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(0, 5, 0, 0);
+        gridBagConstraints.insets = new Insets(0, 5, 0, 0);
         jPanel5.add(jButton1, gridBagConstraints);
 
-        m_jTicketEditor.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        m_jTicketEditor.setMinimumSize(new java.awt.Dimension(100, 30));
-        m_jTicketEditor.setPreferredSize(new java.awt.Dimension(130, 30));
-        gridBagConstraints = new java.awt.GridBagConstraints();
+        m_jTicketEditor.setFont(new Font("Arial", 0, 12)); // NOI18N
+        m_jTicketEditor.setMinimumSize(new Dimension(100, 30));
+        m_jTicketEditor.setPreferredSize(new Dimension(130, 30));
+        gridBagConstraints = new GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
         jPanel5.add(m_jTicketEditor, gridBagConstraints);
 
         jPanel4.add(jPanel5);
 
-        jPanel3.add(jPanel4, java.awt.BorderLayout.NORTH);
+        jPanel3.add(jPanel4, BorderLayout.NORTH);
 
         buttonGroup1.add(jrbSales);
-        jrbSales.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        jrbSales.setFont(new Font("Arial", 1, 14)); // NOI18N
         jrbSales.setText(AppLocal.getIntString("label.sales")); // NOI18N
         jrbSales.setToolTipText(AppLocal.getIntString("tooltip.edit.salesopt")); // NOI18N
         jrbSales.setFocusPainted(false);
@@ -584,8 +578,8 @@ public class JTicketsBagTicket extends JTicketsBag {
         jPanel1.add(jrbSales);
 
         buttonGroup1.add(jrbRefunds);
-        jrbRefunds.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        jrbRefunds.setForeground(new java.awt.Color(255, 0, 0));
+        jrbRefunds.setFont(new Font("Arial", 1, 14)); // NOI18N
+        jrbRefunds.setForeground(new Color(255, 0, 0));
         jrbRefunds.setText(AppLocal.getIntString("label.refunds")); // NOI18N
         jrbRefunds.setToolTipText(AppLocal.getIntString("tooltip.edit.refundopt")); // NOI18N
         jrbRefunds.setFocusPainted(false);
@@ -593,12 +587,12 @@ public class JTicketsBagTicket extends JTicketsBag {
         jrbRefunds.setRequestFocusEnabled(false);
         jPanel1.add(jrbRefunds);
 
-        jPanel3.add(jPanel1, java.awt.BorderLayout.CENTER);
+        jPanel3.add(jPanel1, BorderLayout.CENTER);
 
-        add(jPanel3, java.awt.BorderLayout.EAST);
+        add(jPanel3, BorderLayout.EAST);
     }
 
-    private void m_jEditActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_m_jEditActionPerformed
+    private void m_jEditActionPerformed() {// GEN-FIRST:event_m_jEditActionPerformed
 
         m_ticketCopy = m_ticket;
         m_TicketsBagTicketBag.showEdit();
@@ -609,13 +603,13 @@ public class JTicketsBagTicket extends JTicketsBag {
 
     }// GEN-LAST:event_m_jEditActionPerformed
 
-    private void m_jPrintActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_m_jPrintActionPerformed
+    private void m_jPrintActionPerformed() {// GEN-FIRST:event_m_jPrintActionPerformed
 
         printTicket(true);
 
     }// GEN-LAST:event_m_jPrintActionPerformed
 
-    private void m_jRefundActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_m_jRefundActionPerformed
+    private void m_jRefundActionPerformed() {// GEN-FIRST:event_m_jRefundActionPerformed
 
         java.util.List aRefundLines = new ArrayList();
 
@@ -637,19 +631,19 @@ public class JTicketsBagTicket extends JTicketsBag {
         m_panelticketedit.setActiveTicket(refundticket, null);
     }// GEN-LAST:event_m_jRefundActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_jButton1ActionPerformed
+    private void jButton1ActionPerformed() {// GEN-FIRST:event_jButton1ActionPerformed
 
         readTicket(m_jTicketEditor.getValue(), jrbSales.isSelected() ? 0 : 1);
 
     }// GEN-LAST:event_jButton1ActionPerformed
 
-    private void m_jKeysActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_m_jKeysActionPerformed
+    private void m_jKeysActionPerformed() {// GEN-FIRST:event_m_jKeysActionPerformed
 
         readTicket(m_jTicketEditor.getValue(), jrbSales.isSelected() ? 0 : 1);
 
     }// GEN-LAST:event_m_jKeysActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_jButton2ActionPerformed
+    private void jButton2ActionPerformed() {// GEN-FIRST:event_jButton2ActionPerformed
         JTicketsFinder finder = JTicketsFinder.getReceiptFinder(this, ticketLifecycleService, taxService, customerService);
         finder.setVisible(true);
         FindTicketsInfo selectedTicket = finder.getSelectedCustomer();
@@ -661,24 +655,24 @@ public class JTicketsBagTicket extends JTicketsBag {
         }
     }// GEN-LAST:event_jButton2ActionPerformed
 
-    private javax.swing.ButtonGroup buttonGroup1;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JRadioButton jrbRefunds;
-    private javax.swing.JRadioButton jrbSales;
-    private javax.swing.JPanel m_jButtons;
-    private javax.swing.JButton m_jEdit;
+    private ButtonGroup buttonGroup1;
+    private JButton jButton1;
+    private JButton jButton2;
+    private JPanel jPanel1;
+    private JPanel jPanel2;
+    private JPanel jPanel3;
+    private JPanel jPanel4;
+    private JPanel jPanel5;
+    private JRadioButton jrbRefunds;
+    private JRadioButton jrbSales;
+    private JPanel m_jButtons;
+    private JButton m_jEdit;
     private com.openbravo.editor.JEditorKeys m_jKeys;
-    private javax.swing.JPanel m_jOptions;
-    private javax.swing.JPanel m_jPanelTicket;
-    private javax.swing.JButton m_jPrint;
-    private javax.swing.JButton m_jRefund;
+    private JPanel m_jOptions;
+    private JPanel m_jPanelTicket;
+    private JButton m_jPrint;
+    private JButton m_jRefund;
     private com.openbravo.editor.JEditorIntegerPositive m_jTicketEditor;
-    private javax.swing.JLabel m_jTicketId;
+    private JLabel m_jTicketId;
 
 }

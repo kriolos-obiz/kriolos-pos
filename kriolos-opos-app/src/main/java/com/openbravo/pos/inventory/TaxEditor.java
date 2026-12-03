@@ -29,7 +29,6 @@ import com.openbravo.pos.sales.TaxService;
 import com.openbravo.pos.ticket.TaxInfo;
 import com.openbravo.pos.util.FormatsIntegerConverter;
 import com.openbravo.pos.util.FormatsPercentConverter;
-import com.openbravo.ui.data.binding.Converter;
 import com.openbravo.ui.data.binding.SwingBinder;
 import java.awt.Component;
 import java.awt.Toolkit;
@@ -356,12 +355,14 @@ public class TaxEditor extends JPanel implements EditorRecord<TaxInfo> {
         try {
             rate = Formats.PERCENT.parseValue(m_jRate.getText());
         } catch (BasicException ex) {
+            java.util.logging.Logger.getLogger(TaxEditor.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", ex);
             // fallback
         }
         Integer order = null;
         try {
             order = Formats.INT.parseValue(jOrder.getText());
         } catch (BasicException ex) {
+            java.util.logging.Logger.getLogger(TaxEditor.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", ex);
             // fallback
         }
         TaxInfo tax = new TaxInfo(
@@ -404,10 +405,10 @@ public class TaxEditor extends JPanel implements EditorRecord<TaxInfo> {
     private void initComponents() {
         setName("kriolos:inventory:tax-editor");
 
-        m_jName = new javax.swing.JTextField();
+        m_jName = new JTextField();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        m_jRate = new javax.swing.JTextField();
+        m_jRate = new JTextField();
         jLabel1 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
@@ -416,7 +417,7 @@ public class TaxEditor extends JPanel implements EditorRecord<TaxInfo> {
         m_jTaxParent = new javax.swing.JComboBox<>();
         m_jCustTaxCategory = new javax.swing.JComboBox<>();
         jLabel6 = new javax.swing.JLabel();
-        jOrder = new javax.swing.JTextField();
+        jOrder = new JTextField();
 
         m_jName.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         m_jName.setPreferredSize(new java.awt.Dimension(0, 30));
@@ -559,10 +560,10 @@ public class TaxEditor extends JPanel implements EditorRecord<TaxInfo> {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JTextField jOrder;
+    private JTextField jOrder;
     private javax.swing.JComboBox<TaxCustCategoryInfo> m_jCustTaxCategory;
-    private javax.swing.JTextField m_jName;
-    private javax.swing.JTextField m_jRate;
+    private JTextField m_jName;
+    private JTextField m_jRate;
     private javax.swing.JComboBox<TaxCategoryInfo> m_jTaxCategory;
     private javax.swing.JComboBox<TaxInfo> m_jTaxParent;
     

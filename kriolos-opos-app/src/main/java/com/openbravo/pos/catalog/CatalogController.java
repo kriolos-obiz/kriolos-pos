@@ -52,11 +52,9 @@ public class CatalogController {
     private final ThumbNailBuilder tnbsubcat;
 
     private final CatalogService catalogService;
-    private final TaxService taxService;
     private final TaxesLogic taxeslogic;
     
     public CatalogController(TaxService taxService, CatalogService catalogService) {
-        this.taxService = taxService;
         this.catalogService = catalogService;
         this.taxeslogic = new TaxesLogic(taxService != null ? taxService.getTaxListAll() : Collections.emptyList());
         
@@ -89,7 +87,7 @@ public class CatalogController {
     }
     
     private List<CategoryInfo> filterCategories(List<CategoryInfo> list){
-        return list.parallelStream().filter((category) -> (category.getCatalogEnabled() == null || category.getCatalogEnabled())).toList();
+        return list.parallelStream().filter(category -> category.getCatalogEnabled() == null || category.getCatalogEnabled()).toList();
     }
 
     List<ProductInfoExt> getProductConstant() {

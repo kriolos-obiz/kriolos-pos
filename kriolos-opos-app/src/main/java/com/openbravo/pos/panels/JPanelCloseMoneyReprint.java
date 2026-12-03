@@ -57,7 +57,6 @@ import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.awt.event.ActionEvent;
 import java.io.Serial;
 import java.text.ParseException;
 import java.util.logging.Level;
@@ -314,7 +313,7 @@ public class JPanelCloseMoneyReprint extends JPanel implements JPanelView, BeanF
             webBtnFindSequence.setIcon(new ImageIcon(searchIcon));
         }
         webBtnFindSequence.setPreferredSize(new Dimension(80, 45));
-        webBtnFindSequence.addActionListener(this::webBtnFindSequenceActionPerformed);
+        webBtnFindSequence.addActionListener(e -> webBtnFindSequenceActionPerformed());
         headerPanel.add(webBtnFindSequence);
 
         jLabel2 = createLabel(AppLocal.getIntString("label.StartDate"), 125, labelFont);
@@ -423,7 +422,7 @@ public class JPanelCloseMoneyReprint extends JPanel implements JPanelView, BeanF
         m_jPrint.setToolTipText(AppLocal.getIntString("tooltip.btn.closecash"));
         m_jPrint.setEnabled(false);
         m_jPrint.setPreferredSize(new Dimension(150, 45));
-        m_jPrint.addActionListener(this::m_jPrintActionPerformed);
+        m_jPrint.addActionListener(e -> m_jPrintActionPerformed());
         footerPanel.add(m_jPrint);
 
         mainPanel.add(footerPanel, BorderLayout.SOUTH);
@@ -458,11 +457,11 @@ public class JPanelCloseMoneyReprint extends JPanel implements JPanelView, BeanF
         panel.add(field, gbc);
     }
 
-    private void m_jPrintActionPerformed(ActionEvent evt) {
+    private void m_jPrintActionPerformed() {
         printPayments("Printer.CloseCash");
     }
 
-    private void webBtnFindSequenceActionPerformed(ActionEvent evt) {
+    private void webBtnFindSequenceActionPerformed() {
         try {
             m_jPrint.setEnabled(false);
 

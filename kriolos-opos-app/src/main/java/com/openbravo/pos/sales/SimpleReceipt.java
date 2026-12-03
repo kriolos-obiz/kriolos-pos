@@ -21,7 +21,6 @@ import com.openbravo.data.gui.MessageInf;
 import com.openbravo.pos.customers.CustomerInfo;
 import com.openbravo.pos.customers.CustomerService;
 import com.openbravo.pos.customers.DataLogicCustomers;
-import com.openbravo.pos.customers.JCustomerFinder;
 import com.openbravo.pos.customers.JCustomerFinderPanel;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.ticket.TicketInfo;
@@ -297,10 +296,10 @@ public class SimpleReceipt extends javax.swing.JPanel {
         btnCustomer = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
 
-        setLayout(new java.awt.BorderLayout());
+        setLayout(new BorderLayout());
 
         jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
-        jPanel1.setLayout(new java.awt.BorderLayout());
+        jPanel1.setLayout(new BorderLayout());
 
         m_jPanTotals.setLayout(new java.awt.GridBagLayout());
 
@@ -381,9 +380,9 @@ public class SimpleReceipt extends javax.swing.JPanel {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.FIRST_LINE_START;
         m_jPanTotals.add(m_jLblTotalEuros3, gridBagConstraints);
 
-        jPanel1.add(m_jPanTotals, java.awt.BorderLayout.EAST);
+        jPanel1.add(m_jPanTotals, BorderLayout.EAST);
 
-        add(jPanel1, java.awt.BorderLayout.SOUTH);
+        add(jPanel1, BorderLayout.SOUTH);
 
         m_jButtons.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
@@ -406,20 +405,20 @@ public class SimpleReceipt extends javax.swing.JPanel {
         btnCustomer.setRequestFocusEnabled(false);
         btnCustomer.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnCustomerActionPerformed(evt);
+                btnCustomerActionPerformed();
             }
         });
         m_jButtons.add(btnCustomer);
 
-        add(m_jButtons, java.awt.BorderLayout.NORTH);
+        add(m_jButtons, BorderLayout.NORTH);
 
         jPanel2.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
         jPanel2.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
-        jPanel2.setLayout(new java.awt.BorderLayout());
-        add(jPanel2, java.awt.BorderLayout.CENTER);
+        jPanel2.setLayout(new BorderLayout());
+        add(jPanel2, BorderLayout.CENTER);
     }
 
-    private void btnCustomerActionPerformed(java.awt.event.ActionEvent evt) {
+    private void btnCustomerActionPerformed() {
         
         CustomerInfo selected = JCustomerFinderPanel.show(this, customerService, ticket.getCustomer());
         

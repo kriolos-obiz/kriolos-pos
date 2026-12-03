@@ -182,10 +182,9 @@ public class JTicketsBagShared extends JTicketsBag {
     }
     
     private void ensureTicketUser(TicketInfo ticket) {
-        if (ticket != null && ticket.getUser() == null) {
-            if (getAppView() != null && getAppView().getAppUserView() != null && getAppView().getAppUserView().getUser() != null) {
-                ticket.setUser(getAppView().getAppUserView().getUser().getUserInfo());
-            }
+        if (ticket != null && ticket.getUser() == null
+                && getAppView() != null && getAppView().getAppUserView() != null && getAppView().getAppUserView().getUser() != null) {
+            ticket.setUser(getAppView().getAppUserView().getUser().getUserInfo());
         }
     }
 
@@ -240,7 +239,7 @@ public class JTicketsBagShared extends JTicketsBag {
     }
 
     private void setActiveReprintTicket(String id) throws BasicException {
-        TicketInfo ticket = ticketLifecycleService.getReprintTicket(id);
+        ticketLifecycleService.getReprintTicket(id);
         JOptionPane.showMessageDialog(this, AppLocal.getIntString("NOT IMPLEMENTED YET"));
         LOGGER.log(System.Logger.Level.WARNING, "NOT IMPLEMENTED setActiveReprintTicket");
     }
@@ -350,7 +349,7 @@ public class JTicketsBagShared extends JTicketsBag {
     private void initComponents() {
         setName("kriolos:sales:shared:tickets-bag-shared");
 
-        jPanel1 = new javax.swing.JPanel();
+        jPanel1 = new JPanel();
         m_jNewTicket = new javax.swing.JButton();
         m_jDelTicket = new javax.swing.JButton();
         m_jListTickets = new javax.swing.JButton();
@@ -372,7 +371,7 @@ public class JTicketsBagShared extends JTicketsBag {
         m_jNewTicket.setRequestFocusEnabled(false);
         m_jNewTicket.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jNewTicketActionPerformed(evt);
+                m_jNewTicketActionPerformed();
             }
         });
         jPanel1.add(m_jNewTicket);
@@ -388,7 +387,7 @@ public class JTicketsBagShared extends JTicketsBag {
         m_jDelTicket.setRequestFocusEnabled(false);
         m_jDelTicket.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jDelTicketActionPerformed(evt);
+                m_jDelTicketActionPerformed();
             }
         });
         jPanel1.add(m_jDelTicket);
@@ -410,7 +409,7 @@ public class JTicketsBagShared extends JTicketsBag {
         m_jListTickets.setVerticalTextPosition(javax.swing.SwingConstants.TOP);
         m_jListTickets.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jListTicketsActionPerformed(evt);
+                m_jListTicketsActionPerformed();
             }
         });
         jPanel1.add(m_jListTickets);
@@ -430,7 +429,7 @@ public class JTicketsBagShared extends JTicketsBag {
         m_jReprintTickets.setVerticalTextPosition(javax.swing.SwingConstants.TOP);
         m_jReprintTickets.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jReprintTicketsActionPerformed(evt);
+                m_jReprintTicketsActionPerformed();
             }
         });
         jPanel1.add(m_jReprintTickets);
@@ -447,7 +446,7 @@ public class JTicketsBagShared extends JTicketsBag {
         m_jHold.setRequestFocusEnabled(false);
         m_jHold.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jHoldActionPerformed(evt);
+                m_jHoldActionPerformed();
             }
         });
         jPanel1.add(m_jHold);
@@ -455,7 +454,7 @@ public class JTicketsBagShared extends JTicketsBag {
         add(jPanel1, java.awt.BorderLayout.WEST);
     }
 
-    private void m_jListTicketsActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jListTicketsActionPerformed() {
 
         if (hasPermissionShowSharedList) {
             fullfillSharedList();
@@ -463,48 +462,40 @@ public class JTicketsBagShared extends JTicketsBag {
 
     }
 
-    private void m_jDelTicketActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jDelTicketActionPerformed() {
+        if (m_panelticket.getActiveTicket() != null
+                && m_App.getProperties().getProperty("override.check").equals("true")) {
+            String pin = m_App.getProperties().getProperty("override.pin");
+            String iValue = JPasswordPanel.show(this, AppLocal.getIntString("title.override.enterpin"));
 
-        boolean pinOK = false;
+            if (iValue != null && iValue.equals(pin)) {
+                int res = JOptionPane.showConfirmDialog(this,
+                        AppLocal.getIntString("message.wannadelete"),
+                        AppLocal.getIntString("title.editor"),
+                        JOptionPane.YES_NO_OPTION,
+                        JOptionPane.QUESTION_MESSAGE);
 
-        if (m_panelticket.getActiveTicket() != null) {
-
-            if (m_App.getProperties().getProperty("override.check").equals("true")) {
-                String pin = m_App.getProperties().getProperty("override.pin");
-                String iValue = JPasswordPanel.show(this, AppLocal.getIntString("title.override.enterpin"));
-
-                if (iValue != null && iValue.equals(pin)) {
-                    pinOK = true;
-                    int res = JOptionPane.showConfirmDialog(this,
-                            AppLocal.getIntString("message.wannadelete"),
-                            AppLocal.getIntString("title.editor"),
-                            JOptionPane.YES_NO_OPTION,
-                            JOptionPane.QUESTION_MESSAGE);
-
-                    if (res == JOptionPane.YES_OPTION) {
-                        deleteTicket();
-                    }
-                } else {
-                    pinOK = false;
-                    JOptionPane.showMessageDialog(this, AppLocal.getIntString("message.override.badpin"));
+                if (res == JOptionPane.YES_OPTION) {
+                    deleteTicket();
                 }
+            } else {
+                JOptionPane.showMessageDialog(this, AppLocal.getIntString("message.override.badpin"));
             }
         }
-
     }
 
-    private void m_jNewTicketActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jNewTicketActionPerformed() {
 
         newTicket();
 
     }
 
-    private void m_jHoldActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jHoldActionPerformed() {
         deactivate();
         m_App.closeAppView();
     }
 
-    private void m_jReprintTicketsActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jReprintTicketsActionPerformed() {
         SwingUtilities.invokeLater(new Runnable() {
             @Override
             public void run() {
@@ -542,7 +533,7 @@ public class JTicketsBagShared extends JTicketsBag {
     }
 
 
-    private javax.swing.JPanel jPanel1;
+    private JPanel jPanel1;
     private javax.swing.JButton m_jDelTicket;
     private javax.swing.JButton m_jHold;
     private javax.swing.JButton m_jListTickets;

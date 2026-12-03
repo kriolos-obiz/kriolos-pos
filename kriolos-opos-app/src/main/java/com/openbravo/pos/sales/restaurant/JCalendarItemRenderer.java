@@ -34,7 +34,7 @@ import java.util.Date;
  * @author JG uniCenta
  */
 @SuppressWarnings("rawtypes")
-public class JCalendarItemRenderer extends javax.swing.JPanel implements ListCellRenderer, Serializable {
+public class JCalendarItemRenderer extends JPanel implements ListCellRenderer, Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
@@ -97,7 +97,7 @@ public class JCalendarItemRenderer extends javax.swing.JPanel implements ListCel
 
         setEnabled(list.isEnabled());
         setFont(list.getFont());
-        setBorder((cellHasFocus) ? UIManager.getBorder("List.focusCellHighlightBorder") : noFocusBorder);
+        setBorder(cellHasFocus ? UIManager.getBorder("List.focusCellHighlightBorder") : noFocusBorder);
 
         return this;
     }
@@ -142,31 +142,31 @@ public class JCalendarItemRenderer extends javax.swing.JPanel implements ListCel
     private void initComponents() {
         setName("kriolos:sales:restaurant:calendar-item-renderer");
 
-        m_jDescription = new javax.swing.JLabel();
-        jPanel1 = new javax.swing.JPanel();
-        m_jTime = new javax.swing.JLabel();
-        m_jTitle = new javax.swing.JLabel();
-        m_jChairs = new javax.swing.JLabel();
+        m_jDescription = new JLabel();
+        jPanel1 = new JPanel();
+        m_jTime = new JLabel();
+        m_jTitle = new JLabel();
+        m_jChairs = new JLabel();
 
         setLayout(new java.awt.BorderLayout());
 
-        m_jDescription.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        m_jDescription.setFont(new Font("Arial", 0, 12)); // NOI18N
         m_jDescription.setText("<html>This is a test comment that shows how a long line is printed with this renderer.");
-        m_jDescription.setVerticalAlignment(javax.swing.SwingConstants.TOP);
-        m_jDescription.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 20, 5, 20));
+        m_jDescription.setVerticalAlignment(SwingConstants.TOP);
+        m_jDescription.setBorder(BorderFactory.createEmptyBorder(5, 20, 5, 20));
         add(m_jDescription, java.awt.BorderLayout.CENTER);
 
         jPanel1.setOpaque(false);
         jPanel1.setLayout(new java.awt.BorderLayout());
 
-        m_jTime.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        m_jTime.setForeground(new java.awt.Color(0, 0, 255));
+        m_jTime.setFont(new Font("Arial", 0, 12)); // NOI18N
+        m_jTime.setForeground(new Color(0, 0, 255));
         m_jTime.setText("10:20");
         jPanel1.add(m_jTime, java.awt.BorderLayout.WEST);
 
-        m_jTitle.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        m_jTitle.setFont(new Font("Arial", 0, 12)); // NOI18N
         m_jTitle.setText(" This is a test");
-        m_jTitle.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 5, 0, 0));
+        m_jTitle.setBorder(BorderFactory.createEmptyBorder(0, 5, 0, 0));
         jPanel1.add(m_jTitle, java.awt.BorderLayout.CENTER);
 
         m_jChairs.setText("5");
@@ -175,10 +175,10 @@ public class JCalendarItemRenderer extends javax.swing.JPanel implements ListCel
         add(jPanel1, java.awt.BorderLayout.NORTH);
     }
     
-    javax.swing.JPanel jPanel1;
-    javax.swing.JLabel m_jChairs;
-    javax.swing.JLabel m_jDescription;
-    javax.swing.JLabel m_jTime;
-    javax.swing.JLabel m_jTitle;
+    JPanel jPanel1;
+    JLabel m_jChairs;
+    JLabel m_jDescription;
+    JLabel m_jTime;
+    JLabel m_jTitle;
     
 }

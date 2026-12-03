@@ -1,8 +1,6 @@
 package com.openbravo.pos.instance;
 
-import com.openbravo.pos.spi.config.AppProperties;
 import com.openbravo.pos.config.AppConfig;
-import com.openbravo.pos.spi.config.BootstrapConfig;
 
 import java.rmi.AlreadyBoundException;
 import java.rmi.NotBoundException;
@@ -10,7 +8,6 @@ import java.rmi.RemoteException;
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
 import java.rmi.server.UnicastRemoteObject;
-import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
@@ -72,7 +69,7 @@ public class InstanceManager {
         int port = (config != null) ? config.getRmiPort() : DEFAULT_RMI_PORT;
 
         LOGGER.info("Querying for instance identified by ID: " + id + " on PORT: " + port);
-        return (AppMessage) LocateRegistry.getRegistry("127.0.0.1", port).lookup(id);
+        return (AppMessage) LocateRegistry.getRegistry(java.net.InetAddress.getLoopbackAddress().getHostAddress(), port).lookup(id);
     }
 
     /**
@@ -89,20 +86,5 @@ public class InstanceManager {
         this.registry = LocateRegistry.createRegistry(this.rmiPort);
         this.registry.bind(this.applicationId, stub);
         return true;
-    }
-
-    /**
-     * Utility method to safely parse the RMI port string.
-     */
-    private static int parsePort(String portStr, int defaultPort) {
-        if (portStr == null || portStr.trim().isEmpty()) {
-            return defaultPort;
-        }
-        try {
-            return Integer.parseInt(portStr.trim());
-        } catch (NumberFormatException e) {
-            LOGGER.log(Level.WARNING, "Invalid RMI port configuration value: '" + portStr + "'. Using default: " + defaultPort, e);
-            return defaultPort;
-        }
     }
 }

@@ -24,7 +24,6 @@ import com.openbravo.data.loader.SerializerWriteBasic;
 import com.openbravo.pos.customers.CustomerInfo;
 import com.openbravo.pos.customers.CustomerService;
 import com.openbravo.pos.customers.DataLogicCustomers;
-import com.openbravo.pos.customers.JCustomerFinder;
 import com.openbravo.pos.customers.JCustomerFinderPanel;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.panels.AppView;
@@ -152,7 +151,7 @@ public class JParamsCustomer extends javax.swing.JPanel implements ReportEditorC
         btnCustomer.setMaximumSize(new java.awt.Dimension(48, 30));
         btnCustomer.setMinimumSize(new java.awt.Dimension(48, 30));
         btnCustomer.setPreferredSize(new java.awt.Dimension(48, 30));
-        btnCustomer.addActionListener(evt -> btnCustomerActionPerformed(evt));
+        btnCustomer.addActionListener(evt -> btnCustomerActionPerformed());
 
         jLabel2.setName("kriolos:reports:params-customer:label");
         jLabel2.setFont(new java.awt.Font("Arial", 0, 14));
@@ -190,7 +189,7 @@ public class JParamsCustomer extends javax.swing.JPanel implements ReportEditorC
         getAccessibleContext().setAccessibleName(bundle.getString("label.bycustomer"));
     }
 
-    private void btnCustomerActionPerformed(java.awt.event.ActionEvent evt) {
+    private void btnCustomerActionPerformed() {
 
         currentcustomer = JCustomerFinderPanel.show(this, customerService, currentcustomer);
         if (currentcustomer == null) {

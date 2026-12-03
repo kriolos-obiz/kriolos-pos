@@ -20,7 +20,6 @@ import com.openbravo.basic.BasicException;
 import com.openbravo.data.gui.MessageInf;
 import com.openbravo.data.loader.BaseSentence;
 import com.openbravo.data.loader.SentenceList;
-import com.openbravo.data.loader.Session;
 import com.openbravo.data.user.EditorCreator;
 import com.openbravo.pos.container.BeanFactoryApp;
 import com.openbravo.pos.container.BeanFactoryException;
@@ -39,9 +38,7 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.event.ActionEvent;
 import java.io.Serial;
-import java.sql.Connection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.ResourceBundle;
@@ -61,8 +58,6 @@ public abstract class JPanelReport extends JPanel implements JPanelView, BeanFac
     private JRViewer400 reportviewer = null;
     private EditorCreator editor = null;
     protected AppView m_App;
-    private Session s;
-    private Connection con;
     protected SentenceList taxsent;
     protected TaxesLogic taxeslogic;
 
@@ -149,7 +144,7 @@ public abstract class JPanelReport extends JPanel implements JPanelView, BeanFac
 
     protected void setVisibleFilter(boolean value) {
         jToggleFilter.setSelected(value);
-        jToggleFilterActionPerformed(null);
+        jToggleFilterActionPerformed();
     }
 
     private void launchreport() {
@@ -205,7 +200,7 @@ public abstract class JPanelReport extends JPanel implements JPanelView, BeanFac
         jToggleFilter.setSelected(true);
         jToggleFilter.setToolTipText("Hide/Show Filter");
         jToggleFilter.setPreferredSize(new Dimension(80, 45));
-        jToggleFilter.addActionListener(this::jToggleFilterActionPerformed);
+        jToggleFilter.addActionListener(e -> jToggleFilterActionPerformed());
         actionsPanel.add(jToggleFilter);
 
         jButton1 = new JButton();
@@ -217,18 +212,18 @@ public abstract class JPanelReport extends JPanel implements JPanelView, BeanFac
         jButton1.setText(AppLocal.getIntString("button.executereport"));
         jButton1.setToolTipText("Execute Report");
         jButton1.setPreferredSize(new Dimension(150, 45));
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        jButton1.addActionListener(e -> jButton1ActionPerformed());
         actionsPanel.add(jButton1);
 
         jPanelHeader.add(actionsPanel, BorderLayout.SOUTH);
         add(jPanelHeader, BorderLayout.NORTH);
     }
 
-    private void jButton1ActionPerformed(ActionEvent evt) {
+    private void jButton1ActionPerformed() {
         launchreport();
     }
 
-    private void jToggleFilterActionPerformed(ActionEvent evt) {
+    private void jToggleFilterActionPerformed() {
         jPanelFilter.setVisible(jToggleFilter.isSelected());
     }
 

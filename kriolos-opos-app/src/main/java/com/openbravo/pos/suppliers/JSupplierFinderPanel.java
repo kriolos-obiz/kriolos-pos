@@ -36,7 +36,6 @@ import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -54,7 +53,6 @@ import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.event.ListSelectionEvent;
 
 /**
  * Panel-First modal for searching and selecting suppliers, managed via {@link PosUIModal}.
@@ -414,7 +412,7 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator<Object
         jcmdCancel.setMargin(new Insets(8, 16, 8, 16));
         jcmdCancel.setPreferredSize(new Dimension(110, 45));
         jcmdCancel.setRequestFocusEnabled(false);
-        jcmdCancel.addActionListener(this::jcmdCancelActionPerformed);
+        jcmdCancel.addActionListener(e -> jcmdCancelActionPerformed());
         actionButtonsPanel.add(jcmdCancel);
 
         jcmdOK = new JButton();
@@ -430,7 +428,7 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator<Object
         jcmdOK.setMargin(new Insets(8, 16, 8, 16));
         jcmdOK.setPreferredSize(new Dimension(110, 45));
         jcmdOK.setRequestFocusEnabled(false);
-        jcmdOK.addActionListener(this::jcmdOKActionPerformed);
+        jcmdOK.addActionListener(e -> jcmdOKActionPerformed());
         actionButtonsPanel.add(jcmdOK);
 
         var rightFooterPanel = new JPanel(new BorderLayout());
@@ -575,7 +573,7 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator<Object
         jbtnReset.setActionCommand("Reset ");
         jbtnReset.setFocusable(false);
         jbtnReset.setPreferredSize(new Dimension(110, 45));
-        jbtnReset.addActionListener(this::jbtnResetActionPerformed);
+        jbtnReset.addActionListener(e -> jbtnResetActionPerformed());
         filterButtonsPanel.add(jbtnReset);
 
         jbtnExecute = new JButton();
@@ -587,7 +585,7 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator<Object
         jbtnExecute.setToolTipText("Execute Filter");
         jbtnExecute.setFocusPainted(false);
         jbtnExecute.setPreferredSize(new Dimension(110, 45));
-        jbtnExecute.addActionListener(this::jbtnExecuteActionPerformed);
+        jbtnExecute.addActionListener(e -> jbtnExecuteActionPerformed());
         filterButtonsPanel.add(jbtnExecute);
 
         resultsPanel.add(filterButtonsPanel, BorderLayout.PAGE_START);
@@ -602,7 +600,7 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator<Object
                 jListSuppliersMouseClicked(evt);
             }
         });
-        jListSuppliers.addListSelectionListener(this::jListSuppliersValueChanged);
+        jListSuppliers.addListSelectionListener(e -> jListSuppliersValueChanged());
 
         jScrollPane1 = new JScrollPane(jListSuppliers);
         jScrollPane1.setPreferredSize(new Dimension(400, 147));
@@ -614,7 +612,7 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator<Object
         add(centerContainer, BorderLayout.CENTER);
     }
 
-    private void jcmdOKActionPerformed(ActionEvent evt) {
+    private void jcmdOKActionPerformed() {
         m_ReturnSupplier = jListSuppliers.getSelectedValue();
         if (modalContext != null) {
             modalContext.setResult(m_ReturnSupplier);
@@ -622,19 +620,19 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator<Object
         }
     }
 
-    private void jcmdCancelActionPerformed(ActionEvent evt) {
+    private void jcmdCancelActionPerformed() {
         m_ReturnSupplier = null;
         if (modalContext != null) {
             modalContext.close();
         }
     }
 
-    private void jbtnExecuteActionPerformed(ActionEvent evt) {
+    private void jbtnExecuteActionPerformed() {
         m_ReturnSupplier = null;
         executeSearch();
     }
 
-    private void jListSuppliersValueChanged(ListSelectionEvent evt) {
+    private void jListSuppliersValueChanged() {
         m_ReturnSupplier = jListSuppliers.getSelectedValue();
 
         if (m_ReturnSupplier != null) {
@@ -652,11 +650,11 @@ public class JSupplierFinderPanel extends JPanel implements EditorCreator<Object
         }
 
         if (evt.getClickCount() == 2 && jListSuppliers.getSelectedValue() != null) {
-            jcmdOKActionPerformed(null);
+            jcmdOKActionPerformed();
         }
     }
 
-    private void jbtnResetActionPerformed(ActionEvent evt) {
+    private void jbtnResetActionPerformed() {
         resetKey();
     }
 

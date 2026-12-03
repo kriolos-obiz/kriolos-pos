@@ -76,7 +76,7 @@ public class ModernTouchCatalog extends JPanel implements CatalogSelector, com.o
                 List<CategoryInfo> categories = catalogService.getRootCategories();
                 catalogPane.setCategories(categories);
 
-                java.util.List<ProductInfoExt> allProducts = new java.util.ArrayList<>();
+                List<ProductInfoExt> allProducts = new java.util.ArrayList<>();
                 if (categories != null) {
                     for (CategoryInfo cat : categories) {
                         List<ProductInfoExt> prods = catalogService.getProductCatalog(cat.getID());

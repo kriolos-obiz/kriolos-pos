@@ -1,9 +1,7 @@
 package com.openbravo.pos.forms.components;
 
-import com.openbravo.basic.AppLocal;
 import java.awt.BorderLayout;
 import java.awt.Font;
-import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
@@ -19,7 +17,7 @@ public class CopyrightPanel extends javax.swing.JPanel {
     private static final long serialVersionUID = 1L;
     private static final String OFICIAL_S = "https://github.com/kriolos-obiz/kriolos-pos";
 
-    private javax.swing.JLabel copyRightLabel;
+    private JLabel copyRightLabel;
 
     /**
      * Creates new form CopyrightPanel

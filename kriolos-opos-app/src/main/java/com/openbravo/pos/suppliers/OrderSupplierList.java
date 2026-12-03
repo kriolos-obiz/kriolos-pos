@@ -61,7 +61,6 @@ public class OrderSupplierList extends JPanel implements TicketSelector {
     private static final long serialVersionUID = 1L;
 
     protected AppView application;
-    private String currentTicket;
     protected TicketsEditor panelticket;
     protected EventListenerList listeners = new EventListenerList();
     private final SupplierService supplierService;
@@ -135,13 +134,13 @@ public class OrderSupplierList extends JPanel implements TicketSelector {
             long time = System.currentTimeMillis();
 
             try {
-                LOGGER.log(Level.INFO, "Time of getSuppliersWithOutImage {0}", (System.currentTimeMillis() - time));
+                LOGGER.log(Level.INFO, "Time of getSuppliersWithOutImage {0}", System.currentTimeMillis() - time);
                 time = System.currentTimeMillis();
 
                 if (sharedTicketService != null) {
                     ticketList = sharedTicketService.getSharedTicketList();
                 }
-                LOGGER.log(Level.INFO, "Time of getSharedTicketList {0}", (System.currentTimeMillis() - time));
+                LOGGER.log(Level.INFO, "Time of getSharedTicketList {0}", System.currentTimeMillis() - time);
                 time = System.currentTimeMillis();
             } catch (BasicException ex) {
                 LOGGER.log(Level.SEVERE, null, ex);
@@ -152,7 +151,7 @@ public class OrderSupplierList extends JPanel implements TicketSelector {
             var sortedMap = new TreeMap<SharedTicketInfo, SupplierInfoExt>(bvc);
             sortedMap.putAll(orderMap);
 
-            LOGGER.log(Level.INFO, "Time of orderMap {0}", (System.currentTimeMillis() - time));
+            LOGGER.log(Level.INFO, "Time of orderMap {0}", System.currentTimeMillis() - time);
             time = System.currentTimeMillis();
 
             for (Map.Entry<SharedTicketInfo, SupplierInfoExt> entry : sortedMap.entrySet()) {
@@ -179,7 +178,7 @@ public class OrderSupplierList extends JPanel implements TicketSelector {
                         htmltext,
                         text);
             }
-            LOGGER.log(Level.INFO, "Time of finished loadSupplierOrders {0}", (System.currentTimeMillis() - time));
+            LOGGER.log(Level.INFO, "Time of finished loadSupplierOrders {0}", System.currentTimeMillis() - time);
         });
     }
 
@@ -236,14 +235,11 @@ public class OrderSupplierList extends JPanel implements TicketSelector {
     }
 
     private void setActiveTicket(String id) throws BasicException {
-        currentTicket = panelticket.getActiveTicket().getId();
-
         TicketInfo ticket = sharedTicketService.getSharedTicket(id);
         if (ticket == null) {
             throw new BasicException(AppLocal.getIntString("message.noticket"));
         } else {
             sharedTicketService.deleteSharedTicket(id);
-            currentTicket = id;
             panelticket.setActiveTicket(ticket, null);
             fireTicketSelectionChanged(ticket.getId());
         }

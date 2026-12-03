@@ -202,7 +202,7 @@ public class SalesKeypadStateMachine {
         while (clean.length() < 3) {
             clean = "0" + clean;
         }
-        return (clean.length() <= 2) ? clean : (new StringBuilder(clean).insert(clean.length() - 2, ".").toString());
+        return (clean.length() <= 2) ? clean : new StringBuilder(clean).insert(clean.length() - 2, ".").toString();
     }
 
     public double getInputValue() {

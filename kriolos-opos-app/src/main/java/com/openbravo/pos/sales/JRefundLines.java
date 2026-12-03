@@ -87,15 +87,15 @@ public class JRefundLines extends javax.swing.JPanel {
         setMinimumSize(new java.awt.Dimension(150, 200));
         setPreferredSize(new java.awt.Dimension(150, 200));
         setRequestFocusEnabled(false);
-        setLayout(new java.awt.BorderLayout());
+        setLayout(new BorderLayout());
 
         jPanel3.setMinimumSize(new java.awt.Dimension(0, 0));
         jPanel3.setPreferredSize(new java.awt.Dimension(150, 200));
-        jPanel3.setLayout(new java.awt.BorderLayout());
+        jPanel3.setLayout(new BorderLayout());
 
         jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 5, 0, 0));
         jPanel1.setPreferredSize(new java.awt.Dimension(150, 200));
-        jPanel1.setLayout(new java.awt.BorderLayout());
+        jPanel1.setLayout(new BorderLayout());
 
         jPanel2.setPreferredSize(new java.awt.Dimension(150, 200));
 
@@ -119,7 +119,7 @@ public class JRefundLines extends javax.swing.JPanel {
         m_jbtnAddOne.setRequestFocusEnabled(false);
         m_jbtnAddOne.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jbtnAddOneActionPerformed(evt);
+                m_jbtnAddOneActionPerformed();
             }
         });
 
@@ -135,7 +135,7 @@ public class JRefundLines extends javax.swing.JPanel {
         m_jbtnAddLine.setRequestFocusEnabled(false);
         m_jbtnAddLine.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jbtnAddLineActionPerformed(evt);
+                m_jbtnAddLineActionPerformed();
             }
         });
 
@@ -151,7 +151,7 @@ public class JRefundLines extends javax.swing.JPanel {
         m_jbtnAddAll.setRequestFocusEnabled(false);
         m_jbtnAddAll.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jbtnAddAllActionPerformed(evt);
+                m_jbtnAddAllActionPerformed();
             }
         });
 
@@ -177,14 +177,14 @@ public class JRefundLines extends javax.swing.JPanel {
                 .addComponent(m_jbtnAddAll, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
-        jPanel1.add(jPanel2, java.awt.BorderLayout.LINE_END);
+        jPanel1.add(jPanel2, BorderLayout.LINE_END);
 
-        jPanel3.add(jPanel1, java.awt.BorderLayout.EAST);
+        jPanel3.add(jPanel1, BorderLayout.EAST);
 
-        add(jPanel3, java.awt.BorderLayout.WEST);
+        add(jPanel3, BorderLayout.WEST);
     }
 
-    private void m_jbtnAddAllActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jbtnAddAllActionPerformed() {
 
         for (int i = 0; i < m_aLines.size(); i++) {
             TicketLineInfo oLine = m_aLines.get(i);
@@ -195,7 +195,7 @@ public class JRefundLines extends javax.swing.JPanel {
 
     }
 
-    private void m_jbtnAddOneActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jbtnAddOneActionPerformed() {
 
         int index = ticketlines.getSelectedIndex();
         if (index >= 0) {
@@ -207,7 +207,7 @@ public class JRefundLines extends javax.swing.JPanel {
 
     }
 
-    private void m_jbtnAddLineActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jbtnAddLineActionPerformed() {
 
         int index = ticketlines.getSelectedIndex();
         if (index >= 0) {

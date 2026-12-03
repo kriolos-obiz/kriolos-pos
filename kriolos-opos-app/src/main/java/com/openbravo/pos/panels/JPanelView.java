@@ -29,23 +29,23 @@ public interface JPanelView {
      *
      * @return
      */
-    public abstract String getTitle();
+    String getTitle();
 
     /**
      *
      * @throws BasicException
      */
-    public abstract void activate() throws BasicException;
+    void activate() throws BasicException;
 
     /**
      *
      * @return
      */
-    public abstract boolean deactivate();
+    boolean deactivate();
 
     /**
      *
      * @return
      */
-    public abstract JComponent getComponent();
+    JComponent getComponent();
 }

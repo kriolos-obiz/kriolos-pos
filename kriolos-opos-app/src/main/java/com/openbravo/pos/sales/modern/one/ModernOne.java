@@ -17,7 +17,6 @@
 package com.openbravo.pos.sales.modern.one;
 
 import com.openbravo.basic.BasicException;
-import com.openbravo.data.gui.modal.PosUIModal;
 import com.openbravo.pos.customers.CustomerInfoExt;
 import com.openbravo.pos.customers.CustomerService;
 import com.openbravo.pos.customers.DataLogicCustomers;
@@ -111,7 +110,6 @@ public class ModernOne extends JPanel implements JPanelView, TicketsEditor {
 
     // Active state
     private TicketInfo activeTicket;
-    private String activeTicketExt;
     private CustomerInfoExt activeCustomer;
 
     public ModernOne(AppView app, TicketsEditor panelticket) {
@@ -254,7 +252,6 @@ public class ModernOne extends JPanel implements JPanelView, TicketsEditor {
     @Override
     public void setActiveTicket(TicketInfo oTicket, String oTicketExt) {
         this.activeTicket = oTicket;
-        this.activeTicketExt = oTicketExt;
         if (activeTicket != null) {
             ensureTicketUser(activeTicket);
             this.activeCustomer = activeTicket.getCustomer();
@@ -272,7 +269,6 @@ public class ModernOne extends JPanel implements JPanelView, TicketsEditor {
         activeTicket.setUser(app.getAppUserView().getUser().getUserInfo());
         activeTicket.setActiveCash(app.getActiveCashIndex());
         activeTicket.setDate(new Date());
-        activeTicketExt = null;
         activeCustomer = null;
         refreshTicket();
     }
@@ -415,7 +411,7 @@ public class ModernOne extends JPanel implements JPanelView, TicketsEditor {
         if (salesService != null) {
             try {
                 salesService.calculateTaxes(activeTicket);
-            } catch (com.openbravo.pos.sales.TaxesException e) {
+            } catch (TaxesException e) {
                 LOGGER.log(Level.WARNING, "Error calculating taxes during payment", e);
             }
         }
@@ -488,10 +484,9 @@ public class ModernOne extends JPanel implements JPanelView, TicketsEditor {
     }
 
     private void ensureTicketUser(TicketInfo ticket) {
-        if (ticket != null && ticket.getUser() == null) {
-            if (app != null && app.getAppUserView() != null && app.getAppUserView().getUser() != null) {
-                ticket.setUser(app.getAppUserView().getUser().getUserInfo());
-            }
+        if (ticket != null && ticket.getUser() == null
+                && app != null && app.getAppUserView() != null && app.getAppUserView().getUser() != null) {
+            ticket.setUser(app.getAppUserView().getUser().getUserInfo());
         }
     }
 

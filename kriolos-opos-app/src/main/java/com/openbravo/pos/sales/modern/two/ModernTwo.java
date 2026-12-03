@@ -17,7 +17,6 @@
 package com.openbravo.pos.sales.modern.two;
 
 import com.openbravo.basic.BasicException;
-import com.openbravo.data.gui.modal.PosUIModal;
 import com.openbravo.pos.customers.CustomerInfo;
 import com.openbravo.pos.customers.CustomerInfoExt;
 import com.openbravo.pos.customers.CustomerService;
@@ -101,7 +100,6 @@ public class ModernTwo extends JPanel implements JPanelView, TicketsEditor {
     private static final Logger LOGGER = Logger.getLogger(ModernTwo.class.getName());
 
     private final AppView app;
-    private final TicketsEditor panelticket;
 
     // Data Logics and Services
     private SharedTicketService dlReceipts;
@@ -129,12 +127,10 @@ public class ModernTwo extends JPanel implements JPanelView, TicketsEditor {
 
     // Transaction State
     private TicketInfo activeTicket;
-    private String activeTicketExt;
     private CustomerInfoExt activeCustomer;
 
     public ModernTwo(AppView app, TicketsEditor panelticket) {
         this.app = app;
-        this.panelticket = panelticket;
         setName("kriolos:sales:modern-two:panel");
 
         initDataLogics();
@@ -225,7 +221,7 @@ public class ModernTwo extends JPanel implements JPanelView, TicketsEditor {
     }
 
     private void setupKeyBindings() {
-        getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(KeyEvent.VK_F3, 0), "actionF3CashIn");
+        getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(KeyEvent.VK_F3, 0), "actionF3CashIn");
         getActionMap().put("actionF3CashIn", new AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -233,7 +229,7 @@ public class ModernTwo extends JPanel implements JPanelView, TicketsEditor {
             }
         });
 
-        getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(KeyEvent.VK_F4, 0), "actionF4CashOut");
+        getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(KeyEvent.VK_F4, 0), "actionF4CashOut");
         getActionMap().put("actionF4CashOut", new AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -241,7 +237,7 @@ public class ModernTwo extends JPanel implements JPanelView, TicketsEditor {
             }
         });
 
-        getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(KeyEvent.VK_F12, 0), "actionF12Pay");
+        getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(KeyEvent.VK_F12, 0), "actionF12Pay");
         getActionMap().put("actionF12Pay", new AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -297,7 +293,6 @@ public class ModernTwo extends JPanel implements JPanelView, TicketsEditor {
     @Override
     public void setActiveTicket(TicketInfo oTicket, String oTicketExt) {
         this.activeTicket = oTicket;
-        this.activeTicketExt = oTicketExt;
         if (activeTicket != null) {
             ensureTicketUser(activeTicket);
             if (activeTicket.getCustomer() != null) {
@@ -336,16 +331,14 @@ public class ModernTwo extends JPanel implements JPanelView, TicketsEditor {
             activeTicket.setActiveCash(app.getActiveCashIndex());
         }
         activeTicket.setDate(new Date());
-        activeTicketExt = null;
         activeCustomer = null;
         refreshTicket();
     }
 
     private void ensureTicketUser(TicketInfo ticket) {
-        if (ticket != null && ticket.getUser() == null) {
-            if (app != null && app.getAppUserView() != null && app.getAppUserView().getUser() != null) {
-                ticket.setUser(app.getAppUserView().getUser().getUserInfo());
-            }
+        if (ticket != null && ticket.getUser() == null
+                && app != null && app.getAppUserView() != null && app.getAppUserView().getUser() != null) {
+            ticket.setUser(app.getAppUserView().getUser().getUserInfo());
         }
     }
 

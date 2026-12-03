@@ -83,7 +83,7 @@ public class JTicketCatalogLines extends javax.swing.JPanel {
     }   
     
     private void showView(String sView) {
-        CardLayout cl = (CardLayout)(this.getLayout());
+        CardLayout cl = (CardLayout)this.getLayout();
         cl.show(this, sView);       
     }
     
@@ -96,7 +96,7 @@ public class JTicketCatalogLines extends javax.swing.JPanel {
         setName("kriolos:sales:ticket-catalog-lines");
 
         setFont(getFont());
-        setLayout(new java.awt.CardLayout());
+        setLayout(new CardLayout());
     }
     
     

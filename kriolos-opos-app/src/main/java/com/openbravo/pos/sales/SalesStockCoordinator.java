@@ -46,13 +46,11 @@ public class SalesStockCoordinator {
 
     private final InventoryService inventoryService;
     private final CatalogService catalogService;
-    private final DataLogicPIM dataLogicPIM;
     private final DataLogicInventory dlInventory;
 
     public SalesStockCoordinator(InventoryService inventoryService, CatalogService catalogService) {
         this.inventoryService = inventoryService;
         this.catalogService = catalogService;
-        this.dataLogicPIM = (catalogService instanceof DataLogicPIM) ? (DataLogicPIM) catalogService : null;
         this.dlInventory = null;
     }
 
@@ -68,7 +66,6 @@ public class SalesStockCoordinator {
     public SalesStockCoordinator(InventoryService inventoryService, DataLogicPIM dataLogicPIM, DataLogicInventory dlInventory) {
         this.inventoryService = inventoryService;
         this.catalogService = dataLogicPIM;
-        this.dataLogicPIM = dataLogicPIM;
         this.dlInventory = dlInventory;
     }
 

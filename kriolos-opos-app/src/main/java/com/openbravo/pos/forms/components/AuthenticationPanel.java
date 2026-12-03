@@ -44,7 +44,6 @@ import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.AbstractAction;
-import javax.swing.Action;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -71,7 +70,7 @@ import javax.swing.SwingUtilities;
  *
  * @author poolborges
  */
-public class AuthenticationPanel extends javax.swing.JPanel {
+public class AuthenticationPanel extends JPanel {
 
     private static final Logger LOGGER = Logger.getLogger(AuthenticationPanel.class.getName());
     private static final long serialVersionUID = 1L;
@@ -162,14 +161,14 @@ public class AuthenticationPanel extends javax.swing.JPanel {
         headerContainer.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
 
         // 1. Title
-        headerLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        headerLabel.setAlignmentX(CENTER_ALIGNMENT);
         headerContainer.add(headerLabel);
         headerContainer.add(Box.createVerticalStrut(4));
 
         // 2. Active Database Status Badge
         lblActiveDatabaseBadge = new JLabel();
         lblActiveDatabaseBadge.setName("kriolos:auth:active-database-badge");
-        lblActiveDatabaseBadge.setAlignmentX(Component.CENTER_ALIGNMENT);
+        lblActiveDatabaseBadge.setAlignmentX(CENTER_ALIGNMENT);
         lblActiveDatabaseBadge.setFont(lblActiveDatabaseBadge.getFont().deriveFont(Font.BOLD, 12f));
         lblActiveDatabaseBadge.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(200, 200, 200), 1),
@@ -191,7 +190,7 @@ public class AuthenticationPanel extends javax.swing.JPanel {
 
         comboDatabases = new JComboBox<>();
         comboDatabases.setName("kriolos:auth:combo-databases"); // Rule 7.2 URN & robot test anchor
-        comboDatabases.setAlignmentX(Component.CENTER_ALIGNMENT);
+        comboDatabases.setAlignmentX(CENTER_ALIGNMENT);
         comboDatabases.setMaximumSize(new Dimension(Integer.MAX_VALUE, 48));
         comboDatabases.setPreferredSize(new Dimension(270, 30));
         comboDatabases.setRenderer(new DatabaseConfigRenderer());
@@ -199,7 +198,7 @@ public class AuthenticationPanel extends javax.swing.JPanel {
 
         btnSelectDatabase = new JButton(AppLocal.getIntString("button.activate"));
         btnSelectDatabase.setName("kriolos:auth:btn-select-database"); // Rule 7.2 URN & robot test anchor
-        btnSelectDatabase.setAlignmentX(Component.CENTER_ALIGNMENT);
+        btnSelectDatabase.setAlignmentX(CENTER_ALIGNMENT);
         btnSelectDatabase.setMaximumSize(new Dimension(Integer.MAX_VALUE, 48));
         btnSelectDatabase.setPreferredSize(new Dimension(270, 48));
         btnSelectDatabase.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/database.png")));
@@ -208,7 +207,7 @@ public class AuthenticationPanel extends javax.swing.JPanel {
 
         btnConfigureDatabase = new JButton(AppLocal.getIntString("button.configure"));
         btnConfigureDatabase.setName("kriolos:auth:btn-configure-database"); // Rule 7.2 URN & robot test anchor
-        btnConfigureDatabase.setAlignmentX(Component.CENTER_ALIGNMENT);
+        btnConfigureDatabase.setAlignmentX(CENTER_ALIGNMENT);
         btnConfigureDatabase.setMaximumSize(new Dimension(Integer.MAX_VALUE, 48));
         btnConfigureDatabase.setPreferredSize(new Dimension(270, 48));
         btnConfigureDatabase.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/configuration.png")));
@@ -218,7 +217,7 @@ public class AuthenticationPanel extends javax.swing.JPanel {
         // 4. Progress Bar & Real-time Status Label
         progressBar = new JProgressBar();
         progressBar.setName("kriolos:auth:progress-bar");
-        progressBar.setAlignmentX(Component.CENTER_ALIGNMENT);
+        progressBar.setAlignmentX(CENTER_ALIGNMENT);
         progressBar.setMaximumSize(new Dimension(Integer.MAX_VALUE, 8));
         progressBar.setPreferredSize(new Dimension(270, 8));
         progressBar.setIndeterminate(true);
@@ -226,7 +225,7 @@ public class AuthenticationPanel extends javax.swing.JPanel {
 
         lblStatus = new JLabel(" ");
         lblStatus.setName("kriolos:auth:status-label");
-        lblStatus.setAlignmentX(Component.CENTER_ALIGNMENT);
+        lblStatus.setAlignmentX(CENTER_ALIGNMENT);
         lblStatus.setFont(lblStatus.getFont().deriveFont(Font.PLAIN, 11f));
         lblStatus.setForeground(new Color(100, 100, 100));
 
@@ -426,7 +425,7 @@ public class AuthenticationPanel extends javax.swing.JPanel {
         SwingUtilities.invokeLater(() -> {
             try {
                 JFrmConfig frmConfig = new JFrmConfig(appProperties);
-                frmConfig.setLocationRelativeTo(AuthenticationPanel.this);
+                frmConfig.setLocationRelativeTo(this);
                 frmConfig.setVisible(true);
             }
             catch (Exception ex) {
@@ -652,8 +651,8 @@ public class AuthenticationPanel extends javax.swing.JPanel {
 
         public SetUserAction(AppUser user) {
             m_actionuser = user;
-            putValue(Action.NAME, m_actionuser.getName());
-            putValue(Action.SMALL_ICON, m_actionuser.getIcon());
+            putValue(NAME, m_actionuser.getName());
+            putValue(SMALL_ICON, m_actionuser.getIcon());
         }
 
         @Override
@@ -716,59 +715,59 @@ public class AuthenticationPanel extends javax.swing.JPanel {
      */
     private void initComponents() {
 
-        mainPanel = new javax.swing.JPanel();
-        vendorImageLabel = new javax.swing.JLabel();
+        mainPanel = new JPanel();
+        vendorImageLabel = new JLabel();
         mainScrollPanel = new javax.swing.JScrollPane();
-        filler2 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 10), new java.awt.Dimension(32767, 0));
-        leftPanel = new javax.swing.JPanel();
-        leftHeaderPanel = new javax.swing.JPanel();
-        headerLabel = new javax.swing.JLabel();
+        filler2 = new Box.Filler(new Dimension(0, 0), new Dimension(0, 10), new Dimension(32767, 0));
+        leftPanel = new JPanel();
+        leftHeaderPanel = new JPanel();
+        headerLabel = new JLabel();
         usersLisScrollPane = new javax.swing.JScrollPane();
-        leftFooterPanel = new javax.swing.JPanel();
+        leftFooterPanel = new JPanel();
         m_txtKeys = new javax.swing.JTextField();
 
-        setLayout(new java.awt.BorderLayout());
+        setLayout(new BorderLayout());
 
         mainPanel.setName("kriolos:auth:main-panel");
-        mainPanel.setLayout(new java.awt.BorderLayout());
+        mainPanel.setLayout(new BorderLayout());
 
-        vendorImageLabel.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        vendorImageLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/logo_100×100.png")));
+        vendorImageLabel.setHorizontalAlignment(SwingConstants.LEFT);
+        vendorImageLabel.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/logo_100×100.png")));
         vendorImageLabel.setText(AppLocal.getIntString("JAuthPanel.m_vendorImageLabel.text"));
         vendorImageLabel.setToolTipText(AppLocal.getIntString("JAuthPanel.m_vendorImageLabel.toolTipText"));
-        vendorImageLabel.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-        mainPanel.add(vendorImageLabel, java.awt.BorderLayout.NORTH);
+        vendorImageLabel.setHorizontalTextPosition(SwingConstants.LEFT);
+        mainPanel.add(vendorImageLabel, BorderLayout.NORTH);
         vendorImageLabel.getAccessibleContext().setAccessibleName("");
 
-        mainPanel.add(mainScrollPanel, java.awt.BorderLayout.CENTER);
-        mainPanel.add(filler2, java.awt.BorderLayout.SOUTH);
+        mainPanel.add(mainScrollPanel, BorderLayout.CENTER);
+        mainPanel.add(filler2, BorderLayout.SOUTH);
 
-        add(mainPanel, java.awt.BorderLayout.CENTER);
+        add(mainPanel, BorderLayout.CENTER);
 
         leftPanel.setName("kriolos:auth:left-panel");
-        leftPanel.setPreferredSize(new java.awt.Dimension(300, 400));
-        leftPanel.setLayout(new java.awt.BorderLayout());
+        leftPanel.setPreferredSize(new Dimension(300, 400));
+        leftPanel.setLayout(new BorderLayout());
 
-        leftHeaderPanel.setMinimumSize(new java.awt.Dimension(300, 40));
+        leftHeaderPanel.setMinimumSize(new Dimension(300, 40));
         leftHeaderPanel.setName("kriolos:auth:left-header");
-        leftHeaderPanel.setPreferredSize(new java.awt.Dimension(300, 40));
-        leftHeaderPanel.setLayout(new java.awt.BorderLayout());
+        leftHeaderPanel.setPreferredSize(new Dimension(300, 40));
+        leftHeaderPanel.setLayout(new BorderLayout());
 
-        headerLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        headerLabel.setHorizontalAlignment(SwingConstants.CENTER);
         headerLabel.setText(AppLocal.getIntString("JAuthPanel.m_LoginLabel.text"));
-        leftHeaderPanel.add(headerLabel, java.awt.BorderLayout.CENTER);
+        leftHeaderPanel.add(headerLabel, BorderLayout.CENTER);
         headerLabel.getAccessibleContext().setAccessibleName(AppLocal.getIntString("AuthenticationPanel.headerLabel.AccessibleContext.accessibleName"));
 
-        leftPanel.add(leftHeaderPanel, java.awt.BorderLayout.NORTH);
+        leftPanel.add(leftHeaderPanel, BorderLayout.NORTH);
 
         usersLisScrollPane.setBorder(null);
         usersLisScrollPane.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        usersLisScrollPane.setFont(new java.awt.Font("Arial", 0, 12));
-        usersLisScrollPane.setMinimumSize(new java.awt.Dimension(21, 40));
-        usersLisScrollPane.setPreferredSize(new java.awt.Dimension(300, 40));
-        leftPanel.add(usersLisScrollPane, java.awt.BorderLayout.CENTER);
+        usersLisScrollPane.setFont(new Font("Arial", 0, 12));
+        usersLisScrollPane.setMinimumSize(new Dimension(21, 40));
+        usersLisScrollPane.setPreferredSize(new Dimension(300, 40));
+        leftPanel.add(usersLisScrollPane, BorderLayout.CENTER);
 
-        m_txtKeys.setPreferredSize(new java.awt.Dimension(0, 0));
+        m_txtKeys.setPreferredSize(new Dimension(0, 0));
         m_txtKeys.addKeyListener(new java.awt.event.KeyAdapter() {
             @Override
             public void keyTyped(java.awt.event.KeyEvent evt) {
@@ -793,16 +792,16 @@ public class AuthenticationPanel extends javax.swing.JPanel {
                 .addGap(57, 57, 57))
         );
 
-        leftPanel.add(leftFooterPanel, java.awt.BorderLayout.SOUTH);
+        leftPanel.add(leftFooterPanel, BorderLayout.SOUTH);
 
-        add(leftPanel, java.awt.BorderLayout.EAST);
+        add(leftPanel, BorderLayout.EAST);
     }
 
-    public javax.swing.JPanel getMainPanel() {
+    public JPanel getMainPanel() {
         return mainPanel;
     }
 
-    public javax.swing.JPanel getLeftPanel() {
+    public JPanel getLeftPanel() {
         return leftPanel;
     }
 
@@ -810,22 +809,22 @@ public class AuthenticationPanel extends javax.swing.JPanel {
         return m_txtKeys;
     }
 
-    public javax.swing.JLabel getHeaderLabel() {
+    public JLabel getHeaderLabel() {
         return headerLabel;
     }
 
-    public javax.swing.JLabel getVendorImageLabel() {
+    public JLabel getVendorImageLabel() {
         return vendorImageLabel;
     }
 
-    private javax.swing.Box.Filler filler2;
-    private javax.swing.JLabel headerLabel;
-    private javax.swing.JPanel leftFooterPanel;
-    private javax.swing.JPanel leftHeaderPanel;
-    private javax.swing.JPanel leftPanel;
+    private Box.Filler filler2;
+    private JLabel headerLabel;
+    private JPanel leftFooterPanel;
+    private JPanel leftHeaderPanel;
+    private JPanel leftPanel;
     private javax.swing.JTextField m_txtKeys;
-    private javax.swing.JPanel mainPanel;
+    private JPanel mainPanel;
     private javax.swing.JScrollPane mainScrollPanel;
     private javax.swing.JScrollPane usersLisScrollPane;
-    private javax.swing.JLabel vendorImageLabel;
+    private JLabel vendorImageLabel;
 }

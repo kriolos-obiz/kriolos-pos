@@ -18,7 +18,6 @@
 package com.openbravo.pos.voucher;
 
 import com.openbravo.data.loader.Datas;
-import com.openbravo.data.loader.TableDefinition;
 import com.openbravo.data.model.*;
 import com.openbravo.data.user.EditorRecord;
 import com.openbravo.format.Formats;
@@ -28,7 +27,6 @@ import com.openbravo.pos.panels.JPanelTable2;
 public class VoucherPanel extends JPanelTable2 {
     private static final long serialVersionUID = 1L;
 
-    private TableDefinition<VoucherInfo> tableDefinition;
     private VoucherEditor editor;    
     private VoucherService voucherService;
 
@@ -53,8 +51,6 @@ public class VoucherPanel extends JPanelTable2 {
                 new Column("STATUS"));
         lpr = row.getListProvider(app.getSession(), table);
         spr = row.getSaveProvider(app.getSession(), table);
-        
-        tableDefinition = voucherService.getTableVouchers();
         
         editor = new VoucherEditor(dirty, app, voucherService);
     }

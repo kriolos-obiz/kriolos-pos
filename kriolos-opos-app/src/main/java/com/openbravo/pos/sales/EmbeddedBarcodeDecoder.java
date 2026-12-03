@@ -84,12 +84,12 @@ public final class EmbeddedBarcodeDecoder {
         switch (variableTypePrefix) {
             case "02", "20" -> {
                 dPriceSell = AmountCalculatorUtil.calcPriceWithoutTax(product.getPriceSellTax(tax), tax);
-                dUnits = (Double.parseDouble(variableNum) / 100.0) / product.getPriceSellTax(tax);
+                dUnits = Double.parseDouble(variableNum) / 100.0 / product.getPriceSellTax(tax);
                 product.setProperty("product.price", Double.toString(product.getPriceSell()));
             }
             case "21" -> {
                 dPriceSell = AmountCalculatorUtil.calcPriceWithoutTax(product.getPriceSellTax(tax), tax);
-                dUnits = (Double.parseDouble(variableNum) / 10.0) / product.getPriceSellTax(tax);
+                dUnits = Double.parseDouble(variableNum) / 10.0 / product.getPriceSellTax(tax);
                 product.setProperty("product.price", Double.toString(product.getPriceSell()));
             }
             case "22" -> {
@@ -142,7 +142,7 @@ public final class EmbeddedBarcodeDecoder {
             product.setProperty("product.weight", Double.toString(weight));
             product.setProperty("product.price", Double.toString(product.getPriceSell()));
             dPriceSell = product.getPriceSellTax(tax);
-            dUnits = (Double.parseDouble(variableNum) / 100.0) / product.getPriceSellTax(tax);
+            dUnits = Double.parseDouble(variableNum) / 100.0 / product.getPriceSellTax(tax);
         } else {
             dPriceSell = Double.parseDouble(variableNum) / 100.0;
             dUnits = 1.0;

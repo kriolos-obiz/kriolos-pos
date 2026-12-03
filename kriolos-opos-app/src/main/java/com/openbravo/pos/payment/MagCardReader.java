@@ -18,20 +18,20 @@ package com.openbravo.pos.payment;
 
 public interface MagCardReader {
  
-    public String getReaderName();
+    String getReaderName();
     
-    public void reset();
-    public void appendChar(char c);
-    public boolean isComplete();
+    void reset();
+    void appendChar(char c);
+    boolean isComplete();
     
-    public String getHolderName();
-    public String getCardNumber();
-    public String getExpirationDate();
+    String getHolderName();
+    String getCardNumber();
+    String getExpirationDate();
     
-    public String getTrack1();
-    public String getTrack2();
-    public String getTrack3();
+    String getTrack1();
+    String getTrack2();
+    String getTrack3();
 
-    public String getEncryptedCardData();
-    public String getEncryptionKey();
+    String getEncryptedCardData();
+    String getEncryptionKey();
 }

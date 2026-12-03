@@ -28,7 +28,6 @@ import com.openbravo.pos.ticket.ProductInfoExt;
 import com.openbravo.pos.ticket.TaxInfo;
 import com.openbravo.util.NotifyUtils;
 import java.awt.Component;
-import java.util.Objects;
 import java.util.function.Consumer;
 
 /**

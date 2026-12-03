@@ -35,7 +35,6 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Insets;
-import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.Serial;
@@ -51,7 +50,6 @@ import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
-import javax.swing.event.ListSelectionEvent;
 
 /**
  * Panel-First modal for searching and selecting products, managed via {@link PosUIModal}.
@@ -231,7 +229,7 @@ public class JProductFinderPanel extends JPanel {
         jButton3.setText(AppLocal.getIntString("button.executefilter"));
         jButton3.setToolTipText("Execute Filter");
         jButton3.setPreferredSize(new Dimension(110, 45));
-        jButton3.addActionListener(this::jButton3ActionPerformed);
+        jButton3.addActionListener(e -> jButton3ActionPerformed());
         filterButtonPanel.add(jButton3);
 
         m_jProductSelect.add(filterButtonPanel, BorderLayout.SOUTH);
@@ -252,7 +250,7 @@ public class JProductFinderPanel extends JPanel {
                 jListProductsMouseClicked(evt);
             }
         });
-        jListProducts.addListSelectionListener(this::jListProductsValueChanged);
+        jListProducts.addListSelectionListener(e -> jListProductsValueChanged());
 
         jScrollPane1 = new JScrollPane(jListProducts);
         jScrollPane1.setFont(new Font("Arial", Font.PLAIN, 12));
@@ -290,7 +288,7 @@ public class JProductFinderPanel extends JPanel {
         jcmdCancel.setText(AppLocal.getIntString("button.cancel"));
         jcmdCancel.setMargin(new Insets(8, 16, 8, 16));
         jcmdCancel.setPreferredSize(new Dimension(110, 45));
-        jcmdCancel.addActionListener(this::jcmdCancelActionPerformed);
+        jcmdCancel.addActionListener(e -> jcmdCancelActionPerformed());
         actionButtonsPanel.add(jcmdCancel);
 
         jcmdOK = new JButton();
@@ -302,7 +300,7 @@ public class JProductFinderPanel extends JPanel {
         jcmdOK.setEnabled(false);
         jcmdOK.setMargin(new Insets(8, 16, 8, 16));
         jcmdOK.setPreferredSize(new Dimension(110, 45));
-        jcmdOK.addActionListener(this::jcmdOKActionPerformed);
+        jcmdOK.addActionListener(e -> jcmdOKActionPerformed());
         actionButtonsPanel.add(jcmdOK);
 
         eastContainer.add(actionButtonsPanel, BorderLayout.PAGE_END);
@@ -317,15 +315,13 @@ public class JProductFinderPanel extends JPanel {
             jImageViewerProduct.setImage(m_ReturnProduct.getImage());
         }
 
-        if (evt.getClickCount() == 2 && m_ReturnProduct != null) {
-            if (modalContext != null) {
-                modalContext.setResult(m_ReturnProduct);
-                modalContext.close();
-            }
+        if (evt.getClickCount() == 2 && m_ReturnProduct != null && modalContext != null) {
+            modalContext.setResult(m_ReturnProduct);
+            modalContext.close();
         }
     }
 
-    private void jcmdOKActionPerformed(ActionEvent evt) {
+    private void jcmdOKActionPerformed() {
         m_ReturnProduct = jListProducts.getSelectedValue();
         if (modalContext != null) {
             modalContext.setResult(m_ReturnProduct);
@@ -333,14 +329,14 @@ public class JProductFinderPanel extends JPanel {
         }
     }
 
-    private void jcmdCancelActionPerformed(ActionEvent evt) {
+    private void jcmdCancelActionPerformed() {
         m_ReturnProduct = null;
         if (modalContext != null) {
             modalContext.close();
         }
     }
 
-    private void jListProductsValueChanged(ListSelectionEvent evt) {
+    private void jListProductsValueChanged() {
         m_ReturnProduct = jListProducts.getSelectedValue();
 
         if (m_ReturnProduct != null) {
@@ -350,7 +346,7 @@ public class JProductFinderPanel extends JPanel {
         jcmdOK.setEnabled(jListProducts.getSelectedValue() != null);
     }
 
-    private void jButton3ActionPerformed(ActionEvent evt) {
+    private void jButton3ActionPerformed() {
         executeSearch();
     }
 

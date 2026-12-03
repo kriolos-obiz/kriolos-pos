@@ -93,7 +93,7 @@ public class JUploadProductsPanel extends JPanel {
         jcmdCancel.setPreferredSize(new Dimension(110, 45));
         jcmdCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdCancelActionPerformed(evt);
+                jcmdCancelActionPerformed();
             }
         });
         jPanel2.add(jcmdCancel);
@@ -104,7 +104,7 @@ public class JUploadProductsPanel extends JPanel {
         jcmdOK.setPreferredSize(new Dimension(110, 45));
         jcmdOK.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdOKActionPerformed(evt);
+                jcmdOKActionPerformed();
             }
         });
         jPanel2.add(jcmdOK);
@@ -123,13 +123,13 @@ public class JUploadProductsPanel extends JPanel {
         add(jPanel1, BorderLayout.CENTER);
     }
 
-    private void jcmdCancelActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jcmdCancelActionPerformed() {
         if (modalContext != null) {
             modalContext.close();
         }
     }
 
-    private void jcmdOKActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jcmdOKActionPerformed() {
         String stext = jLabel1.getText();
         jLabel1.setText(AppLocal.getIntString("label.uploadingproducts"));
         jcmdOK.setEnabled(false);

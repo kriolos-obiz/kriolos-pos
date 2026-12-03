@@ -175,7 +175,7 @@ public final class TaxCustCategoriesEditor extends JPanel implements EditorRecor
         setName("kriolos:inventory:tax-cust-categories-editor");
 
         jLabel2 = new javax.swing.JLabel();
-        m_jName = new javax.swing.JTextField();
+        m_jName = new JTextField();
 
         jLabel2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/info.png"))); // NOI18N
@@ -225,5 +225,5 @@ public final class TaxCustCategoriesEditor extends JPanel implements EditorRecor
     }
 
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JTextField m_jName;
+    private JTextField m_jName;
 }

@@ -44,7 +44,7 @@ import javax.swing.UIManager;
  *
  * @author  adrianromero
  */
-public class JPaymentDebt extends javax.swing.JPanel implements JPaymentInterface {
+public class JPaymentDebt extends JPanel implements JPaymentInterface {
 
     private static final long serialVersionUID = 1L;
 

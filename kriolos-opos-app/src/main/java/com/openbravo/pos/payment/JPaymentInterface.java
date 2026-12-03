@@ -25,7 +25,7 @@ import java.awt.Component;
  */
 public interface JPaymentInterface {
     
-    public void activate(CustomerInfoExt customerext, double dTotal, String transactionID);    
-    public PaymentInfo executePayment();
-    public Component getComponent();
+    void activate(CustomerInfoExt customerext, double dTotal, String transactionID);    
+    PaymentInfo executePayment();
+    Component getComponent();
 }

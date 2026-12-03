@@ -85,7 +85,7 @@ public class JPanelTicketSetup extends javax.swing.JPanel implements PanelConfig
 
         this.config = config;
         int recSize;
-        receiptSize = (config.getProperty("till.receiptsize"));
+        receiptSize = config.getProperty("till.receiptsize");
         try {
             recSize = Integer.parseInt(receiptSize);
         } catch (NumberFormatException ex) {
@@ -95,7 +95,7 @@ public class JPanelTicketSetup extends javax.swing.JPanel implements PanelConfig
         jReceiptSize.setModel(new SpinnerNumberModel(recSize, 0, 20, 1));
 
         int picSize;
-        pickupSize = (config.getProperty("till.pickupsize"));
+        pickupSize = config.getProperty("till.pickupsize");
         try {
             picSize = Integer.parseInt(pickupSize);
         } catch (NumberFormatException ex) {
@@ -181,11 +181,11 @@ public class JPanelTicketSetup extends javax.swing.JPanel implements PanelConfig
         jLabel1.setPreferredSize(new java.awt.Dimension(190, 30));
 
         jReceiptSize.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
-        jReceiptSize.setModel(new javax.swing.SpinnerNumberModel(0, 0, null, 1));
+        jReceiptSize.setModel(new SpinnerNumberModel(0, 0, null, 1));
         jReceiptSize.setPreferredSize(new java.awt.Dimension(50, 30));
         jReceiptSize.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
-                jReceiptSizeStateChanged(evt);
+                jReceiptSizeStateChanged();
             }
         });
 
@@ -198,7 +198,7 @@ public class JPanelTicketSetup extends javax.swing.JPanel implements PanelConfig
         jTextReceiptPrefix.setPreferredSize(new java.awt.Dimension(100, 30));
         jTextReceiptPrefix.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
-                jTextReceiptPrefixKeyReleased(evt);
+                jTextReceiptPrefixKeyReleased();
             }
         });
 
@@ -217,12 +217,12 @@ public class JPanelTicketSetup extends javax.swing.JPanel implements PanelConfig
         jLabel2.setPreferredSize(new java.awt.Dimension(190, 30));
 
         jPickupSize.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
-        jPickupSize.setModel(new javax.swing.SpinnerNumberModel(0, 0, null, 1));
+        jPickupSize.setModel(new SpinnerNumberModel(0, 0, null, 1));
         jPickupSize.setToolTipText("");
         jPickupSize.setPreferredSize(new java.awt.Dimension(50, 30));
         jPickupSize.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
-                jPickupSizeStateChanged(evt);
+                jPickupSizeStateChanged();
             }
         });
 
@@ -231,7 +231,7 @@ public class JPanelTicketSetup extends javax.swing.JPanel implements PanelConfig
         m_jReceiptPrintOff.setPreferredSize(new java.awt.Dimension(180, 30));
         m_jReceiptPrintOff.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jReceiptPrintOffActionPerformed(evt);
+                m_jReceiptPrintOffActionPerformed();
             }
         });
 
@@ -244,7 +244,7 @@ public class JPanelTicketSetup extends javax.swing.JPanel implements PanelConfig
         jbtnReset.setPreferredSize(new java.awt.Dimension(100, 45));
         jbtnReset.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jbtnResetActionPerformed(evt);
+                jbtnResetActionPerformed();
             }
         });
 
@@ -305,25 +305,25 @@ public class JPanelTicketSetup extends javax.swing.JPanel implements PanelConfig
         jbtnReset.setName("kriolos:config:ticket-setup:btn-reset");
     }
 
-    private void jTextReceiptPrefixKeyReleased(java.awt.event.KeyEvent evt) {
+    private void jTextReceiptPrefixKeyReleased() {
 
         receiptPrefixExample();
     }
 
-    private void jReceiptSizeStateChanged(javax.swing.event.ChangeEvent evt) {
+    private void jReceiptSizeStateChanged() {
 
         receiptPrefixExample();
 
     }
 
-    private void jPickupSizeStateChanged(javax.swing.event.ChangeEvent evt) {
+    private void jPickupSizeStateChanged() {
 
     }
 
-    private void m_jReceiptPrintOffActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jReceiptPrintOffActionPerformed() {
     }
 
-    private void jbtnResetActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jbtnResetActionPerformed() {
 
         int response = JOptionPane.showOptionDialog(this,
                 AppLocal.getIntString("message.resetpickup"),
@@ -334,9 +334,9 @@ public class JPanelTicketSetup extends javax.swing.JPanel implements PanelConfig
         if (response == JOptionPane.YES_OPTION) {
             try {
 
-                String db_user = (config.getProperty("db.user"));
-                String db_url = (config.getProperty("db.URL") + config.getProperty("db.schema") + config.getProperty("db.options"));
-                String db_password = (config.getProperty("db.password"));
+                String db_user = config.getProperty("db.user");
+                String db_url = config.getProperty("db.URL") + config.getProperty("db.schema") + config.getProperty("db.options");
+                String db_password = config.getProperty("db.password");
 
                 if (db_user != null && db_password != null && db_password.startsWith("crypt:")) {
                     AltEncrypter cypher = new AltEncrypter("cypherkey" + db_user);

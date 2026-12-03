@@ -162,8 +162,8 @@ public class MagCardReaderGeneric implements MagCardReader {
         String sCardNumber1 = (m_aTrack1 == null || m_aTrack1.size() < 1) ? null : m_aTrack1.get(0);
         String sCardNumber2 = (m_aTrack2 == null || m_aTrack2.size() < 1) ? null : m_aTrack2.get(0);
         String sHolderName = (m_aTrack1 == null || m_aTrack1.size() < 2) ? null : m_aTrack1.get(1);
-        String sExpDate1 = (m_aTrack1 == null || m_aTrack1.size() < 3) ? null : (m_aTrack1.get(2)).substring(0, 4);
-        String sExpDate2 = (m_aTrack2 == null || m_aTrack2.size() < 2) ? null : (m_aTrack2.get(1)).substring(0, 4);
+        String sExpDate1 = (m_aTrack1 == null || m_aTrack1.size() < 3) ? null : m_aTrack1.get(2).substring(0, 4);
+        String sExpDate2 = (m_aTrack2 == null || m_aTrack2.size() < 2) ? null : m_aTrack2.get(1).substring(0, 4);
             
         // Test del numero de tarjeta
         if (!checkCardNumber(sCardNumber1) || (sCardNumber2 != null && sCardNumber1 != null && !sCardNumber1.equals(sCardNumber2))) {
@@ -189,7 +189,7 @@ public class MagCardReaderGeneric implements MagCardReader {
     }
     
     private boolean checkExpDate(String sDate) {
-        return ( sDate.length()==4 && StringUtils.isNumber(sDate.trim()) );
+        return sDate.length() == 4 && StringUtils.isNumber(sDate.trim());
     }
     
     private String formatHolderName(String sName) {

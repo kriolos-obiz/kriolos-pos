@@ -148,11 +148,11 @@ public class WordspacePanel extends JPanel implements AppUserView {
         // --- Configure title panel layout: Navigation buttons on the LEFT (LINE_START) ---
         contentTItlePanel.removeAll();
         contentTItlePanel.setLayout(new java.awt.BorderLayout(6, 0));
-        contentTItlePanel.setBorder(javax.swing.BorderFactory.createCompoundBorder(
-                javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, java.awt.Color.darkGray),
-                javax.swing.BorderFactory.createEmptyBorder(2, 4, 2, 4)));
+        contentTItlePanel.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 0, 1, 0, java.awt.Color.darkGray),
+                BorderFactory.createEmptyBorder(2, 4, 2, 4)));
 
-        contentTitleLabel.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 4, 0, 0));
+        contentTitleLabel.setBorder(BorderFactory.createEmptyBorder(0, 4, 0, 0));
         contentTitleLabel.setPreferredSize(null);
         contentTitleLabel.setMaximumSize(null);
 
@@ -294,7 +294,7 @@ public class WordspacePanel extends JPanel implements AppUserView {
     }
 
     private void showView(String sView) {
-        CardLayout cl = (CardLayout) (contentContainerPanel.getLayout());
+        CardLayout cl = (CardLayout) contentContainerPanel.getLayout();
         cl.show(contentContainerPanel, sView);
     }
 
@@ -397,18 +397,18 @@ public class WordspacePanel extends JPanel implements AppUserView {
                 try {
                     MessageInf m = myProcess.execute();
                     if (m != null) {
-                        JMessagePanel.showMessage(WordspacePanel.this, m);
+                        JMessagePanel.showMessage(this, m);
                     }
                 } catch (BasicException eb) {
-                    JMessagePanel.showMessage(WordspacePanel.this, new MessageInf(eb));
+                    JMessagePanel.showMessage(this, new MessageInf(eb));
                 }
             } catch (BeanFactoryException e) {
-                JMessagePanel.showMessage(WordspacePanel.this,
+                JMessagePanel.showMessage(this,
                         new MessageInf(MessageInf.SGN_WARNING,
                                 AppLocal.getIntString("label.LoadError"), e));
             }
         } else {
-            JMessagePanel.showMessage(WordspacePanel.this,
+            JMessagePanel.showMessage(this,
                     new MessageInf(MessageInf.SGN_WARNING,
                             AppLocal.getIntString("message.notpermissions")));
         }
@@ -422,14 +422,14 @@ public class WordspacePanel extends JPanel implements AppUserView {
      */
     private void initComponents() {
 
-        sideMenuPanel = new javax.swing.JPanel();
-        menuContainerPanel = new javax.swing.JScrollPane();
-        menuColapsePanel = new javax.swing.JPanel();
-        menuColapseButton = new javax.swing.JButton();
-        contentAreaPanel = new javax.swing.JPanel();
-        contentTItlePanel = new javax.swing.JPanel();
-        contentTitleLabel = new javax.swing.JLabel();
-        contentContainerPanel = new javax.swing.JPanel();
+        sideMenuPanel = new JPanel();
+        menuContainerPanel = new JScrollPane();
+        menuColapsePanel = new JPanel();
+        menuColapseButton = new JButton();
+        contentAreaPanel = new JPanel();
+        contentTItlePanel = new JPanel();
+        contentTitleLabel = new JLabel();
+        contentContainerPanel = new JPanel();
 
         setName("kriolos:forms:wordspace-panel");
         setFont(new java.awt.Font("Arial", 0, 14));
@@ -442,40 +442,40 @@ public class WordspacePanel extends JPanel implements AppUserView {
         menuContainerPanel.setBackground(new java.awt.Color(102, 102, 102));
         menuContainerPanel.setBorder(null);
         menuContainerPanel.setFont(new java.awt.Font("Arial", 0, 14));
-        menuContainerPanel.setPreferredSize(new java.awt.Dimension(250, 2));
+        menuContainerPanel.setPreferredSize(new Dimension(250, 2));
         sideMenuPanel.add(menuContainerPanel, java.awt.BorderLayout.LINE_START);
 
         menuColapsePanel.setName("kriolos:forms:wordspace-panel:menu-collapse-panel");
         menuColapsePanel.setFont(new java.awt.Font("Arial", 0, 12));
-        menuColapsePanel.setPreferredSize(new java.awt.Dimension(45, 45));
+        menuColapsePanel.setPreferredSize(new Dimension(45, 45));
 
         menuColapseButton.setName("kriolos:forms:wordspace-panel:menu-collapse-button");
-        menuColapseButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/menu-left.png")));
+        menuColapseButton.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/menu-left.png")));
         menuColapseButton.setToolTipText(AppLocal.getIntString("tooltip.menu"));
         menuColapseButton.setFocusPainted(false);
         menuColapseButton.setFocusable(false);
         menuColapseButton.setIconTextGap(0);
         menuColapseButton.setMargin(new java.awt.Insets(10, 2, 10, 2));
-        menuColapseButton.setMaximumSize(new java.awt.Dimension(45, 32224661));
-        menuColapseButton.setMinimumSize(new java.awt.Dimension(32, 32));
-        menuColapseButton.setPreferredSize(new java.awt.Dimension(36, 45));
+        menuColapseButton.setMaximumSize(new Dimension(45, 32224661));
+        menuColapseButton.setMinimumSize(new Dimension(32, 32));
+        menuColapseButton.setPreferredSize(new Dimension(36, 45));
         menuColapseButton.setRequestFocusEnabled(false);
         menuColapseButton.addActionListener(evt -> setMenuVisible(!menuContainerPanel.isVisible()));
 
-        javax.swing.GroupLayout menuColapsePanelLayout = new javax.swing.GroupLayout(menuColapsePanel);
+        GroupLayout menuColapsePanelLayout = new GroupLayout(menuColapsePanel);
         menuColapsePanel.setLayout(menuColapsePanelLayout);
         menuColapsePanelLayout.setHorizontalGroup(
-            menuColapsePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, menuColapsePanelLayout.createSequentialGroup()
+            menuColapsePanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
+            .addGroup(GroupLayout.Alignment.TRAILING, menuColapsePanelLayout.createSequentialGroup()
                 .addGap(0, 0, 0)
-                .addComponent(menuColapseButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(menuColapseButton, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         menuColapsePanelLayout.setVerticalGroup(
-            menuColapsePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            menuColapsePanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
             .addGroup(menuColapsePanelLayout.createSequentialGroup()
                 .addContainerGap(88, Short.MAX_VALUE)
-                .addComponent(menuColapseButton, javax.swing.GroupLayout.DEFAULT_SIZE, 33, Short.MAX_VALUE)
+                .addComponent(menuColapseButton, GroupLayout.DEFAULT_SIZE, 33, Short.MAX_VALUE)
                 .addContainerGap(188, Short.MAX_VALUE))
         );
 
@@ -484,7 +484,7 @@ public class WordspacePanel extends JPanel implements AppUserView {
         add(sideMenuPanel, java.awt.BorderLayout.LINE_START);
 
         contentAreaPanel.setName("kriolos:forms:wordspace-panel:content-area");
-        contentAreaPanel.setPreferredSize(new java.awt.Dimension(200, 40));
+        contentAreaPanel.setPreferredSize(new Dimension(200, 40));
         contentAreaPanel.setLayout(new java.awt.BorderLayout());
 
         contentTItlePanel.setName("kriolos:forms:wordspace-panel:content-title-panel");
@@ -493,49 +493,49 @@ public class WordspacePanel extends JPanel implements AppUserView {
         contentTitleLabel.setName("kriolos:forms:wordspace-panel:content-title-label");
         contentTitleLabel.setFont(new java.awt.Font("Arial", 1, 14));
         contentTitleLabel.setForeground(new java.awt.Color(0, 168, 223));
-        contentTitleLabel.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, java.awt.Color.darkGray), javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10)));
-        contentTitleLabel.setMaximumSize(new java.awt.Dimension(100, 35));
-        contentTitleLabel.setMinimumSize(new java.awt.Dimension(30, 25));
-        contentTitleLabel.setPreferredSize(new java.awt.Dimension(100, 35));
+        contentTitleLabel.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, java.awt.Color.darkGray), BorderFactory.createEmptyBorder(10, 10, 10, 10)));
+        contentTitleLabel.setMaximumSize(new Dimension(100, 35));
+        contentTitleLabel.setMinimumSize(new Dimension(30, 25));
+        contentTitleLabel.setPreferredSize(new Dimension(100, 35));
         contentTItlePanel.add(contentTitleLabel, java.awt.BorderLayout.NORTH);
 
         contentAreaPanel.add(contentTItlePanel, java.awt.BorderLayout.NORTH);
 
         contentContainerPanel.setName("kriolos:forms:wordspace-panel:content-container");
         contentContainerPanel.setFont(new java.awt.Font("Arial", 0, 14));
-        contentContainerPanel.setLayout(new java.awt.CardLayout());
+        contentContainerPanel.setLayout(new CardLayout());
         contentAreaPanel.add(contentContainerPanel, java.awt.BorderLayout.CENTER);
 
         add(contentAreaPanel, java.awt.BorderLayout.CENTER);
     }
 
-    javax.swing.JPanel getSideMenuPanel() {
+    JPanel getSideMenuPanel() {
         return sideMenuPanel;
     }
 
-    javax.swing.JScrollPane getMenuContainerPanel() {
+    JScrollPane getMenuContainerPanel() {
         return menuContainerPanel;
     }
 
-    javax.swing.JButton getMenuColapseButton() {
+    JButton getMenuColapseButton() {
         return menuColapseButton;
     }
 
-    javax.swing.JLabel getContentTitleLabel() {
+    JLabel getContentTitleLabel() {
         return contentTitleLabel;
     }
 
-    javax.swing.JPanel getContentContainerPanel() {
+    JPanel getContentContainerPanel() {
         return contentContainerPanel;
     }
 
-    private javax.swing.JPanel contentAreaPanel;
-    private javax.swing.JPanel contentContainerPanel;
-    private javax.swing.JPanel contentTItlePanel;
-    private javax.swing.JLabel contentTitleLabel;
-    private javax.swing.JButton menuColapseButton;
-    private javax.swing.JPanel menuColapsePanel;
-    private javax.swing.JScrollPane menuContainerPanel;
-    private javax.swing.JPanel sideMenuPanel;
+    private JPanel contentAreaPanel;
+    private JPanel contentContainerPanel;
+    private JPanel contentTItlePanel;
+    private JLabel contentTitleLabel;
+    private JButton menuColapseButton;
+    private JPanel menuColapsePanel;
+    private JScrollPane menuContainerPanel;
+    private JPanel sideMenuPanel;
 
 }

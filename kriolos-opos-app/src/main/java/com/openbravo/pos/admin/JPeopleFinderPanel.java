@@ -34,14 +34,12 @@ import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.event.ListSelectionEvent;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Insets;
-import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.Serial;
@@ -273,7 +271,7 @@ public class JPeopleFinderPanel extends JPanel implements EditorCreator<Object> 
         jbtnReset.setToolTipText("Clear Filter");
         jbtnReset.setFocusable(false);
         jbtnReset.setPreferredSize(new Dimension(110, 45));
-        jbtnReset.addActionListener(this::jbtnResetActionPerformed);
+        jbtnReset.addActionListener(e -> jbtnResetActionPerformed());
         filterButtonsPanel.add(jbtnReset);
 
         jbtnExecute = new JButton();
@@ -286,7 +284,7 @@ public class JPeopleFinderPanel extends JPanel implements EditorCreator<Object> 
         jbtnExecute.setToolTipText("Execute Filter");
         jbtnExecute.setFocusPainted(false);
         jbtnExecute.setPreferredSize(new Dimension(110, 45));
-        jbtnExecute.addActionListener(this::jbtnExecuteActionPerformed);
+        jbtnExecute.addActionListener(e -> jbtnExecuteActionPerformed());
         filterButtonsPanel.add(jbtnExecute);
 
         resultsPanel.add(filterButtonsPanel, BorderLayout.PAGE_START);
@@ -301,7 +299,7 @@ public class JPeopleFinderPanel extends JPanel implements EditorCreator<Object> 
                 jListPeopleMouseClicked(evt);
             }
         });
-        jListPeople.addListSelectionListener(this::jListPeopleValueChanged);
+        jListPeople.addListSelectionListener(e -> jListPeopleValueChanged());
 
         jScrollPane1 = new JScrollPane(jListPeople);
         jScrollPane1.setPreferredSize(new Dimension(400, 147));
@@ -330,7 +328,7 @@ public class JPeopleFinderPanel extends JPanel implements EditorCreator<Object> 
         jcmdCancel.setMargin(new Insets(8, 16, 8, 16));
         jcmdCancel.setPreferredSize(new Dimension(110, 45));
         jcmdCancel.setRequestFocusEnabled(false);
-        jcmdCancel.addActionListener(this::jcmdCancelActionPerformed);
+        jcmdCancel.addActionListener(e -> jcmdCancelActionPerformed());
         modalActionsPanel.add(jcmdCancel);
 
         jcmdOK = new JButton();
@@ -345,14 +343,14 @@ public class JPeopleFinderPanel extends JPanel implements EditorCreator<Object> 
         jcmdOK.setMargin(new Insets(8, 16, 8, 16));
         jcmdOK.setPreferredSize(new Dimension(110, 45));
         jcmdOK.setRequestFocusEnabled(false);
-        jcmdOK.addActionListener(this::jcmdOKActionPerformed);
+        jcmdOK.addActionListener(e -> jcmdOKActionPerformed());
         modalActionsPanel.add(jcmdOK);
 
         eastContainer.add(modalActionsPanel, BorderLayout.SOUTH);
         add(eastContainer, BorderLayout.LINE_END);
     }
 
-    private void jcmdOKActionPerformed(ActionEvent evt) {
+    private void jcmdOKActionPerformed() {
         selectedPeople = jListPeople.getSelectedValue();
         if (modalContext != null) {
             modalContext.setResult(selectedPeople);
@@ -360,18 +358,18 @@ public class JPeopleFinderPanel extends JPanel implements EditorCreator<Object> 
         }
     }
 
-    private void jcmdCancelActionPerformed(ActionEvent evt) {
+    private void jcmdCancelActionPerformed() {
         selectedPeople = null;
         if (modalContext != null) {
             modalContext.close();
         }
     }
 
-    private void jbtnExecuteActionPerformed(ActionEvent evt) {
+    private void jbtnExecuteActionPerformed() {
         executeSearch();
     }
 
-    private void jListPeopleValueChanged(ListSelectionEvent evt) {
+    private void jListPeopleValueChanged() {
         selectedPeople = jListPeople.getSelectedValue();
         jcmdOK.setEnabled(selectedPeople != null);
     }
@@ -386,7 +384,7 @@ public class JPeopleFinderPanel extends JPanel implements EditorCreator<Object> 
         }
     }
 
-    private void jbtnResetActionPerformed(ActionEvent evt) {
+    private void jbtnResetActionPerformed() {
         m_jtxtName.reset();
         cleanSearch();
     }

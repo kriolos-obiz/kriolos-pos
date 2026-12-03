@@ -20,7 +20,6 @@ import com.openbravo.pos.spi.config.AppProperties;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.resources.ResourceService;
 import com.openbravo.pos.admin.DataLogicSystem;
-import com.openbravo.pos.config.AppConfig;
 import com.openbravo.pos.container.BeanFactoryException;
 import com.openbravo.pos.panels.AppView;
 import com.openbravo.pos.panels.JPanelView;
@@ -89,7 +88,6 @@ public class StockQtyImport extends JPanel implements JPanelView {
   private Double productQty;
   private double oldQty = 0;
   private double newQty = 0;
-  private String recordType = null;
 
   // the csv filename
   private String last_folder;
@@ -272,7 +270,7 @@ public class StockQtyImport extends JPanel implements JPanelView {
   @Override
   public boolean deactivate() {
     resetForm();
-    return (true);
+    return true;
   }
 
   /**
@@ -290,7 +288,6 @@ public class StockQtyImport extends JPanel implements JPanelView {
       products.setDelimiter(((String) jComboSeparator.getSelectedItem()).charAt(0));
 
       rowCount = 0;
-      int i = 0;
 
       while (products.readRecord()) {
         ++rowCount;
@@ -334,8 +331,7 @@ public class StockQtyImport extends JPanel implements JPanelView {
 
       // Prime: read the csv record and update to zero matching stockcurrent values
       while (products.readRecord()) {
-        recordType = "delete";
-        deleteRecord(recordType);
+        deleteRecord();
       }
       products.close();
 
@@ -347,8 +343,7 @@ public class StockQtyImport extends JPanel implements JPanelView {
       while (products.readRecord()) {
         currentRecord++;
         progress = currentRecord;
-        recordType = "update";
-        updateRecord(recordType);
+        updateRecord();
       }
       products.close();
 
@@ -377,7 +372,7 @@ public class StockQtyImport extends JPanel implements JPanelView {
    *
    * @param pId Unique product id of the record to be updated
    */
-  private void updateRecord(String pId) throws IOException {
+  private void updateRecord() throws IOException {
     prodInfo = new ProductInfoExt();
     prodStock = new ProductStock();
     try {
@@ -406,7 +401,7 @@ public class StockQtyImport extends JPanel implements JPanelView {
    *
    * @param pId Unique product id of the record to be updated
    */
-  private void deleteRecord(String pId) throws IOException {
+  private void deleteRecord() throws IOException {
     prodInfo = new ProductInfoExt();
     prodStock = new ProductStock();
     try {
@@ -511,7 +506,7 @@ public class StockQtyImport extends JPanel implements JPanelView {
     pbWorker = new SwingWorker<Integer, Integer>() {
 
       @Override
-      protected final Integer doInBackground() throws Exception {
+      protected Integer doInBackground() throws Exception {
         while ((progress >= 0) && (progress < 100)) {
           Thread.sleep(50);
           this.publish(progress);
@@ -522,7 +517,7 @@ public class StockQtyImport extends JPanel implements JPanelView {
       }
 
       @Override
-      protected final void process(final List<Integer> chunks) {
+      protected void process(final List<Integer> chunks) {
         webPBar.setValue(chunks.get(0));
         if (progress > 100) {
           progress = 100;
@@ -557,23 +552,23 @@ public class StockQtyImport extends JPanel implements JPanelView {
    */
     private void initComponents() {
 
-        jFileChooserPanel = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jFileName = new javax.swing.JTextField();
-        jLabel18 = new javax.swing.JLabel();
-        jbtnFileChoose = new javax.swing.JButton();
-        jComboSeparator = new javax.swing.JComboBox<>();
-        webPBar = new javax.swing.JProgressBar();
-        jPanel2 = new javax.swing.JPanel();
-        jLabel9 = new javax.swing.JLabel();
-        jTextUpdates = new javax.swing.JLabel();
-        jTextRecords = new javax.swing.JTextField();
-        jTextUpdate = new javax.swing.JTextField();
-        jFileRead = new javax.swing.JButton();
-        m_jLocation = new javax.swing.JLabel();
-        jImport = new javax.swing.JButton();
-        jbtnReset = new javax.swing.JButton();
-        jLabel2 = new javax.swing.JLabel();
+        jFileChooserPanel = new JPanel();
+        jLabel1 = new JLabel();
+        jFileName = new JTextField();
+        jLabel18 = new JLabel();
+        jbtnFileChoose = new JButton();
+        jComboSeparator = new JComboBox<>();
+        webPBar = new JProgressBar();
+        jPanel2 = new JPanel();
+        jLabel9 = new JLabel();
+        jTextUpdates = new JLabel();
+        jTextRecords = new JTextField();
+        jTextUpdate = new JTextField();
+        jFileRead = new JButton();
+        m_jLocation = new JLabel();
+        jImport = new JButton();
+        jbtnReset = new JButton();
+        jLabel2 = new JLabel();
 
         setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         setMaximumSize(new java.awt.Dimension(700, 500));
@@ -591,7 +586,7 @@ public class StockQtyImport extends JPanel implements JPanelView {
         jFileName.setPreferredSize(new java.awt.Dimension(300, 45));
         jFileName.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jFileNameActionPerformed(evt);
+                jFileNameActionPerformed();
             }
         });
 
@@ -599,13 +594,13 @@ public class StockQtyImport extends JPanel implements JPanelView {
         jLabel18.setText(bundle.getString("label.csvdelimit")); // NOI18N
         jLabel18.setPreferredSize(new java.awt.Dimension(100, 30));
 
-        jbtnFileChoose.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/fileopen.png"))); // NOI18N
+        jbtnFileChoose.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/fileopen.png"))); // NOI18N
         jbtnFileChoose.setMaximumSize(new java.awt.Dimension(64, 32));
         jbtnFileChoose.setMinimumSize(new java.awt.Dimension(64, 32));
         jbtnFileChoose.setPreferredSize(new java.awt.Dimension(80, 45));
         jbtnFileChoose.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jbtnFileChooseActionPerformed(evt);
+                jbtnFileChooseActionPerformed();
             }
         });
 
@@ -618,7 +613,7 @@ public class StockQtyImport extends JPanel implements JPanelView {
         webPBar.setMinimumSize(new java.awt.Dimension(10, 45));
         webPBar.setPreferredSize(new java.awt.Dimension(240, 45));
 
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(153, 153, 153), 1, true), bundle.getString("title.CSVImport"), javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14), new java.awt.Color(102, 102, 102))); // NOI18N
+        jPanel2.setBorder(BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(153, 153, 153), 1, true), bundle.getString("title.CSVImport"), javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 1, 14), new java.awt.Color(102, 102, 102))); // NOI18N
 
         jLabel9.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel9.setText(bundle.getString("label.csvrecordsfound")); // NOI18N
@@ -630,7 +625,7 @@ public class StockQtyImport extends JPanel implements JPanelView {
 
         jTextRecords.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jTextRecords.setForeground(new java.awt.Color(102, 102, 102));
-        jTextRecords.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
+        jTextRecords.setHorizontalAlignment(JTextField.RIGHT);
         jTextRecords.setBorder(null);
         jTextRecords.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         jTextRecords.setEnabled(false);
@@ -638,84 +633,84 @@ public class StockQtyImport extends JPanel implements JPanelView {
 
         jTextUpdate.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jTextUpdate.setForeground(new java.awt.Color(102, 102, 102));
-        jTextUpdate.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
+        jTextUpdate.setHorizontalAlignment(JTextField.RIGHT);
         jTextUpdate.setBorder(null);
         jTextUpdate.setDisabledTextColor(new java.awt.Color(0, 0, 0));
         jTextUpdate.setEnabled(false);
         jTextUpdate.setPreferredSize(new java.awt.Dimension(100, 30));
 
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        GroupLayout jPanel2Layout = new GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            jPanel2Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(jPanel2Layout.createParallelGroup(GroupLayout.Alignment.LEADING, false)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextRecords, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jLabel9, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jTextRecords, GroupLayout.PREFERRED_SIZE, 160, GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jTextUpdates, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextUpdate, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(jTextUpdates, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jTextUpdate, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            jPanel2Layout.createParallelGroup(GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(0, 0, 0)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextRecords, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextUpdates, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextUpdate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanel2Layout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel9, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jTextRecords, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+                    .addComponent(jTextUpdates, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jTextUpdate, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
 
-        javax.swing.GroupLayout jFileChooserPanelLayout = new javax.swing.GroupLayout(jFileChooserPanel);
+        GroupLayout jFileChooserPanelLayout = new GroupLayout(jFileChooserPanel);
         jFileChooserPanel.setLayout(jFileChooserPanelLayout);
         jFileChooserPanelLayout.setHorizontalGroup(
-            jFileChooserPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            jFileChooserPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
             .addGroup(jFileChooserPanelLayout.createSequentialGroup()
-                .addGroup(jFileChooserPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel18, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jFileChooserPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jFileChooserPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel18, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jFileChooserPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
                     .addGroup(jFileChooserPanelLayout.createSequentialGroup()
-                        .addComponent(jComboSeparator, javax.swing.GroupLayout.PREFERRED_SIZE, 66, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(webPBar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jFileChooserPanelLayout.createSequentialGroup()
-                        .addComponent(jFileName, javax.swing.GroupLayout.DEFAULT_SIZE, 478, Short.MAX_VALUE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jbtnFileChoose, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(jComboSeparator, GroupLayout.PREFERRED_SIZE, 66, GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(webPBar, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(GroupLayout.Alignment.TRAILING, jFileChooserPanelLayout.createSequentialGroup()
+                        .addComponent(jFileName, GroupLayout.DEFAULT_SIZE, 478, Short.MAX_VALUE)
+                        .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jbtnFileChoose, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jPanel2, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
         jFileChooserPanelLayout.setVerticalGroup(
-            jFileChooserPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            jFileChooserPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
             .addGroup(jFileChooserPanelLayout.createSequentialGroup()
-                .addGroup(jFileChooserPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jbtnFileChoose, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jFileChooserPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jFileName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jFileChooserPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jComboSeparator, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jFileChooserPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
+                    .addComponent(jbtnFileChoose, GroupLayout.Alignment.TRAILING, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jFileChooserPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jFileName, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jFileChooserPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
+                    .addComponent(jComboSeparator, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(jFileChooserPanelLayout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(jLabel18, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabel18, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
                         .addGap(2, 2, 2))
                     .addGroup(jFileChooserPanelLayout.createSequentialGroup()
-                        .addComponent(webPBar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(webPBar, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
@@ -725,12 +720,12 @@ public class StockQtyImport extends JPanel implements JPanelView {
         jFileRead.setPreferredSize(new java.awt.Dimension(85, 45));
         jFileRead.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jFileReadActionPerformed(evt);
+                jFileReadActionPerformed();
             }
         });
 
         m_jLocation.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        m_jLocation.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        m_jLocation.setHorizontalAlignment(SwingConstants.CENTER);
         m_jLocation.setText(bundle.getString("label.location")); // NOI18N
         m_jLocation.setPreferredSize(new java.awt.Dimension(100, 45));
 
@@ -740,7 +735,7 @@ public class StockQtyImport extends JPanel implements JPanelView {
         jImport.setPreferredSize(new java.awt.Dimension(85, 45));
         jImport.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jImportActionPerformed(evt);
+                jImportActionPerformed();
             }
         });
 
@@ -749,56 +744,56 @@ public class StockQtyImport extends JPanel implements JPanelView {
         jbtnReset.setPreferredSize(new java.awt.Dimension(85, 45));
         jbtnReset.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jbtnResetActionPerformed(evt);
+                jbtnResetActionPerformed();
             }
         });
 
         jLabel2.setBackground(new java.awt.Color(255, 255, 255));
         jLabel2.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLabel2.setText(bundle.getString("label.csvnotice")); // NOI18N
-        jLabel2.setVerticalAlignment(javax.swing.SwingConstants.TOP);
-        jLabel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
+        jLabel2.setVerticalAlignment(SwingConstants.TOP);
+        jLabel2.setBorder(BorderFactory.createLineBorder(new java.awt.Color(153, 153, 153)));
         jLabel2.setMaximumSize(new java.awt.Dimension(680, 120));
         jLabel2.setOpaque(true);
         jLabel2.setPreferredSize(new java.awt.Dimension(680, 120));
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        GroupLayout layout = new GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            layout.createParallelGroup(GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jFileChooserPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createParallelGroup(GroupLayout.Alignment.TRAILING)
+                    .addComponent(jFileChooserPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)
                         .addGroup(layout.createSequentialGroup()
                             .addContainerGap()
-                            .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
                         .addGroup(layout.createSequentialGroup()
                             .addGap(213, 213, 213)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(m_jLocation, javax.swing.GroupLayout.PREFERRED_SIZE, 295, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(layout.createParallelGroup(GroupLayout.Alignment.TRAILING)
+                                .addComponent(m_jLocation, GroupLayout.PREFERRED_SIZE, 295, GroupLayout.PREFERRED_SIZE)
                                 .addGroup(layout.createSequentialGroup()
-                                    .addComponent(jFileRead, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                    .addComponent(jImport, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                    .addComponent(jbtnReset, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))))
+                                    .addComponent(jFileRead, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(jImport, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(jbtnReset, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))))))
                 .addGap(378, 378, 378))
         );
         layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            layout.createParallelGroup(GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(19, 19, 19)
-                .addComponent(jFileChooserPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(m_jLocation, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                    .addComponent(jFileRead, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jImport, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jbtnReset, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jFileChooserPanel, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(m_jLocation, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(GroupLayout.Alignment.CENTER)
+                    .addComponent(jFileRead, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jImport, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jbtnReset, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jLabel2, GroupLayout.PREFERRED_SIZE, 133, GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(21, Short.MAX_VALUE))
         );
 
@@ -811,7 +806,7 @@ public class StockQtyImport extends JPanel implements JPanelView {
         webPBar.setName("kriolos:imports:stock-progress");
     }
 
-  private void jFileReadActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_jFileReadActionPerformed
+  private void jFileReadActionPerformed() {// GEN-FIRST:event_jFileReadActionPerformed
     try {
       checkFile(jFileName.getText());
       webPBar.setString("Source file OK");
@@ -823,12 +818,12 @@ public class StockQtyImport extends JPanel implements JPanelView {
     }
   }// GEN-LAST:event_jFileReadActionPerformed
 
-  private void jFileNameActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_jFileNameActionPerformed
+  private void jFileNameActionPerformed() {// GEN-FIRST:event_jFileNameActionPerformed
     jImport.setEnabled(false);
     jFileRead.setEnabled(true);
   }// GEN-LAST:event_jFileNameActionPerformed
 
-  private void jbtnFileChooseActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_jbtnFileChooseActionPerformed
+  private void jbtnFileChooseActionPerformed() {// GEN-FIRST:event_jbtnFileChooseActionPerformed
     resetForm();
     setWorker();
 
@@ -850,20 +845,20 @@ public class StockQtyImport extends JPanel implements JPanelView {
     }
 
     String csv = csvFile.getName();
-    if (!(csv.trim().equals(""))) {
+    if (!csv.trim().equals("")) {
       csvFileName = csvFile.getAbsolutePath();
       jFileName.setText(csvFileName);
       jFileRead.setEnabled(true);
     }
   }// GEN-LAST:event_jbtnFileChooseActionPerformed
 
-  private void jbtnResetActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_jbtnResetActionPerformed
+  private void jbtnResetActionPerformed() {// GEN-FIRST:event_jbtnResetActionPerformed
     resetForm();
     progress = 0;
     webPBar.setString("Waiting...");
   }// GEN-LAST:event_jbtnResetActionPerformed
 
-  private void jImportActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_jImportActionPerformed
+  private void jImportActionPerformed() {// GEN-FIRST:event_jImportActionPerformed
 
     jFileRead.setEnabled(false);
     jImport.setEnabled(false);
@@ -873,43 +868,43 @@ public class StockQtyImport extends JPanel implements JPanelView {
     thread2.start();
   }// GEN-LAST:event_jImportActionPerformed
 
-    javax.swing.JTextField getFileNameField() {
+    JTextField getFileNameField() {
         return jFileName;
     }
 
-    javax.swing.JButton getReadButton() {
+    JButton getReadButton() {
         return jFileRead;
     }
 
-    javax.swing.JButton getImportButton() {
+    JButton getImportButton() {
         return jImport;
     }
 
-    javax.swing.JButton getResetButton() {
+    JButton getResetButton() {
         return jbtnReset;
     }
 
-    javax.swing.JProgressBar getProgressBar() {
+    JProgressBar getProgressBar() {
         return webPBar;
     }
 
-    private javax.swing.JComboBox<Object> jComboSeparator;
-    private javax.swing.JPanel jFileChooserPanel;
-    private javax.swing.JTextField jFileName;
-    private javax.swing.JButton jFileRead;
-    private javax.swing.JButton jImport;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel18;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel9;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JTextField jTextRecords;
-    private javax.swing.JTextField jTextUpdate;
-    private javax.swing.JLabel jTextUpdates;
-    private javax.swing.JButton jbtnFileChoose;
-    private javax.swing.JButton jbtnReset;
-    private javax.swing.JLabel m_jLocation;
-    private javax.swing.JProgressBar webPBar;
+    private JComboBox<Object> jComboSeparator;
+    private JPanel jFileChooserPanel;
+    private JTextField jFileName;
+    private JButton jFileRead;
+    private JButton jImport;
+    private JLabel jLabel1;
+    private JLabel jLabel18;
+    private JLabel jLabel2;
+    private JLabel jLabel9;
+    private JPanel jPanel2;
+    private JTextField jTextRecords;
+    private JTextField jTextUpdate;
+    private JLabel jTextUpdates;
+    private JButton jbtnFileChoose;
+    private JButton jbtnReset;
+    private JLabel m_jLocation;
+    private JProgressBar webPBar;
   public CatalogService getCatalogService() {
     return catalogService;
   }

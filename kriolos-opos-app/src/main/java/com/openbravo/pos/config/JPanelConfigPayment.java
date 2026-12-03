@@ -154,7 +154,7 @@ public class JPanelConfigPayment extends javax.swing.JPanel implements PanelConf
         jcboPaymentGateway.setPreferredSize(new java.awt.Dimension(200, 30));
         jcboPaymentGateway.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcboPaymentGatewayActionPerformed(evt);
+                jcboPaymentGatewayActionPerformed();
             }
         });
 
@@ -171,7 +171,7 @@ public class JPanelConfigPayment extends javax.swing.JPanel implements PanelConf
         jcboCardReader.setPreferredSize(new java.awt.Dimension(200, 30));
         jcboCardReader.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcboCardReaderActionPerformed(evt);
+                jcboCardReaderActionPerformed();
             }
         });
 
@@ -217,7 +217,7 @@ public class JPanelConfigPayment extends javax.swing.JPanel implements PanelConf
         jcboCardReader.setName("kriolos:config:payment:card-reader");
     }
 
-private void jcboPaymentGatewayActionPerformed(java.awt.event.ActionEvent evt) {
+private void jcboPaymentGatewayActionPerformed() {
     paymentConfiguration = paymentsName.get(comboValue(jcboPaymentGateway.getSelectedItem()));
 
     if (paymentConfiguration != null) {
@@ -228,7 +228,7 @@ private void jcboPaymentGatewayActionPerformed(java.awt.event.ActionEvent evt) {
     }
 }
 
-    private void jcboCardReaderActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jcboCardReaderActionPerformed() {
     }
 
     private javax.swing.JLabel jLabel11;

@@ -58,10 +58,8 @@ public class JTicketLines extends javax.swing.JPanel {
 
     private static final Logger logger = Logger.getLogger("com.openbravo.pos.sales.JTicketLines");
 
-    private static SAXParser m_sp = null;
 
     private final TicketTableModel m_jTableModel;
-    private Boolean sendStatus;
 
     /**
      * Creates new form JLinesTicket
@@ -284,7 +282,7 @@ public class JTicketLines extends javax.swing.JPanel {
 
             JLabel aux = (JLabel) super.getTableCellRendererComponent(table, value,
                     isSelected, hasFocus, row, column);
-            aux.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+            aux.setVerticalAlignment(TOP);
             aux.setHorizontalAlignment(m_acolumns[column].align);
             Font fName = aux.getFont();
             aux.setFont(new Font(fName.getName(), Font.PLAIN, 14));
@@ -310,7 +308,7 @@ public class JTicketLines extends javax.swing.JPanel {
             JLabel aux = (JLabel) super.getTableCellRendererComponent(table,
                     value, isSelected, hasFocus, row, column);
 
-            aux.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+            aux.setVerticalAlignment(TOP);
             aux.setHorizontalAlignment(m_acolumns[column].align);
             Font fName = aux.getFont();
             aux.setFont(new Font(fName.getName(), Font.PLAIN, 12));
@@ -461,7 +459,6 @@ public class JTicketLines extends javax.swing.JPanel {
      * @param state
      */
     public void setSendStatus(Boolean state) {
-        sendStatus = state;
     }
 
     private static class ColumnTicket {
@@ -481,17 +478,17 @@ public class JTicketLines extends javax.swing.JPanel {
         setName("kriolos:sales:ticket-lines");
 
         m_jScrollTableTicket = new javax.swing.JScrollPane();
-        m_jTicketTable = new javax.swing.JTable();
+        m_jTicketTable = new JTable();
 
         setLayout(new java.awt.BorderLayout());
 
         m_jScrollTableTicket.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         m_jScrollTableTicket.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
-        m_jScrollTableTicket.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        m_jScrollTableTicket.setFont(new Font("Arial", 0, 12)); // NOI18N
 
-        m_jTicketTable.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        m_jTicketTable.setFont(new Font("Arial", 0, 14)); // NOI18N
         m_jTicketTable.setFocusable(false);
-        m_jTicketTable.setIntercellSpacing(new java.awt.Dimension(0, 1));
+        m_jTicketTable.setIntercellSpacing(new Dimension(0, 1));
         m_jTicketTable.setRequestFocusEnabled(false);
         m_jTicketTable.setShowVerticalLines(false);
         m_jScrollTableTicket.setViewportView(m_jTicketTable);
@@ -501,6 +498,6 @@ public class JTicketLines extends javax.swing.JPanel {
 
 
     private javax.swing.JScrollPane m_jScrollTableTicket;
-    private javax.swing.JTable m_jTicketTable;
+    private JTable m_jTicketTable;
 
 }

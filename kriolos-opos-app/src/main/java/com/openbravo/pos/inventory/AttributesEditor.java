@@ -164,6 +164,7 @@ public final class AttributesEditor extends javax.swing.JPanel implements Editor
             try {
                 binder.writeBean(info);
             } catch (SwingBinder.ValidationException ex) {
+                java.util.logging.Logger.getLogger(AttributesEditor.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", ex);
                 // validation status surfaced via isFormValid()
             }
         }

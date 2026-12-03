@@ -24,7 +24,6 @@ import com.openbravo.data.gui.ComboBoxValModel;
 import com.openbravo.data.gui.ListQBFModelNumber;
 import com.openbravo.data.loader.Datas;
 import com.openbravo.data.loader.QBFCompareEnum;
-import com.openbravo.data.loader.SentenceList;
 import com.openbravo.data.loader.SerializerWrite;
 import com.openbravo.data.loader.SerializerWriteBasic;
 import com.openbravo.format.Formats;
@@ -231,7 +230,7 @@ public class ProductFilter2 extends javax.swing.JPanel implements ReportEditorCr
         jBtnReset.setName("kriolos:ticket:product-filter-2:btn-reset");
         jBtnReset.setFont(new java.awt.Font("Arial", 0, 14));
         jBtnReset.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/reload.png")));
-        jBtnReset.addActionListener(evt -> jBtnResetActionPerformed(evt));
+        jBtnReset.addActionListener(evt -> jBtnResetActionPerformed());
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -302,7 +301,7 @@ public class ProductFilter2 extends javax.swing.JPanel implements ReportEditorCr
         );
     }
 
-    private void jBtnResetActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnResetActionPerformed() {
         m_jBarcode.setText(null);
         m_jCategory.setSelectedIndex(0);
         m_jCboName.setSelectedIndex(0);

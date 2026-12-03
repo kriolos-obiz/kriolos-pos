@@ -68,6 +68,7 @@ public class StockModel extends AbstractTableModel {
             record[column] = m_formats[column].parseValue((String) aValue);           
             m_bd.updateRecord(row, record);
         } catch (BasicException e) {           
+            java.util.logging.Logger.getLogger(StockModel.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", e);
         }
     }
 }

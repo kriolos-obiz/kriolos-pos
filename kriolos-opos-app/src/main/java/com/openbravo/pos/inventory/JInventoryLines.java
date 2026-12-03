@@ -23,19 +23,16 @@ import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.*;
-import javax.swing.event.ListSelectionEvent;
-import javax.swing.event.ListSelectionListener;
 import javax.swing.table.AbstractTableModel;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableColumnModel;
 import javax.swing.table.TableColumn;
-import javax.swing.table.TableModel;
 
 /**
  *
  * @author adrianromero
  */
-public class JInventoryLines extends javax.swing.JPanel {
+public class JInventoryLines extends JPanel {
     private static final long serialVersionUID = 1L;
 
     private InventoryTableModel m_inventorylines;
@@ -49,22 +46,22 @@ public class JInventoryLines extends javax.swing.JPanel {
         TableColumn c;
         
         c = new TableColumn(0, 150
-                , new DataCellRenderer(javax.swing.SwingConstants.LEFT)
+                , new DataCellRenderer(SwingConstants.LEFT)
                 , new DefaultCellEditor(new JTextField()));
         c.setHeaderValue(AppLocal.getIntString("label.item"));
         columns.addColumn(c);
         c = new TableColumn(1, 75
-                , new DataCellRenderer(javax.swing.SwingConstants.RIGHT)
+                , new DataCellRenderer(SwingConstants.RIGHT)
                 , new DefaultCellEditor(new JTextField()));
         c.setHeaderValue(AppLocal.getIntString("label.units2"));
         columns.addColumn(c);
         c = new TableColumn(2, 100
-                , new DataCellRenderer(javax.swing.SwingConstants.RIGHT)
+                , new DataCellRenderer(SwingConstants.RIGHT)
                 , new DefaultCellEditor(new JTextField()));
         c.setHeaderValue(AppLocal.getIntString("label.price"));
         columns.addColumn(c);        
         c = new TableColumn(3, 100
-                , new DataCellRenderer(javax.swing.SwingConstants.RIGHT)
+                , new DataCellRenderer(SwingConstants.RIGHT)
                 , new DefaultCellEditor(new JTextField()));
         c.setHeaderValue(AppLocal.getIntString("label.prodvaluebuy"));
         columns.addColumn(c);
@@ -306,10 +303,10 @@ public class JInventoryLines extends javax.swing.JPanel {
         public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column){
             
             JLabel aux = (JLabel) super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-            aux.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+            aux.setVerticalAlignment(TOP);
             aux.setHorizontalAlignment(m_iAlignment);
             if (!isSelected) {
-                aux.setBackground(javax.swing.UIManager.getDefaults().getColor("TextField.disabledBackground"));
+                aux.setBackground(UIManager.getDefaults().getColor("TextField.disabledBackground"));
             }
             return aux;
         }
@@ -323,8 +320,8 @@ public class JInventoryLines extends javax.swing.JPanel {
     private void initComponents() {
         setName("kriolos:inventory:inventory-lines");
 
-        jScrollPane1 = new javax.swing.JScrollPane();
-        m_tableinventory = new javax.swing.JTable();
+        jScrollPane1 = new JScrollPane();
+        m_tableinventory = new JTable();
 
         setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         setLayout(new java.awt.BorderLayout());
@@ -334,14 +331,14 @@ public class JInventoryLines extends javax.swing.JPanel {
 
         m_tableinventory.setAutoCreateColumnsFromModel(false);
         m_tableinventory.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        m_tableinventory.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
+        m_tableinventory.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
         m_tableinventory.setFocusable(false);
         m_tableinventory.setRequestFocusEnabled(false);
         m_tableinventory.setSelectionBackground(new java.awt.Color(0, 153, 204));
         m_tableinventory.setShowVerticalLines(false);
         m_tableinventory.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mousePressed(java.awt.event.MouseEvent evt) {
-                m_tableinventoryMousePressed(evt);
+                m_tableinventoryMousePressed();
             }
         });
         jScrollPane1.setViewportView(m_tableinventory);
@@ -349,12 +346,12 @@ public class JInventoryLines extends javax.swing.JPanel {
         add(jScrollPane1, java.awt.BorderLayout.CENTER);
     }
 
-    private void m_tableinventoryMousePressed(java.awt.event.MouseEvent evt) {
+    private void m_tableinventoryMousePressed() {
         
     }
     
     
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable m_tableinventory;
+    private JScrollPane jScrollPane1;
+    private JTable m_tableinventory;
     
 }

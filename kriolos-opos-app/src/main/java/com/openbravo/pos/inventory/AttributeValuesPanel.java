@@ -117,6 +117,7 @@ public class AttributeValuesPanel extends JPanelTable2 {
             try {
                 reload();
             } catch (BasicException w) {
+                java.util.logging.Logger.getLogger(ReloadActionListener.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", w);
             }
         }
     }

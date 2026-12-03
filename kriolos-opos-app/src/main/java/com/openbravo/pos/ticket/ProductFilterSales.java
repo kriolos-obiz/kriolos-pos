@@ -141,7 +141,7 @@ public class ProductFilterSales extends javax.swing.JPanel implements EditorCrea
     private void initComponents() {
 
         jLabel5 = new javax.swing.JLabel();
-        m_jtxtName = new com.openbravo.editor.JEditorString();
+        m_jtxtName = new JEditorString();
         jLabel2 = new javax.swing.JLabel();
         m_jCategory = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
@@ -150,7 +150,7 @@ public class ProductFilterSales extends javax.swing.JPanel implements EditorCrea
         jLabel3 = new javax.swing.JLabel();
         m_jCboPriceSell = new javax.swing.JComboBox<>();
         m_jPriceSell = new com.openbravo.editor.JEditorCurrency();
-        m_jtxtBarCode = new com.openbravo.editor.JEditorString();
+        m_jtxtBarCode = new JEditorString();
         jLabel1 = new javax.swing.JLabel();
         jBtnReset = new javax.swing.JButton();
 
@@ -230,7 +230,7 @@ public class ProductFilterSales extends javax.swing.JPanel implements EditorCrea
         jBtnReset.setName("kriolos:ticket:product-filter-sales:btn-reset");
         jBtnReset.setFont(new java.awt.Font("Arial", 0, 14));
         jBtnReset.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/reload.png")));
-        jBtnReset.addActionListener(evt -> jBtnResetActionPerformed(evt));
+        jBtnReset.addActionListener(evt -> jBtnResetActionPerformed());
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -299,7 +299,7 @@ public class ProductFilterSales extends javax.swing.JPanel implements EditorCrea
         );
     }
 
-    private void jBtnResetActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnResetActionPerformed() {
         m_jtxtBarCode.setText(null);
         m_jCategory.setSelectedIndex(0);
         m_jCboPriceBuy.setSelectedIndex(0);
@@ -313,7 +313,7 @@ public class ProductFilterSales extends javax.swing.JPanel implements EditorCrea
         return m_jCategory;
     }
 
-    com.openbravo.editor.JEditorString getNameEditor() {
+    JEditorString getNameEditor() {
         return m_jtxtName;
     }
 
@@ -341,7 +341,7 @@ public class ProductFilterSales extends javax.swing.JPanel implements EditorCrea
     private javax.swing.JComboBox<Object> m_jCboPriceSell;
     private com.openbravo.editor.JEditorCurrency m_jPriceBuy;
     private com.openbravo.editor.JEditorCurrency m_jPriceSell;
-    private com.openbravo.editor.JEditorString m_jtxtBarCode;
-    private com.openbravo.editor.JEditorString m_jtxtName;
+    private JEditorString m_jtxtBarCode;
+    private JEditorString m_jtxtName;
     
 }

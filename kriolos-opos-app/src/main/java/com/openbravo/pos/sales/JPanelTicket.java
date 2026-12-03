@@ -15,7 +15,6 @@
 //    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 package com.openbravo.pos.sales;
 
-import com.openbravo.pos.spi.config.AppProperties;
 import com.openbravo.pos.resources.ResourceService;
 import com.openbravo.pos.panels.JPanelView;
 import com.openbravo.pos.admin.DataLogicSystem;
@@ -82,7 +81,6 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
     private DataLogicCustomers dlCustomers;
     private CatalogService catalogService;
     private DataLogicPIM dataLogicPIM;
-    private TicketsEditor m_panelticket;
     private TicketInfo m_oTicket;
     private String m_oTicketExt;
 
@@ -107,7 +105,6 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
     private InactivityListener inactivityListener;
     private SharedTicketService dlReceipts = null;
     private Boolean priceWith00;
-    private AppProperties m_config;
     // private Integer count = 0;
     // private Integer oCount = 0;
 
@@ -119,7 +116,6 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
         initUIComponents();
 
         LOGGER.log(System.Logger.Level.DEBUG, "JPanelTicket.init");
-        m_config = app.getProperties();
 
         m_App = app;
 
@@ -144,7 +140,7 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
             inputPane.setAmountAtTop(true);
         }
 
-        priceWith00 = ("true".equals(getAppProperty("till.pricewith00")));
+        priceWith00 = "true".equals(getAppProperty("till.pricewith00"));
         keypadStateMachine.setPriceWith00(priceWith00);
 
         if (priceWith00) {
@@ -153,7 +149,7 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
 
         LOGGER.log(System.Logger.Level.DEBUG, "JPanelTicket.init: criar: Ticket.Line");
         m_ticketlines = new JTicketLines(resourceService.getResourceAsXML(TicketConstants.RES_TICKET_LINES));
-        m_jPanelLines.add(m_ticketlines, java.awt.BorderLayout.CENTER);
+        m_jPanelLines.add(m_ticketlines, BorderLayout.CENTER);
         peripheralCoordinator = new SalesPeripheralCoordinator(m_App, resourceService);
 
         taxcategoriesmodel = new ComboBoxValModel<>();
@@ -400,17 +396,15 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
             m_oTicket.setDate(new Date());
 
             if (isRestaurantMode()) {
-                if (isAutoLogoutRestaurant()) {
-                    if (inactivityListener != null) {
-                        inactivityListener.restart();
-                    }
+                if (isAutoLogoutRestaurant() && inactivityListener != null) {
+                    inactivityListener.restart();
                 }
 
                 ticketHeaderPane.setRemoteOrderVisible(m_App.hasPermission("sales.PrintRemote"));
                 ticketHeaderPane.setRemoteOrderEnabled(m_App.hasPermission("sales.PrintRemote"));
             }
 
-            executeEvent(m_oTicket, m_oTicketExt, TicketConstants.EV_TICKET_SHOW);
+            executeEvent(m_oTicket, TicketConstants.EV_TICKET_SHOW);
         }
 
         refreshTicket();
@@ -427,7 +421,7 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
 
     private void refreshTicket() {
 
-        CardLayout cl = (CardLayout) (getLayout());
+        CardLayout cl = (CardLayout) getLayout();
 
         if (m_oTicket == null) {
             ticketSummaryPane.clear();
@@ -479,7 +473,7 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
             }
 
             inputPane.setKeyFactoryText(null);
-            java.awt.EventQueue.invokeLater(() -> {
+            EventQueue.invokeLater(() -> {
                 inputPane.requestKeyFactoryFocus();
             });
         }
@@ -569,10 +563,9 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
                 int i = m_ticketlines.getSelectedIndex();
                 if (i >= 0) {
                     TicketLineInfo line = m_oTicket.getLine(i);
-                    if (line.isProductVerpatrib() && ticketLineController != null) {
-                        if (ticketLineController.editLineAttributes(this, m_App.getSession(), line)) {
-                            paintTicketLine(i, line);
-                        }
+                    if (line.isProductVerpatrib() && ticketLineController != null
+                            && ticketLineController.editLineAttributes(this, m_App.getSession(), line)) {
+                        paintTicketLine(i, line);
                     }
                 }
             }
@@ -582,19 +575,10 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
             stateToZero();
             countArticles();
 
-            executeEvent(m_oTicket, m_oTicketExt, TicketConstants.EV_TICKET_CHANGE);
+            executeEvent(m_oTicket, TicketConstants.EV_TICKET_CHANGE);
         } else {
             com.openbravo.util.NotifyUtils.beep();
         }
-    }
-
-    private TicketLineInfo getSelectedTicketLineInfo() {
-        int i = m_ticketlines.getSelectedIndex();
-        return getTicketLineInfo(i);
-    }
-
-    private TicketLineInfo getTicketLineInfo(int index) {
-        return m_oTicket.getLine(index);
     }
 
     private void removeTicketLine(int ticketLineNumber) {
@@ -616,9 +600,6 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
         return oProduct;
     }
 
-    private boolean isPriceInclusiveTaxEnabled() {
-        return inputPane.isTaxIncluded();
-    }
 
     private double includeTaxes(String tcid, double dValue) {
         if (inputPane.isTaxIncluded()) {
@@ -826,7 +807,7 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
                             if (isRestaurantMode() && isAutoLogoutRestaurant()) {
                                 deactivate();
                             } else {
-                                (m_App).closeAppView();
+                                m_App.closeAppView();
                             }
                         }
 
@@ -868,7 +849,7 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
                 ticketext,
                 paymentdialog,
                 printSelected,
-                (eventName, args) -> executeEvent(ticket, ticketext, eventName, args),
+                (eventName, args) -> executeEvent(ticket, eventName, args),
                 (scriptName, isPrintSelected) -> {
                     printTicket(scriptName, ticket, ticketext);
                     Notify(AppLocal.getIntString("notify.printing"));
@@ -883,8 +864,7 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
 
     private boolean warrantyCheck(TicketInfo ticket) {
         return salesPaymentCoordinator != null
-                ? salesPaymentCoordinator.hasWarrantyProduct(ticket)
-                : false;
+                && salesPaymentCoordinator.hasWarrantyProduct(ticket);
     }
 
     public String getPickupString(TicketInfo pTicket) {
@@ -921,12 +901,6 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
 
     }
 
-    private void printReport(String resourcefile, TicketInfo ticket, String ticketext) {
-        if (peripheralCoordinator != null) {
-            String printerName = getAppProperty("machine.printername");
-            peripheralCoordinator.printReport(printerName, resourcefile, ticket, ticketext, taxeslogic, this);
-        }
-    }
 
     private void initDeviceDisplay() {
         peripheralCoordinator.setupAdvancedDisplayListener(this.m_ticketlines, () -> this.m_oTicket, sProductId -> {
@@ -943,12 +917,6 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
         peripheralCoordinator.updateCustomerDisplay(oLine, this);
     }
 
-    private Object evalScript(String resource, ScriptArg... args) {
-        if (salesScriptCoordinator == null) {
-            return null;
-        }
-        return salesScriptCoordinator.evalScript(this, resource, args);
-    }
 
     private void evalScriptForExternalButtons(String resource) {
         if (salesScriptCoordinator != null) {
@@ -967,16 +935,8 @@ public abstract class JPanelTicket extends JPanel implements JPanelView, Tickets
         }
     }
 
-    private void evalScriptAndRefresh(String resource, ScriptArg... args) {
-        if (salesScriptCoordinator != null) {
-            int prevIndex = m_ticketlines.getSelectedIndex();
-            salesScriptCoordinator.evalScript(this, resource, args);
-            refreshTicket();
-            setSelectedIndex(prevIndex);
-        }
-    }
 
-    private Object executeEvent(TicketInfo ticket, String ticketExt, String eventKey, ScriptArg... args) {
+    private Object executeEvent(TicketInfo ticket, String eventKey, ScriptArg... args) {
         if (salesScriptCoordinator == null) {
             return null;
         }

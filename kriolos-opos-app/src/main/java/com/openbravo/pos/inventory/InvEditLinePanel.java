@@ -129,7 +129,7 @@ public class InvEditLinePanel extends JPanel {
         webButtonOK.setPreferredSize(new java.awt.Dimension(80, 45));
         webButtonOK.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                webButtonOKActionPerformed(evt);
+                webButtonOKActionPerformed();
             }
         });
 
@@ -137,7 +137,7 @@ public class InvEditLinePanel extends JPanel {
         webButtonCancel.setPreferredSize(new java.awt.Dimension(80, 45));
         webButtonCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                webButtonCancelActionPerformed(evt);
+                webButtonCancelActionPerformed();
             }
         });
 
@@ -172,11 +172,11 @@ public class InvEditLinePanel extends JPanel {
         );
     }
 
-    private void webButtonOKActionPerformed(java.awt.event.ActionEvent evt) {
+    private void webButtonOKActionPerformed() {
         onOK();
     }
 
-    private void webButtonCancelActionPerformed(java.awt.event.ActionEvent evt) {
+    private void webButtonCancelActionPerformed() {
         onCancel();
     }
 

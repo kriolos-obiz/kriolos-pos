@@ -27,7 +27,6 @@ import com.openbravo.pos.panels.AppView;
 import com.openbravo.pos.panels.JPanelView;
 
 import javax.swing.AbstractAction;
-import javax.swing.Action;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComponent;
@@ -110,6 +109,7 @@ public class JPanelEmployeePresence extends JPanel implements JPanelView, BeanFa
             }
             jScrollPane1.getViewport().setView(jBreaks);
         } catch (BasicException ee) {
+            java.util.logging.Logger.getLogger(JPanelEmployeePresence.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", ee);
             // Ignored as in original implementation
         }
     }
@@ -123,7 +123,7 @@ public class JPanelEmployeePresence extends JPanel implements JPanelView, BeanFa
 
         public BreakAction(Break aBreak) {
             m_break = aBreak;
-            putValue(Action.NAME, m_break.getName());
+            putValue(NAME, m_break.getName());
         }
 
         public Break getBreak() {
@@ -253,13 +253,13 @@ public class JPanelEmployeePresence extends JPanel implements JPanelView, BeanFa
         btnCheckIn = new JButton("Check In");
         btnCheckIn.setFont(new Font("Arial", Font.PLAIN, 12));
         btnCheckIn.setPreferredSize(new Dimension(256, 49));
-        btnCheckIn.addActionListener(this::btnCheckInActionPerformed);
+        btnCheckIn.addActionListener(e -> btnCheckInActionPerformed());
         buttonsPanel.add(btnCheckIn);
 
         btnCheckOut = new JButton("Check Out");
         btnCheckOut.setFont(new Font("Arial", Font.PLAIN, 12));
         btnCheckOut.setPreferredSize(new Dimension(248, 49));
-        btnCheckOut.addActionListener(this::btnCheckOutActionPerformed);
+        btnCheckOut.addActionListener(e -> btnCheckOutActionPerformed());
         buttonsPanel.add(btnCheckOut);
 
         centerPanel.add(buttonsPanel, BorderLayout.NORTH);
@@ -274,7 +274,7 @@ public class JPanelEmployeePresence extends JPanel implements JPanelView, BeanFa
         add(centerPanel, BorderLayout.CENTER);
     }
 
-    private void btnCheckInActionPerformed(ActionEvent evt) {
+    private void btnCheckInActionPerformed() {
         try {
             boolean isOnBreak = shiftService.isOnBreak(app.getAppUserView().getUser().getId());
             if (isOnBreak) {
@@ -293,7 +293,7 @@ public class JPanelEmployeePresence extends JPanel implements JPanelView, BeanFa
         CheckInAction();
     }
 
-    private void btnCheckOutActionPerformed(ActionEvent evt) {
+    private void btnCheckOutActionPerformed() {
         try {
             boolean isOnBreak = shiftService.isOnBreak(app.getAppUserView().getUser().getId());
             if (isOnBreak) {

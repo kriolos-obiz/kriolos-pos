@@ -16,7 +16,6 @@
 
 package com.openbravo.pos.sales;
 
-import com.openbravo.data.gui.ComboBoxValModel;
 import java.awt.Component;
 import java.util.List;
 
@@ -28,7 +27,6 @@ public class JProductAttListItem extends javax.swing.JPanel implements JProductA
     private static final long serialVersionUID = 1L;
 
     private final String attid;
-    private ComboBoxValModel<Object> model;
 
     /** Creates new form JProductAttListItem
      * @param attid
@@ -114,7 +112,7 @@ public class JProductAttListItem extends javax.swing.JPanel implements JProductA
         jValues.setPreferredSize(new java.awt.Dimension(200, 30));
         jValues.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jValuesActionPerformed(evt);
+                jValuesActionPerformed();
             }
         });
 
@@ -139,7 +137,7 @@ public class JProductAttListItem extends javax.swing.JPanel implements JProductA
         );
     }
 
-    private void jValuesActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jValuesActionPerformed() {
         // TODO add your handling code here:
     }
 

@@ -26,5 +26,5 @@ public interface JPaymentNotifier {
      * @param isPositive
      * @param isComplete
      */
-    public void setStatus(boolean isPositive, boolean isComplete);
+    void setStatus(boolean isPositive, boolean isComplete);
 }

@@ -170,7 +170,7 @@ public class JPanelConfigCompany extends javax.swing.JPanel implements PanelConf
         printCompanyLogo.setPreferredSize(new java.awt.Dimension(80, 30));
         printCompanyLogo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                printCompanyLogoActionPerformed(evt);
+                printCompanyLogoActionPerformed();
             }
         });
 
@@ -260,7 +260,7 @@ public class JPanelConfigCompany extends javax.swing.JPanel implements PanelConf
 
         jLogo.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jLogo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/printer.png"))); // NOI18N
+        jLogo.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/printer.png"))); // NOI18N
         jLogo.setToolTipText("");
         jLogo.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         jLogo.setOpaque(true);
@@ -387,7 +387,7 @@ public class JPanelConfigCompany extends javax.swing.JPanel implements PanelConf
         jtxtTktFooter1.setName("kriolos:config:company:footer-1");
     }
 
-    private void printCompanyLogoActionPerformed(java.awt.event.ActionEvent evt) {
+    private void printCompanyLogoActionPerformed() {
     }
 
     private javax.swing.JLabel jLbllogoPath;

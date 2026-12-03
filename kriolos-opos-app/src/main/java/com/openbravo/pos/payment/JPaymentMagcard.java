@@ -31,7 +31,7 @@ import javax.swing.SwingConstants;
  *
  * @author adrianromero
  */
-public class JPaymentMagcard extends javax.swing.JPanel implements JPaymentInterface {
+public class JPaymentMagcard extends JPanel implements JPaymentInterface {
     private static final long serialVersionUID = 1L;
 
     private PaymentPanel m_cardpanel;

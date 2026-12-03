@@ -29,5 +29,5 @@ public interface AppMessage extends Remote {
      *
      * @throws RemoteException
      */
-    public void restoreWindow() throws RemoteException;    
+    void restoreWindow() throws RemoteException;    
 }

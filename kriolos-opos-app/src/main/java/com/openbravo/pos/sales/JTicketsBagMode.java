@@ -1,10 +1,8 @@
 package com.openbravo.pos.sales;
 
 import com.openbravo.pos.panels.AppView;
-import com.openbravo.pos.sales.restaurant.JTicketsBagRestaurantMap; // keep import if needed elsewhere
 import com.openbravo.pos.sales.shared.JTicketsBagShared;
 import com.openbravo.pos.sales.simple.JTicketsBagSimple;
-import com.openbravo.pos.sales.TicketsEditor;
 import javax.swing.JComponent;
 
 /**

@@ -28,7 +28,6 @@ import com.openbravo.pos.panels.JProductFinderPanel;
 import com.openbravo.pos.pim.DataLogicPIM;
 import com.openbravo.pos.ticket.ProductInfoExt;
 import com.openbravo.pos.util.FormatsDoubleConverter;
-import com.openbravo.ui.data.binding.Converter;
 import com.openbravo.ui.data.binding.SwingBinder;
 import java.awt.Component;
 import java.util.UUID;
@@ -402,6 +401,7 @@ public class BundleEditor extends javax.swing.JPanel implements EditorRecord<Obj
             try {
                 binder.writeBean(toModel());
             } catch (SwingBinder.ValidationException ex) {
+                java.util.logging.Logger.getLogger(BundleEditor.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", ex);
                 // validation status surfaced via isFormValid()
             }
         }
@@ -508,7 +508,7 @@ public class BundleEditor extends javax.swing.JPanel implements EditorRecord<Obj
         m_jReference.setPreferredSize(new java.awt.Dimension(150, 30));
         m_jReference.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jReferenceActionPerformed(evt);
+                m_jReferenceActionPerformed();
             }
         });
 
@@ -516,7 +516,7 @@ public class BundleEditor extends javax.swing.JPanel implements EditorRecord<Obj
         m_jEnter1.setPreferredSize(new java.awt.Dimension(80, 45));
         m_jEnter1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jEnter1ActionPerformed(evt);
+                m_jEnter1ActionPerformed();
             }
         });
 
@@ -524,7 +524,7 @@ public class BundleEditor extends javax.swing.JPanel implements EditorRecord<Obj
         m_jEnter2.setPreferredSize(new java.awt.Dimension(80, 45));
         m_jEnter2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jEnter2ActionPerformed(evt);
+                m_jEnter2ActionPerformed();
             }
         });
 
@@ -532,7 +532,7 @@ public class BundleEditor extends javax.swing.JPanel implements EditorRecord<Obj
         m_jSearch.setPreferredSize(new java.awt.Dimension(80, 45));
         m_jSearch.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jSearchActionPerformed(evt);
+                m_jSearchActionPerformed();
             }
         });
 
@@ -540,7 +540,7 @@ public class BundleEditor extends javax.swing.JPanel implements EditorRecord<Obj
         m_jProduct.setPreferredSize(new java.awt.Dimension(200, 30));
         m_jProduct.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jProductActionPerformed(evt);
+                m_jProductActionPerformed();
             }
         });
 
@@ -548,7 +548,7 @@ public class BundleEditor extends javax.swing.JPanel implements EditorRecord<Obj
         m_jBarcode.setPreferredSize(new java.awt.Dimension(150, 30));
         m_jBarcode.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jBarcodeActionPerformed(evt);
+                m_jBarcodeActionPerformed();
             }
         });
 
@@ -614,29 +614,29 @@ public class BundleEditor extends javax.swing.JPanel implements EditorRecord<Obj
         );
     }
 
-    private void m_jSearchActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jSearchActionPerformed() {
         if (appView != null) {
             assignProduct(JProductFinderPanel.showMessage(this, appView, JProductFinderPanel.PRODUCT_BUNDLE));
         }
     }
 
-    private void m_jReferenceActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jReferenceActionPerformed() {
         this.assignProductByReference();
     }
 
-    private void m_jEnter2ActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jEnter2ActionPerformed() {
         this.assignProductByCode();
     }
 
-    private void m_jEnter1ActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jEnter1ActionPerformed() {
         this.assignProductByReference();
     }
 
-    private void m_jBarcodeActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jBarcodeActionPerformed() {
         this.assignProductByCode();
     }
 
-    private void m_jProductActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jProductActionPerformed() {
 
     }
 
