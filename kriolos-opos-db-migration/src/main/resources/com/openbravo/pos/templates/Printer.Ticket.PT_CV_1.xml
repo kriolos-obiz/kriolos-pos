@@ -135,13 +135,12 @@
         </line>
         <line></line>
 
-        <!-- Breakdown Block for Categorized Tax Breakdown -->
-        #foreach ($taxinfo in $taxes)
-            #set($taxline = $ticket.getTaxLine($taxinfo))
+        <!-- Breakdown Block for Immutable Categorized Tax Summary -->
+        #foreach ($taxline in $ticketSnapshot.taxes())
             <line>
-                <text align="left" length="16">${taxline.getTaxInfo()}</text>
-                <text align="right" length="13">${taxline.printSubTotal()}</text>
-                <text align="right" length="13">${taxline.printTax()}</text>
+                <text align="left" length="16">${taxline.printTaxName()}</text>
+                <text align="right" length="13">${taxline.printBase()}</text>
+                <text align="right" length="13">${taxline.printAmount()}</text>
             </line>
         #end
         <line></line>

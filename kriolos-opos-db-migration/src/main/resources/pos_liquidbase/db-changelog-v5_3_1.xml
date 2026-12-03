@@ -1,0 +1,45 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+                   xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext
+                    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                    http://www.liquibase.org/xml/ns/pro
+                    http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.9.xsd
+                    http://www.liquibase.org/xml/ns/dbchangelog
+                    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
+
+    <!-- ====================================================================== -->
+    <!-- KP-242: Update Printer.*.xml templates to use immutable TicketSnapshot -->
+    <!-- ====================================================================== -->
+
+    <changeSet id="20261203-01" author="antigravity (KP-242)">
+        <comment>Update Printer.*.xml resources to render immutable TicketSnapshot.taxes() without template-side tax calculation</comment>
+        <update tableName="resources">
+            <column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.Ticket.xml"/>
+            <where>name = 'Printer.Ticket'</where>
+        </update>
+        <update tableName="resources">
+            <column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.TicketPreview.xml"/>
+            <where>name = 'Printer.TicketPreview'</where>
+        </update>
+        <update tableName="resources">
+            <column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.PrintLastTicket.xml"/>
+            <where>name = 'Printer.PrintLastTicket'</where>
+        </update>
+        <update tableName="resources">
+            <column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.ReprintTicket.xml"/>
+            <where>name = 'Printer.ReprintTicket'</where>
+        </update>
+        <update tableName="resources">
+            <column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.Ticket_A4.xml"/>
+            <where>name = 'Printer.Ticket_A4'</where>
+        </update>
+        <update tableName="resources">
+            <column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.TicketPreview_A4.xml"/>
+            <where>name = 'Printer.TicketPreview_A4'</where>
+        </update>
+    </changeSet>
+
+</databaseChangeLog>

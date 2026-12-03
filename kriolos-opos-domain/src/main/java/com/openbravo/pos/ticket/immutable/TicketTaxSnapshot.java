@@ -16,6 +16,7 @@
  */
 package com.openbravo.pos.ticket.immutable;
 
+import com.openbravo.format.Formats;
 import java.math.BigDecimal;
 import java.util.Objects;
 
@@ -52,5 +53,61 @@ public record TicketTaxSnapshot(
         Objects.requireNonNull(base, "base must not be null");
         Objects.requireNonNull(amount, "amount must not be null");
         Objects.requireNonNull(total, "total must not be null");
+    }
+
+    /**
+     * Returns the immutable tax display name (JavaBean alias for Velocity templates).
+     */
+    public String getTaxName() {
+        return taxName;
+    }
+
+    /**
+     * Formats the immutable tax display name without recalculation.
+     */
+    public String printTaxName() {
+        return Formats.STRING.formatValue(taxName);
+    }
+
+    /**
+     * Formats the immutable tax rate percentage without recalculation.
+     */
+    public String printTaxRate() {
+        return Formats.PERCENT.formatValue(taxRate.doubleValue());
+    }
+
+    /**
+     * Formats the immutable taxable base amount without recalculation.
+     */
+    public String printBase() {
+        return Formats.CURRENCY.formatValue(base.doubleValue());
+    }
+
+    /**
+     * Alias of {@link #printBase()} for backward compatibility with existing Velocity templates.
+     */
+    public String printSubTotal() {
+        return printBase();
+    }
+
+    /**
+     * Formats the immutable tax amount without recalculation.
+     */
+    public String printAmount() {
+        return Formats.CURRENCY.formatValue(amount.doubleValue());
+    }
+
+    /**
+     * Alias of {@link #printAmount()} for backward compatibility with existing Velocity templates.
+     */
+    public String printTax() {
+        return printAmount();
+    }
+
+    /**
+     * Formats the immutable gross total ({@code base + amount}) without recalculation.
+     */
+    public String printTotal() {
+        return Formats.CURRENCY.formatValue(total.doubleValue());
     }
 }

@@ -43,6 +43,8 @@ import com.openbravo.pos.scripting.ScriptEngine;
 import com.openbravo.pos.scripting.ScriptException;
 import com.openbravo.pos.scripting.ScriptFactory;
 import com.openbravo.pos.ticket.TicketInfo;
+import com.openbravo.pos.ticket.immutable.TicketSnapshot;
+import com.openbravo.pos.ticket.immutable.TicketSnapshotFactory;
 import com.openbravo.pos.ticket.TicketLineInfo;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -330,11 +332,13 @@ public class JTicketsBagTicket extends JTicketsBag {
     private void printTicket(boolean preview) {
         if (m_ticket != null) {
 
+            TicketSnapshot ticketSnapshot = TicketSnapshotFactory.fromTicket(m_ticket);
             if (preview) {
                 try {
                     ScriptEngine script = ScriptFactory.getScriptEngine(ScriptFactory.VELOCITY);
                     script.put("ticket", m_ticket);
-                    script.put("taxes", m_ticket.getTaxLines());
+                    script.put("ticketSnapshot", ticketSnapshot);
+                    script.put("taxes", ticketSnapshot.taxes());
                     previewTicketParser
                             .printTicket(script.eval(resourceService.getResourceAsXML("Printer.TicketPreview")).toString());
                 } catch (ScriptException | TicketPrinterException e) {
@@ -347,7 +351,8 @@ public class JTicketsBagTicket extends JTicketsBag {
                 try {
                     ScriptEngine script = ScriptFactory.getScriptEngine(ScriptFactory.VELOCITY);
                     script.put("ticket", m_ticket);
-                    script.put("taxes", m_ticket.getTaxLines());
+                    script.put("ticketSnapshot", ticketSnapshot);
+                    script.put("taxes", ticketSnapshot.taxes());
                     systemTicketParser
                             .printTicket(script.eval(resourceService.getResourceAsXML("Printer.TicketPreview")).toString());
                 } catch (ScriptException | TicketPrinterException e) {

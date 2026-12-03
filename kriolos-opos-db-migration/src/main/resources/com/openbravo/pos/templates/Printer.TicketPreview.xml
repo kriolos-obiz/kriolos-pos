@@ -135,8 +135,15 @@
             <text align ="right" length="26" bold="true">${ticket.printTotal()}</text>
         </line>
         <line></line>
-        
-        
+
+        #foreach ($taxline in $ticketSnapshot.taxes())
+            <line>
+                <text align="left" length="18">${taxline.printTaxName()}</text>
+                <text align="right" length="12">${taxline.printBase()}</text>
+                <text align="right" length="12">${taxline.printAmount()}</text>
+            </line>
+        #end
+        <line></line>
 
         #foreach ($paymentline in $ticket.payments)
             #if ($paymentline.name == "cash")

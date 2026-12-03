@@ -31,6 +31,9 @@ import com.openbravo.pos.scripting.ScriptException;
 import com.openbravo.pos.scripting.ScriptFactory;
 import com.openbravo.pos.ticket.ProductInfoExt;
 import com.openbravo.pos.ticket.TicketInfo;
+import com.openbravo.pos.ticket.immutable.TicketSnapshot;
+import com.openbravo.pos.ticket.immutable.TicketSnapshotFactory;
+import java.util.List;
 import com.openbravo.pos.ticket.TicketLineInfo;
 import com.openbravo.util.NotifyUtils;
 import java.awt.Component;
@@ -173,7 +176,9 @@ public class SalesPeripheralCoordinator {
         String processTemplated = "";
         try {
             ScriptEngine script = ScriptFactory.getScriptEngine(ScriptFactory.VELOCITY);
-            script.put("taxes", ticket != null ? ticket.getTaxLines() : null);
+            TicketSnapshot ticketSnapshot = ticket != null ? TicketSnapshotFactory.fromTicket(ticket) : null;
+            script.put("ticketSnapshot", ticketSnapshot);
+            script.put("taxes", ticketSnapshot != null ? ticketSnapshot.taxes() : List.of());
             script.put("taxeslogic", taxeslogic);
             script.put("ticket", ticket);
             script.put("place", ticketext);

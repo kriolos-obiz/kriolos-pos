@@ -58,6 +58,8 @@ import com.openbravo.pos.sales.shared.JTicketsBagSharedPanel;
 import com.openbravo.pos.ticket.ProductInfoExt;
 import com.openbravo.pos.ticket.TaxInfo;
 import com.openbravo.pos.ticket.TicketInfo;
+import com.openbravo.pos.ticket.immutable.TicketSnapshot;
+import com.openbravo.pos.ticket.immutable.TicketSnapshotFactory;
 import com.openbravo.pos.ticket.TicketLineInfo;
 import java.awt.BorderLayout;
 import java.awt.Font;
@@ -593,7 +595,9 @@ public class ModernTwo extends JPanel implements JPanelView, TicketsEditor {
                     }
                 }
                 ScriptEngine script = ScriptFactory.getScriptEngine(ScriptFactory.VELOCITY);
-                script.put("taxes", ticket.getTaxLines());
+                TicketSnapshot ticketSnapshot = TicketSnapshotFactory.fromTicket(ticket);
+                script.put("ticketSnapshot", ticketSnapshot);
+                script.put("taxes", ticketSnapshot.taxes());
                 script.put("taxeslogic", taxeslogic);
                 script.put("ticket", ticket);
                 script.put("place", "");
