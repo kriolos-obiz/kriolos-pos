@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-131",
+        "ticket": "KP-242",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-242-immutable-printer-tax-summary",
+        "title": "Use immutable TicketSnapshot/TicketTaxSnapshot in Printer.*.xml templates with Liquibase resource update",
+        "description": "Added zero-calculation read-only formatting helpers (printTaxName, printTaxRate, printBase, printAmount, printTotal, plus backward-compatible getTaxName/printSubTotal/printTax) on TicketTaxSnapshot; bound immutable TicketSnapshot (ticketSnapshot) and snapshot.taxes() (taxes) in all Velocity print entry points (SalesPeripheralCoordinator, JTicketsBagTicket, JTicketsReprintPanel, ModernOne, ModernTwo); updated all 8 Printer.*.xml templates (Printer.Ticket, Printer.TicketPreview, Printer.PrintLastTicket, Printer.ReprintTicket, Printer.Ticket.PT_CV, Printer.Ticket.PT_CV_1, Printer.Ticket_A4, Printer.TicketPreview_A4) to iterate $ticketSnapshot.taxes() without template-side tax calculation; added Liquibase changeset db-changelog-v5_3_1.xml to update existing DB resources rows; added 9 Velocity rendering regression tests in PrinterTemplateTaxSummaryTest (JAVAC_WARNINGS=0, 481/481 app tests passing, domain + db-migration SQLite/H2 passing, BUILD SUCCESS).",
+        "completed_at": "2026-12-03T00:38:30Z"
+      },
+      {
         "id": "TASK-128",
         "ticket": "KP-239",
         "agent": "antigravity",

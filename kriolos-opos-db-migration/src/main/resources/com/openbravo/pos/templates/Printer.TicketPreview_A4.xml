@@ -186,14 +186,13 @@
 	<line></line>
 	<line size="1"><text align ="left" length="16" bold="true">Total</text><text align ="right" length="92" bold="true">${ticket.printTotal()}</text></line>
 
-<!-- #foreach ($taxinfo in $taxes) -->
-<!--        #set( $taxline = $ticket.getTaxLine($taxinfo)) -->
-<!--       <line> -->
-<!--            <text align ="left" length="18">${taxline.getTaxInfo()}</text> -->
-<!--            <text align ="right" length="12">${taxline.printSubTotal()}</text> -->
-<!--            <text align ="right" length="12">${taxline.printTax()}</text> -->
-<!--        </line> -->
-<!--#end -->
+        #foreach ($taxline in $ticketSnapshot.taxes())
+            <line>
+                <text align="left" length="18">${taxline.printTaxName()}</text>
+                <text align="right" length="12">${taxline.printBase()}</text>
+                <text align="right" length="12">${taxline.printAmount()}</text>
+            </line>
+        #end
 
 	<line></line>
         #if (${ticket.printTicketFooterLine1()} != "")

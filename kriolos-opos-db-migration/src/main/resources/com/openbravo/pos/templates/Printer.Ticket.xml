@@ -136,12 +136,11 @@
         </line>
         <line></line>
 
-        #foreach ($taxinfo in $taxes)
-<!--        #set( $taxline = $ticket.getTaxLine($taxinfo)) -->
+        #foreach ($taxline in $ticketSnapshot.taxes())
             <line>
-                <text align ="left" length="18">${taxline.getTaxInfo()}</text>
-                <text align ="right" length="12">${taxline.printSubTotal()}</text>
-                <text align ="right" length="12">${taxline.printTax()}</text>
+                <text align="left" length="18">${taxline.printTaxName()}</text>
+                <text align="right" length="12">${taxline.printBase()}</text>
+                <text align="right" length="12">${taxline.printAmount()}</text>
             </line>
         #end
         <line></line>
