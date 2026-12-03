@@ -38,7 +38,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         <!-- MISC config-->
         <clover-maven-plugin.version>4.4.1</clover-maven-plugin.version>
         <spotbug.version>4.7.2.0</spotbug.version>
-        <maven-pmd-plugin.version>3.14.0</maven-pmd-plugin.version>
+        <maven-pmd-plugin.version>3.28.0</maven-pmd-plugin.version>
 
         <!-- Javadoc config -->
         <javadoc.excluded.packages/>
@@ -581,11 +581,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-pmd-plugin</artifactId>
-                    <version>3.28.0</version>
+                    <version>${maven-pmd-plugin.version}</version>
                     <configuration>
                         <targetJdk>17</targetJdk>
-                        <failOnViolation>false</failOnViolation>
+                        <failOnViolation>true</failOnViolation>
                         <printFailingErrors>true</printFailingErrors>
+                        <linkXRef>false</linkXRef>
                     </configuration>
                     <executions>
                         <execution>
@@ -713,7 +714,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-pmd-plugin</artifactId>
-                <version>3.28.0</version>
+                <version>${maven-pmd-plugin.version}</version>
                 <configuration>
                     <targetJdk>17</targetJdk>
                     <linkXRef>true</linkXRef>

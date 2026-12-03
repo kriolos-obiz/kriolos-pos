@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-136",
+        "ticket": "KP-247",
+        "agent": "antigravity",
+        "branch": "chore/KP-247-enforce-pmd-gate",
+        "title": "Enforce PMD failOnViolation=true in root pom.xml",
+        "description": "Enabled hard PMD static analysis enforcement in root pom.xml: set failOnViolation=true, aligned maven-pmd-plugin.version property to 3.28.0 across pluginManagement and reporting, and set linkXRef=false for build executions to eliminate Source XRef warnings. Verified ./mvnw verify -pl kriolos-opos-spi (28/28 tests + pmd:check BUILD SUCCESS) and full 34-module ./mvnw verify -DskipTests (34/34 pmd:check executions, XREF_WARNINGS=0, POM_WARNINGS=0, BUILD SUCCESS).",
+        "completed_at": "2026-12-03T18:48:00Z"
+      },
+      {
         "id": "TASK-135",
         "ticket": "KP-246",
         "agent": "antigravity",
