@@ -93,17 +93,17 @@ public abstract class Datas<T> {
         
         @Override
         public Class<Integer> getClassValue() {
-            return java.lang.Integer.class;
+            return Integer.class;
         }
         
         @Override
         protected String toStringAbstract(Integer value) {
-            return (value).toString();
+            return value.toString();
         }
         
         @Override
         protected int compareAbstract(Integer o1, Integer o2) {
-            return (o1).compareTo(o2);
+            return o1.compareTo(o2);
         }        
     }
 
@@ -121,7 +121,7 @@ public abstract class Datas<T> {
         
         @Override
         public Class<String> getClassValue() {
-            return java.lang.String.class;
+            return String.class;
         }
         
         @Override
@@ -131,7 +131,7 @@ public abstract class Datas<T> {
         
         @Override
         protected int compareAbstract(String o1, String o2) {
-            return (o1).compareTo(o2);
+            return o1.compareTo(o2);
         }           
     }
 
@@ -149,17 +149,17 @@ public abstract class Datas<T> {
         
         @Override
         public Class<Double> getClassValue() {
-            return java.lang.Double.class;
+            return Double.class;
         }
         
         @Override
         protected String toStringAbstract(Double value) {
-            return (value).toString();
+            return value.toString();
         }
         
         @Override
         protected int compareAbstract(Double o1, Double o2) {
-            return (o1).compareTo(o2);
+            return o1.compareTo(o2);
         }   
     }
 
@@ -177,24 +177,24 @@ public abstract class Datas<T> {
         
         @Override
         public Class<Boolean> getClassValue() {
-            return java.lang.Boolean.class;
+            return Boolean.class;
         }
         
         @Override
         protected String toStringAbstract(Boolean value) {
-            return (value).toString();
+            return value.toString();
         }
         
         @Override
         protected int compareAbstract(Boolean o1, Boolean o2) {
-            return (o1).compareTo(o2);
+            return o1.compareTo(o2);
         }   
     }
 
     private static final class DatasTIMESTAMP extends Datas<Date> {
         
         @Override
-        public java.util.Date getValue(DataRead dr, int i) throws BasicException {
+        public Date getValue(DataRead dr, int i) throws BasicException {
             return dr.getTimestamp(i);
         }
         
@@ -205,7 +205,7 @@ public abstract class Datas<T> {
         
         @Override
         public Class<Date> getClassValue() {
-            return java.util.Date.class;
+            return Date.class;
         }
         
         @Override
@@ -215,7 +215,7 @@ public abstract class Datas<T> {
         
         @Override
         protected int compareAbstract(Date o1, Date o2) {
-            return (o1).compareTo(o2);
+            return o1.compareTo(o2);
         }   
     }
 
@@ -259,7 +259,7 @@ public abstract class Datas<T> {
         }
         @Override
         public Class<BufferedImage> getClassValue() {
-            return java.awt.image.BufferedImage.class;
+            return BufferedImage.class;
         }
         @Override
         protected String toStringAbstract(BufferedImage value) {
@@ -285,7 +285,7 @@ public abstract class Datas<T> {
         
         @Override
         public Class<Object> getClassValue() {
-            return java.lang.Object.class;
+            return Object.class;
         }
         
         @Override
@@ -313,7 +313,7 @@ public abstract class Datas<T> {
         
         @Override
         public Class<Object> getClassValue() {
-            return java.lang.Object.class;
+            return Object.class;
         }
         
         @Override
@@ -339,7 +339,7 @@ public abstract class Datas<T> {
         }
         @Override
         public Class<Object> getClassValue() {
-            return java.lang.Object.class;
+            return Object.class;
         }
         @Override
         protected String toStringAbstract(Object value) {

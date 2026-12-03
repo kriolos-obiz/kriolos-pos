@@ -43,7 +43,7 @@ public final class PreparedSentenceDataWrite implements DataWrite {
     }
 
     private boolean isNull(String value) {
-        return (value == null || value.equalsIgnoreCase("NULL"));
+        return value == null || value.equalsIgnoreCase("NULL");
     }
 
     @Override

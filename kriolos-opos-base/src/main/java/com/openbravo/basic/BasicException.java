@@ -20,7 +20,7 @@ package com.openbravo.basic;
  *
  * @author JG uniCenta
  */
-public class BasicException extends java.lang.Exception {
+public class BasicException extends Exception {
 
     private static final long serialVersionUID = 1L;
     

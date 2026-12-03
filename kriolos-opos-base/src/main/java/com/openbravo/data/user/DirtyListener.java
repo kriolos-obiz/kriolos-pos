@@ -22,5 +22,5 @@ package com.openbravo.data.user;
  */
 @FunctionalInterface
 public interface DirtyListener {
-    public void changedDirty(boolean bDirty);    
+    void changedDirty(boolean bDirty);    
 }

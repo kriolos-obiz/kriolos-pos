@@ -349,19 +349,19 @@ public class JTimePanel extends javax.swing.JPanel {
         m_jlblSeparator = new javax.swing.JLabel();
         m_jlblTime2 = new javax.swing.JLabel();
 
-        setLayout(new java.awt.BorderLayout());
+        setLayout(new BorderLayout());
 
-        jPanel1.setLayout(new java.awt.BorderLayout());
+        jPanel1.setLayout(new BorderLayout());
 
         m_jactions.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 5, 0, 5));
         m_jactions.setLayout(new java.awt.GridLayout(0, 1, 0, 5));
-        jPanel1.add(m_jactions, java.awt.BorderLayout.NORTH);
+        jPanel1.add(m_jactions, BorderLayout.NORTH);
 
-        add(jPanel1, java.awt.BorderLayout.LINE_END);
+        add(jPanel1, BorderLayout.LINE_END);
 
         jPanel2.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         jPanel2.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jPanel2.setLayout(new java.awt.BorderLayout());
+        jPanel2.setLayout(new BorderLayout());
 
         m_jtime.add(m_jlblTime);
 
@@ -369,9 +369,9 @@ public class JTimePanel extends javax.swing.JPanel {
         m_jtime.add(m_jlblSeparator);
         m_jtime.add(m_jlblTime2);
 
-        jPanel2.add(m_jtime, java.awt.BorderLayout.NORTH);
+        jPanel2.add(m_jtime, BorderLayout.NORTH);
 
-        add(jPanel2, java.awt.BorderLayout.CENTER);
+        add(jPanel2, BorderLayout.CENTER);
     }
     
     

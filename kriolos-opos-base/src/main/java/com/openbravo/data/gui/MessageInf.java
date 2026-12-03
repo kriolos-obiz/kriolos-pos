@@ -118,7 +118,7 @@ public class MessageInf {
     }
     
     public static void showDialogWarn(Component parent, String infMessage, Object infObject){
-        new MessageInf(MessageInf.SGN_WARNING, infMessage, infObject).show(parent);
+        new MessageInf(SGN_WARNING, infMessage, infObject).show(parent);
     }
 
     /**

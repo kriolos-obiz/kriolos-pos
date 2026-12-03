@@ -16,7 +16,7 @@
 
 package com.openbravo.data.gui;
 
-import java.util.*;
+import java.util.ResourceBundle;
 import javax.swing.*;
 import com.openbravo.basic.BasicException;
 import com.openbravo.basic.AppLocal;
@@ -75,12 +75,12 @@ public class JSaver extends JPanel implements StateListener {
     private void initComponents() {
         setName("kriolos:base:saver");
 
-        jbtnNew = new javax.swing.JButton();
-        jbtnDelete = new javax.swing.JButton();
-        jbtnSave = new javax.swing.JButton();
+        jbtnNew = new JButton();
+        jbtnDelete = new JButton();
+        jbtnSave = new JButton();
 
-        jbtnNew.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/editnew.png"))); // NOI18N
-        java.util.ResourceBundle bundle = java.util.ResourceBundle.getBundle("pos_messages"); // NOI18N
+        jbtnNew.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/editnew.png"))); // NOI18N
+        ResourceBundle bundle = ResourceBundle.getBundle("pos_messages"); // NOI18N
         jbtnNew.setToolTipText(bundle.getString("tooltip.addnew")); // NOI18N
         jbtnNew.setFocusPainted(false);
         jbtnNew.setFocusable(false);
@@ -89,11 +89,11 @@ public class JSaver extends JPanel implements StateListener {
         jbtnNew.setRequestFocusEnabled(false);
         jbtnNew.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jbtnNewActionPerformed(evt);
+                jbtnNewActionPerformed();
             }
         });
 
-        jbtnDelete.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/sale_delete.png"))); // NOI18N
+        jbtnDelete.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/sale_delete.png"))); // NOI18N
         jbtnDelete.setToolTipText(bundle.getString("tooltip.delete")); // NOI18N
         jbtnDelete.setFocusPainted(false);
         jbtnDelete.setFocusable(false);
@@ -102,11 +102,11 @@ public class JSaver extends JPanel implements StateListener {
         jbtnDelete.setRequestFocusEnabled(false);
         jbtnDelete.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jbtnDeleteActionPerformed(evt);
+                jbtnDeleteActionPerformed();
             }
         });
 
-        jbtnSave.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/filesave.png"))); // NOI18N
+        jbtnSave.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/filesave.png"))); // NOI18N
         jbtnSave.setToolTipText(bundle.getString("tooltip.save")); // NOI18N
         jbtnSave.setFocusPainted(false);
         jbtnSave.setFocusable(false);
@@ -115,32 +115,32 @@ public class JSaver extends JPanel implements StateListener {
         jbtnSave.setRequestFocusEnabled(false);
         jbtnSave.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jbtnSaveActionPerformed(evt);
+                jbtnSaveActionPerformed();
             }
         });
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        GroupLayout layout = new GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            layout.createParallelGroup(GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jbtnNew, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jbtnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jbtnSave, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jbtnNew, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jbtnDelete, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jbtnSave, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jbtnNew, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addComponent(jbtnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-            .addComponent(jbtnSave, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+            .addComponent(jbtnNew, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+            .addComponent(jbtnDelete, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+            .addComponent(jbtnSave, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
         );
     }
 
-    private void jbtnSaveActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jbtnSaveActionPerformed() {
         try {
             m_bd.saveData();
         } catch (BasicException eD) {
@@ -156,7 +156,7 @@ public class JSaver extends JPanel implements StateListener {
         }          
     }
 
-    private void jbtnDeleteActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jbtnDeleteActionPerformed() {
         try {
             m_bd.actionDelete();
         } catch (BasicException eD) {
@@ -164,7 +164,7 @@ public class JSaver extends JPanel implements StateListener {
         }        
     }
 
-    private void jbtnNewActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jbtnNewActionPerformed() {
         try {
             m_bd.actionInsert();
         } catch (BasicException eD) {
@@ -172,8 +172,8 @@ public class JSaver extends JPanel implements StateListener {
         }
     }
    
-    private javax.swing.JButton jbtnDelete;
-    private javax.swing.JButton jbtnNew;
-    private javax.swing.JButton jbtnSave;
+    private JButton jbtnDelete;
+    private JButton jbtnNew;
+    private JButton jbtnSave;
     
 }

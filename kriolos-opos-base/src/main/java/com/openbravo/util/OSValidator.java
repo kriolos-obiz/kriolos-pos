@@ -29,33 +29,33 @@ public class OSValidator {
 
     public static String getOS() {
         if (isWindows()) {
-            return ("w");
+            return "w";
         } else if (isMac()) {
-            return ("m");
+            return "m";
         } else if (isUnix()) {
-            return ("l");
+            return "l";
         } else if (isSolaris()) {
-            return ("s");
+            return "s";
         } else {
-            return ("x");
+            return "x";
         }
     }
 
     public static boolean isWindows() {
-        return (OS.contains("win"));
+        return OS.contains("win");
     }
 
 
     public static boolean isMac() {
-        return (OS.contains("mac"));
+        return OS.contains("mac");
     }
 
     public static boolean isUnix() {
-        return (OS.contains("nix") || OS.contains("nux") || OS.contains("aix"));
+        return OS.contains("nix") || OS.contains("nux") || OS.contains("aix");
     }
 
     public static boolean isSolaris() {
-        return (OS.contains("sunos"));
+        return OS.contains("sunos");
     }
 
 }

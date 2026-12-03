@@ -18,7 +18,6 @@ package com.openbravo.data.loader;
 import com.openbravo.basic.BasicException;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.util.Arrays;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -101,14 +100,6 @@ abstract class PreparedSentenceAbstract<W extends Object, R> extends JDBCBaseSen
             throw new BasicException(ex);
         } finally {
             this.m_Stmt = null;
-        }
-    }
-
-    private void _logDebug(Object paramObject) {
-        if (LOGGER.getLevel() == Level.FINE) {
-            LOGGER.log(Level.INFO, "Executing prepared SQL: {0}", this.m_sentence);
-            String params = (paramObject instanceof Object[]) ? Arrays.toString((Object[]) paramObject) : paramObject.toString();
-            LOGGER.log(Level.INFO, "Executing prepared SQL Parameters: {0}", params);
         }
     }
 }

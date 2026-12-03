@@ -158,7 +158,7 @@ public class StaticSentence<W extends Object, T> extends JDBCBaseSentence<T> {
                     sb.append("{pos: ");
                     sb.append(count);
                     sb.append(", val: ");
-                    sb.append((objectsArray[count] != null ? objectsArray[count].toString() : "null"));
+                    sb.append(objectsArray[count] != null ? objectsArray[count].toString() : "null");
                     sb.append("} ");
 
                     if (count < objectsArray.length - 1) {

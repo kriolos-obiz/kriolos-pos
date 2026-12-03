@@ -40,7 +40,7 @@ public class ObjectArrayDataRead implements DataRead{
     @SuppressWarnings("unchecked")
     private <E> E get(int columnIndex) throws BasicException {
         ensureSize(columnIndex);
-        return (E)(content[columnIndex]);
+        return (E)content[columnIndex];
     }
 
     @Override

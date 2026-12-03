@@ -16,8 +16,6 @@
 package com.openbravo.data.loader;
 
 import com.openbravo.basic.BasicException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 /**
  *

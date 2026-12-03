@@ -139,15 +139,15 @@ public abstract class JNumberPanel<T extends Number> extends JPanel {
      */
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
+        jPanel1 = new JPanel();
         jcmdCancel = new javax.swing.JButton();
         jcmdOK = new javax.swing.JButton();
-        jPanel2 = new javax.swing.JPanel();
-        jPanelGrid = new javax.swing.JPanel();
-        jPanel3 = new javax.swing.JPanel();
+        jPanel2 = new JPanel();
+        jPanelGrid = new JPanel();
+        jPanel3 = new JPanel();
         m_jKeys = new com.openbravo.editor.JEditorKeys();
-        jInputPanel = new javax.swing.JPanel();
-        m_jPanelTitle = new javax.swing.JPanel();
+        jInputPanel = new JPanel();
+        m_jPanelTitle = new JPanel();
         m_lblMessage = new javax.swing.JLabel();
 
         // Root size intentionally omitted: PosUIModal calls pack() which computes
@@ -162,7 +162,7 @@ public abstract class JNumberPanel<T extends Number> extends JPanel {
         jcmdCancel.setPreferredSize(new java.awt.Dimension(80, 45));
         jcmdCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdCancelActionPerformed(evt);
+                jcmdCancelActionPerformed();
             }
         });
         jPanel1.add(jcmdCancel);
@@ -174,7 +174,7 @@ public abstract class JNumberPanel<T extends Number> extends JPanel {
         jcmdOK.setPreferredSize(new java.awt.Dimension(80, 45));
         jcmdOK.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdOKActionPerformed(evt);
+                jcmdOKActionPerformed();
             }
         });
         jPanel1.add(jcmdOK);
@@ -191,7 +191,7 @@ public abstract class JNumberPanel<T extends Number> extends JPanel {
         m_jKeys.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         m_jKeys.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jKeysActionPerformed(evt);
+                m_jKeysActionPerformed();
             }
         });
         jPanel3.add(m_jKeys);
@@ -245,27 +245,27 @@ public abstract class JNumberPanel<T extends Number> extends JPanel {
         );
     }
 
-    private void jcmdOKActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jcmdOKActionPerformed() {
         handleAccept();
     }
 
-    private void jcmdCancelActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jcmdCancelActionPerformed() {
         handleCancel();
     }
 
-    private void m_jKeysActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jKeysActionPerformed() {
     }
 
     // Variables declaration
-    private javax.swing.JPanel jInputPanel;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanelGrid;
+    private JPanel jInputPanel;
+    private JPanel jPanel1;
+    private JPanel jPanel2;
+    private JPanel jPanel3;
+    private JPanel jPanelGrid;
     private javax.swing.JButton jcmdCancel;
     private javax.swing.JButton jcmdOK;
     private com.openbravo.editor.JEditorKeys m_jKeys;
-    private javax.swing.JPanel m_jPanelTitle;
+    private JPanel m_jPanelTitle;
     private javax.swing.JLabel m_lblMessage;
     // End of variables declaration
 }

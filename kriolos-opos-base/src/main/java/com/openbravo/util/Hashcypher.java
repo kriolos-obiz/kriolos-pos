@@ -17,7 +17,6 @@
 
 package com.openbravo.util;
 
-import com.openbravo.util.StringUtils;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -34,7 +33,7 @@ public interface Hashcypher {
      * @param sHashPassword
      * @return
      */
-    public static boolean authenticate(String sPassword, String sHashPassword) {
+    static boolean authenticate(String sPassword, String sHashPassword) {
         if (sHashPassword == null || sHashPassword.equals("") || sHashPassword.startsWith("empty:")) {
             return sPassword == null || sPassword.equals("");
         } else if (sHashPassword.startsWith("sha1:")) {
@@ -51,7 +50,7 @@ public interface Hashcypher {
      * @param sPassword
      * @return
      */
-    public static String hashString(String sPassword) {
+    static String hashString(String sPassword) {
         
         if (sPassword == null || sPassword.equals("")) {
             return "empty:";

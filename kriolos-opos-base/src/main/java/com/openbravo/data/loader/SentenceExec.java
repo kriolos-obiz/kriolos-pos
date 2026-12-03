@@ -30,7 +30,7 @@ public interface SentenceExec {
      * @return number of affect row 
      * @throws BasicException 
      */
-    public int exec() throws BasicException;
+    int exec() throws BasicException;
 
     /**
      * Execute the statement on datasource
@@ -39,5 +39,5 @@ public interface SentenceExec {
      * @return number of affect row 
      * @throws BasicException 
      */
-    public int exec(Object params) throws BasicException;
+    int exec(Object params) throws BasicException;
 }

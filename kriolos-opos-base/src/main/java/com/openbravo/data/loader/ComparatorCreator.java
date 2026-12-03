@@ -28,12 +28,12 @@ public interface ComparatorCreator<E> {
      *
      * @return
      */
-    public String[] getHeaders();
+    String[] getHeaders();
 
     /**
      *
      * @param index
      * @return
      */
-    public Comparator<E> createComparator(int[] index);
+    Comparator<E> createComparator(int[] index);
 }

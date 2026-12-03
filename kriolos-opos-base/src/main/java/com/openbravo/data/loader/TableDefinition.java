@@ -167,31 +167,10 @@ public class TableDefinition<T> {
         return m_s;
     }
 
-    private IKeyGetter getKeyGetterBasic() {
-        if (idinx.length == 1) {
-            return new KeyGetterFirst(idinx);
-        } else {
-            return new KeyGetterBasic(idinx);     
-        }
-    }
-
     private SerializerRead<Object[]> getSerializerReadBasic() {
         return new SerializerReadBasic(fielddata);
     }
 
-    private SerializerWrite<Object[]> getSerializerInsertBasic(int[] fieldindx) {
-        return new SerializerWriteBasicExt(fielddata, fieldindx);
-    }
-
-    private SerializerWrite<Object[]> getSerializerDeleteBasic() {     
-        return new SerializerWriteBasicExt(fielddata, idinx);
-    }
-
-    private SerializerWrite<Object[]> getSerializerUpdateBasic(int[] fieldindx) {
-       int[] aindex= updateStatementParams(fieldindx);
-       return new SerializerWriteBasicExt(fielddata, aindex);
-    }
-    
     private int [] updateStatementParams(int[] fieldindx){
         int[] aindex = new int[fieldindx.length + idinx.length];
 

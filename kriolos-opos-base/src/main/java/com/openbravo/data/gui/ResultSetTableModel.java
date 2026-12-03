@@ -180,7 +180,7 @@ public class ResultSetTableModel implements TableModel {
    * @return true if the cell value is NULL
    */
   public boolean isNullAt(int rowIndex, int columnIndex) {
-    return (getValueAt(rowIndex, columnIndex) == null);
+    return getValueAt(rowIndex, columnIndex) == null;
   }
 
   /**
@@ -257,6 +257,7 @@ public class ResultSetTableModel implements TableModel {
       m_Helper.getResultSet().getStatement().close();
       m_Helper = null;
     } catch (Exception e) {
+        java.util.logging.Logger.getLogger(ResultSetTableModel.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", e);
       // ignored
     }
 

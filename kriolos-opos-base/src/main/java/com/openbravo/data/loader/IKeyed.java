@@ -25,5 +25,5 @@ package com.openbravo.data.loader;
  */
 @FunctionalInterface
 public interface IKeyed<T> {
-    public T getKey();    
+    T getKey();    
 }

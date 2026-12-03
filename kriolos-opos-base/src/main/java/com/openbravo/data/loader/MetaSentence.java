@@ -44,7 +44,7 @@ public class MetaSentence extends JDBCBaseSentence<Object> {
     
     private static class MetaParameter implements DataWrite {
 
-        private final ArrayList<Object> m_aParams = new ArrayList<>();;
+        private final ArrayList<Object> m_aParams = new ArrayList<>();
 
         public MetaParameter() {}
         

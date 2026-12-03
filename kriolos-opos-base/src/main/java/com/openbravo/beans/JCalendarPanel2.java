@@ -257,11 +257,11 @@ public class JCalendarPanel2 extends JPanel {
      */
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
-        jcmdOK = new javax.swing.JButton();
-        jcmdCancel = new javax.swing.JButton();
-        jPanel2 = new javax.swing.JPanel();
-        jPanelGrid = new javax.swing.JPanel();
+        jPanel1 = new JPanel();
+        jcmdOK = new JButton();
+        jcmdCancel = new JButton();
+        jPanel2 = new JPanel();
+        jPanelGrid = new JPanel();
 
         setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         setLayout(new java.awt.BorderLayout());
@@ -270,22 +270,22 @@ public class JCalendarPanel2 extends JPanel {
 
         jcmdOK.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jcmdOK.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/ok.png"))); // NOI18N
-        jcmdOK.setText(com.openbravo.basic.AppLocal.getIntString("button.ok")); // NOI18N
+        jcmdOK.setText(AppLocal.getIntString("button.ok")); // NOI18N
         jcmdOK.setMargin(new java.awt.Insets(8, 16, 8, 16));
         jcmdOK.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdOKActionPerformed(evt);
+                jcmdOKActionPerformed();
             }
         });
         jPanel1.add(jcmdOK);
 
         jcmdCancel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jcmdCancel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/cancel.png"))); // NOI18N
-        jcmdCancel.setText(com.openbravo.basic.AppLocal.getIntString("button.cancel")); // NOI18N
+        jcmdCancel.setText(AppLocal.getIntString("button.cancel")); // NOI18N
         jcmdCancel.setMargin(new java.awt.Insets(8, 16, 8, 16));
         jcmdCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdCancelActionPerformed(evt);
+                jcmdCancelActionPerformed();
             }
         });
         jPanel1.add(jcmdCancel);
@@ -302,17 +302,17 @@ public class JCalendarPanel2 extends JPanel {
         add(jPanel2, java.awt.BorderLayout.CENTER);
     }
 
-    private void jcmdOKActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jcmdOKActionPerformed() {
         handleAccept();
     }
 
-    private void jcmdCancelActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jcmdCancelActionPerformed() {
         handleCancel();
     }
 
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanelGrid;
-    private javax.swing.JButton jcmdCancel;
-    private javax.swing.JButton jcmdOK;
+    private JPanel jPanel1;
+    private JPanel jPanel2;
+    private JPanel jPanelGrid;
+    private JButton jcmdCancel;
+    private JButton jcmdOK;
 }

@@ -281,10 +281,7 @@ public class AlertPanel extends JPanel {
 
         private static final long serialVersionUID = 1L;
 
-        private final int size;
-
         WarningIcon(int size) {
-            this.size = size;
             setPreferredSize(new Dimension(size, size));
             setOpaque(false);
             setName("kriolos:alert:icon-warning-gfx");

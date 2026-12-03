@@ -128,7 +128,7 @@ public class JListNavigator extends javax.swing.JPanel implements BrowseListener
         m_jlist = new javax.swing.JList<>();
 
         setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        setPreferredSize(new java.awt.Dimension(300, 2));
+        setPreferredSize(new Dimension(300, 2));
         setLayout(new java.awt.BorderLayout());
 
         jScrollPane1.setAutoscrolls(true);

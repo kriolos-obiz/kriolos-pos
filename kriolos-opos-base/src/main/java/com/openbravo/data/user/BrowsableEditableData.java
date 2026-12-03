@@ -380,10 +380,8 @@ public class BrowsableEditableData<E> {
      * @throws BasicException
      */
     public void moveTo(int i) throws BasicException {
-        if (isConfirmed()) {
-            if (m_iIndex != i) {
-                baseMoveTo(i);
-            }
+        if (isConfirmed() && m_iIndex != i) {
+            baseMoveTo(i);
         }
     }
 
@@ -393,10 +391,8 @@ public class BrowsableEditableData<E> {
      * @throws BasicException
      */
     public final void movePrev() throws BasicException {
-        if (isConfirmed()) {
-            if (m_iIndex > 0) {
-                baseMoveTo(m_iIndex - 1);
-            }
+        if (isConfirmed() && m_iIndex > 0) {
+            baseMoveTo(m_iIndex - 1);
         }
     }
 
@@ -406,10 +402,8 @@ public class BrowsableEditableData<E> {
      * @throws BasicException
      */
     public final void moveNext() throws BasicException {
-        if (isConfirmed()) {
-            if (m_iIndex < m_bd.getSize() - 1) {
-                baseMoveTo(m_iIndex + 1);
-            }
+        if (isConfirmed() && m_iIndex < m_bd.getSize() - 1) {
+            baseMoveTo(m_iIndex + 1);
         }
     }
 
@@ -419,10 +413,8 @@ public class BrowsableEditableData<E> {
      * @throws BasicException
      */
     public final void moveFirst() throws BasicException {
-        if (isConfirmed()) {
-            if (m_bd.getSize() > 0) {
-                baseMoveTo(0);
-            }
+        if (isConfirmed() && m_bd.getSize() > 0) {
+            baseMoveTo(0);
         }
     }
 

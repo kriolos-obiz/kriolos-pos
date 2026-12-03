@@ -190,7 +190,7 @@ public abstract class JEditorAbstract extends javax.swing.JPanel implements Edit
         m_jText.setVerticalAlignment(javax.swing.SwingConstants.CENTER);
         m_jText.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jTextActionPerformed(evt);
+                m_jTextActionPerformed();
             }
         });
         panBackground.add(m_jText, java.awt.BorderLayout.CENTER);
@@ -204,7 +204,7 @@ public abstract class JEditorAbstract extends javax.swing.JPanel implements Edit
         add(m_jMode, java.awt.BorderLayout.LINE_END);
     }
 
-    private void m_jTextActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jTextActionPerformed() {
 
         activate();
         

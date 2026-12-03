@@ -203,7 +203,7 @@ public class JClockPanel extends javax.swing.JPanel {
 
                 // Aguja de los minutos
                 g2.setTransform(mytrans);       
-                g2.transform(AffineTransform.getRotateInstance((dminute) * Math.PI / 30.0)); // Poner minutos
+                g2.transform(AffineTransform.getRotateInstance(dminute * Math.PI / 30.0)); // Poner minutos
                 g2.setColor(Color.WHITE);
                 g2.fillPolygon(new int[]{0, -35, 0, 35}, new int[]{100, 0, -900, 0}, 4);   
                 g2.setColor(Color.DARK_GRAY);

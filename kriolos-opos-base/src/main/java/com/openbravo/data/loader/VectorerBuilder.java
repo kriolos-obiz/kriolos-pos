@@ -74,7 +74,7 @@ public abstract class VectorerBuilder implements Vectorer<Object> {
             ensurePlace(paramIndex - 1);
             m_aParams.set(paramIndex - 1, sValue);
         }
-        public void setTimestamp(int paramIndex, java.util.Date dValue) throws BasicException {
+        public void setTimestamp(int paramIndex, Date dValue) throws BasicException {
             ensurePlace(paramIndex - 1);
             m_aParams.set(paramIndex - 1, dValue.toString());
         }
