@@ -454,8 +454,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                         <!-- The release tag forces a modern JDK to strictly validate code against Java Version APIs -->
                         <release>${maven.compiler.release}</release>
 
-                        <!-- Hard-fails the Maven build immediately if any compilation errors are found -->
+                        <!-- Hard-fails the Maven build immediately if any compilation errors or lint warnings are found -->
                         <failOnError>true</failOnError>
+                        <failOnWarning>true</failOnWarning>
         
                         <!-- Code quality auditing flags to display warnings and deprecation notices in NetBeans -->
                         <showWarnings>true</showWarnings>

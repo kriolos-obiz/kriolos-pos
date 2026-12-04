@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-137",
+        "ticket": "KP-248",
+        "agent": "antigravity",
+        "branch": "chore/KP-248-enforce-javac-werror",
+        "title": "Enforce javac failOnWarning=true (-Werror) in root pom.xml",
+        "description": "Added <failOnWarning>true</failOnWarning> to maven-compiler-plugin in root pom.xml so any javac -Xlint:all warning fails compilation across all 34 modules (CLI-overridable via -Dmaven.compiler.failOnWarning=false). Verified full 34-module ./mvnw clean test-compile (COMPILE_EXIT=0, JAVAC_WARNINGS=0, POM_WARNINGS=0, BUILD SUCCESS in 01:01 min) and ./mvnw test -pl kriolos-opos-spi (28/28 passing).",
+        "completed_at": "2026-12-04T03:02:35Z"
+      },
+      {
         "id": "TASK-136",
         "ticket": "KP-247",
         "agent": "antigravity",
