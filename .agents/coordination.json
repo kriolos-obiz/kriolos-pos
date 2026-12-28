@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-143",
+        "ticket": "KP-254",
+        "agent": "antigravity",
+        "branch": "feat/KP-254-reload-init-phase-on-logout",
+        "title": "Add reloadInitPhase() on logout to reload config, locale, formats, and UI theme",
+        "description": "Enhanced SystemSettings.applySystemProperties() with applyLocale() (reading persisted user.language/country/variant without JVM System.getProperty shadowing + AppLocal.reload()) and applyFormats() (Formats.set*Pattern); added ApplicationShell.reloadInitPhase() invoked on logout in closeAppView() (skipped during tryToClose() shutdown) to reload bootstrap config, reapply locale/formats/theme/component orientation, refresh UI tree, and recreate AuthenticationPanel; added SystemSettingsTest (5/5 tests passing with FormsShellAndComponentsTest, PMD 0 violations, -Werror 0 warnings, BUILD SUCCESS).",
+        "completed_at": "2026-12-28T20:15:35Z"
+      },
+      {
         "id": "TASK-142",
         "ticket": "KP-253",
         "agent": "antigravity",

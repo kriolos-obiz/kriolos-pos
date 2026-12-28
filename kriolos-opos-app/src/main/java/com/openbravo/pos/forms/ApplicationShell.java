@@ -15,6 +15,7 @@
 //    along with this program.  If not, see <http://www.gnu.org/licenses/>
 package com.openbravo.pos.forms;
 
+import com.openbravo.app.config.LegacyBootstrapConfiguration;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.spi.config.AppProperties;
 import com.openbravo.pos.admin.AppUser;
@@ -379,24 +380,53 @@ public class ApplicationShell extends JPanel implements AppView {
         }
     }
 
-    public void tryToClose() {
+    private boolean exiting;
 
-        if (closeAppView()) {
-            if (session != null) {
-                try {
-                    session.close();
+    public void tryToClose() {
+        exiting = true;
+        try {
+            if (closeAppView()) {
+                if (session != null) {
+                    try {
+                        session.close();
+                    } catch (SQLException ex) {
+                        LOGGER.log(Level.WARNING, "", ex);
+                    }
                 }
-                catch (SQLException ex) {
-                    LOGGER.log(Level.WARNING, "", ex);
+                java.awt.Window parent = SwingUtilities.getWindowAncestor(this);
+                if (parent != null) {
+                    parent.dispose();
+                } else {
+                    this.setVisible(false);
+                    this.setEnabled(false);
                 }
             }
-            java.awt.Window parent = SwingUtilities.getWindowAncestor(this);
-            if (parent != null) {
-                parent.dispose();
-            } else {
-                this.setVisible(false);
-                this.setEnabled(false);
-            }
+        } finally {
+            exiting = false;
+        }
+    }
+
+    /**
+     * Reloads bootstrap configuration, locale/i18n bundles, number/date formats,
+     * UI theme, component orientation, and resets the login panel so configuration
+     * changes take effect on logout without restarting the JVM.
+     */
+    public void reloadInitPhase() {
+        if (bootstrapConfig instanceof LegacyBootstrapConfiguration legacyConfig) {
+            legacyConfig.load();
+        }
+        SystemSettings.applySystemProperties(bootstrapConfig);
+
+        applyComponentOrientation(ComponentOrientation.getOrientation(Locale.getDefault()));
+        if (mAuthPanel != null) {
+            contentContainerPanel.remove(mAuthPanel);
+            mAuthPanel = null;
+        }
+
+        java.awt.Window win = SwingUtilities.getWindowAncestor(this);
+        if (win != null) {
+            SwingUtilities.updateComponentTreeUI(win);
+            win.repaint();
         }
     }
 
@@ -418,7 +448,10 @@ public class ApplicationShell extends JPanel implements AppView {
 
             contentContainerPanel.remove(principalApp);
             principalApp = null;
-            showLoginPanel();
+            if (!exiting) {
+                reloadInitPhase();
+                showLoginPanel();
+            }
             contentContainerPanel.revalidate();
             contentContainerPanel.repaint();
             java.awt.Window win = SwingUtilities.getWindowAncestor(this);

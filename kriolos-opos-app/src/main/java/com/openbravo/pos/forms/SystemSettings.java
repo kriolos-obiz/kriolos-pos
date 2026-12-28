@@ -16,25 +16,92 @@
  */
 package com.openbravo.pos.forms;
 
+import com.openbravo.app.config.LegacyBootstrapConfiguration;
+import com.openbravo.basic.AppLocal;
+import com.openbravo.format.Formats;
 import com.openbravo.pos.config.AppConfig;
 import com.openbravo.pos.spi.config.BootstrapConfig;
 import com.openbravo.pos.ui.api.POSThemeManager;
+import java.util.IllformedLocaleException;
+import java.util.Locale;
+import java.util.Properties;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
+ * Applies runtime system settings (locale, i18n bundles, number/date formats, and UI theme)
+ * from {@link BootstrapConfig} during startup and logout reload phases.
  *
- * @author dev
+ * @author KriolOS POS
  */
 public class SystemSettings {
 
+    private static final Logger LOGGER = Logger.getLogger(SystemSettings.class.getName());
 
     public static void applySystemProperties(BootstrapConfig config) {
-        // Set the look and feel.
-        String newThemeProperty = config.getUiTheme();
-        applyPosTheme(newThemeProperty);
+        if (config == null) {
+            return;
+        }
+        applyLocale(config);
+        applyFormats(config);
+        applyPosTheme(config.getUiTheme());
     }
 
     public static void applySystemProperties(AppConfig config) {
         applySystemProperties((BootstrapConfig) config);
+    }
+
+    public static void applyLocale(BootstrapConfig config) {
+        if (config == null) {
+            return;
+        }
+        String lang = readConfigValue(config, "user.language");
+        String country = readConfigValue(config, "user.country");
+        String variant = readConfigValue(config, "user.variant");
+
+        if (lang != null && !lang.isBlank()) {
+            try {
+                Locale.Builder builder = new Locale.Builder().setLanguage(lang.trim());
+                if (country != null && !country.isBlank()) {
+                    builder.setRegion(country.trim());
+                }
+                if (variant != null && !variant.isBlank()) {
+                    builder.setVariant(variant.trim());
+                }
+                Locale.setDefault(builder.build());
+            } catch (IllformedLocaleException ex) {
+                LOGGER.log(Level.WARNING, "Ignoring ill-formed locale configuration: " + lang + "_" + country, ex);
+            }
+        }
+        AppLocal.reload();
+    }
+
+    /**
+     * Reads a property from the persisted config file first for JVM-shadowed keys
+     * such as {@code user.language} / {@code user.country}, avoiding accidental shadowing
+     * by {@link System#getProperty(String)}.
+     */
+    private static String readConfigValue(BootstrapConfig config, String key) {
+        if (config instanceof LegacyBootstrapConfiguration legacy) {
+            Properties props = legacy.getProperties();
+            if (props != null) {
+                return props.getProperty(key);
+            }
+        }
+        return config.getProperty(key);
+    }
+
+    public static void applyFormats(BootstrapConfig config) {
+        if (config == null) {
+            return;
+        }
+        Formats.setIntegerPattern(config.getProperty("format.integer"));
+        Formats.setDoublePattern(config.getProperty("format.double"));
+        Formats.setCurrencyPattern(config.getProperty("format.currency"));
+        Formats.setPercentPattern(config.getProperty("format.percent"));
+        Formats.setDatePattern(config.getProperty("format.date"));
+        Formats.setTimePattern(config.getProperty("format.time"));
+        Formats.setDateTimePattern(config.getProperty("format.datetime"));
     }
 
     public static void applyPosTheme(String themeId) {
