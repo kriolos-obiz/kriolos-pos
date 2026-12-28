@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-144",
+        "ticket": "KP-255",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-255-config-locale-preselection",
+        "title": "Fix JPanelConfigLocale pre-selection of persisted locale without JVM property shadowing",
+        "description": "Exposed SystemSettings.resolveConfiguredLocale(BootstrapConfig) reading persisted user.language/country/variant without JVM System.getProperty shadowing; updated JPanelConfigLocale.loadProperties() to pre-select the matching locale (even when user.variant is null) and guarded showHelp() against null locale when <Default> is selected; verified with ConfigPanelsTest + SystemSettingsTest (3/3 passing, PMD 0 violations, -Werror 0 warnings, BUILD SUCCESS).",
+        "completed_at": "2026-12-28T20:46:40Z"
+      },
+      {
         "id": "TASK-143",
         "ticket": "KP-254",
         "agent": "antigravity",

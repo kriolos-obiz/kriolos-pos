@@ -19,13 +19,20 @@ package com.openbravo.pos.forms;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.format.Formats;
 import com.openbravo.pos.config.AppConfig;
+import com.openbravo.pos.config.JPanelConfigLocale;
+import java.awt.Component;
+import java.awt.Container;
 import java.io.File;
 import java.util.Locale;
+import javax.swing.JComboBox;
+import javax.swing.SwingUtilities;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -68,5 +75,47 @@ class SystemSettingsTest {
             AppLocal.reload();
             Formats.setCurrencyPattern("");
         }
+    }
+
+    @Test
+    @DisplayName("JPanelConfigLocale pre-selects persisted locale even when user.variant is null and JVM language differs (KP-255)")
+    void configLocalePanelPreSelectsPersistedLocale(@TempDir File tempDir) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            AppConfig config = new AppConfig(new File(tempDir, "kriolos.properties"));
+            config.setProperty("user.language", "pt");
+            config.setProperty("user.country", "CV");
+            // intentionally omit user.variant
+
+            JPanelConfigLocale panel = new JPanelConfigLocale();
+            panel.loadProperties(config);
+
+            JComboBox<?> localeCombo = findComboBoxByName(panel, "kriolos:config:locale:locale");
+            assertNotNull(localeCombo, "Locale combo box must exist");
+            assertTrue(localeCombo.getSelectedIndex() > 0,
+                    "Configured pt_CV locale must be pre-selected instead of <Default>");
+            assertFalse(panel.hasChanged(), "Panel must not be dirty immediately after loadProperties");
+
+            // Empty language should revert selection to index 0 (<Default>)
+            config.setProperty("user.language", "");
+            config.setProperty("user.country", "");
+            panel.loadProperties(config);
+            assertEquals(0, localeCombo.getSelectedIndex(),
+                    "Empty user.language must pre-select <Default> (index 0)");
+        });
+    }
+
+    private static JComboBox<?> findComboBoxByName(Container root, String name) {
+        for (Component child : root.getComponents()) {
+            if (child instanceof JComboBox<?> combo && name.equals(combo.getName())) {
+                return combo;
+            }
+            if (child instanceof Container container) {
+                JComboBox<?> found = findComboBoxByName(container, name);
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
     }
 }

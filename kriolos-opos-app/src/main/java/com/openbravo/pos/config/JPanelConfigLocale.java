@@ -20,6 +20,7 @@ import com.openbravo.format.Formats;
 import java.awt.Component;
 import java.util.Locale;
 import com.openbravo.basic.AppLocal;
+import com.openbravo.pos.forms.SystemSettings;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
@@ -57,8 +58,20 @@ public class JPanelConfigLocale extends javax.swing.JPanel implements PanelConfi
         List<Locale> availableLocales = new ArrayList<>();
         //TODO To be implemented with provider pattern
         //availableLocales.addAll(Arrays.asList(Locale.getAvailableLocales())); // Available java locales
-        addLocale(availableLocales, new Locale("en", "GB", "")); // English GB
-        addLocale(availableLocales, new Locale("pt", "", "")); // Portuguese Portugal
+        addLocale(availableLocales, new Locale.Builder().setLanguage("ar").build());  //Arabic
+        addLocale(availableLocales, new Locale.Builder().setLanguage("ar").setRegion("KW").build()); //Kwait
+        addLocale(availableLocales, new Locale.Builder().setLanguage("bn").build()); 
+        addLocale(availableLocales, new Locale.Builder().setLanguage("es").build()); 
+        addLocale(availableLocales, new Locale.Builder().setLanguage("en").build()); // English
+        addLocale(availableLocales, new Locale.Builder().setLanguage("fr").build()); // French
+        addLocale(availableLocales, new Locale.Builder().setLanguage("hi").build()); // Hindi
+        addLocale(availableLocales, new Locale.Builder().setLanguage("id").build()); // Indo
+        addLocale(availableLocales, new Locale.Builder().setLanguage("jv").build()); // Indo
+        addLocale(availableLocales, new Locale.Builder().setLanguage("pt").build()); // Portuguese
+        addLocale(availableLocales, new Locale.Builder().setLanguage("pt").setRegion("CV").build()); 
+        addLocale(availableLocales, new Locale.Builder().setLanguage("pt").setRegion("MZ").build()); 
+        addLocale(availableLocales, new Locale.Builder().setLanguage("ru").build()); // Russian
+        addLocale(availableLocales, new Locale.Builder().setLanguage("zh").setRegion("CN").build()); // Chinese
 
         Collections.sort(availableLocales, new LocaleComparator());
 
@@ -134,22 +147,19 @@ public class JPanelConfigLocale extends javax.swing.JPanel implements PanelConfi
     @Override
     public void loadProperties(AppConfig config) {
 
-        String slang = config.getProperty("user.language");
-        String scountry = config.getProperty("user.country");
-        String svariant = config.getProperty("user.variant");
-
-        if (slang != null && !slang.equals("") && scountry != null && svariant != null) {
-            Locale currentlocale = new Locale(slang, scountry, svariant);
+        var configuredLocale = SystemSettings.resolveConfiguredLocale(config);
+        int matchedIndex = 0;
+        if (configuredLocale.isPresent()) {
+            Locale target = configuredLocale.get();
             for (int i = 0; i < jcboLocale.getItemCount(); i++) {
                 LocaleInfo l = jcboLocale.getItemAt(i);
-                if (currentlocale.equals(l.getLocale())) {
-                    jcboLocale.setSelectedIndex(i);
+                if (target.equals(l.getLocale())) {
+                    matchedIndex = i;
                     break;
                 }
             }
-        } else {
-            jcboLocale.setSelectedIndex(0);
         }
+        jcboLocale.setSelectedIndex(matchedIndex);
 
         jcboInteger.setSelectedItem(writeWithDefault(config.getProperty("format.integer")));
         jcboDouble.setSelectedItem(writeWithDefault(config.getProperty("format.double")));
@@ -163,8 +173,8 @@ public class JPanelConfigLocale extends javax.swing.JPanel implements PanelConfi
     }
 
     private void showHelp() {
-        
-        Locale locale = ((LocaleInfo) jcboLocale.getSelectedItem()).getLocale();
+        LocaleInfo selected = (LocaleInfo) jcboLocale.getSelectedItem();
+        Locale locale = (selected != null && selected.getLocale() != null) ? selected.getLocale() : Locale.getDefault();
         
         Date nowDate = new Date();
 

@@ -24,6 +24,7 @@ import com.openbravo.pos.spi.config.BootstrapConfig;
 import com.openbravo.pos.ui.api.POSThemeManager;
 import java.util.IllformedLocaleException;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -55,25 +56,41 @@ public class SystemSettings {
         if (config == null) {
             return;
         }
+        resolveConfiguredLocale(config).ifPresent(Locale::setDefault);
+        AppLocal.reload();
+    }
+
+    /**
+     * Resolves the explicitly persisted {@link Locale} from configuration
+     * without being shadowed by JVM {@code System.getProperty("user.language")}.
+     *
+     * @param config bootstrap configuration
+     * @return configured locale, or {@link Optional#empty()} when using system default
+     */
+    public static Optional<Locale> resolveConfiguredLocale(BootstrapConfig config) {
+        if (config == null) {
+            return Optional.empty();
+        }
         String lang = readConfigValue(config, "user.language");
+        if (lang == null || lang.isBlank()) {
+            return Optional.empty();
+        }
         String country = readConfigValue(config, "user.country");
         String variant = readConfigValue(config, "user.variant");
 
-        if (lang != null && !lang.isBlank()) {
-            try {
-                Locale.Builder builder = new Locale.Builder().setLanguage(lang.trim());
-                if (country != null && !country.isBlank()) {
-                    builder.setRegion(country.trim());
-                }
-                if (variant != null && !variant.isBlank()) {
-                    builder.setVariant(variant.trim());
-                }
-                Locale.setDefault(builder.build());
-            } catch (IllformedLocaleException ex) {
-                LOGGER.log(Level.WARNING, "Ignoring ill-formed locale configuration: " + lang + "_" + country, ex);
+        try {
+            Locale.Builder builder = new Locale.Builder().setLanguage(lang.trim());
+            if (country != null && !country.isBlank()) {
+                builder.setRegion(country.trim());
             }
+            if (variant != null && !variant.isBlank()) {
+                builder.setVariant(variant.trim());
+            }
+            return Optional.of(builder.build());
+        } catch (IllformedLocaleException ex) {
+            LOGGER.log(Level.WARNING, "Ignoring ill-formed locale configuration: " + lang + "_" + country, ex);
+            return Optional.empty();
         }
-        AppLocal.reload();
     }
 
     /**
