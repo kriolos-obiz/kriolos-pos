@@ -383,6 +383,7 @@
 <li><a href="#execution-safety">4.1. Execution Safety</a></li>
 </ul>
 </li>
+<li><a href="#5-implementation-summary-v5-3-0-kp-228-to-kp-230">5. 5. Implementation Summary (<code>v5.3.0</code> — <code>KP-228</code> to <code>KP-230</code>)</a></li>
 </ul>
 </div>
 <div id="preamble">
@@ -577,6 +578,68 @@ public interface JournalService {
 </li>
 </ul>
 </div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="5-implementation-summary-v5-3-0-kp-228-to-kp-230"><a class="anchor" href="#5-implementation-summary-v5-3-0-kp-228-to-kp-230"></a>5. 5. Implementation Summary (<code>v5.3.0</code> — <code>KP-228</code> to <code>KP-230</code>)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The Audit Journal capability is <strong>100% optional and disableable via SPI</strong>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Disableable SPI (<code>kriolos-opos-spi</code>, <code>com.openbravo.pos.spi.journal</code>, <code>KP-228</code>)</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>JournalService</code>, <code>JournalProvider</code> (<code>ServiceLoader</code>), <code>JournalContext</code> (<code>enabled</code> flag), <code>NoOpJournalService.INSTANCE</code> (zero threads, zero SQL, zero allocations), and <code>JournalServiceRegistry.resolve(&#8230;&#8203;)</code>.</p>
+</li>
+<li>
+<p>Omitting any <code>JournalProvider</code> JAR or setting <code>journal.enabled=false</code> automatically resolves <code>NoOpJournalService.INSTANCE</code>.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Liquibase Schema (<code>db-changelog-v5_3_0.xml</code>, <code>KP-228</code>)</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Creates append-only <code>pos_journal</code> (<code>event_id</code>, <code>event_type</code>, <code>occurred_at</code>, <code>user_id</code>, <code>terminal_id</code>, <code>store_id</code>, <code>entity_id</code>, <code>payload_json</code>, <code>prev_hash</code>, <code>entry_hash</code>) with 4 lookup indexes.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>JDBC Engine &amp; Checkout Interceptor (<code>kriolos-opos-domain</code>, <code>com.openbravo.pos.journal</code>, <code>KP-229</code>)</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>DataLogicJournal</code>: Append-only <code>INSERT</code>/<code>SELECT</code>, monotonic SHA-256 <code>prev_hash</code> → <code>entry_hash</code> chaining, <code>verifyChain()</code> tamper detection, lock-free <code>recordAsync()</code> / <code>flush()</code> buffer, and ACID participation in active <code>Session</code> `Transaction`s.</p>
+</li>
+<li>
+<p><code>JdbcJournalProvider</code>: Registered via <code>module-info.java</code> (<code>provides JournalProvider</code>) and <code>META-INF/services</code>.</p>
+</li>
+<li>
+<p><code>AuditJournalTicketInterceptor</code> (<code>order = 50</code>): Plugs cleanly into <code>TicketLifecycleInterceptor</code> without coupling <code>DataLogicSales</code> to journaling; atomically records <code>Sales.PaymentTendered</code>, <code>Sales.OrderCompleted</code>, and <code>Sales.OrderDeleted</code>, and short-circuits with zero cost when disabled.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Read-Only Forensic Viewer (<code>AuditJournalPanel</code>, <code>KP-230</code>)</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Registered under <code>Menu.Maintenance</code> → <code>Menu.AuditJournal</code> (<code>kriolos:admin:audit-journal:panel</code>) with multi-criteria filters, JSON payload &amp; hash proof inspector, one-click <strong>Verify Chain Integrity</strong>, and clean disabled-mode banner when <code>NoOpJournalService</code> is active.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
 </div>
 </div>
 </div>

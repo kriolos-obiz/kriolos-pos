@@ -382,6 +382,7 @@
 </ul>
 </li>
 <li><a href="#7-integration-with-kriolos-transaction-engine">7. 7. Integration with KriolOS Transaction Engine</a></li>
+<li><a href="#8-implementation-summary-v5-2-0-kp-223-to-kp-226">8. 8. Implementation Summary (<code>v5.2.0</code> — <code>KP-223</code> to <code>KP-226</code>)</a></li>
 </ul>
 </div>
 <div id="preamble">
@@ -756,6 +757,71 @@ t.execute();</code></pre>
 </td>
 </tr>
 </table>
+</div>
+<hr>
+</div>
+</div>
+<div class="sect1">
+<h2 id="8-implementation-summary-v5-2-0-kp-223-to-kp-226"><a class="anchor" href="#8-implementation-summary-v5-2-0-kp-223-to-kp-226"></a>8. 8. Implementation Summary (<code>v5.2.0</code> — <code>KP-223</code> to <code>KP-226</code>)</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The Document Number Series engine has been implemented across <code>kriolos-opos-db-migration</code>, <code>kriolos-opos-domain</code>, and <code>kriolos-opos-app</code>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Liquibase Schema (<code>db-changelog-v5_2_0.xml</code>, <code>KP-223</code>)</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>doc_series</code>: Uses cross-DB-safe non-null sentinel defaults (<code>company_id='DEFAULT'</code>, <code>store_id='ALL'</code>, <code>terminal_id='ALL'</code>), <code>locale_code</code>, <code>registration_status</code> (<code>NOT_REQUIRED</code>, <code>PENDING_REGISTRATION</code>, <code>REGISTERED</code>, <code>FAILED</code>, <code>CANCELLED</code>), <code>fiscal_certification_code</code>, <code>reset_policy</code> (<code>NEVER</code>, <code>DAILY</code>, <code>MONTHLY</code>, <code>YEARLY</code>), and <code>active BOOLEAN NOT NULL DEFAULT TRUE</code>.</p>
+</li>
+<li>
+<p><code>ticket_references</code>: Links finalized invoices (<code>sale.invoice</code>, <code>sale.simplified</code>, <code>sale.invoice_receipt</code>) and credit/debit notes to one or more originating documents (<code>sale.ticket_preview</code> / <strong>Consulta de Mesa</strong> <code>CM</code> or generic <code>TP</code>, <code>sale.proforma</code>, or parent invoices) via <code>relation_type</code> (<code>ORIGINATING_DOC</code>, <code>CREDIT_FOR</code>, <code>DEBIT_FOR</code>, <code>SPLIT_FROM</code>).</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Domain Engine &amp; Pluggable SPIs (<code>com.openbravo.pos.docseries</code>, <code>KP-224</code>)</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>17 standard <code>DocumentType</code> values (including <code>sale.ticket_preview</code>, <code>sale.invoice_receipt</code>, <code>sale.delivery_note</code>, <code>treasury.z_closure</code>), immutable Command Pattern records (<code>CreateDocumentSeriesCommand</code>, <code>UpdateDocumentSeriesCommand</code>, <code>SetDocumentSeriesActiveCommand</code>, <code>RegisterDocumentSeriesCommand</code>, <code>AllocateDocumentNumberCommand</code>, <code>BootstrapLocaleSeriesCommand</code>), and <code>DocumentSeriesFormatter</code>.</p>
+</li>
+<li>
+<p><code>DocumentSeriesPresetProvider</code> SPI + <code>BuiltInDocumentSeriesPresets</code> (<code>pt-PT</code> Portugal AT/SAF-T, <code>pt-CV</code> Cabo Verde DNRE/e-Fatura, and <code>default</code>) discoverable via <code>ServiceLoader</code>.</p>
+</li>
+<li>
+<p><code>FiscalSeriesRegistrationPort</code> SPI for external tax authority web-service registration (AT <code>SeriesWS</code>/ATCUD, DNRE/LED) plus manual portal registration fallback (<code>registerManually</code>).</p>
+</li>
+<li>
+<p>Post-use structural immutability lock (<code>current_index &gt; 0</code> blocks structural edits &amp; delete) and one-step <code>deactivate(seriesId)</code> / <code>activate(seriesId)</code>.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>ACID Checkout Integration (<code>DataLogicSales</code>, <code>KP-225</code>)</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>DataLogicSales.saveTicket(&#8230;&#8203;)</code> atomically allocates <code>doc_series_id</code>, <code>doc_type</code>, and <code>doc_number</code> inside the checkout <code>Transaction</code> before <code>TicketSnapshotFactory</code> and <code>ticketsecurity</code> hashing, persists <code>ticket_references</code>, skips stock movements for <code>TicketInfo.RECEIPT_PREVIEW</code>, enforces idempotency when <code>docNumber</code> is pre-assigned, and gracefully falls back to legacy <code>ticketnum</code> when no series is configured.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Administration UI (<code>DocumentSeriesPanel</code>, <code>KP-226</code>)</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Registered under <code>Menu.Maintenance</code> → <code>Menu.DocumentSeries</code> (<code>kriolos:admin:doc-series:panel</code>) with live next-number preview, one-click locale bootstrapping (<code>pt-PT</code>, <code>pt-CV</code>, <code>default</code>), fiscal validation code registration, one-click <code>active = false</code> deactivation, and automatic UI locking of structural fields once a series is used.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
 </div>
 </div>
 </div>

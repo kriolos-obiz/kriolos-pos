@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>RFC: Sales Document Integrity, Pre-Calculated Immutability (WORM) &amp; Audit Trail :: KriolOS POS Documentation</title>
+    <title>Specification: Immutable Ticket (WORM), Pre-Calculated Tax Summaries &amp; Pluggable Regional Security :: KriolOS POS Documentation</title>
     <meta name="generator" content="Antora 3.2.3">
     <link rel="stylesheet" href="../../../_/css/site.css">
   </head>
@@ -362,91 +362,187 @@
   <div class="toc-menu"></div>
 </aside>
 <article class="doc">
-<h1 class="page">RFC: Sales Document Integrity, Pre-Calculated Immutability (WORM) &amp; Audit Trail</h1>
+<h1 class="page">Specification: Immutable Ticket (WORM), Pre-Calculated Tax Summaries &amp; Pluggable Regional Security</h1>
 <div id="toc" class="toc">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
-<li><a href="#1-current-state-problem-statement">1. 1. Current State &amp; Problem Statement</a></li>
-<li><a href="#2-target-architecture-write-once-read-many-worm">2. 2. Target Architecture: Write Once, Read Many (WORM)</a></li>
-<li><a href="#3-migration-verification-protocol-mandatory-requirement">3. 3. Migration &amp; Verification Protocol (MANDATORY REQUIREMENT)</a>
+<li><a href="#1-problem-statement-verified-current-state-audit">1. 1. Problem Statement &amp; Verified Current-State Audit</a>
 <ul class="sectlevel2">
-<li><a href="#step-1-initial-database-data-baseline">3.1. Step 1: Initial Database Data Baseline</a></li>
-<li><a href="#step-2-pre-test-execution-snapshot-extraction">3.2. Step 2: Pre-Test Execution &amp; Snapshot Extraction</a></li>
-<li><a href="#step-3-execute-schema-engine-modifications">3.3. Step 3: Execute Schema &amp; Engine Modifications</a></li>
-<li><a href="#step-4-post-test-execution-json-comparison">3.4. Step 4: Post-Test Execution &amp; JSON Comparison</a></li>
+<li><a href="#1-1-verified-database-gaps-db-changelog-v4_5-xml">1.1. 1.1 Verified Database Gaps (<code>db-changelog-v4_5.xml</code>)</a></li>
+<li><a href="#1-2-verified-persistence-reporting-gaps">1.2. 1.2 Verified Persistence &amp; Reporting Gaps</a></li>
 </ul>
 </li>
-<li><a href="#4-integration-with-document-series-and-audit-journal">4. 4. Integration with Document Series and Audit Journal</a></li>
+<li><a href="#2-core-architectural-principles-invariants">2. 2. Core Architectural Principles &amp; Invariants</a></li>
+<li><a href="#3-target-ticket-data-model">3. 3. Target <code>ticket*</code> Data Model</a>
+<ul class="sectlevel2">
+<li><a href="#3-1-tickettaxes-immutable-tax-summary-contract">3.1. 3.1 <code>tickettaxes</code> — Immutable Tax Summary Contract</a></li>
+<li><a href="#3-2-ticketsecurity-pluggable-regional-security-integrity">3.2. 3.2 <code>ticketsecurity</code> — Pluggable Regional Security &amp; Integrity</a></li>
+</ul>
+</li>
+<li><a href="#4-integration-with-document-series-87-audit-journal-86">4. 4. Integration with Document Series (<code>#87</code>) &amp; Audit Journal (<code>#86</code>)</a></li>
+<li><a href="#5-mandatory-regression-mutation-resistance-verification-protocol">5. 5. Mandatory Regression &amp; Mutation-Resistance Verification Protocol</a></li>
+<li><a href="#6-phased-scrum-implementation-roadmap">6. 6. Phased Scrum Implementation Roadmap</a></li>
 </ul>
 </div>
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph lead">
-<p>Architectural RFC &amp; Roadmap Specification for Sales Document Integrity, Pre-Calculated Denormalization, Immutable Storage (WORM), and Regression Verification Protocol.</p>
+<p>Authoritative architectural and functional specification for <strong>Immutable Ticket (Write-Once, Read-Many)</strong> in KriolOS POS. Defines the <code>ticket*</code> aggregate schema (<code>tickets</code>, <code>ticketlines</code>, <code>tickettaxes</code>, <code>ticketcustomers</code>, <code>ticketsecurity</code>), zero-recalculation reporting, pluggable regional security (<code>TicketSecurityProvider</code> SPI), and forward-compatible hooks for <a href="spec-document-series.html" class="xref page">Document Number Series (#87)</a> and <a href="spec-audit-journal.html" class="xref page">Audit Journal (#86)</a>.</p>
 </div>
 <hr>
 </div>
 </div>
 <div class="sect1">
-<h2 id="1-current-state-problem-statement"><a class="anchor" href="#1-current-state-problem-statement"></a>1. 1. Current State &amp; Problem Statement</h2>
+<h2 id="1-problem-statement-verified-current-state-audit"><a class="anchor" href="#1-problem-statement-verified-current-state-audit"></a>1. 1. Problem Statement &amp; Verified Current-State Audit</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Currently in legacy Openbravo POS / KriolOS POS:
-1. <strong>Dynamic Recalculation on the Fly</strong>:
-   - Finalized tickets/receipts do not persistently store all pre-calculated line amounts (e.g., price with tax inclusive, total taxes, breakdown per individual tax rate, discount subtotals).
-   - In multiple critical flows—such as analytical SQL queries, JasperReports execution, and receipt reprinting—totals and tax lines are recalculated dynamically from raw or current tax tables.
-2. <strong>Historical Vulnerability &amp; Audit Drift</strong>:
-   - If an administrator changes a tax percentage, product tax category, or customer exemption rate later, running a historical sales report or reprinting an archived receipt can yield different financial totals than those originally charged to the consumer.
-3. <strong>Missing Audit Snapshots</strong>:
-   - The system lacks an immutable snapshot capturing the full state of related entities at the moment of checkout (e.g., <code>ticket</code>, <code>ticketline</code>, <code>tickettaxes</code>, <code>ticketcustomers</code>).</p>
+<p>In legacy Openbravo POS / KriolOS POS (<code>db-changelog-v4_5.xml</code>), finalized sales tickets are <strong>not self-contained or immutable</strong>. Historical reads, receipt reprints, Close Cash, and JasperReports rely on live <code>JOIN`s against mutable master tables (`products</code>, <code>categories</code>, <code>taxes</code>, <code>taxcategories</code>, <code>customers</code>, <code>people</code>).</p>
+</div>
+<div class="sect2">
+<h3 id="1-1-verified-database-gaps-db-changelog-v4_5-xml"><a class="anchor" href="#1-1-verified-database-gaps-db-changelog-v4_5-xml"></a>1.1. 1.1 Verified Database Gaps (<code>db-changelog-v4_5.xml</code>)</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Table</th>
+<th class="tableblock halign-left valign-top">Current Columns</th>
+<th class="tableblock halign-left valign-top">Immutability Gaps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>receipts</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>id</code>, <code>money</code>, <code>datenew</code>, <code>attributes</code> (<code>BLOB</code>), <code>person</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Splits header metadata from <code>tickets</code>; stores no totals or terminal <code>host</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tickets</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>id</code>, <code>tickettype</code>, <code>ticketid</code>, <code>person</code>, <code>customer</code>, <code>status</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Missing <code>subtotal</code>, <code>tax_total</code>, <code>discount_total</code>, <code>total</code>, <code>articles_count</code>, <code>person_name</code>, <code>finalized_at</code>, and Document Series hooks (<code>doc_series_id</code>, <code>doc_type</code>, <code>doc_number</code>, <code>parent_ticket_id</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ticketlines</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ticket</code>, <code>line</code>, <code>product</code>, <code>attributesetinstance_id</code>, <code>units</code>, <code>price</code>, <code>taxid</code>, <code>attributes</code> (<code>BLOB</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Missing queryable product snapshot (<code>product_reference</code>, <code>product_code</code>, <code>product_name</code>, <code>product_category_id</code>, <code>product_category_name</code>, <code>product_pricebuy</code>, <code>product_is_service</code>), tax rule snapshot (<code>tax_name</code>, <code>tax_rate</code>, <code>tax_rate_cascade</code>, <code>tax_rate_order</code>), and pre-calculated amounts (<code>line_subtotal</code>, <code>line_tax</code>, <code>line_total</code>). Product name is buried inside XML <code>attributes</code> BLOB.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>taxlines</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>id</code>, <code>receipt</code>, <code>taxid</code>, <code>base</code>, <code>amount</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Does not follow <code>ticket*</code> naming; missing <code>tax_name</code>, <code>tax_category_id</code>, <code>tax_category_name</code>, <code>tax_rate</code>, <code>rate_cascade</code>, <code>rate_order</code>, <code>line_count</code>, and <code>total</code> (<code>base + amount</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>payments</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>id</code>, <code>receipt</code>, <code>payment</code>, <code>total</code>, <code>tip</code>, <code>transid</code>, <code>isprocessed</code>, <code>returnmsg</code>, <code>notes</code>, <code>tendered</code>, <code>cardname</code>, <code>voucher</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Already persists payment snapshot fields (kept as-is to avoid cash-drawer/voucher churn).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="1-2-verified-persistence-reporting-gaps"><a class="anchor" href="#1-2-verified-persistence-reporting-gaps"></a>1.2. 1.2 Verified Persistence &amp; Reporting Gaps</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong><code>DataLogicSales.java</code></strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>loadTicket()</code> / <code>loadLastTicket()</code> joins live <code>people.NAME</code>.</p>
+</li>
+<li>
+<p><code>setTicketData()</code> loads live <code>customers</code> via <code>findCustomerInfoExtById()</code> and joins live <code>taxes</code> (<code>FROM ticketlines L, taxes T WHERE L.TAXID = T.ID</code>), recalculating taxes on load instead of loading persisted tax summaries.</p>
+</li>
+<li>
+<p><code>saveTicket()</code> contains a legacy parameter-order defect in <code>UPDATE tickets SET STATUS = ? WHERE TICKETTYPE = 0 AND TICKETID = ?</code> (passing <code>ticketId</code> as param 1 and <code>ticketStatus</code> as param 2).</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong><code>FinancialReportServiceImpl.java</code> (Close Cash)</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>5 of 11 SQL queries join live <code>taxes</code>, <code>products</code>, <code>categories</code>, or <code>taxcategories</code> and recompute <code>(ticketlines.PRICE + ticketlines.PRICE * taxes.RATE) * ticketlines.UNITS</code>.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong><code>kriolos-opos-assets-reports/</code> (25+ <code>.bs</code> / <code>.jrxml</code> files)</strong>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Priority 1 (live tax rate / cost multiplication): <code>sales_closedproducts*</code>, <code>sales_categorysales*</code>, <code>sales_productsalesprofit*</code>, <code>sales_extproducts*</code>.</p>
+</li>
+<li>
+<p>Priority 2 (live tax/customer/supplier/user names): <code>sales_taxes</code>, <code>sales_saletaxes</code>, <code>sales_taxcatsales</code>, <code>customers_sales</code>, <code>customers_diary</code>, <code>suppliers_sales</code>, <code>usersales</code>, <code>epm_performance</code>.</p>
+</li>
+<li>
+<p>Priority 3 (charts): <code>sales_chart_*</code>.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
 </div>
 <hr>
 </div>
 </div>
+</div>
 <div class="sect1">
-<h2 id="2-target-architecture-write-once-read-many-worm"><a class="anchor" href="#2-target-architecture-write-once-read-many-worm"></a>2. 2. Target Architecture: Write Once, Read Many (WORM)</h2>
+<h2 id="2-core-architectural-principles-invariants"><a class="anchor" href="#2-core-architectural-principles-invariants"></a>2. 2. Core Architectural Principles &amp; Invariants</h2>
 <div class="sectionbody">
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p><strong>Pre-Calculated Line &amp; Header Persisted Values</strong>:</p>
+<p><strong>Write-Once, Read-Many (WORM) Fiscal Snapshot</strong>:
+Once finalized, every ticket freezes all calculated monetary amounts and all referenced master-data attributes (<code>product</code>, <code>category</code>, <code>tax</code>, <code>customer</code>, <code>cashier</code>) within the <code>ticket*</code> aggregate tables.</p>
+</li>
+<li>
+<p><strong>Zero Dependency on Mutable Master Tables for Historical Reads</strong>:
+Ticket loading, receipt reprinting, refunds, Close Cash, and historical reports <strong>must never</strong> depend on current values in <code>products</code>, <code>categories</code>, <code>taxes</code>, <code>taxcategories</code>, <code>customers</code>, or <code>people</code>. Reference IDs remain solely for traceability.</p>
+</li>
+<li>
+<p><strong><code>ticket*</code> Aggregate Table Family</strong>:
+All ticket-owned tables follow the <code>ticket*</code> naming standard:</p>
 <div class="ulist">
 <ul>
 <li>
-<p>Every line item (<code>ticketline</code>) and ticket header (<code>ticket</code>) must persistently store exact pre-calculated monetary values using <code>DECIMAL(19,4)</code> / <code>BigDecimal</code>:</p>
-<div class="ulist">
-<ul>
+<p><code>tickets</code> — Commercial &amp; financial header (Aggregate Root)</p>
+</li>
 <li>
-<p>Net Price, Tax Amount, Gross Price, Applied Discount, and Applied Tax Rate.</p>
+<p><code>ticketlines</code> — Immutable line items with product, cost, tax, and line totals</p>
+</li>
+<li>
+<p><code>tickettaxes</code> — Immutable tax summary per tax applied to the ticket (supersedes <code>taxlines</code>)</p>
+</li>
+<li>
+<p><code>ticketcustomers</code> — Immutable 1:0..1 customer snapshot at checkout</p>
+</li>
+<li>
+<p><code>ticketsecurity</code> — Pluggable integrity hashes, hash chains, and regional fiscal signatures (<code>1:N</code>)</p>
 </li>
 </ul>
 </div>
 </li>
-</ul>
-</div>
+<li>
+<p><strong>Decimal Precision</strong>:
+All new monetary columns use <code>DECIMAL(19,4)</code> and tax rates use <code>DECIMAL(10,6)</code> to prevent floating-point drift across H2, MariaDB/MySQL, PostgreSQL, and Derby.</p>
 </li>
 <li>
-<p><strong>Immutable Document Snapshot &amp; Hash Chaining</strong>:</p>
+<p><strong>Backward Compatibility &amp; Legacy Fallback</strong>:</p>
 <div class="ulist">
 <ul>
 <li>
-<p>Each completed sale transaction produces an immutable JSON snapshot payload.</p>
+<p><code>tickettaxes</code> is the primary tax summary table; <code>saveTicket()</code> dual-writes to legacy <code>taxlines</code> during migration so third-party custom reports do not break abruptly.</p>
 </li>
 <li>
-<p>Computes a cryptographic checksum (SHA-256) over the canonical payload.</p>
-</li>
-<li>
-<p>Supports forward-integration with Document Series (<code>spec-document-series.adoc</code>) and Audit Journal (<code>spec-audit-journal.adoc</code>).</p>
-</li>
-</ul>
-</div>
-</li>
-<li>
-<p><strong>Zero Recalculation on Reporting &amp; Reprinting</strong>:</p>
-<div class="ulist">
-<ul>
-<li>
-<p>Reports and receipt reprints query the pre-calculated persisted columns and snapshot payload directly, eliminating any dependence on dynamic tax master tables.</p>
+<p>Pre-migration rows (<code>NULL</code> snapshot columns) fall back gracefully via <code>COALESCE</code> in SQL and null-checks in <code>DataLogicSales</code>, supplemented by a Liquibase backfill changeset.</p>
 </li>
 </ul>
 </div>
@@ -457,7 +553,271 @@
 </div>
 </div>
 <div class="sect1">
-<h2 id="3-migration-verification-protocol-mandatory-requirement"><a class="anchor" href="#3-migration-verification-protocol-mandatory-requirement"></a>3. 3. Migration &amp; Verification Protocol (MANDATORY REQUIREMENT)</h2>
+<h2 id="3-target-ticket-data-model"><a class="anchor" href="#3-target-ticket-data-model"></a>3. 3. Target <code>ticket*</code> Data Model</h2>
+<div class="sectionbody">
+<div class="literalblock">
+<div class="content">
+<pre>@startuml
+entity "tickets" as tickets {
+  * id : VARCHAR(255) &lt;&lt;PK&gt;&gt;
+  --
+  * tickettype : INT
+  * ticketid : INT
+  money : VARCHAR(255)
+  datenew : TIMESTAMP
+  host : VARCHAR(255)
+  person : VARCHAR(255)
+  person_name : VARCHAR(255)
+  customer : VARCHAR(255)
+  * status : INT
+  -- Financial Totals --
+  subtotal : DECIMAL(19,4)
+  tax_total : DECIMAL(19,4)
+  discount_total : DECIMAL(19,4)
+  total : DECIMAL(19,4)
+  articles_count : DECIMAL(19,4)
+  currency_code : VARCHAR(8)
+  -- Document Series Hooks (#87) --
+  doc_series_id : VARCHAR(64)
+  doc_type : VARCHAR(32)
+  doc_number : VARCHAR(64)
+  parent_ticket_id : VARCHAR(255)
+  finalized_at : TIMESTAMP
+}
+
+entity "ticketlines" as ticketlines {
+  * ticket : VARCHAR(255) &lt;&lt;PK,FK&gt;&gt;
+  * line : INT &lt;&lt;PK&gt;&gt;
+  -- Product Snapshot --
+  product : VARCHAR(255)
+  product_reference : VARCHAR(255)
+  product_code : VARCHAR(255)
+  product_name : VARCHAR(255)
+  product_category_id : VARCHAR(255)
+  product_category_name : VARCHAR(255)
+  product_pricebuy : DECIMAL(19,4)
+  product_is_service : BOOLEAN
+  attributesetinstance_id : VARCHAR(255)
+  -- Pricing &amp; Tax Snapshot --
+  * units : DOUBLE
+  * price : DOUBLE
+  * taxid : VARCHAR(255)
+  tax_name : VARCHAR(255)
+  tax_category_id : VARCHAR(255)
+  tax_category_name : VARCHAR(255)
+  tax_rate : DECIMAL(10,6)
+  tax_rate_cascade : BOOLEAN
+  tax_rate_order : INT
+  line_subtotal : DECIMAL(19,4)
+  line_tax : DECIMAL(19,4)
+  line_total : DECIMAL(19,4)
+  attributes : BLOB
+}
+
+entity "tickettaxes" as tickettaxes {
+  * id : VARCHAR(255) &lt;&lt;PK&gt;&gt;
+  * ticket : VARCHAR(255) &lt;&lt;FK&gt;&gt;
+  --
+  * taxid : VARCHAR(255)
+  * tax_name : VARCHAR(255)
+  tax_category_id : VARCHAR(255)
+  tax_category_name : VARCHAR(255)
+  * tax_rate : DECIMAL(10,6)
+  * rate_cascade : BOOLEAN
+  rate_order : INT
+  * line_count : INT
+  * base : DECIMAL(19,4)
+  * amount : DECIMAL(19,4)
+  * total : DECIMAL(19,4)
+}
+
+entity "ticketcustomers" as ticketcustomers {
+  * ticket : VARCHAR(255) &lt;&lt;PK,FK&gt;&gt;
+  --
+  customer_id : VARCHAR(255)
+  searchkey : VARCHAR(255)
+  taxid : VARCHAR(255)
+  name : VARCHAR(255)
+  taxcategory_id : VARCHAR(255)
+  taxcategory_name : VARCHAR(255)
+  card : VARCHAR(255)
+  address : VARCHAR(255)
+  address2 : VARCHAR(255)
+  postal : VARCHAR(255)
+  city : VARCHAR(255)
+  region : VARCHAR(255)
+  country : VARCHAR(255)
+  email : VARCHAR(255)
+  phone : VARCHAR(255)
+  is_vip : BOOLEAN
+  discount : DECIMAL(10,6)
+}
+
+entity "ticketsecurity" as ticketsecurity {
+  * id : VARCHAR(255) &lt;&lt;PK&gt;&gt;
+  * ticket : VARCHAR(255) &lt;&lt;FK&gt;&gt;
+  --
+  * region_code : VARCHAR(16)
+  * scheme : VARCHAR(64)
+  * algorithm : VARCHAR(32)
+  * hash_value : VARCHAR(512)
+  prev_hash : VARCHAR(512)
+  key_version : VARCHAR(32)
+  signed_payload : TEXT
+  metadata_json : TEXT
+  * created_at : TIMESTAMP
+}
+
+tickets ||--o{ ticketlines
+tickets ||--o{ tickettaxes
+tickets ||--o| ticketcustomers
+tickets ||--o{ ticketsecurity
+tickets }o--o| tickets : parent_ticket_id
+@enduml</pre>
+</div>
+</div>
+<div class="sect2">
+<h3 id="3-1-tickettaxes-immutable-tax-summary-contract"><a class="anchor" href="#3-1-tickettaxes-immutable-tax-summary-contract"></a>3.1. 3.1 <code>tickettaxes</code> — Immutable Tax Summary Contract</h3>
+<div class="paragraph">
+<p>For <strong>every tax</strong> applied to a ticket, <code>tickettaxes</code> persists one immutable summary row that directly answers all fiscal and accounting questions without joining <code>taxes</code> or recomputing:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>What was the rate</strong>: <code>tax_rate</code> (<code>DECIMAL(10,6)</code>, e.g., <code>0.150000</code> for 15%).</p>
+</li>
+<li>
+<p><strong>How much this tax was applied to</strong>: <code>base</code> (<code>DECIMAL(19,4)</code> taxable net base) and <code>line_count</code> (<code>INT</code> count of ticket lines where this tax applied).</p>
+</li>
+<li>
+<p><strong>Calculated tax amount</strong>: <code>amount</code> (<code>DECIMAL(19,4)</code> exact tax charged).</p>
+</li>
+<li>
+<p><strong>Total for this tax</strong>: <code>total</code> (<code>DECIMAL(19,4)</code> = <code>base + amount</code>, gross total attributable to this tax).</p>
+</li>
+</ul>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. Example <code>tickettaxes</code> breakdown for a multi-tax ticket</caption>
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2858%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"><code>tax_name</code></th>
+<th class="tableblock halign-left valign-top"><code>tax_rate</code></th>
+<th class="tableblock halign-left valign-top"><code>line_count</code></th>
+<th class="tableblock halign-left valign-top"><code>base</code> (Applied To)</th>
+<th class="tableblock halign-left valign-top"><code>amount</code> (Tax)</th>
+<th class="tableblock halign-left valign-top"><code>total</code> (Gross)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>IVA Standard 15%</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>0.150000</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>100.0000</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>15.0000</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>115.0000</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>IVA Reduced 6%</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>0.060000</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>50.0000</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>3.0000</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>53.0000</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Exempt 0%</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>0.000000</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>20.0000</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>0.0000</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>20.0000</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Header consistency invariant:
+<code>tickets.subtotal = SUM(tickettaxes.base) = 170.0000</code>, <code>tickets.tax_total = SUM(tickettaxes.amount) = 18.0000</code>, <code>tickets.total = tickets.subtotal + tickets.tax_total = 188.0000</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="3-2-ticketsecurity-pluggable-regional-security-integrity"><a class="anchor" href="#3-2-ticketsecurity-pluggable-regional-security-integrity"></a>3.2. 3.2 <code>ticketsecurity</code> — Pluggable Regional Security &amp; Integrity</h3>
+<div class="paragraph">
+<p>All cryptographic hashes, hash chains, and country/region-specific fiscal signatures live in <code>ticketsecurity</code> (<code>1:N</code> with <code>tickets.id</code>, unique constraint on <code>(ticket, scheme)</code>), keeping <code>tickets</code> free of regional compliance bloat:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Core ships with a default <code>TicketSecurityProvider</code> implementation (<code>WormSha256SecurityProvider</code>, <code>region_code = "GLOBAL"</code>, <code>scheme = "WORM_SHA256"</code>, <code>algorithm = "SHA-256"</code>) reusing <code>com.openbravo.pos.domain.audit.DocumentIntegrityService</code> for canonical JSON serialization and deterministic SHA-256 hashing.</p>
+</li>
+<li>
+<p>Regional localization plugins (e.g., <code>kriolos-pos-l10n-pt-cv</code>) can register additional <code>TicketSecurityProvider</code> implementations via <code>ServiceLoader</code> for schemes such as <code>PT_SAFT_RSA</code>, <code>CV_EFATURA</code>, <code>FR_NF525</code>, <code>ES_VERIFACTU</code>, or <code>DE_TSE</code>, storing regional attributes (e.g., ATCUD, QR payload, authority receipt token) in <code>metadata_json</code>.</p>
+</li>
+</ul>
+</div>
+<hr>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="4-integration-with-document-series-87-audit-journal-86"><a class="anchor" href="#4-integration-with-document-series-87-audit-journal-86"></a>4. 4. Integration with Document Series (<code>#87</code>) &amp; Audit Journal (<code>#86</code>)</h2>
+<div class="sectionbody">
+<div class="literalblock">
+<div class="content">
+<pre>@startuml
+actor Cashier
+participant "TicketFinalizationService" as Svc
+participant "DocumentSeriesPort (#87)" as Series
+participant "TicketSnapshotBuilder" as Calc
+participant "TicketSecurityProvider SPI" as Sec
+participant "DataLogicSales (ACID TX)" as DB
+participant "AuditJournalPort (#86)" as Journal
+
+Cashier -&gt; Svc : finalizeTicket(command)
+Svc -&gt; Series : nextNumber(docType, terminalId)
+Series --&gt; Svc : DocumentNumberResult (optional until #87)
+Svc -&gt; Calc : buildImmutableSnapshot(ticket)
+Calc --&gt; Svc : TicketSnapshot (header, customer, lines, taxes)
+Svc -&gt; Sec : secure(snapshot)
+Sec --&gt; Svc : List&lt;TicketSecurityRecord&gt; (WORM_SHA256 + regional)
+Svc -&gt; DB : saveTicket(snapshot, securityRecords)
+note right of DB
+  Single ACID Transaction:
+  INSERT receipts, tickets, ticketcustomers,
+  ticketlines, tickettaxes, ticketsecurity,
+  payments (+ dual-write legacy taxlines)
+end note
+DB --&gt; Svc : COMMIT OK
+Svc -&gt; Journal : publish(TicketFinalizedEvent)
+@enduml</pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Document Number Series (<a href="spec-document-series.html" class="xref page">Specification: Robust Multi-Business, Multi-Region Document Number Series Architecture</a>)</strong>:
+<code>tickets</code> reserves <code>doc_series_id</code>, <code>doc_type</code>, <code>doc_number</code>, and <code>parent_ticket_id</code> (linking refunds/credit notes to the original ticket). Until <code>#87</code> is active, these columns remain nullable and <code>ticketsnum</code> continues uninterrupted.</p>
+</li>
+<li>
+<p><strong>Audit Journal (<a href="spec-audit-journal.html" class="xref page">Specification: Audit Journal &amp; Event Log Architecture</a>)</strong>:
+After <code>saveTicket</code> commits, an immutable Java 17 <code>record</code> (<code>TicketFinalizedEvent</code>) is published through a <code>TicketEventPublisher</code> SPI port (no-op default). When <code>#86</code> (<code>pos_journal</code>) is enabled, it subscribes and logs <code>Sales.TicketFinalized</code> / <code>Sales.TicketRefunded</code> referencing the <code>WORM_SHA256</code> hash stored in <code>ticketsecurity</code>.</p>
+</li>
+</ul>
+</div>
+<hr>
+</div>
+</div>
+<div class="sect1">
+<h2 id="5-mandatory-regression-mutation-resistance-verification-protocol"><a class="anchor" href="#5-mandatory-regression-mutation-resistance-verification-protocol"></a>5. 5. Mandatory Regression &amp; Mutation-Resistance Verification Protocol</h2>
 <div class="sectionbody">
 <div class="admonitionblock caution">
 <table>
@@ -467,134 +827,84 @@
 </td>
 <td class="content">
 <div class="paragraph">
-<p>This is a <strong>HIGH-IMPACT ARCHITECTURAL CHANGE</strong> requiring strict regression validation before and after schema/code alterations.</p>
+<p>This is a <strong>HIGH-IMPACT ARCHITECTURAL CHANGE</strong>. Every implementation phase must pass deterministic pre/post-migration validation with zero monetary drift.</p>
 </div>
 </td>
 </tr>
 </table>
 </div>
-<div class="paragraph">
-<p>The verification workflow must adhere to the following deterministic cycle:</p>
-</div>
-<div class="literalblock">
-<div class="content">
-<pre>@startuml
-start
-:1. Initial Database State;
-:2. Execute Pre-Test Suite;
-:3. Capture Financial Totals &amp; Report Outputs into JSON Artifacts;
-:4. Apply Database &amp; Code Changes (WORM, Pre-Calculated Fields);
-:5. Execute Post-Test Suite;
-:6. Deterministic JSON Diff Comparison (Pre-Test vs Post-Test);
-if (Discrepancy Detected?) then (yes)
-  :Fail Validation &amp; Rollback;
-  stop
-else (no)
-  :Approve Migration;
-  stop
-endif
-@enduml</pre>
-</div>
-</div>
-<div class="sect2">
-<h3 id="step-1-initial-database-data-baseline"><a class="anchor" href="#step-1-initial-database-data-baseline"></a>3.1. Step 1: Initial Database Data Baseline</h3>
-<div class="ulist">
-<ul>
+<div class="olist arabic">
+<ol class="arabic">
 <li>
-<p>Establish a standardized regression dataset containing complex sales scenarios:</p>
-<div class="ulist">
-<ul>
-<li>
-<p>Multi-tax orders (e.g., Standard VAT + Reduced VAT + Zero Rate).</p>
+<p><strong>Golden Baseline (<code>ImmutableTicketBaselineTest</code>)</strong>:
+Establishes deterministic expected totals (<code>subtotal</code>, <code>tax_total</code>, <code>total</code>), per-tax breakdown (<code>tax_rate</code>, <code>line_count</code>, <code>base</code>, <code>amount</code>, <code>total</code>), and canonical SHA-256 output for multi-tax retail tickets before schema/DAO changes.</p>
 </li>
 <li>
-<p>Mixed customer profiles (retail consumer, B2B tax-exempt, discounted).</p>
+<p><strong>Mutation-Resistance Contract Suite (Phase 5)</strong>:
+After <code>saveTicket()</code>, tests mutate <code>products.NAME</code>, <code>products.PRICEBUY</code>, <code>products.PRICESELL</code>, <code>products.CATEGORY</code>, <code>taxes.RATE</code>, <code>taxes.NAME</code>, <code>customers.NAME</code>, <code>customers.TAXID</code>, and <code>people.NAME</code>, then verify that <code>loadTicket()</code>, <code>FinancialReportServiceImpl</code>, and report SQL return <strong>100% unchanged</strong> original values.</p>
 </li>
-<li>
-<p>Split tenders (Cash, Card, Voucher) and partial returns/credit notes.</p>
-</li>
-</ul>
-</div>
-</li>
-</ul>
-</div>
-</div>
-<div class="sect2">
-<h3 id="step-2-pre-test-execution-snapshot-extraction"><a class="anchor" href="#step-2-pre-test-execution-snapshot-extraction"></a>3.2. Step 2: Pre-Test Execution &amp; Snapshot Extraction</h3>
-<div class="ulist">
-<ul>
-<li>
-<p>Run end-to-end sales reconciliation queries and JasperReports generation against the baseline.</p>
-</li>
-<li>
-<p>Serialize and export all resulting numbers into a structured JSON file:</p>
-<div class="listingblock">
-<div class="content">
-<pre class="highlightjs highlight"><code class="language-json hljs" data-lang="json">{
-  "test_run_timestamp": "2026-11-02T02:00:00Z",
-  "ticket_id": "c8a41234-...",
-  "expected_totals": {
-    "gross_total": 125.5000,
-    "net_total": 105.4600,
-    "tax_total": 20.0400
-  },
-  "tax_breakdown": [
-    { "tax_id": "001", "rate": 0.19, "base": 105.4600, "amount": 20.0400 }
-  ]
-}</code></pre>
-</div>
-</div>
-</li>
-</ul>
-</div>
-</div>
-<div class="sect2">
-<h3 id="step-3-execute-schema-engine-modifications"><a class="anchor" href="#step-3-execute-schema-engine-modifications"></a>3.3. Step 3: Execute Schema &amp; Engine Modifications</h3>
-<div class="ulist">
-<ul>
-<li>
-<p>Implement the pre-calculated columns, entities, and migration changesets.</p>
-</li>
-<li>
-<p>Introduce the WORM snapshot persistence engine.</p>
-</li>
-</ul>
-</div>
-</div>
-<div class="sect2">
-<h3 id="step-4-post-test-execution-json-comparison"><a class="anchor" href="#step-4-post-test-execution-json-comparison"></a>3.4. Step 4: Post-Test Execution &amp; JSON Comparison</h3>
-<div class="ulist">
-<ul>
-<li>
-<p>Execute the exact same scenarios on the updated engine.</p>
-</li>
-<li>
-<p>Compare the resulting JSON output against the pre-test JSON baseline:</p>
-<div class="ulist">
-<ul>
-<li>
-<p>Every net, tax, gross, and payment breakdown must match down to the exact decimal scale.</p>
-</li>
-<li>
-<p>Zero regression tolerance.</p>
-</li>
-</ul>
-</div>
-</li>
-</ul>
+</ol>
 </div>
 <hr>
 </div>
 </div>
-</div>
 <div class="sect1">
-<h2 id="4-integration-with-document-series-and-audit-journal"><a class="anchor" href="#4-integration-with-document-series-and-audit-journal"></a>4. 4. Integration with Document Series and Audit Journal</h2>
+<h2 id="6-phased-scrum-implementation-roadmap"><a class="anchor" href="#6-phased-scrum-implementation-roadmap"></a>6. 6. Phased Scrum Implementation Roadmap</h2>
 <div class="sectionbody">
-<div class="paragraph">
-<p>As specified in:
-* <code>spec-document-series.adoc</code>: Every finalized ticket binds to an official legal document number (e.g., <code>FT 2026/000142</code>).
-* <code>spec-audit-journal.adoc</code>: The immutable ticket creation event is logged into <code>pos_journal</code> with its canonical SHA-256 payload checksum.</p>
-</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 12.5%;">
+<col style="width: 12.5%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Phase</th>
+<th class="tableblock halign-left valign-top">Ticket</th>
+<th class="tableblock halign-left valign-top">Scope</th>
+<th class="tableblock halign-left valign-top">Deliverables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Phase 0</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KP-215</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specification &amp; Baseline</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Finalize this AsciiDoc specification and add <code>ImmutableTicketBaselineTest</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Phase 1</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KP-216</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Liquibase Schema &amp; Backfill</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add <code>db-changelog-v5_1_0.xml</code> extending <code>tickets</code> &amp; <code>ticketlines</code>, creating <code>tickettaxes</code>, <code>ticketcustomers</code>, <code>ticketsecurity</code>, and backfilling legacy rows.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Phase 2</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KP-217</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Domain &amp; Security SPI</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add Java 17 snapshot records, <code>TicketSecurityProvider</code> SPI + <code>WormSha256SecurityProvider</code>, <code>TicketFinalizedEvent</code>, and domain accessors.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Phase 3</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KP-218</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Persistence &amp; WORM Loading</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Update <code>DataLogicSales</code> (<code>saveTicket</code> with dual-write <code>taxlines</code> &amp; L754 fix; <code>loadTicket</code> / <code>setTicketData</code> with zero live joins + legacy fallback).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Phase 4</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KP-219</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Close Cash &amp; Core Reports</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Migrate <code>FinancialReportServiceImpl</code> and Priority 1 tax/sales/profit reports to <code>tickets</code>, <code>ticketlines</code>, <code>tickettaxes</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Phase 5</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>KP-220</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Remaining Reports &amp; Verification</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Migrate remaining reports and execute full Mutation-Resistance &amp; Golden Baseline verification suite.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </article>
