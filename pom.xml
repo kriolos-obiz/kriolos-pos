@@ -473,14 +473,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                         <useIncrementalCompilation>true</useIncrementalCompilation>
         
                         <compilerArgs>
-                            <!-- Enforces all standard Lint validation constraints on internal bytecode -->
-                            <arg>-Xlint:all</arg>
-                            <!-- Mutes the false-positive bootstrap warning caused by compiling Java 8 on a modern JDK -->
-                            <arg>-Xlint:-options</arg>
-                            <!-- Mutes unclaimed runtime annotation warnings (e.g. JUnit, @PluginMetadata) when AutoService is active -->
-                            <arg>-Xlint:-processing</arg>
-                            <!-- Mutes automatic-module warnings for third-party non-JPMS dependencies -->
-                            <arg>-Xlint:-requires-automatic</arg>
+                            <!--
+                                Deterministic JDK 17+ lint set compatible with -Werror across JDK 17, 21, and 25+.
+                                Avoids -Xlint:all moving-target categories added in newer JDKs (this-escape,
+                                JDK 18+ non-transient serial field checks on Swing JPanels, dangling-doc-comments).
+                            -->
+                            <arg>-Xlint:unchecked,rawtypes,deprecation,cast,divzero,empty,fallthrough,finally,overrides,path,static,try,varargs,dep-ann,missing-explicit-ctor,auxiliaryclass,classfile,exports,opens,module,removal,text-blocks</arg>
                             <arg>-Xmaxwarns</arg>
                             <arg>10000</arg>
                         </compilerArgs>

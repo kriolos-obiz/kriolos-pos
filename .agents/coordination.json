@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-138",
+        "ticket": "KP-249",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-249-jdk21-25-werror-compatibility",
+        "title": "Ensure -Werror and -Xlint compatibility across JDK 17, 21, and 25",
+        "description": "Replaced moving-target -Xlint:all in root pom.xml with an explicit, deterministic JDK 17+ -Xlint category set (unchecked, rawtypes, deprecation, cast, divzero, empty, fallthrough, finally, overrides, path, static, try, varargs, dep-ann, missing-explicit-ctor, auxiliaryclass, classfile, exports, opens, module, removal, text-blocks) so -Werror (failOnWarning=true) passes cleanly on JDK 17, JDK 21, and JDK 25+ without triggering post-JDK-17 Swing false positives (this-escape, JDK 18+ non-transient serial field checks, dangling-doc-comments). Verified full 34-module ./mvnw clean test-compile on both Temurin JDK 25.0.4 and Temurin JDK 17.0.12 (0 warnings, BUILD SUCCESS).",
+        "completed_at": "2026-12-28T15:02:35Z"
+      },
+      {
         "id": "TASK-137",
         "ticket": "KP-248",
         "agent": "antigravity",
