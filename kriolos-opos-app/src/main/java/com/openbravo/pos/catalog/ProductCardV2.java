@@ -12,6 +12,7 @@ import java.awt.Insets;
 import java.awt.RenderingHints;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Locale;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -229,7 +230,10 @@ public class ProductCardV2 extends JButton {
             Image scaled = scaleImage(item.getImage(), config.imageBoxSize(), config.imageBoxSize());
             imageLabel.setIcon(new ImageIcon(scaled));
         } else {
-            imageLabel.setText(extractInitials(item.getText()));
+            String initialsSource = (item.getName() != null && !item.getName().isBlank())
+                    ? item.getName()
+                    : stripHtmlTags(item.getText());
+            imageLabel.setText(extractInitials(initialsSource));
             imageLabel.setFont(config.fallbackFont());
             imageLabel.setForeground(UIManager.getColor("Label.disabledForeground") != null
                     ? UIManager.getColor("Label.disabledForeground")
@@ -241,7 +245,7 @@ public class ProductCardV2 extends JButton {
         JPanel textPanel = new JPanel(new BorderLayout(0, 2));
         textPanel.setOpaque(false);
 
-        JLabel nameLabel = new JLabel("<html><center>" + sanitizeHtml(item.getText()) + "</center></html>", CENTER);
+        JLabel nameLabel = new JLabel(formatCardLabelHtml(item.getText()), CENTER);
         nameLabel.setFont(config.titleFont());
         textPanel.add(nameLabel, BorderLayout.CENTER);
 
@@ -286,9 +290,38 @@ public class ProductCardV2 extends JButton {
         }
         String[] words = title.trim().split("\\s+");
         if (words.length == 1) {
-            return words[0].substring(0, Math.min(2, words[0].length())).toUpperCase();
+            return words[0].substring(0, Math.min(2, words[0].length())).toUpperCase(Locale.ROOT);
         }
-        return ("" + words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
+        return ("" + words[0].charAt(0) + words[1].charAt(0)).toUpperCase(Locale.ROOT);
+    }
+
+    private String formatCardLabelHtml(String text) {
+        if (text == null || text.isBlank()) {
+            return "";
+        }
+        String trimmed = text.trim();
+        if (trimmed.regionMatches(true, 0, "<html>", 0, 6)) {
+            String inner = trimmed.substring(6);
+            if (inner.length() >= 7 && inner.regionMatches(true, inner.length() - 7, "</html>", 0, 7)) {
+                inner = inner.substring(0, inner.length() - 7);
+            }
+            if (stripHtmlTags(inner).isBlank()) {
+                return "";
+            }
+            return "<html><center>" + inner + "</center></html>";
+        }
+        return "<html><center>" + sanitizeHtml(trimmed) + "</center></html>";
+    }
+
+    private String stripHtmlTags(String text) {
+        if (text == null) {
+            return "";
+        }
+        return text.replaceAll("<[^>]*>", " ")
+                .replace("&nbsp;", " ")
+                .replace("&amp;", "&")
+                .replaceAll("\\s+", " ")
+                .trim();
     }
 
     private String sanitizeHtml(String text) {

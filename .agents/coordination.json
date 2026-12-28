@@ -29,6 +29,24 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-142",
+        "ticket": "KP-253",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-253-catalog-card-html-rendering",
+        "title": "Render HTML display labels properly and extract placeholder initials from original product name in ProductCardV2",
+        "description": "Added original product name field to CatalogItem populated from ProductInfoExt.getName() in JCatalog.buildCatalogItem; updated ProductCardV2 to extract placeholder initials from the original name (with HTML-stripped fallback) and render custom Swing HTML display fragments via formatCardLabelHtml() (hiding empty <html> stubs while keeping plain text safely escaped); added ProductCardV2Test (4/4 passing, PMD 0 violations, -Werror 0 warnings, BUILD SUCCESS).",
+        "completed_at": "2026-12-28T19:15:30Z"
+      },
+      {
+        "id": "TASK-141",
+        "ticket": "KP-252",
+        "agent": "antigravity",
+        "branch": "refactor/KP-252-merge-printer-ticket-templates",
+        "title": "Merge Printer.Ticket.xml, Printer.Ticket.PT_CV.xml, and Printer.Ticket.PT_CV_1.xml into unified Printer.Ticket.xml",
+        "description": "Consolidated Printer.Ticket.xml, Printer.Ticket.PT_CV.xml, and Printer.Ticket.PT_CV_1.xml into a single unified 42-column localized Printer.Ticket.xml with 2-line item layout (42-col product name + 4/8/15/15 numeric row), clean Balance Due bold line, immutable $ticketSnapshot.taxes() summary, and no dummy QR/barcode debug lines; removed redundant Printer.Ticket.PT_CV.xml and Printer.Ticket.PT_CV_1.xml; updated PrinterTemplateTaxSummaryTest (22/22 passing, Liquibase migration tests 5/5 passing, BUILD SUCCESS).",
+        "completed_at": "2026-12-28T18:43:35Z"
+      },
+      {
         "id": "TASK-141",
         "ticket": "KP-252",
         "agent": "antigravity",

@@ -23,6 +23,7 @@ import java.awt.Image;
  * @author poolborges
  */
 public class CatalogItem {
+    private String name;
     private String text; 
     private String textTip;
     private String price;
@@ -42,6 +43,14 @@ public class CatalogItem {
         this.text = text;
         this.textTip = textTip;
         this.image = image;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getText() {

@@ -254,6 +254,7 @@ public class JCatalog extends JPanel implements ListSelectionListener, CatalogSe
                 : product.getName();
 
         CatalogItem item = new CatalogItem(title);
+        item.setName(product.getName());
         item.setTextTip(product.getTextTip());
 
         if (product.getImage() != null) {
