@@ -23,6 +23,7 @@ import com.openbravo.data.loader.DataRead;
 import com.openbravo.data.loader.SerializableRead;
 import com.openbravo.format.Formats;
 import com.openbravo.pos.customers.CustomerInfoExt;
+import com.openbravo.pos.docseries.DocumentType;
 import com.openbravo.pos.docseries.TicketReference;
 import com.openbravo.pos.config.AppConfig;
 import com.openbravo.basic.AppLocal;
@@ -826,6 +827,35 @@ public final class TicketInfo implements SerializableRead, Externalizable {
 
     public String printDocNumber() {
         return (docNumber != null && !docNumber.isBlank()) ? docNumber : printId();
+    }
+
+    /**
+     * Resolves the localized display title for this ticket's document type
+     * using {@link AppLocal} ({@code printer_messages} / {@code doc.type.<code>}).
+     * Transparently adapts to the active {@link java.util.Locale} and regional overrides
+     * (e.g. {@code en}, {@code pt}, {@code pt_CV}).
+     *
+     * @return localized document type title
+     */
+    public String printDocTypeTitle() {
+        String effectiveDocType = resolveEffectiveDocType();
+        String localized = AppLocal.getIntString("doc.type." + effectiveDocType);
+        if (localized != null && !localized.startsWith("**")) {
+            return localized;
+        }
+        return DocumentType.resolveAcronym(effectiveDocType);
+    }
+
+    private String resolveEffectiveDocType() {
+        if (docType != null && !docType.isBlank()) {
+            return docType.trim();
+        }
+        return switch (ticketType) {
+            case RECEIPT_REFUND -> DocumentType.SALE_CREDIT_NOTE.code();
+            case RECEIPT_PAYMENT -> DocumentType.TREASURY_RECEIPT.code();
+            case RECEIPT_PREVIEW -> DocumentType.SALE_TICKET_PREVIEW.code();
+            default -> DocumentType.SALE_INVOICE_RECEIPT.code();
+        };
     }
 
     public String getParentTicketId() {

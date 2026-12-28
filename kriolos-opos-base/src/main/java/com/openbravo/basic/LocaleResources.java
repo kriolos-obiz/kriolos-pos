@@ -41,6 +41,10 @@ class LocaleResources {
         return resource;
     }
 
+    public void clear() {
+        this.m_resources.clear();
+    }
+
     public void addBundleName(String bundlename) {
         ResourceBundle resource = getBundle(bundlename);
         if (resource != null) {

@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-140",
+        "ticket": "KP-251",
+        "agent": "antigravity",
+        "branch": "feature/KP-251-i18n-printer-templates",
+        "title": "Internationalize all Printer.*.xml templates via printer_messages bundles and TicketInfo.printDocTypeTitle()",
+        "description": "Registered dedicated printer_messages ResourceBundle in AppLocal (with LocaleResources.clear() on reload), auto-injected $msg (TemplateMessages delegating to AppLocal.getIntString) into Velocity via ScriptFactory.SpiScriptEngineAdapter, added TicketInfo.printDocTypeTitle() resolving doc.type.<docType> transparently across locales/regions, created printer_messages.properties (EN, Crowdin-tracked), printer_messages_pt.properties (PT), and printer_messages_pt_CV.properties (regional CV override), internationalized all 27 text-bearing Printer.*.xml templates, added Liquibase db-changelog-v5_3_3.xml (191 total changesets), and verified with H2/SQLite migration tests (5/5), PMD, -Werror, and multi-locale PrinterTemplateTaxSummaryTest (24/24 passing, BUILD SUCCESS).",
+        "completed_at": "2026-12-28T18:14:40Z"
+      },
+      {
         "id": "TASK-139",
         "ticket": "KP-250",
         "agent": "antigravity",

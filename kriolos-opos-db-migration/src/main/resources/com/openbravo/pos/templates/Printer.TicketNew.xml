@@ -20,11 +20,11 @@
 <output>
     <display>
         <line>
-            <text align="left" length="10">Total</text>
+            <text align="left" length="10">${msg.get("printer.line.total")}</text>
             <text align="right" length="10">${ticket.printTotal()}</text>
         </line>
         <line>
-            <text align="center" length="20">Thank you for your custom</text>
+            <text align="center" length="20">${msg.get("printer.footer.thankyoucustom")}</text>
         </line>
     </display>
     <ticket>
@@ -61,57 +61,57 @@
         </line>
         #end
         <line>
-            <text align="center" length="42">Printer.TicketNew</text>
+            <text align="center" length="42">${ticket.printDocTypeTitle()}</text>
         </line>
         <line></line>
         #if (${ticket.ticketType} == 0)
           <line>
-            <text align="left" length="15">Receipt:</text>
+            <text align="left" length="15">${msg.get("printer.doc.receipt")}</text>
             <text>${ticket.printDocNumber()}</text>
           </line>
         #end
         #if (${ticket.ticketType} == 1)
           <line>
-            <text align="left" length="15">Refund:</text>
+            <text align="left" length="15">${msg.get("printer.doc.refund")}</text>
             <text>${ticket.printDocNumber()}</text>
           </line>
         #end
         <line>
-            <text align="left" length="15">Date:</text>
+            <text align="left" length="15">${msg.get("printer.doc.date")}</text>
             <text>${ticket.printDate()}</text>
         </line>
         #if ($ticket.getCustomer())
           <line>
-            <text align="left" length="15">Customer:</text>
+            <text align="left" length="15">${msg.get("printer.customer.name")}</text>
             <text>${ticket.getCustomer().printName()}</text>
           </line>
           <line>
-            <text align="left" length="15">Account #:</text>
+            <text align="left" length="15">${msg.get("printer.customer.account")}</text>
             <text>${ticket.getCustomer().printTaxid()}</text>
           </line>
           <line>
-            <text align="left" length="15">Current Debt:</text>
+            <text align="left" length="15">${msg.get("printer.customer.debt")}</text>
             <text>${ticket.getCustomer().printCurDebt()}</text>
           </line>
         #end
 
         #if (${tickettext.place} != ${place})
         <line>
-           <text align="left" length="15">Table:</text>
+           <text align="left" length="15">${msg.get("printer.doc.table")}</text>
            <text>${place}</text>
         </line>
         #end
         
           <line>
-            <text align="left" length="15">Served by:</text>
+            <text align="left" length="15">${msg.get("printer.doc.servedby")}</text>
             <text>${ticket.printUser()}</text>
           </line>
           <line></line>
           <line>
-            <text align ="left" length="17">Item</text>
-            <text align ="right" length="8">Price</text>
-            <text align ="right" length="7">Qty</text>
-            <text align ="right" length="10">Amount</text>
+            <text align ="left" length="17">${msg.get("printer.line.item")}</text>
+            <text align ="right" length="8">${msg.get("printer.line.price")}</text>
+            <text align ="right" length="7">${msg.get("printer.line.qty")}</text>
+            <text align ="right" length="10">${msg.get("printer.line.amount")}</text>
           </line>
           <line>
             <text>------------------------------------------</text>
@@ -138,31 +138,31 @@
             <text>------------------------------------------</text>
         </line>
         <line>
-            <text>Items count: </text>
+            <text>${msg.get("printer.line.itemscount")}</text>
             <text align ="left" length="14">${ticket.printArticlesCount()}</text>
         </line>
         <line></line>
         <line size="1">
-            <text align ="left" length="16" bold="true">Total</text>
+            <text align ="left" length="16" bold="true">${msg.get("printer.line.total")}</text>
             <text align ="right" length="26" bold="true">${ticket.printTotal()}</text>
         </line>
     #foreach ($paymentline in $ticket.payments)
           #if ($paymentline.name == "cash")
             <line>
-              <text bold="true">Cash</text>
+              <text bold="true">${msg.get("printer.payment.cash")}</text>
             </line>
             <line>
-              <text align="left" length="22">Tendered:</text>
+              <text align="left" length="22">${msg.get("printer.payment.tendered")}</text>
               <text align ="right" length="20">${paymentline.printPaid()}</text>
             </line>
             <line>
-              <text align="left" length="22">Change:</text>
+              <text align="left" length="22">${msg.get("printer.payment.change")}</text>
               <text align ="right" length="20">${paymentline.printChange()}</text>
             </line>
           #end
           #if ($paymentline.name == "cashrefund")
             <line>
-              <text bold="true">Refund</text>
+              <text bold="true">${msg.get("printer.payment.refund")}</text>
             </line>
             <line>
               <text align ="right" length="42">${paymentline.printTotal()}</text>
@@ -170,31 +170,31 @@
           #end
           #if ($paymentline.name == "ccard")
             <line>
-              <text bold="true">Card</text>
+              <text bold="true">${msg.get("printer.payment.card")}</text>
           </line>
           <line>
             <text align ="right" length="42">${paymentline.printTotal()}</text>
           </line>
           <line>
-            <text align ="left" length="22">Card Number:</text>
+            <text align ="left" length="22">${msg.get("printer.payment.cardnumber")}</text>
             <text>${paymentline.printCardNumber()}</text>
           </line>
           <line>
-            <text align ="left" length="22">Expiration Date:</text>
+            <text align ="left" length="22">${msg.get("printer.payment.expdate")}</text>
             <text>${paymentline.printExpirationDate()}</text>
           </line>
           <line>
-            <text align ="left" length="22">Operation:</text>
+            <text align ="left" length="22">${msg.get("printer.payment.operation")}</text>
             <text>${paymentline.printTransactionID()}</text>
           </line>
           <line>
-            <text align ="left" length="22">Authorisation:</text>
+            <text align ="left" length="22">${msg.get("printer.payment.authorization")}</text>
             <text>${paymentline.printAuthorization()}</text>
          </line>
         #end
         #if ($paymentline.name == "ccardrefund")
             <line>
-                <text bold="true">Card Refund</text>
+                <text bold="true">${msg.get("printer.payment.cardrefund")}</text>
             </line>
             <line>
                 <text align ="right" length="42">${paymentline.printTotal()}</text>
@@ -203,7 +203,7 @@
         #if ($paymentline.name == "cheque")
             <line></line>
             <line>
-                <text bold="true">Cheque</text>
+                <text bold="true">${msg.get("printer.payment.cheque")}</text>
             </line>
             <line>
                 <text align ="right" length="42">${paymentline.printTotal()}</text>
@@ -212,7 +212,7 @@
         #if ($paymentline.name == "chequerefund")
             <line></line>
             <line>
-                <text bold="true">Cheque Refund</text>
+                <text bold="true">${msg.get("printer.payment.chequerefund")}</text>
             </line>
             <line>
             <text align ="right" length="42">${paymentline.printTotal()}</text>
@@ -221,7 +221,7 @@
         #if ($paymentline.name == "voucherin")
             <line></line>
             <line>
-                <text bold="true">Voucher</text>
+                <text bold="true">${msg.get("printer.payment.voucher")}</text>
             </line>
             <line>
                 <text align ="right" length="42">${paymentline.printTotal()}</text>
@@ -230,7 +230,7 @@
         #if ($paymentline.name == "voucherout")
             <line></line>
             <line>
-            <text bold="true">Note Refund</text>
+            <text bold="true">${msg.get("printer.payment.voucherrefund")}</text>
             </line>
             <line>
                 <text align ="right" length="42">${paymentline.printTotal()}</text>
@@ -239,7 +239,7 @@
         #if ($paymentline.name == "free")
             <line></line>
             <line>
-                <text bold="true">Free</text>
+                <text bold="true">${msg.get("printer.payment.free")}</text>
             </line>
             <line>
                 <text align ="right" length="42">${paymentline.printTotal()}</text>
@@ -248,7 +248,7 @@
         #if ($paymentline.name == "debt")
             <line></line>
             <line>
-                <text bold="true">On Account</text>
+                <text bold="true">${msg.get("printer.payment.debt")}</text>
             </line>
             <line>
                 <text align ="right" length="42">${paymentline.printTotal()}</text>
@@ -257,11 +257,11 @@
     #end
         <line></line>
         <line>
-            <text align ="left" bold="true" length="16">Nett of Tax:</text>
+            <text align ="left" bold="true" length="16">${msg.get("printer.line.nettoftax")}</text>
             <text align ="right" length="26">${ticket.printSubTotal()}</text>
         </line>
         <line>
-            <text align ="left" length="16">Taxes:</text>
+            <text align ="left" length="16">${msg.get("printer.line.taxeslabel")}</text>
             <text align ="right" length="26">${ticket.printTax()}</text>
         </line>
         #foreach ($taxinfo in $taxes)

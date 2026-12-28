@@ -21,50 +21,50 @@
 
     <display>
         <line>
-            <text align="left" length="10">Order sent to Kitchen</text>
+            <text align="left" length="10">${msg.get("printer.kitchen.sent")}</text>
             <text align="right" length="10">${ticket.printTotal()}</text>
         </line>
         <line>
-            <text align="center" length="20">Thank you.</text>
+            <text align="center" length="20">${msg.get("printer.footer.thankyou")}</text>
         </line>
     </display>
 
     <ticket printer = "2">
         <line></line>
         <line></line>
-        <line size = "1"><text bold = "true" align="center" length="42">Kitchen Order</text></line>
+        <line size = "1"><text bold = "true" align="center" length="42">${msg.get("printer.kitchen.title")}</text></line>
         <line></line>
         <line>
-            <text align="left" length="15">Receipt:</text>
+            <text align="left" length="15">${msg.get("printer.doc.receipt")}</text>
             <text>${ticket.printDocNumber()}</text>
         </line>
         <line>
-            <text align="left" length="15">Date:</text>
+            <text align="left" length="15">${msg.get("printer.doc.date")}</text>
             <text>${ticket.printDate()}</text>
         </line>
 
     #if ($ticket.getCustomer())
         <line>
-            <text align="left" length="15">Customer:</text>
+            <text align="left" length="15">${msg.get("printer.customer.name")}</text>
             <text>${ticket.getCustomer().getName()}</text>
         </line>
         <line>
             <text align="left" length="15"></text>
-            <text align="left" length="15">Account #:</text>
+            <text align="left" length="15">${msg.get("printer.customer.account")}</text>
             <text>${ticket.getCustomer().getTaxid()}</text>
         </line>
     #end
 
         #if (${tickettext.place} != ${place})
             <line>
-                <text align="left" length="15">Table:</text>
+                <text align="left" length="15">${msg.get("printer.doc.table")}</text>
                 <text>${place}</text>
             </line>
         #end
         
         <line></line>
         <line>
-            <text align ="left" length="17">Item</text>
+            <text align ="left" length="17">${msg.get("printer.line.item")}</text>
             <text align ="right" length="5"></text>
         </line>
         <line>
@@ -95,7 +95,7 @@
             <text>------------------------------------------</text>
         </line>
         <line>
-            <text align="left" length="15">Server:</text>
+            <text align="left" length="15">${msg.get("printer.doc.server")}</text>
             <text>${ticket.printUser()}</text>
         </line>
 

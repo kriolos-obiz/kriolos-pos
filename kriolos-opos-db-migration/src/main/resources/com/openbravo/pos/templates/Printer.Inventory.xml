@@ -24,34 +24,34 @@
         <line><text align="center" length="42">You can change Printer.Inventory template</text></line>
         <line><text align="center" length="42">in the Resources panel</text></line>
         <line></line>
-        <line><text align="center" bold="true" length="42">Inventory Record</text></line>
+        <line><text align="center" bold="true" length="42">${msg.get("printer.inventory.title")}</text></line>
         <line>
-            <text align ="left" bold="true" length="12">Date : </text>
+            <text align ="left" bold="true" length="12">${msg.get("printer.doc.date")}</text>
 	<text align ="left" length="30">${inventoryrecord.printDate()}</text></line>
-        <line><text  align ="left" bold="true" length="12">Reason : </text>
+        <line><text  align ="left" bold="true" length="12">${msg.get("printer.inventory.reason")}</text>
 	<text align ="left" length="30">${inventoryrecord.printReason()}</text></line>
-        <line><text  align ="left" bold="true" length="12">User : </text>
+        <line><text  align ="left" bold="true" length="12">${msg.get("printer.doc.userlabel")}</text>
 	<text align ="left" length="30">${inventoryrecord.printUser()}</text></line>
-        <line><text  align ="left" bold="true" length="12">Location : </text>
+        <line><text  align ="left" bold="true" length="12">${msg.get("printer.inventory.location")}</text>
 	<text align ="left" length="30">${inventoryrecord.printLocation()}</text></line>
-        <line><text  align ="left" bold="true" length="12">Supplier : </text> 
+        <line><text  align ="left" bold="true" length="12">${msg.get("printer.inventory.supplier")}</text> 
 	<text align ="left" length="30">${inventoryrecord.printSupplier()}</text></line>
-        <line><text align ="left" bold="true" length="12">Document : </text>
+        <line><text align ="left" bold="true" length="12">${msg.get("printer.inventory.document")}</text>
 	<text align ="left" length="30">${inventoryrecord.printSupplierDoc()}</text></line>
 
         <line size="1">
             #if ($inventoryrecord.isInput())
-                <text align ="center" bold="true" length="42">In</text>
+                <text align ="center" bold="true" length="42">${msg.get("printer.inventory.in")}</text>
             #else
-                <text align ="center" bold="true" length="42">Out</text>
+                <text align ="center" bold="true" length="42">${msg.get("printer.inventory.out")}</text>
             #end
         </line>
         <line></line>    
         <line>
-            <text align ="left" bold="true" length="17">Item</text>
-            <text align ="right" bold="true" length="10">Price</text>
-            <text align ="right" bold="true" length="5">Qty</text>
-            <text align ="right" bold="true" length="10">Amount</text>
+            <text align ="left" bold="true" length="17">${msg.get("printer.line.item")}</text>
+            <text align ="right" bold="true" length="10">${msg.get("printer.line.price")}</text>
+            <text align ="right" bold="true" length="5">${msg.get("printer.line.qty")}</text>
+            <text align ="right" bold="true" length="10">${msg.get("printer.line.amount")}</text>
         </line>      
         <line>
             <text>------------------------------------------</text>
@@ -70,11 +70,11 @@
         <line><text>------------------------------------------</text></line>   
         <line></line>
         <line>
-            <text align ="left" bold="true" length="27">Totals :</text>
+            <text align ="left" bold="true" length="27">${msg.get("printer.line.totalslabel")}</text>
             <text align ="right" bold="true" length="5">${inventoryrecord.printTotalArticles()}</text>
             <text align ="right" bold="true" length="10">${inventoryrecord.printSubTotal()}</text>
         </line>
         <line></line>            
-        <line><text align="center" length="42">Please keep this ticket</text></line>   
+        <line><text align="center" length="42">${msg.get("printer.footer.keepticket")}</text></line>   
     </ticket>
 </output>

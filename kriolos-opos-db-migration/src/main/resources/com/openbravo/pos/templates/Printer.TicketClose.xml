@@ -21,11 +21,11 @@
     <display>
     #foreach ($paymentline in $ticket.payments)
             <line>
-              <text align="left" length="8">Given:</text>
+              <text align="left" length="8">${msg.get("printer.payment.given")}</text>
               <text align ="right" length="12">${paymentline.printPaid()}</text>
             </line>
             <line>
-              <text align="left" length="8">Change:</text>
+              <text align="left" length="8">${msg.get("printer.payment.change")}</text>
               <text align ="right" length="12">${paymentline.printChange()}</text>
             </line>
     #end

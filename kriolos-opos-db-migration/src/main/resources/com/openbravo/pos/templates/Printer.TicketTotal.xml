@@ -20,11 +20,11 @@
 <output>   
     <display>
         <line>
-            <text align="left" length="8">Total:</text>
+            <text align="left" length="8">${msg.get("printer.line.totallabel")}</text>
             <text align="right" length="12">${ticket.printTotal()}</text>
         </line>
         <line>
-           <text align="center" length="20">Thank You for your custom</text>
+           <text align="center" length="20">${msg.get("printer.footer.thankyoucustom")}</text>
         </line>
     </display>
 </output>

@@ -22,25 +22,25 @@
         <image>Printer.Ticket.Logo</image>
         <line></line>
         <line></line>
-        <line size="1"><text align="center" length="42" bold="true">Partial Cash Report</text></line>
+        <line size="1"><text align="center" length="42" bold="true">${msg.get("printer.cash.partial.title")}</text></line>
         <line></line>
 
 <!-- START OF SEQUENCE DETAIL -->
-        <line><text length="18" bold="true">Run by:</text><text>${payments.printUser()}</text></line>
-        <line><text length="18" bold="true">Terminal:</text><text>${payments.printHost()}</text></line>    
-        <line><text length="18" bold="true">Sequence:</text><text>${payments.printSequence()}</text></line> 
-        <line><text length="18" bold="true">Start Date:</text><text>${payments.printDateStart()}</text></line>  
-        <line><text length="18" bold="true">End Date:</text><text>${payments.printDateEnd()}</text></line>  
+        <line><text length="18" bold="true">${msg.get("printer.cash.runby")}</text><text>${payments.printUser()}</text></line>
+        <line><text length="18" bold="true">${msg.get("printer.doc.terminal")}</text><text>${payments.printHost()}</text></line>    
+        <line><text length="18" bold="true">${msg.get("printer.doc.sequence")}</text><text>${payments.printSequence()}</text></line> 
+        <line><text length="18" bold="true">${msg.get("printer.cash.startdate")}</text><text>${payments.printDateStart()}</text></line>  
+        <line><text length="18" bold="true">${msg.get("printer.cash.enddate")}</text><text>${payments.printDateEnd()}</text></line>  
         <line></line> 
 <!-- END OF SEQUENCE DETAIL -->
 
 <!-- START OF SALES -->
-        <line size="1"><text align="center" length="42" bold="true">Sales</text></line>
+        <line size="1"><text align="center" length="42" bold="true">${msg.get("printer.cash.sales")}</text></line>
         <line>
-            <text align ="left" length="16" bold="true">Name</text>
-            <text align ="right" length="6" bold="true">Sold</text>
-            <text align ="right" length="10" bold="true">Net</text>
-            <text align ="right" length="10" bold="true">Total</text>
+            <text align ="left" length="16" bold="true">${msg.get("printer.cash.name")}</text>
+            <text align ="right" length="6" bold="true">${msg.get("printer.cash.sold")}</text>
+            <text align ="right" length="10" bold="true">${msg.get("printer.cash.net")}</text>
+            <text align ="right" length="10" bold="true">${msg.get("printer.line.total")}</text>
         </line>
         <line><text>------------------------------------------</text></line>
             #foreach ($line in $payments.getProductSalesLines())
@@ -53,7 +53,7 @@
             #end
         <line><text>------------------------------------------</text></line>
         <line>
-                    <text align ="left" length="16" bold="true">Total</text>
+                    <text align ="left" length="16" bold="true">${msg.get("printer.line.total")}</text>
                     <text align ="right" length="6" bold="true">${payments.printProductSalesTotalUnits()}</text>
                     <text align ="right" length="10" bold="true">${payments.printSalesBase()}</text>
                     <text align ="right" length="10" bold="true">${payments.printProductSalesTotal()}</text>
@@ -62,12 +62,12 @@
 <!-- END OF SALES SUMMARY -->
 
 <!-- START OF CATEGORIES SUMMARY -->
-        <line size="1"><text align="center" length="42" bold="true">Product Categories</text></line>
+        <line size="1"><text align="center" length="42" bold="true">${msg.get("printer.cash.categories")}</text></line>
         <line>
-            <text align ="left" length="16" bold="true">Name</text>
-            <text align ="right" length="6" bold="true">Sold</text>
+            <text align ="left" length="16" bold="true">${msg.get("printer.cash.name")}</text>
+            <text align ="right" length="6" bold="true">${msg.get("printer.cash.sold")}</text>
             <text align ="right" length="10" bold="true"></text>
-            <text align ="right" length="10" bold="true">Total</text>
+            <text align ="right" length="10" bold="true">${msg.get("printer.line.total")}</text>
         </line>
         <line><text>------------------------------------------</text></line>
             #foreach ($line in $payments.getCategorySalesLines())
@@ -79,7 +79,7 @@
                 </line>
             #end
         <line><text>------------------------------------------</text></line>
-        <line><text align ="left" length="16" bold="true">Total</text>
+        <line><text align ="left" length="16" bold="true">${msg.get("printer.line.total")}</text>
             <text align ="right" length="6" bold="true">${payments.printCategorySalesTotalUnits()}</text>
             <text align ="right" length="10" bold="true"></text>
             <text align ="right" length="10" bold="true">${payments.printCategorySalesTotal()}</text>
@@ -88,12 +88,12 @@
 <!-- END OF CATEGORIES SUMMARY -->
 
 <!-- START OF VOIDS -->
-        <line size="1"><text align="center" length="42" bold="true">Line Voids</text></line>
+        <line size="1"><text align="center" length="42" bold="true">${msg.get("printer.cash.linevoids")}</text></line>
         <line>
-            <text align ="left" length="6" bold="true">Tkt</text>
-            <text align ="left" length="12" bold="true">User</text>
-            <text align ="left" length="19" bold="true">Product</text>
-            <text align ="right" length="5" bold="true">Total</text>
+            <text align ="left" length="6" bold="true">${msg.get("printer.cash.tkt")}</text>
+            <text align ="left" length="12" bold="true">${msg.get("printer.doc.user")}</text>
+            <text align ="left" length="19" bold="true">${msg.get("printer.cash.product")}</text>
+            <text align ="right" length="5" bold="true">${msg.get("printer.line.total")}</text>
         </line>
         <line><text>------------------------------------------</text></line>
             #foreach ($line in $payments.getRemovedProductLines())
@@ -110,10 +110,10 @@
 <!-- END OF VOIDS -->
 
 <!-- START OF NO SALES -->
-        <line size="1"><text align="center" length="42" bold="true">No Sales</text></line>	
+        <line size="1"><text align="center" length="42" bold="true">${msg.get("printer.cash.nosales")}</text></line>	
         <line>
-            <text align ="left" length="34" bold="true">User</text>
-            <text align ="right" length="8" bold="true">Ticket</text>
+            <text align ="left" length="34" bold="true">${msg.get("printer.doc.user")}</text>
+            <text align ="right" length="8" bold="true">${msg.get("printer.cash.ticket")}</text>
         </line>
         <line><text>------------------------------------------</text></line>
             #foreach ($line in $payments.getDrawerOpenedLines())
@@ -127,12 +127,12 @@
 <!-- END OF NO SALES -->
 
 <!-- START OF TAXES ANALYSIS -->
-        <line size="1"><text align="center" length="42" bold="true">Taxes</text></line>
+        <line size="1"><text align="center" length="42" bold="true">${msg.get("printer.line.taxes")}</text></line>
         <line>
-            <text align ="left" length="12" bold="true">Name</text>
-            <text align ="right" length="10" bold="true">Net</text>	
-            <text align ="right" length="10" bold="true">Gross</text>
-            <text align ="right" length="10" bold="true">Total</text>
+            <text align ="left" length="12" bold="true">${msg.get("printer.cash.name")}</text>
+            <text align ="right" length="10" bold="true">${msg.get("printer.cash.net")}</text>	
+            <text align ="right" length="10" bold="true">${msg.get("printer.cash.gross")}</text>
+            <text align ="right" length="10" bold="true">${msg.get("printer.line.total")}</text>
         </line>
         <line><text>------------------------------------------</text></line>
             #foreach ($line in $payments.getSaleLines())
@@ -149,10 +149,10 @@
 <!-- END OF TAXES ANALYSIS -->
 
 <!-- START OF PAYMENTS -->
-        <line size="1"><text align="center" length="42" bold="true">Payments</text></line>
+        <line size="1"><text align="center" length="42" bold="true">${msg.get("printer.cash.payments")}</text></line>
         <line>
-            <text align ="left" length="32" bold="true">Type</text>
-            <text align ="right" length="10" bold="true">Total</text>
+            <text align ="left" length="32" bold="true">${msg.get("printer.cash.type")}</text>
+            <text align ="right" length="10" bold="true">${msg.get("printer.line.total")}</text>
         </line>
         <line><text>------------------------------------------</text></line> 
             #foreach ($line in $payments.getPaymentLines())
@@ -164,7 +164,7 @@
             #end
         <line><text>------------------------------------------</text></line>
         <line>
-            <text align ="left" length="30" bold="true">Total</text>
+            <text align ="left" length="30" bold="true">${msg.get("printer.line.total")}</text>
             <text align ="right" length="12" bold="true">${payments.printPaymentsTotal()}</text>
         </line>
         <line></line>
@@ -172,24 +172,24 @@
 
 <!-- START OF TOTALS SUMMARY -->
         <line><text>******************************************</text></line>
-        <line size="1"><text align="center" length="42" bold="true">SUMMARY</text></line>
+        <line size="1"><text align="center" length="42" bold="true">${msg.get("printer.cash.summary")}</text></line>
         <line><text>******************************************</text></line>
-        <line><text align ="left" length="30" bold="true">Tickets</text>
+        <line><text align ="left" length="30" bold="true">${msg.get("printer.cash.tickets")}</text>
             <text align ="right" length="12" bold="true">${payments.printSales()}</text>
         </line>                
-        <line><text align ="left" length="30" bold="true">Ticket Lines</text>
+        <line><text align ="left" length="30" bold="true">${msg.get("printer.cash.ticketlines")}</text>
             <text align ="right" length="12" bold="true">${payments.printProductSalesRows()}</text>
         </line>
-        <line><text align ="left" length="30" bold="true">Payments</text>
+        <line><text align ="left" length="30" bold="true">${msg.get("printer.cash.payments")}</text>
             <text align ="right" length="12" bold="true">${payments.printPayments()}</text>
         </line>      
-        <line><text align ="left" length="30" bold="true">Net Sales</text>
+        <line><text align ="left" length="30" bold="true">${msg.get("printer.cash.netsales")}</text>
             <text align ="right" length="12" bold="true">${payments.printSalesBase()}</text>
         </line>
-        <line><text align ="left" length="30" bold="true">Tax</text>
+        <line><text align ="left" length="30" bold="true">${msg.get("printer.line.tax")}</text>
             <text align ="right" length="12" bold="true">${payments.printSalesTaxes()}</text>
         </line>
-        <line><text align ="left" length="30" bold="true">Gross Sales</text>
+        <line><text align ="left" length="30" bold="true">${msg.get("printer.cash.grosssales")}</text>
             <text align ="right" length="12" bold="true">${payments.printSalesTotal()}</text>
         </line>        
 <!-- END OF TOTALS SUMMARY -->
