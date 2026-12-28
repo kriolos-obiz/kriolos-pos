@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-145",
+        "ticket": "KP-256",
+        "agent": "antigravity",
+        "branch": "feat/KP-256-config-locale-legacy-vs-spi",
+        "title": "Add Legacy vs SPI mode selector and LocalizationProvider SPI discovery to JPanelConfigLocale and SystemSettings",
+        "description": "Added Legacy vs SPI mode radio buttons (kriolos:config:locale:mode-legacy / mode-spi) and dynamic LocalizationProvider SPI dropdown (kriolos:config:locale:spi-provider via PluginManager.getPluginsByService) to JPanelConfigLocale, automatically disabling all legacy inputs in SPI mode and disabling the SPI selector in Legacy mode; persisted locale.provider.mode and locale.provider.spi.id; wired SystemSettings.applySpiLocalization() to apply provider locale, AppLocal.reload(), and all Formats.set*Formatter() instances on startup and logout reloadInitPhase(); added EN/PT i18n keys and verified with ConfigPanelsTest + SystemSettingsTest (5/5 passing, PMD 0 violations, -Werror 0 warnings, BUILD SUCCESS).",
+        "completed_at": "2026-12-28T23:20:40Z"
+      },
+      {
         "id": "TASK-144",
         "ticket": "KP-255",
         "agent": "antigravity",

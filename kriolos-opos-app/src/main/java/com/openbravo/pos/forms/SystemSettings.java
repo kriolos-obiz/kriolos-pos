@@ -21,6 +21,8 @@ import com.openbravo.basic.AppLocal;
 import com.openbravo.format.Formats;
 import com.openbravo.pos.config.AppConfig;
 import com.openbravo.pos.spi.config.BootstrapConfig;
+import com.openbravo.pos.spi.core.PluginManager;
+import com.openbravo.pos.spi.localization.LocalizationProvider;
 import com.openbravo.pos.ui.api.POSThemeManager;
 import java.util.IllformedLocaleException;
 import java.util.Locale;
@@ -32,10 +34,16 @@ import java.util.logging.Logger;
 /**
  * Applies runtime system settings (locale, i18n bundles, number/date formats, and UI theme)
  * from {@link BootstrapConfig} during startup and logout reload phases.
+ * Supports both manual Legacy configuration and {@link LocalizationProvider} SPI mode.
  *
  * @author KriolOS POS
  */
 public class SystemSettings {
+
+    public static final String KEY_LOCALE_PROVIDER_MODE = "locale.provider.mode";
+    public static final String KEY_LOCALE_SPI_ID = "locale.provider.spi.id";
+    public static final String MODE_LEGACY = "legacy";
+    public static final String MODE_SPI = "spi";
 
     private static final Logger LOGGER = Logger.getLogger(SystemSettings.class.getName());
 
@@ -43,8 +51,10 @@ public class SystemSettings {
         if (config == null) {
             return;
         }
-        applyLocale(config);
-        applyFormats(config);
+        if (!applySpiLocalization(config)) {
+            applyLocale(config);
+            applyFormats(config);
+        }
         applyPosTheme(config.getUiTheme());
     }
 
@@ -52,11 +62,72 @@ public class SystemSettings {
         applySystemProperties((BootstrapConfig) config);
     }
 
+    /**
+     * Applies localization and formatters from the configured {@link LocalizationProvider} SPI
+     * when {@code locale.provider.mode=spi}.
+     *
+     * @param config bootstrap configuration
+     * @return {@code true} if an SPI provider was resolved and applied, {@code false} to fall back to legacy mode
+     */
+    public static boolean applySpiLocalization(BootstrapConfig config) {
+        if (config == null) {
+            return false;
+        }
+        String mode = readConfigValue(config, KEY_LOCALE_PROVIDER_MODE);
+        if (!MODE_SPI.equalsIgnoreCase(mode != null ? mode.trim() : "")) {
+            return false;
+        }
+        String spiId = readConfigValue(config, KEY_LOCALE_SPI_ID);
+        if (spiId == null || spiId.isBlank()) {
+            LOGGER.log(Level.WARNING, "SPI localization mode enabled but no provider ID configured; falling back to legacy");
+            return false;
+        }
+
+        LocalizationProvider provider = PluginManager.getInstance()
+                .getInstanceById(LocalizationProvider.class, spiId.trim());
+        if (provider == null) {
+            LOGGER.log(Level.WARNING, "Configured LocalizationProvider SPI not found: {0}; falling back to legacy", spiId);
+            return false;
+        }
+
+        applyLocalizationProvider(provider);
+        return true;
+    }
+
+    /**
+     * Applies a resolved {@link LocalizationProvider} directly to {@link Locale},
+     * {@link AppLocal}, and {@link Formats}.
+     *
+     * @param provider the active localization provider
+     */
+    public static void applyLocalizationProvider(LocalizationProvider provider) {
+        if (provider == null) {
+            return;
+        }
+        Locale spiLocale = provider.getLocale();
+        if (spiLocale != null) {
+            Locale.setDefault(spiLocale);
+            Formats.setLocale(spiLocale);
+        }
+        AppLocal.reload();
+
+        Formats.setIntegerFormatter(provider.getIntegerFormatter());
+        Formats.setDoubleFormat(provider.getDoubleFormatter());
+        Formats.setCurrencyFormat(provider.getCurrencyFormatter());
+        Formats.setPercentFormatter(provider.getPercentFormatter());
+        Formats.setDateFormat(provider.getDateFormatter());
+        Formats.setTimeFormatter(provider.getTimeFormatter());
+        Formats.setDateTimeFormatter(provider.getDateTimeFormatter());
+    }
+
     public static void applyLocale(BootstrapConfig config) {
         if (config == null) {
             return;
         }
-        resolveConfiguredLocale(config).ifPresent(Locale::setDefault);
+        resolveConfiguredLocale(config).ifPresent(locale -> {
+            Locale.setDefault(locale);
+            Formats.setLocale(locale);
+        });
         AppLocal.reload();
     }
 
@@ -94,11 +165,10 @@ public class SystemSettings {
     }
 
     /**
-     * Reads a property from the persisted config file first for JVM-shadowed keys
-     * such as {@code user.language} / {@code user.country}, avoiding accidental shadowing
-     * by {@link System#getProperty(String)}.
+     * Reads a property from the persisted config file first for keys that may be
+     * shadowed by JVM system properties (e.g. {@code user.language} / {@code user.country}).
      */
-    private static String readConfigValue(BootstrapConfig config, String key) {
+    public static String readConfigValue(BootstrapConfig config, String key) {
         if (config instanceof LegacyBootstrapConfiguration legacy) {
             Properties props = legacy.getProperties();
             if (props != null) {

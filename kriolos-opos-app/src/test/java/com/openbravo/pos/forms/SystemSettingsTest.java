@@ -25,6 +25,7 @@ import java.awt.Container;
 import java.io.File;
 import java.util.Locale;
 import javax.swing.JComboBox;
+import javax.swing.JRadioButton;
 import javax.swing.SwingUtilities;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -104,13 +105,93 @@ class SystemSettingsTest {
         });
     }
 
+    @Test
+    @DisplayName("JPanelConfigLocale toggles Legacy vs SPI controls, lists SPI providers, and persists selection (KP-256)")
+    void configLocalePanelTogglesLegacyAndSpiControls(@TempDir File tempDir) throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            AppConfig config = new AppConfig(new File(tempDir, "kriolos.properties"));
+            JPanelConfigLocale panel = new JPanelConfigLocale();
+            panel.loadProperties(config);
+
+            JRadioButton legacyRadio = findComponentByName(panel, JRadioButton.class, "kriolos:config:locale:mode-legacy");
+            JRadioButton spiRadio = findComponentByName(panel, JRadioButton.class, "kriolos:config:locale:mode-spi");
+            JComboBox<?> spiCombo = findComboBoxByName(panel, "kriolos:config:locale:spi-provider");
+            JComboBox<?> localeCombo = findComboBoxByName(panel, "kriolos:config:locale:locale");
+            JComboBox<?> currencyCombo = findComboBoxByName(panel, "kriolos:config:locale:currency");
+            JComboBox<?> dateCombo = findComboBoxByName(panel, "kriolos:config:locale:date");
+
+            assertNotNull(legacyRadio);
+            assertNotNull(spiRadio);
+            assertNotNull(spiCombo);
+            assertNotNull(localeCombo);
+            assertNotNull(currencyCombo);
+            assertNotNull(dateCombo);
+
+            // Legacy mode default: legacy fields enabled, SPI combo disabled
+            assertTrue(legacyRadio.isSelected());
+            assertFalse(spiCombo.isEnabled());
+            assertTrue(localeCombo.isEnabled());
+            assertTrue(currencyCombo.isEnabled());
+            assertTrue(dateCombo.isEnabled());
+
+            // Switch to SPI mode: SPI combo enabled with pt-CV provider, legacy fields disabled
+            spiRadio.doClick();
+            assertTrue(spiRadio.isSelected());
+            assertTrue(spiCombo.isEnabled());
+            assertTrue(spiCombo.getItemCount() >= 1, "At least one LocalizationProvider SPI must be listed");
+            assertTrue(spiCombo.getSelectedItem().toString().contains("org.kriolos.pos.l10n.ptcv"),
+                    "pt-CV SPI provider must be discovered and listed");
+            assertFalse(localeCombo.isEnabled(), "Legacy locale combo must be disabled in SPI mode");
+            assertFalse(currencyCombo.isEnabled(), "Legacy currency combo must be disabled in SPI mode");
+            assertFalse(dateCombo.isEnabled(), "Legacy date combo must be disabled in SPI mode");
+
+            // Save and reload into a fresh panel
+            panel.saveProperties(config);
+            assertEquals(SystemSettings.MODE_SPI, config.getProperties().getProperty(SystemSettings.KEY_LOCALE_PROVIDER_MODE));
+            assertEquals("org.kriolos.pos.l10n.ptcv", config.getProperties().getProperty(SystemSettings.KEY_LOCALE_SPI_ID));
+
+            JPanelConfigLocale reloaded = new JPanelConfigLocale();
+            reloaded.loadProperties(config);
+            assertTrue(findComponentByName(reloaded, JRadioButton.class, "kriolos:config:locale:mode-spi").isSelected());
+            assertTrue(findComboBoxByName(reloaded, "kriolos:config:locale:spi-provider").isEnabled());
+            assertFalse(findComboBoxByName(reloaded, "kriolos:config:locale:locale").isEnabled());
+        });
+    }
+
+    @Test
+    @DisplayName("SystemSettings applies LocalizationProvider SPI locale and formatters when mode=spi (KP-256)")
+    void applySpiLocalizationAppliesProviderLocaleAndFormatters(@TempDir File tempDir) {
+        Locale previous = Locale.getDefault();
+        try {
+            AppConfig config = new AppConfig(new File(tempDir, "kriolos.properties"));
+            config.setProperty(SystemSettings.KEY_LOCALE_PROVIDER_MODE, SystemSettings.MODE_SPI);
+            config.setProperty(SystemSettings.KEY_LOCALE_SPI_ID, "org.kriolos.pos.l10n.ptcv");
+
+            assertTrue(SystemSettings.applySpiLocalization(config),
+                    "SPI localization must resolve and apply org.kriolos.pos.l10n.ptcv");
+            assertEquals("pt", Locale.getDefault().getLanguage());
+            assertEquals("CV", Locale.getDefault().getCountry());
+            assertEquals("1.500$", Formats.CURRENCY.formatValue(1500.0),
+                    "Currency formatter must come from PtCvLocalizationProvider SPI");
+        } finally {
+            Locale.setDefault(previous);
+            Formats.setLocale(previous);
+            AppLocal.reload();
+            Formats.setCurrencyPattern("");
+        }
+    }
+
     private static JComboBox<?> findComboBoxByName(Container root, String name) {
+        return findComponentByName(root, JComboBox.class, name);
+    }
+
+    private static <T extends Component> T findComponentByName(Container root, Class<T> type, String name) {
         for (Component child : root.getComponents()) {
-            if (child instanceof JComboBox<?> combo && name.equals(combo.getName())) {
-                return combo;
+            if (type.isInstance(child) && name.equals(child.getName())) {
+                return type.cast(child);
             }
             if (child instanceof Container container) {
-                JComboBox<?> found = findComboBoxByName(container, name);
+                T found = findComponentByName(container, type, name);
                 if (found != null) {
                     return found;
                 }
