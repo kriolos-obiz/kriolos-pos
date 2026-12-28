@@ -60,11 +60,15 @@
 	<line></line>                
 
 	#if (${ticket.ticketType} == 0)
-		<line><text align="left" length="15">Receipt:</text><text>${ticket.printId()}</text></line>
+		<line><text align="left" length="15">Receipt:</text><text>${ticket.printDocNumber()}</text></line>
 	#end
 
 	#if (${ticket.ticketType} == 1)
-		<line><text align="left" length="15">Refund:</text><text>${ticket.printId()}</text></line>
+		<line><text align="left" length="15">Refund:</text><text>${ticket.printDocNumber()}</text></line>
+	#end
+
+	#if (${ticket.ticketType} == 4)
+		<line><text align="left" length="15">Preview:</text><text>${ticket.printDocNumber()}</text></line>
 	#end
 		<line><text align="left" length="15">Date:</text><text>${ticket.printDate()}</text></line>
 
@@ -229,7 +233,7 @@
         </line>
         #end
         <line></line>
-<!--        <line><barcode type="CODE128">${ticket.printId()}</barcode></line>        -->
+<!--        <line><barcode type="CODE128">${ticket.printDocNumber()}</barcode></line>        -->
 
 </ticket>
 

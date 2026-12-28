@@ -65,6 +65,18 @@ class PrinterTemplateTaxSummaryTest {
         assertFalse(snap.printTotal().isBlank());
     }
 
+    @Test
+    @DisplayName("TicketInfo printDocNumber() and printId() return allocated Document Series number with legacy fallback (KP-250)")
+    void ticketInfoPrintIdAndPrintDocNumberPreferAllocatedDocNumber() {
+        TicketInfo ticket = createSampleTaxedTicket();
+        assertEquals("18", ticket.printId(), "Without docNumber, printId() must fall back to legacy ticketId");
+        assertEquals("18", ticket.printDocNumber(), "Without docNumber, printDocNumber() must fall back to legacy ticketId");
+
+        ticket.setDocNumber("FR 2026/00001");
+        assertEquals("FR 2026/00001", ticket.printDocNumber(), "printDocNumber() must return allocated docNumber");
+        assertEquals("FR 2026/00001", ticket.printId(), "printId() must return allocated docNumber for custom template compatibility");
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {
         "Printer.Ticket.xml",
@@ -91,6 +103,7 @@ class PrinterTemplateTaxSummaryTest {
                 templateFile + " must iterate immutable $ticketSnapshot.taxes()");
 
         TicketInfo ticket = createSampleTaxedTicket();
+        ticket.setDocNumber("FR 2026/00001");
         TicketSnapshot snapshot = TicketSnapshotFactory.fromTicket(ticket);
         assertEquals(1, snapshot.taxes().size(), "Snapshot must contain 1 immutable tax summary row");
         TicketTaxSnapshot expectedTax = snapshot.taxes().get(0);
@@ -107,6 +120,10 @@ class PrinterTemplateTaxSummaryTest {
 
         assertFalse(rendered.contains("${taxline"),
                 templateFile + " rendered unresolved ${taxline placeholder:\n" + rendered);
+        assertFalse(rendered.contains("${ticket.printDocNumber()}"),
+                templateFile + " rendered unresolved ${ticket.printDocNumber()} placeholder:\n" + rendered);
+        assertTrue(rendered.contains("FR 2026/00001"),
+                templateFile + " must render allocated Document Series number 'FR 2026/00001'");
         assertTrue(rendered.contains(expectedTax.printTaxName()),
                 templateFile + " must render immutable tax name '" + expectedTax.printTaxName() + "'");
         assertTrue(rendered.contains(expectedTax.printBase()),

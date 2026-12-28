@@ -55,7 +55,7 @@
         </line>
         <line>
             <text align="left" length="15">Receipt:</text>
-            <text>${ticket.printId()}</text>
+            <text>${ticket.printDocNumber()}</text>
         </line>
         
         #if ($ticket.getCustomer())

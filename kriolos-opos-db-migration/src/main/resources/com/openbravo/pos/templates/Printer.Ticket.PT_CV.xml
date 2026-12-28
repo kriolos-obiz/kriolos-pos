@@ -55,10 +55,10 @@
         
         <!-- Transaction Type Identification -->
         #if (${ticket.ticketType} == 0)
-            <line><text align="left" length="15">TVE:</text><text align="left" length="27">${ticket.printId()}</text></line>
+            <line><text align="left" length="15">TVE:</text><text align="left" length="27">${ticket.printDocNumber()}</text></line>
         #end
         #if (${ticket.ticketType} == 1)
-            <line><text align="left" length="15">Reembolso:</text><text align="left" length="27">${ticket.printId()}</text></line>
+            <line><text align="left" length="15">Reembolso:</text><text align="left" length="27">${ticket.printDocNumber()}</text></line>
         #end
 	
         <!-- Meta Information Blocks -->

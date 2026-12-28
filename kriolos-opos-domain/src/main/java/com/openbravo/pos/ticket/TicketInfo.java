@@ -555,6 +555,9 @@ public final class TicketInfo implements SerializableRead, Externalizable {
     }
 
     public String printId() {
+        if (docNumber != null && !docNumber.isBlank()) {
+            return docNumber;
+        }
         String tmpTicketId = "";
         String receiptSize = getConfig().getProperty("till.receiptsize");
         String receiptPrefix = getConfig().getProperty("till.receiptprefix");

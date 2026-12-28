@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-139",
+        "ticket": "KP-250",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-250-print-template-doc-series",
+        "title": "Render allocated Document Series number in TicketInfo.printId() and Printer.*.xml templates",
+        "description": "Updated TicketInfo.printId() to return allocated docNumber when present (falling back to legacy ticketId formatting) for full compatibility with custom templates; updated all 12 Printer.*.xml templates to use ${ticket.printDocNumber()} (and added Preview ticketType == 4 support to Printer.TicketPreview*.xml); added Liquibase db-changelog-v5_3_2.xml (changeset 20261228-01) to upgrade existing resources tables; verified on JDK 25 with Liquibase H2/SQLite migration tests, DocumentSeriesSalesIntegrationTest, PMD check, -Werror, and PrinterTemplateTaxSummaryTest (10/10 passing, BUILD SUCCESS).",
+        "completed_at": "2026-12-28T15:53:40Z"
+      },
+      {
         "id": "TASK-138",
         "ticket": "KP-249",
         "agent": "antigravity",
