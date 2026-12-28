@@ -88,8 +88,6 @@ class PrinterTemplateTaxSummaryTest {
         "Printer.TicketPreview.xml",
         "Printer.PrintLastTicket.xml",
         "Printer.ReprintTicket.xml",
-        "Printer.Ticket.PT_CV.xml",
-        "Printer.Ticket.PT_CV_1.xml",
         "Printer.Ticket_A4.xml",
         "Printer.TicketPreview_A4.xml"
     })

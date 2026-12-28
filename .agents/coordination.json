@@ -29,6 +29,15 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-141",
+        "ticket": "KP-252",
+        "agent": "antigravity",
+        "branch": "refactor/KP-252-merge-printer-ticket-templates",
+        "title": "Merge Printer.Ticket.xml, Printer.Ticket.PT_CV.xml, and Printer.Ticket.PT_CV_1.xml into unified Printer.Ticket.xml",
+        "description": "Consolidated Printer.Ticket.xml, Printer.Ticket.PT_CV.xml, and Printer.Ticket.PT_CV_1.xml into a single unified 42-column localized Printer.Ticket.xml with 2-line item layout (42-col product name + 4/8/15/15 numeric row), clean Balance Due bold line, immutable $ticketSnapshot.taxes() summary, and no dummy QR/barcode debug lines; removed redundant Printer.Ticket.PT_CV.xml and Printer.Ticket.PT_CV_1.xml; updated PrinterTemplateTaxSummaryTest (22/22 passing, Liquibase migration tests 5/5 passing, BUILD SUCCESS).",
+        "completed_at": "2026-12-28T18:43:35Z"
+      },
+      {
         "id": "TASK-140",
         "ticket": "KP-251",
         "agent": "antigravity",
