@@ -98,6 +98,7 @@ class SystemServiceTest {
     }
 
     @Test
+    @SuppressWarnings("deprecation")
     @DisplayName("SystemService mock implementation should satisfy domain contract")
     void testSystemServiceContract() throws BasicException {
         AtomicReference<ChangePasswordCommand> lastPasswordCmd = new AtomicReference<>();
@@ -260,6 +261,7 @@ class SystemServiceTest {
     }
 
     @Test
+    @SuppressWarnings("deprecation")
     @DisplayName("SystemService should dispatch RecordDrawerOpenedCommand and delegate legacy overload")
     void shouldDispatchDrawerOpenedCommand() throws BasicException {
         final RecordDrawerOpenedCommand[] captured = new RecordDrawerOpenedCommand[1];

@@ -29,5 +29,5 @@ public interface ReportFields {
      * @return
      * @throws ReportException
      */
-    public Object getField(Object record, String field) throws ReportException;   
+    Object getField(Object record, String field) throws ReportException;   
 }

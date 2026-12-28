@@ -22,20 +22,20 @@ package com.openbravo.pos.domain.navigation;
  * @author poolb
  */
 public interface Menu {
-    public MenuGroup addGroup(String key);
+    MenuGroup addGroup(String key);
 
-    public interface MenuGroup {
-        public void addPanel(String icon, String key, String classname);
-        public void addExecution(String icon, String key, String classname);
-        public Submenu addSubmenu(String icon, String key, String classname);
-        public void addChangePasswordAction();
-        public void addExitAction();
+    interface MenuGroup {
+        void addPanel(String icon, String key, String classname);
+        void addExecution(String icon, String key, String classname);
+        Submenu addSubmenu(String icon, String key, String classname);
+        void addChangePasswordAction();
+        void addExitAction();
     }
 
-    public interface Submenu {
-        public void addTitle(String key);
-        public void addPanel(String icon, String key, String classname);
-        public void addExecution(String icon, String key, String classname);
-        public Submenu addSubmenu(String icon, String key, String classname);
+    interface Submenu {
+        void addTitle(String key);
+        void addPanel(String icon, String key, String classname);
+        void addExecution(String icon, String key, String classname);
+        Submenu addSubmenu(String icon, String key, String classname);
     }
 }

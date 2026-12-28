@@ -22,5 +22,5 @@ package com.openbravo.pos.container;
  */
 @FunctionalInterface
 public interface BeanFactory {
-    public Object getBean();
+    Object getBean();
 }

@@ -15,7 +15,6 @@
 //    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 package com.openbravo.editor;
 
-import static com.openbravo.editor.JEditorNumber.NUMBER_ZERONULL;
 import com.openbravo.format.Formats;
 
 /**
@@ -26,8 +25,12 @@ public class JEditorIntegerPositive extends JEditorNumber<Integer> {
 
     private static final long serialVersionUID = 1L;
 
+    public JEditorIntegerPositive() {
+        super();
+    }
+
     @Override
-    protected Formats getFormat() {
+    protected Formats<Integer> getFormat() {
         return Formats.INT;
     }
 

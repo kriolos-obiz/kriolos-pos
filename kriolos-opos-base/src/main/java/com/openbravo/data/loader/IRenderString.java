@@ -22,5 +22,5 @@ package com.openbravo.data.loader;
  */
 @FunctionalInterface
 public interface IRenderString {
-    public String getRenderString(Object value);    
+    String getRenderString(Object value);    
 }

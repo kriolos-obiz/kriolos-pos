@@ -41,7 +41,6 @@ public class TicketLineInfo implements SerializableWrite, SerializableRead, Seri
     private int ticketLineNumber;
     private double multiply;
     private double price;
-    private double priceChanged = 0.0;
     private TaxInfo tax;
     private Properties attributes;
     private String productid;
@@ -312,7 +311,7 @@ public class TicketLineInfo implements SerializableWrite, SerializableRead, Seri
     }
 
     public String getProductCategoryID() {
-        return (attributes.getProperty("product.categoryid"));
+        return attributes.getProperty("product.categoryid");
     }
 
     public String getProductAttSetId() {
@@ -328,11 +327,11 @@ public class TicketLineInfo implements SerializableWrite, SerializableRead, Seri
     }
 
     public String getProductTaxCategoryID() {
-        return (attributes.getProperty("product.taxcategoryid"));
+        return attributes.getProperty("product.taxcategoryid");
     }
 
     public String getTicketUpdated() {
-        return (attributes.getProperty("ticket.updated"));
+        return attributes.getProperty("ticket.updated");
     }
 
     public TaxInfo getTaxInfo() {
@@ -676,6 +675,42 @@ public class TicketLineInfo implements SerializableWrite, SerializableRead, Seri
 
     public void setProductWarranty(boolean value) {
         setPropertyWithValidation("product.warranty", String.valueOf(value));
+    }
+
+    public String getProductReference() {
+        return attributes.getProperty("product.reference");
+    }
+
+    public String getProductCode() {
+        return attributes.getProperty("product.code");
+    }
+
+    public Double getProductPriceBuy() {
+        String raw = attributes.getProperty("product.price.buy");
+        if (raw == null || raw.isBlank()) {
+            return null;
+        }
+        try {
+            return Double.valueOf(raw);
+        } catch (NumberFormatException ex) {
+            return null;
+        }
+    }
+
+    public String getProductCategoryName() {
+        return attributes.getProperty("product.categoryname");
+    }
+
+    public void setProductCategoryName(String value) {
+        setPropertyWithValidation("product.categoryname", value);
+    }
+
+    public String getTaxCategoryName() {
+        return attributes.getProperty("tax.categoryname");
+    }
+
+    public void setTaxCategoryName(String value) {
+        setPropertyWithValidation("tax.categoryname", value);
     }
 
 }

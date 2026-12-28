@@ -30,7 +30,9 @@ import java.util.List;
  *
  * @author JG uniCenta
  */
+@SuppressWarnings("deprecation")
 public class JTicketCatalogLines extends javax.swing.JPanel {
+    private static final long serialVersionUID = 1L;
     
     private JRefundLines refoundLines;
     private CatalogSelector catalogExplorer;
@@ -81,7 +83,7 @@ public class JTicketCatalogLines extends javax.swing.JPanel {
     }   
     
     private void showView(String sView) {
-        CardLayout cl = (CardLayout)(this.getLayout());
+        CardLayout cl = (CardLayout)this.getLayout();
         cl.show(this, sView);       
     }
     
@@ -94,7 +96,7 @@ public class JTicketCatalogLines extends javax.swing.JPanel {
         setName("kriolos:sales:ticket-catalog-lines");
 
         setFont(getFont());
-        setLayout(new java.awt.CardLayout());
+        setLayout(new CardLayout());
     }
     
     

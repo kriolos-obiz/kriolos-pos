@@ -33,15 +33,13 @@ report.setSentence("SELECT " +
     "tickets.TICKETID, " +
     "receipts.DATENEW, " +
     "payments.PAYMENT, " +
-    "taxcategories.NAME, " +
-    "taxlines.AMOUNT, " +
-    "taxlines.BASE " +
+    "COALESCE(tickettaxes.TAX_CATEGORY_NAME, tickettaxes.TAX_NAME) AS NAME, " +
+    "tickettaxes.AMOUNT, " +
+    "tickettaxes.BASE " +
 "FROM receipts receipts " +
     "INNER JOIN tickets tickets ON receipts.ID = tickets.ID " +
     "INNER JOIN payments payments ON receipts.ID = payments.RECEIPT " +
-    "INNER JOIN taxlines taxlines ON receipts.ID = taxlines.RECEIPT " +
-    "INNER JOIN taxes taxes ON taxlines.TAXID = taxes.ID " +
-    "INNER JOIN taxcategories taxcategories ON taxes.CATEGORY = taxcategories.ID " +
+    "INNER JOIN tickettaxes tickettaxes ON receipts.ID = tickettaxes.TICKET " +
 "WHERE ?(QBF_FILTER) " +
 "ORDER BY receipts.DATENEW");
 

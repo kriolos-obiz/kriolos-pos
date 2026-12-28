@@ -16,7 +16,6 @@
 
 package com.openbravo.pos.epm;
 
-import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.DataRead;
 import com.openbravo.data.loader.DataWrite;
 import com.openbravo.data.loader.IKeyed;
@@ -30,7 +29,7 @@ import java.io.Serializable;
  * @author Ali Safdar and Aneeqa Baber
  * @author KriolOS
  */
-public class BreaksInfo implements Serializable, IKeyed {
+public class BreaksInfo implements Serializable, IKeyed<String> {
 
     private static final long serialVersionUID = 8936482715929L;
 
@@ -55,7 +54,7 @@ public class BreaksInfo implements Serializable, IKeyed {
     }
 
     @Override
-    public Object getKey() {
+    public String getKey() {
         return m_sID;
     }
 
@@ -115,7 +114,7 @@ public class BreaksInfo implements Serializable, IKeyed {
                     dr.getString(1),
                     dr.getString(2),
                     dr.getString(3),
-                    vis != null ? vis : true
+                    vis == null || vis
             );
         };
     }

@@ -34,7 +34,9 @@ import javax.swing.event.DocumentListener;
  *
  * @author  adrianromero
  */
+@SuppressWarnings("deprecation")
 public class JParamsUser extends javax.swing.JPanel implements ReportEditorCreator {
+    private static final long serialVersionUID = 1L;
     
     private PeopleService dlPeople;
     private PeopleInfo currentpeople;
@@ -85,8 +87,8 @@ public class JParamsUser extends javax.swing.JPanel implements ReportEditorCreat
      * @return
      */
     @Override
-    public SerializerWrite getSerializerWrite() {
-        return new SerializerWriteBasic(new Datas[] {Datas.OBJECT, Datas.STRING, Datas.OBJECT, Datas.STRING});
+    public SerializerWrite<?> getSerializerWrite() {
+        return new SerializerWriteBasic(new Datas<?>[] {Datas.OBJECT, Datas.STRING, Datas.OBJECT, Datas.STRING});
     }
 
     /**
@@ -153,7 +155,7 @@ public class JParamsUser extends javax.swing.JPanel implements ReportEditorCreat
         btnUser.setMaximumSize(new java.awt.Dimension(48, 30));
         btnUser.setMinimumSize(new java.awt.Dimension(48, 30));
         btnUser.setPreferredSize(new java.awt.Dimension(48, 30));
-        btnUser.addActionListener(evt -> btnUserActionPerformed(evt));
+        btnUser.addActionListener(evt -> btnUserActionPerformed());
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -181,7 +183,7 @@ public class JParamsUser extends javax.swing.JPanel implements ReportEditorCreat
         );
     }
 
-    private void btnUserActionPerformed(java.awt.event.ActionEvent evt) {
+    private void btnUserActionPerformed() {
 
         JPeopleFinder finder = JPeopleFinder.getPeopleFinder(this, dlPeople);
         finder.search(currentpeople);

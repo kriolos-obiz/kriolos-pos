@@ -25,7 +25,9 @@ import javax.swing.*;
  *
  * @author  adrian
  */
-public class ComboBoxValModel<E> extends AbstractListModel<E> implements ComboBoxModel<E> {  
+public class ComboBoxValModel<E> extends AbstractListModel<E> implements ComboBoxModel<E> {
+
+    private static final long serialVersionUID = 1L;
    
     private List<E> m_aData;
     private IKeyGetter m_keygetter;
@@ -34,8 +36,8 @@ public class ComboBoxValModel<E> extends AbstractListModel<E> implements ComboBo
     /** Creates a new instance of ComboBoxValModel
      * @param aData
      * @param keygetter */
-    public ComboBoxValModel(List<E> aData, IKeyGetter keygetter) {
-        m_aData = aData;
+    public ComboBoxValModel(List<? extends E> aData, IKeyGetter keygetter) {
+        m_aData = aData != null ? new ArrayList<>(aData) : new ArrayList<>();
         m_keygetter = keygetter;
         m_selected = null;
     }
@@ -44,7 +46,7 @@ public class ComboBoxValModel<E> extends AbstractListModel<E> implements ComboBo
      *
      * @param aData
      */
-    public ComboBoxValModel(List<E> aData) {
+    public ComboBoxValModel(List<? extends E> aData) {
         this(aData, KeyGetterBuilder.INSTANCE);
     }
 
@@ -133,7 +135,7 @@ public class ComboBoxValModel<E> extends AbstractListModel<E> implements ComboBo
      *
      */
     public void setSelectedFirst() {
-        m_selected = (m_aData.isEmpty()) ? null : m_aData.get(0);
+        m_selected = m_aData.isEmpty() ? null : m_aData.get(0);
     }
     
     /**

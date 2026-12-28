@@ -40,23 +40,23 @@ public class DataLogicPresenceManagement extends BeanFactoryDataSingle implement
 
     private SentenceExec m_checkin;
     private SentenceExec m_checkout;
-    private SentenceFind m_checkdate;
+    private SentenceFind<String> m_checkdate;
 
-    private SentenceList m_breaksvisible;
+    private SentenceList<Break> m_breaksvisible;
     private SentenceExec m_startbreak;
     private SentenceExec m_endbreak;
 
-    private SentenceFind m_isonbreak;
-    private SentenceFind m_shiftid;
+    private SentenceFind<String> m_isonbreak;
+    private SentenceFind<String> m_shiftid;
 
-    private SentenceFind m_lastcheckin;
-    private SentenceFind m_lastcheckout;
-    private SentenceFind m_startbreaktime;
+    private SentenceFind<Date> m_lastcheckin;
+    private SentenceFind<Date> m_lastcheckout;
+    private SentenceFind<Date> m_startbreaktime;
 
-    private SentenceFind m_lastbreakid;
-    private SentenceFind m_breakname;
+    private SentenceFind<String> m_lastbreakid;
+    private SentenceFind<String> m_breakname;
     
-    private SerializerRead breakread;
+    private SerializerRead<Break> breakread;
     private TableDefinition<BreaksInfo> tbreaks;
     private TableDefinition<LeavesInfo> tleaves;
 
@@ -72,23 +72,18 @@ public class DataLogicPresenceManagement extends BeanFactoryDataSingle implement
         this.s = s;
         String dbTrue = (s != null && s.DB != null) ? s.DB.TRUE() : "1";
 
-        breakread = new SerializerRead() {
-            @Override
-            public Object readValues(DataRead dr) throws BasicException {
-                return new Break(
-                        dr.getString(1),
-                        dr.getString(2),
-                        dr.getString(3),
-                        dr.getBoolean(4));
-            }
-        };
+        breakread = (DataRead dr) -> new Break(
+                dr.getString(1),
+                dr.getString(2),
+                dr.getString(3),
+                dr.getBoolean(4));
 
         tbreaks = new TableDefinition<>(s
             , "breaks"
             , new String[] { "ID", "NAME", "NOTES", "VISIBLE"}
             , new String[] { "ID", AppLocal.getIntString("label.epm.employee"), AppLocal.getIntString("label.epm.notes"), "VISIBLE"}
-            , new Datas[] { Datas.STRING, Datas.STRING, Datas.STRING, Datas.BOOLEAN}
-            , new Formats[] { Formats.STRING, Formats.STRING, Formats.STRING, Formats.BOOLEAN}
+            , new Datas<?>[] { Datas.STRING, Datas.STRING, Datas.STRING, Datas.BOOLEAN}
+            , new Formats<?>[] { Formats.STRING, Formats.STRING, Formats.STRING, Formats.BOOLEAN}
             , new int[] {0}
             , BreaksInfo.getSerializerRead()
             , BreaksInfo.getSerializerInsert()
@@ -100,8 +95,8 @@ public class DataLogicPresenceManagement extends BeanFactoryDataSingle implement
             , "leaves"
             , new String[] { "ID", "PPLID", "NAME", "STARTDATE", "ENDDATE", "NOTES"}
             , new String[] { "ID", AppLocal.getIntString("label.epm.employee.id"), AppLocal.getIntString("label.epm.employee"), AppLocal.getIntString("label.StartDate"), AppLocal.getIntString("label.EndDate"), AppLocal.getIntString("label.notes")}
-            , new Datas[] { Datas.STRING, Datas.STRING, Datas.STRING, Datas.TIMESTAMP, Datas.TIMESTAMP, Datas.STRING}
-            , new Formats[] { Formats.STRING, Formats.STRING, Formats.STRING, Formats.TIMESTAMP, Formats.TIMESTAMP, Formats.STRING}
+            , new Datas<?>[] { Datas.STRING, Datas.STRING, Datas.STRING, Datas.TIMESTAMP, Datas.TIMESTAMP, Datas.STRING}
+            , new Formats<?>[] { Formats.STRING, Formats.STRING, Formats.STRING, Formats.TIMESTAMP, Formats.TIMESTAMP, Formats.STRING}
             , new int[] {0}
             , LeavesInfo.getSerializerRead()
             , LeavesInfo.getSerializerInsert()
@@ -109,63 +104,63 @@ public class DataLogicPresenceManagement extends BeanFactoryDataSingle implement
             , LeavesInfo.getSerializerDelete()
         );
 
-        m_breaksvisible = new StaticSentence(s
+        m_breaksvisible = new StaticSentence<>(s
             , "SELECT ID, NAME, NOTES, VISIBLE FROM breaks WHERE VISIBLE = " + dbTrue
             , null
             , breakread);
 
-        m_checkin = new PreparedSentence(s
+        m_checkin = new PreparedSentence<>(s
                 , "INSERT INTO shifts(ID, STARTSHIFT, PPLID) VALUES (?, ?, ?)"
-                , new SerializerWriteBasic(new Datas[] {Datas.STRING, Datas.TIMESTAMP, Datas.STRING}));
+                , new SerializerWriteBasic(new Datas<?>[] {Datas.STRING, Datas.TIMESTAMP, Datas.STRING}));
 
-        m_checkout = new StaticSentence(s
+        m_checkout = new StaticSentence<>(s
                 , "UPDATE shifts SET ENDSHIFT = ? WHERE ENDSHIFT IS NULL AND PPLID = ?"
-                , new SerializerWriteBasic(new Datas[] {Datas.TIMESTAMP, Datas.STRING}));
+                , new SerializerWriteBasic(new Datas<?>[] {Datas.TIMESTAMP, Datas.STRING}));
 
-        m_checkdate = new StaticSentence(s
+        m_checkdate = new StaticSentence<>(s
             , "SELECT COUNT(*) FROM shifts WHERE ENDSHIFT IS NULL AND PPLID = ?"
             , SerializerWriteString.INSTANCE
             , SerializerReadString.INSTANCE);
 
-        m_startbreak = new PreparedSentence(s
+        m_startbreak = new PreparedSentence<>(s
                 , "INSERT INTO shift_breaks(ID, SHIFTID, BREAKID, STARTTIME) VALUES (?, ?, ?, ?)"
-                , new SerializerWriteBasic(new Datas[] {Datas.STRING, Datas.STRING, Datas.STRING, Datas.TIMESTAMP}));
+                , new SerializerWriteBasic(new Datas<?>[] {Datas.STRING, Datas.STRING, Datas.STRING, Datas.TIMESTAMP}));
 
-        m_endbreak = new StaticSentence(s
+        m_endbreak = new StaticSentence<>(s
                 , "UPDATE shift_breaks SET ENDTIME = ? WHERE ENDTIME IS NULL AND SHIFTID = ?"
-                , new SerializerWriteBasic(new Datas[] {Datas.TIMESTAMP, Datas.STRING}));
+                , new SerializerWriteBasic(new Datas<?>[] {Datas.TIMESTAMP, Datas.STRING}));
 
-        m_isonbreak = new StaticSentence(s
+        m_isonbreak = new StaticSentence<>(s
             , "SELECT COUNT(*) FROM shift_breaks WHERE ENDTIME IS NULL"                
             , SerializerWriteString.INSTANCE
             , SerializerReadString.INSTANCE);
 
-        m_shiftid = new StaticSentence(s
+        m_shiftid = new StaticSentence<>(s
             , "SELECT ID FROM shifts WHERE ENDSHIFT IS NULL AND PPLID = ?"
             , SerializerWriteString.INSTANCE
             , SerializerReadString.INSTANCE);
 
-        m_lastcheckin = new StaticSentence(s
+        m_lastcheckin = new StaticSentence<>(s
             , "SELECT STARTSHIFT FROM shifts WHERE ENDSHIFT IS NULL AND PPLID = ?"
             , SerializerWriteString.INSTANCE
             , SerializerReadDate.INSTANCE);
 
-        m_lastcheckout = new StaticSentence(s
+        m_lastcheckout = new StaticSentence<>(s
             , "SELECT MAX(ENDSHIFT) FROM shifts WHERE PPLID = ?"
             , SerializerWriteString.INSTANCE
             , SerializerReadDate.INSTANCE);
 
-        m_startbreaktime = new StaticSentence(s
+        m_startbreaktime = new StaticSentence<>(s
             , "SELECT STARTTIME FROM shift_breaks WHERE ENDTIME IS NULL AND SHIFTID = ?"
             , SerializerWriteString.INSTANCE
             , SerializerReadDate.INSTANCE);
 
-        m_lastbreakid = new StaticSentence(s
+        m_lastbreakid = new StaticSentence<>(s
             , "SELECT BREAKID FROM shift_breaks WHERE ENDTIME IS NULL AND SHIFTID = ?"
             , SerializerWriteString.INSTANCE
             , SerializerReadString.INSTANCE);
 
-        m_breakname = new StaticSentence(s
+        m_breakname = new StaticSentence<>(s
             , "SELECT NAME FROM breaks WHERE ID = ?"
             , SerializerWriteString.INSTANCE
             , SerializerReadString.INSTANCE);
@@ -175,48 +170,37 @@ public class DataLogicPresenceManagement extends BeanFactoryDataSingle implement
      * @deprecated Use {@link #getBreaksListAll()} instead.
      */
     @Deprecated
-    public final SentenceList getBreaksList() {
-        return new StaticSentence(s
+    public final SentenceList<BreaksInfo> getBreaksList() {
+        return new StaticSentence<>(s
             , "SELECT ID, NAME FROM breaks ORDER BY NAME"
             , null
-            , new SerializerRead() {
-                @Override
-                public Object readValues(DataRead dr) throws BasicException {
-                    return new BreaksInfo(dr.getString(1), dr.getString(2));
-                }
-            });
+            , (DataRead dr) -> new BreaksInfo(dr.getString(1), dr.getString(2)));
     }
 
     /**
      * @deprecated Use {@link #getLeavesListAll()} instead.
      */
     @Deprecated
-    public final SentenceList getLeavesList() {
-        return new StaticSentence(s
+    public final SentenceList<LeavesInfo> getLeavesList() {
+        return new StaticSentence<>(s
             , "SELECT ID, PPLID, NAME, STARTDATE, ENDDATE, NOTES FROM leaves ORDER BY NAME"
             , null
-            , new SerializerRead() {
-                @Override
-                public Object readValues(DataRead dr) throws BasicException {
-                    return new LeavesInfo(dr.getString(1), dr.getString(2), dr.getString(3), dr.getString(4), dr.getString(5), dr.getString(6));
-                }
-            });
+            , (DataRead dr) -> new LeavesInfo(dr.getString(1), dr.getString(2), dr.getString(3), dr.getString(4), dr.getString(5), dr.getString(6)));
     }
 
     @Override
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings("deprecation")
     public final List<BreaksInfo> getBreaksListAll() throws BasicException {
-        return (List<BreaksInfo>) getBreaksList().list();
+        return getBreaksList().list();
     }
 
     @Override
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings("deprecation")
     public final List<LeavesInfo> getLeavesListAll() throws BasicException {
-        return (List<LeavesInfo>) getLeavesList().list();
+        return getLeavesList().list();
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public final List<Break> listBreaksVisible() throws BasicException {
         return m_breaksvisible.list();
     }      
@@ -245,7 +229,7 @@ public class DataLogicPresenceManagement extends BeanFactoryDataSingle implement
 
     @Override
     public final boolean isCheckedIn(String user) throws BasicException {
-        String data = (String) m_checkdate.find(user);
+        String data = m_checkdate.find(user);
         return data != null && !data.equals("0");
     }
 
@@ -288,7 +272,7 @@ public class DataLogicPresenceManagement extends BeanFactoryDataSingle implement
     @Override
     public final boolean isOnBreak(String user) throws BasicException {
         String shiftId = getShiftId(user);
-        String data = (String) m_isonbreak.find(shiftId);
+        String data = m_isonbreak.find(shiftId);
         return data != null && !data.equals("0");
     }
 
@@ -299,7 +283,7 @@ public class DataLogicPresenceManagement extends BeanFactoryDataSingle implement
 
     @Override
     public final String getShiftId(String user) throws BasicException {
-        return (String) m_shiftid.find(user);
+        return m_shiftid.find(user);
     }
 
     @Deprecated
@@ -309,7 +293,7 @@ public class DataLogicPresenceManagement extends BeanFactoryDataSingle implement
 
     @Override
     public final Date getLastCheckIn(String user) throws BasicException {
-        return (Date) m_lastcheckin.find(user);
+        return m_lastcheckin.find(user);
     }
 
     @Deprecated
@@ -319,7 +303,7 @@ public class DataLogicPresenceManagement extends BeanFactoryDataSingle implement
 
     @Override
     public final Date getLastCheckOut(String user) throws BasicException {
-        return (Date) m_lastcheckout.find(user);
+        return m_lastcheckout.find(user);
     }
 
     @Deprecated
@@ -329,7 +313,7 @@ public class DataLogicPresenceManagement extends BeanFactoryDataSingle implement
 
     @Override
     public final Date getStartBreakTime(String shiftId) throws BasicException {
-        return (Date) m_startbreaktime.find(shiftId);
+        return m_startbreaktime.find(shiftId);
     }
 
     @Deprecated
@@ -339,7 +323,7 @@ public class DataLogicPresenceManagement extends BeanFactoryDataSingle implement
 
     @Override
     public final String getLastBreakId(String shiftId) throws BasicException {
-        return (String) m_lastbreakid.find(shiftId);
+        return m_lastbreakid.find(shiftId);
     }
 
     @Deprecated
@@ -350,7 +334,7 @@ public class DataLogicPresenceManagement extends BeanFactoryDataSingle implement
     @Override
     public final String getLastBreakName(String shiftId) throws BasicException {
         String breakId = getLastBreakId(shiftId);
-        return (String) m_breakname.find(breakId);
+        return m_breakname.find(breakId);
     }
 
     @Deprecated
@@ -381,11 +365,11 @@ public class DataLogicPresenceManagement extends BeanFactoryDataSingle implement
     public final boolean isOnLeave(String user) throws BasicException {
         Object[] value = new Object[] {new Date(), new Date(), user};
         
-        SentenceFind m_isonleave = new StaticSentence(s
+        SentenceFind<Integer> m_isonleave = new StaticSentence<>(s
             , "SELECT COUNT(*) FROM leaves WHERE STARTDATE < ? AND ENDDATE > ? AND PPLID = ?"
-            , new SerializerWriteBasic(new Datas[] {Datas.TIMESTAMP, Datas.TIMESTAMP, Datas.STRING})
+            , new SerializerWriteBasic(new Datas<?>[] {Datas.TIMESTAMP, Datas.TIMESTAMP, Datas.STRING})
             , SerializerReadInteger.INSTANCE);
-        Integer data = (Integer) m_isonleave.find(value);
+        Integer data = m_isonleave.find(value);
         return data != null && data > 0;
     }
 
@@ -394,25 +378,22 @@ public class DataLogicPresenceManagement extends BeanFactoryDataSingle implement
         return isOnLeave(user);
     }
 
-    public SentenceList getEmployeeList() {
+    public SentenceList<EmployeeInfo> getEmployeeList() {
         String dbTrue = (s != null && s.DB != null) ? s.DB.TRUE() : "1";
-        return new StaticSentence(s
+        return new StaticSentence<>(s
             , new QBFBuilder("SELECT ID, NAME FROM people WHERE ROLE != '0' AND VISIBLE = " + dbTrue + " AND ?(QBF_FILTER) ORDER BY NAME", new String[] {"NAME"})
-            , new SerializerWriteBasic(new Datas[] {Datas.OBJECT, Datas.STRING})
-            , new SerializerRead() {
-                @Override
-                public Object readValues(DataRead dr) throws BasicException {
-                    EmployeeInfo c = new EmployeeInfo(dr.getString(1));
-                    c.setName(dr.getString(2));
-                    return c;
-                }
+            , new SerializerWriteBasic(new Datas<?>[] {Datas.OBJECT, Datas.STRING})
+            , (DataRead dr) -> {
+                EmployeeInfo c = new EmployeeInfo(dr.getString(1));
+                c.setName(dr.getString(2));
+                return c;
             });
     }
 
     @Override
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public ListProvider<EmployeeInfoExt> getEmployeeListProvider(EditorCreator<?> filter) {
-        return new ListProviderCreator(getEmployeeList(), filter);
+        return new ListProviderCreator((SentenceList) getEmployeeList(), filter);
     }
 
     @Override
@@ -440,15 +421,19 @@ public class DataLogicPresenceManagement extends BeanFactoryDataSingle implement
 
     @Override
     public EmployeeInfoExt loadEmployeeExt(String id) throws BasicException {
-        return (EmployeeInfoExt) new PreparedSentence(s
+        return new PreparedSentence<>(s
                 , "SELECT ID, NAME FROM people WHERE ID = ?"
                 , SerializerWriteString.INSTANCE
                 , new EmployeeExtRead()).find(id);
     }
 
-    protected static class EmployeeExtRead implements SerializerRead {
+    protected static class EmployeeExtRead implements SerializerRead<EmployeeInfoExt> {
+
+        protected EmployeeExtRead() {
+        }
+
         @Override
-        public Object readValues(DataRead dr) throws BasicException {
+        public EmployeeInfoExt readValues(DataRead dr) throws BasicException {
             EmployeeInfoExt c = new EmployeeInfoExt(dr.getString(1));
             c.setName(dr.getString(2));
             return c;

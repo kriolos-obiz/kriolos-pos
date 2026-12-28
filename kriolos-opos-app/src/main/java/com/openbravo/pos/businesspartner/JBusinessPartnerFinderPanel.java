@@ -40,7 +40,6 @@ import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.event.ListSelectionEvent;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -49,7 +48,6 @@ import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.Serial;
@@ -61,7 +59,7 @@ import java.util.logging.Logger;
 /**
  * Programmatic Swing dialog panel for searching and selecting business partners / customer records.
  */
-public class JBusinessPartnerFinderPanel extends JPanel implements EditorCreator {
+public class JBusinessPartnerFinderPanel extends JPanel implements EditorCreator<Object> {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -177,11 +175,13 @@ public class JBusinessPartnerFinderPanel extends JPanel implements EditorCreator
 
         m_jtxtTaxID.activate();
 
-        lpr = customerService != null
-                ? new ListProviderCreator<>(customerService.getCustomerList(), this)
+        @SuppressWarnings({"unchecked", "rawtypes", "deprecation"})
+        ListProvider<CustomerInfo> provider = customerService != null
+                ? new ListProviderCreator(customerService.getCustomerList(), this)
                 : null;
+        lpr = provider;
 
-        jListBPartner.setCellRenderer(new BusinessPartnerListCellRenderer());
+        jListBPartner.setCellRenderer(new BusinessPartnerListCellRenderer<>());
 
         if (getRootPane() != null) {
             getRootPane().setDefaultButton(jcmdOK);
@@ -483,7 +483,7 @@ public class JBusinessPartnerFinderPanel extends JPanel implements EditorCreator
         jbtnReset.setToolTipText("Clear Filter");
         jbtnReset.setFocusable(false);
         jbtnReset.setPreferredSize(new Dimension(110, 45));
-        jbtnReset.addActionListener(this::jbtnResetActionPerformed);
+        jbtnReset.addActionListener(e -> jbtnResetActionPerformed());
         filterButtonsPanel.add(jbtnReset);
 
         jbtnExecute = new JButton();
@@ -496,7 +496,7 @@ public class JBusinessPartnerFinderPanel extends JPanel implements EditorCreator
         jbtnExecute.setToolTipText("Execute Filter");
         jbtnExecute.setFocusPainted(false);
         jbtnExecute.setPreferredSize(new Dimension(110, 45));
-        jbtnExecute.addActionListener(this::jbtnExecuteActionPerformed);
+        jbtnExecute.addActionListener(e -> jbtnExecuteActionPerformed());
         filterButtonsPanel.add(jbtnExecute);
 
         resultsPanel.add(filterButtonsPanel, BorderLayout.PAGE_START);
@@ -511,7 +511,7 @@ public class JBusinessPartnerFinderPanel extends JPanel implements EditorCreator
                 jListBPartnerMouseClicked(evt);
             }
         });
-        jListBPartner.addListSelectionListener(this::jListBPartnerValueChanged);
+        jListBPartner.addListSelectionListener(e -> jListBPartnerValueChanged());
 
         jScrollPane1 = new JScrollPane(jListBPartner);
         jScrollPane1.setPreferredSize(new Dimension(400, 147));
@@ -543,7 +543,7 @@ public class JBusinessPartnerFinderPanel extends JPanel implements EditorCreator
         jcmdCancel.setMargin(new Insets(8, 16, 8, 16));
         jcmdCancel.setPreferredSize(new Dimension(110, 45));
         jcmdCancel.setRequestFocusEnabled(false);
-        jcmdCancel.addActionListener(this::jcmdCancelActionPerformed);
+        jcmdCancel.addActionListener(e -> jcmdCancelActionPerformed());
         modalActionsPanel.add(jcmdCancel);
 
         jcmdOK = new JButton();
@@ -558,14 +558,14 @@ public class JBusinessPartnerFinderPanel extends JPanel implements EditorCreator
         jcmdOK.setMargin(new Insets(8, 16, 8, 16));
         jcmdOK.setPreferredSize(new Dimension(110, 45));
         jcmdOK.setRequestFocusEnabled(false);
-        jcmdOK.addActionListener(this::jcmdOKActionPerformed);
+        jcmdOK.addActionListener(e -> jcmdOKActionPerformed());
         modalActionsPanel.add(jcmdOK);
 
         eastContainer.add(modalActionsPanel, BorderLayout.SOUTH);
         add(eastContainer, BorderLayout.LINE_END);
     }
 
-    private void jcmdOKActionPerformed(ActionEvent evt) {
+    private void jcmdOKActionPerformed() {
         m_BPartner = jListBPartner.getSelectedValue();
         if (modalContext != null) {
             modalContext.setResult(m_BPartner);
@@ -573,19 +573,19 @@ public class JBusinessPartnerFinderPanel extends JPanel implements EditorCreator
         }
     }
 
-    private void jcmdCancelActionPerformed(ActionEvent evt) {
+    private void jcmdCancelActionPerformed() {
         m_BPartner = null;
         if (modalContext != null) {
             modalContext.close();
         }
     }
 
-    private void jbtnExecuteActionPerformed(ActionEvent evt) {
+    private void jbtnExecuteActionPerformed() {
         m_BPartner = null;
         executeSearch();
     }
 
-    private void jListBPartnerValueChanged(ListSelectionEvent evt) {
+    private void jListBPartnerValueChanged() {
         m_BPartner = jListBPartner.getSelectedValue();
         if (m_BPartner != null) {
             jImageViewerBP.setImage(m_BPartner.getImage());
@@ -608,7 +608,7 @@ public class JBusinessPartnerFinderPanel extends JPanel implements EditorCreator
         }
     }
 
-    private void jbtnResetActionPerformed(ActionEvent evt) {
+    private void jbtnResetActionPerformed() {
         cleanSearch();
     }
 

@@ -191,7 +191,7 @@ class TaxEditorTest {
         TaxInfo tax = new TaxInfo("tax-reduced", "Reduced Tax 8%", "tc-001", "tcc-001", null, 0.08, false, 2);
         editor.writeValueEdit(tax);
 
-        assertTrue(editor.isValid(), "Valid tax entity must pass SwingBinder validation");
+        assertTrue(editor.isFormValid(), "Valid tax entity must pass SwingBinder validation");
         assertNotNull(editor.getBinder(), "SwingBinder instance must be present");
         assertTrue(editor.getBinder().getInvalidFields().isEmpty(), "No fields should be marked as invalid");
 
@@ -214,7 +214,7 @@ class TaxEditorTest {
         TaxInfo tax = new TaxInfo("tax-invalid", invalidName, null, null, null, 0.15, false, 1);
         editor.writeValueEdit(tax);
 
-        assertFalse(editor.isValid(), "Tax with missing/blank name must fail validation");
+        assertFalse(editor.isFormValid(), "Tax with missing/blank name must fail validation");
         assertFalse(editor.getBinder().getInvalidFields().isEmpty(), "Name field must be marked as invalid");
         assertTrue(editor.getBinder().getInvalidFields().contains(editor.getNameField()),
                 "The invalid fields collection must contain m_jName component");

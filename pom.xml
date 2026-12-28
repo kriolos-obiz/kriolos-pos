@@ -38,7 +38,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         <!-- MISC config-->
         <clover-maven-plugin.version>4.4.1</clover-maven-plugin.version>
         <spotbug.version>4.7.2.0</spotbug.version>
-        <maven-pmd-plugin.version>3.14.0</maven-pmd-plugin.version>
+        <maven-pmd-plugin.version>3.28.0</maven-pmd-plugin.version>
 
         <!-- Javadoc config -->
         <javadoc.excluded.packages/>
@@ -145,6 +145,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
         <module>kriolos-opos-assets-svg</module>
         <module>kriolos-opos-thirdparty</module>
         <module>kriolos-opos-base</module>
+        <module>kriolos-opos-db-migration</module>
         <module>kriolos-opos-config</module>
         <module>kriolos-opos-hardware</module>
         <module>kriolos-opos-domain</module>
@@ -177,6 +178,18 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                 <groupId>${project.groupId}</groupId>
                 <artifactId>kriolos-opos-base</artifactId>
                 <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>kriolos-opos-db-migration</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>kriolos-opos-db-migration</artifactId>
+                <version>${project.version}</version>
+                <type>test-jar</type>
+                <scope>test</scope>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>
@@ -356,6 +369,13 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                 <scope>test</scope>
             </dependency>
             
+            <!-- Apache Commons Lang (aligned with Liquibase 4.x / kriolos-opos-app) -->
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-lang3</artifactId>
+                <version>3.20.0</version>
+            </dependency>
+
             <!-- Migration Library -->
             <dependency>
                 <groupId>org.liquibase</groupId>
@@ -434,8 +454,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                         <!-- The release tag forces a modern JDK to strictly validate code against Java Version APIs -->
                         <release>${maven.compiler.release}</release>
 
-                        <!-- Hard-fails the Maven build immediately if any compilation errors are found -->
+                        <!-- Hard-fails the Maven build immediately if any compilation errors or lint warnings are found -->
                         <failOnError>true</failOnError>
+                        <failOnWarning>true</failOnWarning>
         
                         <!-- Code quality auditing flags to display warnings and deprecation notices in NetBeans -->
                         <showWarnings>true</showWarnings>
@@ -452,10 +473,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                         <useIncrementalCompilation>true</useIncrementalCompilation>
         
                         <compilerArgs>
-                            <!-- Enforces all standard Lint validation constraints on internal bytecode -->
-                            <arg>-Xlint:all</arg>
-                            <!-- Mutes the false-positive bootstrap warning caused by compiling Java 8 on a modern JDK -->
-                            <arg>-Xlint:-options</arg>
+                            <!--
+                                Deterministic JDK 17+ lint set compatible with -Werror across JDK 17, 21, and 25+.
+                                Avoids -Xlint:all moving-target categories added in newer JDKs (this-escape,
+                                JDK 18+ non-transient serial field checks on Swing JPanels, dangling-doc-comments).
+                            -->
+                            <arg>-Xlint:unchecked,rawtypes,deprecation,cast,divzero,empty,fallthrough,finally,overrides,path,static,try,varargs,dep-ann,missing-explicit-ctor,auxiliaryclass,classfile,exports,opens,module,removal,text-blocks</arg>
+                            <arg>-Xmaxwarns</arg>
+                            <arg>10000</arg>
                         </compilerArgs>
                         <annotationProcessorPaths>
                             <!-- 
@@ -491,6 +516,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                     <configuration>
                         <!-- Forces tests to run on the classpath -->
                         <useModulePath>false</useModulePath>
+                        <systemPropertyVariables>
+                            <java.util.logging.config.file>${maven.multiModuleProjectDirectory}/src/test/resources/logging-test.properties</java.util.logging.config.file>
+                        </systemPropertyVariables>
                     </configuration>
                 </plugin>
                 
@@ -552,12 +580,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-pmd-plugin</artifactId>
-                    <version>3.28.0</version>
+                    <version>${maven-pmd-plugin.version}</version>
                     <configuration>
-                        <sourceEncoding>UTF-8</sourceEncoding>
                         <targetJdk>17</targetJdk>
-                        <failOnViolation>false</failOnViolation>
+                        <failOnViolation>true</failOnViolation>
                         <printFailingErrors>true</printFailingErrors>
+                        <linkXRef>false</linkXRef>
                     </configuration>
                     <executions>
                         <execution>
@@ -599,10 +627,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
                 <groupId>de.smartics.maven.plugin</groupId>
                 <artifactId>buildmetadata-maven-plugin</artifactId>
                 <version>1.7.0</version>
-                <configuration>
-                    <failOnMissingHostConfig>false</failOnMissingHostConfig>
-                    <addToPropertiesFile>true</addToPropertiesFile>
-                </configuration>
                 <executions>
                     <execution>
                         <phase>initialize</phase>
@@ -689,9 +713,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-pmd-plugin</artifactId>
-                <version>3.28.0</version>
+                <version>${maven-pmd-plugin.version}</version>
                 <configuration>
-                    <sourceEncoding>UTF-8</sourceEncoding>
                     <targetJdk>17</targetJdk>
                     <linkXRef>true</linkXRef>
                 </configuration>

@@ -26,7 +26,9 @@ import java.util.List;
  */
 public class JNumberKeys extends javax.swing.JPanel {
 
-    private final List<JNumberEventListener> m_Listeners = new ArrayList();
+    private static final long serialVersionUID = 1L;
+
+    private final List<JNumberEventListener> m_Listeners = new ArrayList<>();
     
     private boolean minusenabled = true;
     private boolean equalsenabled = true;

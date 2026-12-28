@@ -81,16 +81,16 @@ class EpmEditorTest {
 
         // 1. Empty name should fail validation
         view.getBreakNameField().setText("");
-        assertFalse(view.isValid());
+        assertFalse(view.isFormValid());
         assertFalse(view.isDataValid());
 
         // 2. Whitespace-only name should fail validation
         view.getBreakNameField().setText("   ");
-        assertFalse(view.isValid());
+        assertFalse(view.isFormValid());
 
         // 3. Valid name should pass validation
         view.getBreakNameField().setText("Lunch Break");
-        assertTrue(view.isValid());
+        assertTrue(view.isFormValid());
         assertTrue(view.isDataValid());
     }
 
@@ -186,16 +186,16 @@ class EpmEditorTest {
 
         // 1. Empty name fails validation
         view.getEmployeeNameField().setText("");
-        assertFalse(view.isValid());
+        assertFalse(view.isFormValid());
         assertFalse(view.isDataValid());
 
         // 2. Whitespace-only name fails validation
         view.getEmployeeNameField().setText("   ");
-        assertFalse(view.isValid());
+        assertFalse(view.isFormValid());
 
         // 3. Valid employee name passes validation
         view.getEmployeeNameField().setText("John Doe");
-        assertTrue(view.isValid());
+        assertTrue(view.isFormValid());
         assertTrue(view.isDataValid());
     }
 

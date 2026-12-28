@@ -144,11 +144,8 @@ public class StaticSentence<W extends Object, T> extends JDBCBaseSentence<T> {
 
             Object[] objectsArray;
 
-            if (params instanceof Collection) {
-                Collection objectsCollection = (Collection) params;
-
+            if (params instanceof Collection<?> objectsCollection) {
                 objectsArray = objectsCollection.toArray();
-
             } else if (params instanceof Object[]) {
                 objectsArray = (Object[]) params;
             } else {
@@ -161,7 +158,7 @@ public class StaticSentence<W extends Object, T> extends JDBCBaseSentence<T> {
                     sb.append("{pos: ");
                     sb.append(count);
                     sb.append(", val: ");
-                    sb.append((objectsArray[count] != null ? objectsArray[count].toString() : "null"));
+                    sb.append(objectsArray[count] != null ? objectsArray[count].toString() : "null");
                     sb.append("} ");
 
                     if (count < objectsArray.length - 1) {

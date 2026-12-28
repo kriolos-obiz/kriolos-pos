@@ -31,7 +31,6 @@ import com.openbravo.pos.ticket.TicketInfo;
 import com.openbravo.pos.ticket.TicketLineInfo;
 import java.awt.Component;
 import java.lang.System.Logger;
-import java.lang.System.Logger.Level;
 import java.util.Optional;
 import java.util.function.Predicate;
 
@@ -39,6 +38,7 @@ import java.util.function.Predicate;
  * Controller encapsulating ticket line modifications, line deletion with audit,
  * multiplier adjustment with override PIN checks, attribute editing, and ticket splitting.
  */
+@SuppressWarnings("deprecation")
 public class TicketLineController {
 
     private static final System.Logger LOGGER = System.getLogger(TicketLineController.class.getName());
@@ -252,10 +252,8 @@ public class TicketLineController {
         TicketInfo ticket2 = new TicketInfo();
         ticket2.setCustomer(currentTicket.getCustomer());
 
-        if (splitdialog.showDialog(ticket1, ticket2, ticketExt)) {
-            if (ticketCloser.test(ticket2)) {
-                return Optional.of(ticket1);
-            }
+        if (splitdialog.showDialog(ticket1, ticket2, ticketExt) && ticketCloser.test(ticket2)) {
+            return Optional.of(ticket1);
         }
         return Optional.empty();
     }

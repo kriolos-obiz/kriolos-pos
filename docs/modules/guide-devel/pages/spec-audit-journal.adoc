@@ -133,3 +133,22 @@ public interface JournalService {
 === Execution Safety
 * **Synchronous in-transaction recording**: For critical financial milestones (`Sales.OrderCompleted`, `Sales.PaymentTendered`), the journal record is committed inside the atomic checkout transaction to ensure the audit log and the ledger can never diverge.
 * **Non-blocking asynchronous recording**: For observational UI events (`Sales.ProductAdded`, `Sales.DiscountApplied`), events are queued into an in-memory buffer (`RingBuffer` / `ConcurrentLinkedQueue`) and flushed in batches, ensuring **zero UI stutter or checkout latency impact**.
+
+
+'''
+
+== 5. Implementation Summary (`v5.3.0` — `KP-228` to `KP-230`)
+
+The Audit Journal capability is **100% optional and disableable via SPI**:
+
+* **Disableable SPI (`kriolos-opos-spi`, `com.openbravo.pos.spi.journal`, `KP-228`)**:
+** `JournalService`, `JournalProvider` (`ServiceLoader`), `JournalContext` (`enabled` flag), `NoOpJournalService.INSTANCE` (zero threads, zero SQL, zero allocations), and `JournalServiceRegistry.resolve(...)`.
+** Omitting any `JournalProvider` JAR or setting `journal.enabled=false` automatically resolves `NoOpJournalService.INSTANCE`.
+* **Liquibase Schema (`db-changelog-v5_3_0.xml`, `KP-228`)**:
+** Creates append-only `pos_journal` (`event_id`, `event_type`, `occurred_at`, `user_id`, `terminal_id`, `store_id`, `entity_id`, `payload_json`, `prev_hash`, `entry_hash`) with 4 lookup indexes.
+* **JDBC Engine & Checkout Interceptor (`kriolos-opos-domain`, `com.openbravo.pos.journal`, `KP-229`)**:
+** `DataLogicJournal`: Append-only `INSERT`/`SELECT`, monotonic SHA-256 `prev_hash` → `entry_hash` chaining, `verifyChain()` tamper detection, lock-free `recordAsync()` / `flush()` buffer, and ACID participation in active `Session` `Transaction`s.
+** `JdbcJournalProvider`: Registered via `module-info.java` (`provides JournalProvider`) and `META-INF/services`.
+** `AuditJournalTicketInterceptor` (`order = 50`): Plugs cleanly into `TicketLifecycleInterceptor` without coupling `DataLogicSales` to journaling; atomically records `Sales.PaymentTendered`, `Sales.OrderCompleted`, and `Sales.OrderDeleted`, and short-circuits with zero cost when disabled.
+* **Read-Only Forensic Viewer (`AuditJournalPanel`, `KP-230`)**:
+** Registered under `Menu.Maintenance` → `Menu.AuditJournal` (`kriolos:admin:audit-journal:panel`) with multi-criteria filters, JSON payload & hash proof inspector, one-click **Verify Chain Integrity**, and clean disabled-mode banner when `NoOpJournalService` is active.

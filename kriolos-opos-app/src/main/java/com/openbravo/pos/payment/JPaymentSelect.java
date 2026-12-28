@@ -88,12 +88,12 @@ public abstract class JPaymentSelect extends JPanel implements JPaymentNotifier 
     }
 
     @Deprecated
-    protected JPaymentSelect(java.awt.Frame parent, boolean modal, ComponentOrientation o) {
+    protected JPaymentSelect(Frame parent, boolean modal, ComponentOrientation o) {
         this((Component) parent, o);
     }
 
     @Deprecated
-    protected JPaymentSelect(java.awt.Dialog parent, boolean modal, ComponentOrientation o) {
+    protected JPaymentSelect(Dialog parent, boolean modal, ComponentOrientation o) {
         this((Component) parent, o);
     }
 
@@ -285,13 +285,13 @@ public abstract class JPaymentSelect extends JPanel implements JPaymentNotifier 
 
     public interface JPaymentCreator {
 
-        public JPaymentInterface createJPayment();
+        JPaymentInterface createJPayment();
 
-        public String getKey();
+        String getKey();
 
-        public String getLabelKey();
+        String getLabelKey();
 
-        public String getIconKey();
+        String getIconKey();
     }
 
     public class JPaymentCashCreator implements JPaymentCreator {
@@ -626,49 +626,49 @@ public abstract class JPaymentSelect extends JPanel implements JPaymentNotifier 
 
     private void initComponents() {
 
-        jPanel4 = new javax.swing.JPanel();
+        jPanel4 = new JPanel();
         m_jLblTotalEuros1 = new javax.swing.JLabel();
         m_jTotalEuros = new javax.swing.JLabel();
         m_jLblRemainingEuros = new javax.swing.JLabel();
         m_jRemaininglEuros = new javax.swing.JLabel();
-        jPanel6 = new javax.swing.JPanel();
+        jPanel6 = new JPanel();
         m_jButtonRemove = new javax.swing.JButton();
         m_jButtonAdd = new javax.swing.JButton();
-        jPanel3 = new javax.swing.JPanel();
-        m_jTabPayment = new javax.swing.JTabbedPane();
-        jPanel5 = new javax.swing.JPanel();
-        jPanel2 = new javax.swing.JPanel();
+        jPanel3 = new JPanel();
+        m_jTabPayment = new JTabbedPane();
+        jPanel5 = new JPanel();
+        jPanel2 = new JPanel();
         m_jButtonCancel = new javax.swing.JButton();
         m_jButtonOK = new javax.swing.JButton();
         m_jButtonPrint = new javax.swing.JToggleButton();
         jlblPrinterStatus = new javax.swing.JLabel();
 
-        setLayout(new java.awt.BorderLayout());
-        setPreferredSize(new java.awt.Dimension(800, 520));
-        setMinimumSize(new java.awt.Dimension(600, 400));
+        setLayout(new BorderLayout());
+        setPreferredSize(new Dimension(800, 520));
+        setMinimumSize(new Dimension(600, 400));
 
         jPanel4.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         m_jLblTotalEuros1.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         m_jLblTotalEuros1.setText(AppLocal.getIntString("label.totalcash")); // NOI18N
-        m_jLblTotalEuros1.setPreferredSize(new java.awt.Dimension(100, 30));
+        m_jLblTotalEuros1.setPreferredSize(new Dimension(100, 30));
 
         m_jTotalEuros.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         m_jTotalEuros.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         m_jTotalEuros.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(javax.swing.UIManager.getDefaults().getColor("Button.darkShadow")), javax.swing.BorderFactory.createEmptyBorder(1, 4, 1, 4)));
         m_jTotalEuros.setOpaque(true);
-        m_jTotalEuros.setPreferredSize(new java.awt.Dimension(150, 30));
+        m_jTotalEuros.setPreferredSize(new Dimension(150, 30));
         m_jTotalEuros.setRequestFocusEnabled(false);
 
         m_jLblRemainingEuros.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         m_jLblRemainingEuros.setText(AppLocal.getIntString("label.remainingcash")); // NOI18N
-        m_jLblRemainingEuros.setPreferredSize(new java.awt.Dimension(120, 30));
+        m_jLblRemainingEuros.setPreferredSize(new Dimension(120, 30));
 
         m_jRemaininglEuros.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         m_jRemaininglEuros.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         m_jRemaininglEuros.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(javax.swing.UIManager.getDefaults().getColor("Button.darkShadow")), javax.swing.BorderFactory.createEmptyBorder(1, 4, 1, 4)));
         m_jRemaininglEuros.setOpaque(true);
-        m_jRemaininglEuros.setPreferredSize(new java.awt.Dimension(150, 30));
+        m_jRemaininglEuros.setPreferredSize(new Dimension(150, 30));
         m_jRemaininglEuros.setRequestFocusEnabled(false);
 
         jPanel6.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 0));
@@ -676,20 +676,20 @@ public abstract class JPaymentSelect extends JPanel implements JPaymentNotifier 
         m_jButtonRemove.setFont(m_jButtonRemove.getFont());
         m_jButtonRemove.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/btnminus.png"))); // NOI18N
         m_jButtonRemove.setToolTipText(AppLocal.getIntString("jpaymentselect.payment.delpartial")); // NOI18N
-        m_jButtonRemove.setPreferredSize(new java.awt.Dimension(80, 45));
+        m_jButtonRemove.setPreferredSize(new Dimension(80, 45));
         m_jButtonRemove.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jButtonRemoveActionPerformed(evt);
+                m_jButtonRemoveActionPerformed();
             }
         });
 
         m_jButtonAdd.setFont(m_jButtonAdd.getFont());
         m_jButtonAdd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/btnplus.png"))); // NOI18N
         m_jButtonAdd.setToolTipText(AppLocal.getIntString("jpaymentselect.payment.addpartial")); // NOI18N
-        m_jButtonAdd.setPreferredSize(new java.awt.Dimension(80, 45));
+        m_jButtonAdd.setPreferredSize(new Dimension(80, 45));
         m_jButtonAdd.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jButtonAddActionPerformed(evt);
+                m_jButtonAddActionPerformed();
             }
         });
 
@@ -734,30 +734,30 @@ public abstract class JPaymentSelect extends JPanel implements JPaymentNotifier 
                 .addContainerGap())
         );
 
-        add(jPanel4, java.awt.BorderLayout.NORTH);
+        add(jPanel4, BorderLayout.NORTH);
 
         jPanel3.setName(""); // NOI18N
-        jPanel3.setLayout(new java.awt.BorderLayout());
+        jPanel3.setLayout(new BorderLayout());
 
         m_jTabPayment.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
-        m_jTabPayment.setTabPlacement(javax.swing.JTabbedPane.LEFT);
+        m_jTabPayment.setTabPlacement(JTabbedPane.LEFT);
         m_jTabPayment.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         m_jTabPayment.setRequestFocusEnabled(false);
         m_jTabPayment.addChangeListener(new javax.swing.event.ChangeListener() {
             public void stateChanged(javax.swing.event.ChangeEvent evt) {
-                m_jTabPaymentStateChanged(evt);
+                m_jTabPaymentStateChanged();
             }
         });
         m_jTabPayment.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                m_jTabPaymentKeyPressed(evt);
+            public void keyPressed(KeyEvent evt) {
+                m_jTabPaymentKeyPressed();
             }
         });
-        jPanel3.add(m_jTabPayment, java.awt.BorderLayout.CENTER);
+        jPanel3.add(m_jTabPayment, BorderLayout.CENTER);
 
-        add(jPanel3, java.awt.BorderLayout.CENTER);
+        add(jPanel3, BorderLayout.CENTER);
 
-        jPanel5.setLayout(new java.awt.BorderLayout());
+        jPanel5.setLayout(new BorderLayout());
 
         m_jButtonCancel.setFont(m_jButtonCancel.getFont());
         m_jButtonCancel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/cancel.png"))); // NOI18N
@@ -766,10 +766,10 @@ public abstract class JPaymentSelect extends JPanel implements JPaymentNotifier 
         m_jButtonCancel.setFocusPainted(false);
         m_jButtonCancel.setFocusable(false);
         m_jButtonCancel.setMargin(new java.awt.Insets(8, 16, 8, 16));
-        m_jButtonCancel.setPreferredSize(new java.awt.Dimension(110, 45));
+        m_jButtonCancel.setPreferredSize(new Dimension(110, 45));
         m_jButtonCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jButtonCancelActionPerformed(evt);
+                m_jButtonCancelActionPerformed();
             }
         });
         jPanel2.add(m_jButtonCancel);
@@ -781,17 +781,17 @@ public abstract class JPaymentSelect extends JPanel implements JPaymentNotifier 
         m_jButtonOK.setFocusPainted(false);
         m_jButtonOK.setFocusable(false);
         m_jButtonOK.setMargin(new java.awt.Insets(8, 16, 8, 16));
-        m_jButtonOK.setMaximumSize(new java.awt.Dimension(100, 44));
-        m_jButtonOK.setPreferredSize(new java.awt.Dimension(110, 45));
+        m_jButtonOK.setMaximumSize(new Dimension(100, 44));
+        m_jButtonOK.setPreferredSize(new Dimension(110, 45));
         m_jButtonOK.setRequestFocusEnabled(false);
         m_jButtonOK.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jButtonOKActionPerformed(evt);
+                m_jButtonOKActionPerformed();
             }
         });
         jPanel2.add(m_jButtonOK);
 
-        jPanel5.add(jPanel2, java.awt.BorderLayout.LINE_END);
+        jPanel5.add(jPanel2, BorderLayout.LINE_END);
 
         m_jButtonPrint.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/printer24_off.png"))); // NOI18N
         m_jButtonPrint.setSelected(true);
@@ -799,31 +799,31 @@ public abstract class JPaymentSelect extends JPanel implements JPaymentNotifier 
         m_jButtonPrint.setFocusPainted(false);
         m_jButtonPrint.setFocusable(false);
         m_jButtonPrint.setMargin(new java.awt.Insets(8, 16, 8, 16));
-        m_jButtonPrint.setPreferredSize(new java.awt.Dimension(80, 45));
+        m_jButtonPrint.setPreferredSize(new Dimension(80, 45));
         m_jButtonPrint.setRequestFocusEnabled(false);
         m_jButtonPrint.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/printer24.png"))); // NOI18N
         m_jButtonPrint.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jButtonPrintActionPerformed(evt);
+                m_jButtonPrintActionPerformed();
             }
         });
-        jPanel5.add(m_jButtonPrint, java.awt.BorderLayout.LINE_START);
+        jPanel5.add(m_jButtonPrint, BorderLayout.LINE_START);
 
         jlblPrinterStatus.setFont(new java.awt.Font("Arial", 0, 24)); // NOI18N
         jlblPrinterStatus.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         java.util.ResourceBundle bundle = java.util.ResourceBundle.getBundle("pos_messages"); // NOI18N
         jlblPrinterStatus.setText(bundle.getString("label.printerstatusOn")); // NOI18N
-        jPanel5.add(jlblPrinterStatus, java.awt.BorderLayout.CENTER);
+        jPanel5.add(jlblPrinterStatus, BorderLayout.CENTER);
 
-        add(jPanel5, java.awt.BorderLayout.SOUTH);
+        add(jPanel5, BorderLayout.SOUTH);
     }
 
-    private void m_jButtonRemoveActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jButtonRemoveActionPerformed() {
         paymentService.removeLastPayment(m_aPaymentInfo);
         printState();
     }
 
-    private void m_jButtonAddActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jButtonAddActionPerformed() {
         PaymentInfo returnPayment = ((JPaymentInterface) m_jTabPayment.getSelectedComponent())
                 .executePayment();
         if (returnPayment != null) {
@@ -832,7 +832,7 @@ public abstract class JPaymentSelect extends JPanel implements JPaymentNotifier 
         }
     }
 
-    private void m_jTabPaymentStateChanged(javax.swing.event.ChangeEvent evt) {
+    private void m_jTabPaymentStateChanged() {
         if (m_jTabPayment.getSelectedComponent() != null) {
             ((JPaymentInterface) m_jTabPayment.getSelectedComponent())
                     .activate(customerext,
@@ -844,7 +844,7 @@ public abstract class JPaymentSelect extends JPanel implements JPaymentNotifier 
         }
     }
 
-    private void m_jButtonOKActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jButtonOKActionPerformed() {
         SwingWorker<Object, Object> worker = new SwingWorker<>() {
             @Override
             protected Object doInBackground() throws Exception {
@@ -869,27 +869,23 @@ public abstract class JPaymentSelect extends JPanel implements JPaymentNotifier 
         worker.execute();
     }
 
-    private void m_jButtonCancelActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jButtonCancelActionPerformed() {
         dispose();
     }
 
-    private void m_jButtonPrintActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jButtonPrintActionPerformed() {
         setPrintSelected(m_jButtonPrint.isSelected());
     }
 
-    private void m_jTabPaymentKeyPressed(java.awt.event.KeyEvent evt) {
-        if (evt.getKeyCode() == KeyEvent.VK_F1) {
-
-        } else if (evt.getKeyCode() == KeyEvent.VK_F2) {
-            // m_jEditLine.doClick();
-        }
+    private void m_jTabPaymentKeyPressed() {
+        // Function-key shortcuts reserved for future payment tab actions
     }
 
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel6;
+    private JPanel jPanel2;
+    private JPanel jPanel3;
+    private JPanel jPanel4;
+    private JPanel jPanel5;
+    private JPanel jPanel6;
     private javax.swing.JLabel jlblPrinterStatus;
     private javax.swing.JButton m_jButtonAdd;
     private javax.swing.JButton m_jButtonCancel;
@@ -899,7 +895,7 @@ public abstract class JPaymentSelect extends JPanel implements JPaymentNotifier 
     private javax.swing.JLabel m_jLblRemainingEuros;
     private javax.swing.JLabel m_jLblTotalEuros1;
     private javax.swing.JLabel m_jRemaininglEuros;
-    private javax.swing.JTabbedPane m_jTabPayment;
+    private JTabbedPane m_jTabPayment;
     private javax.swing.JLabel m_jTotalEuros;
 }
 
@@ -925,10 +921,10 @@ class MyTabbedPaneUI extends MetalTabbedPaneUI {
         }
         SwingUtilities.layoutCompoundLabel((JComponent) tabPane,
                 metrics, title, icon,
-                SwingUtilities.CENTER,
-                SwingUtilities.LEFT,
-                SwingUtilities.CENTER,
-                SwingUtilities.TRAILING,
+                CENTER,
+                LEFT,
+                CENTER,
+                TRAILING,
                 tabRect,
                 iconRect,
                 textRect,

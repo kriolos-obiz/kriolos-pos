@@ -50,7 +50,7 @@ public class PreparedSentence<W, T> extends PreparedSentenceExec<W, T> {
     }
    */
     /* */
-    public PreparedSentence(Session session, String sqlSentence, Datas[] param, int[] index) {
+    public PreparedSentence(Session session, String sqlSentence, Datas<?>[] param, int[] index) {
         super( session,  sqlSentence, param, index);
     }
 

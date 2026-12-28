@@ -1,6 +1,5 @@
 package com.openbravo.pos.inventory;
 
-import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.DataWrite;
 import com.openbravo.data.loader.IKeyed;
 import com.openbravo.data.loader.SerializerWrite;

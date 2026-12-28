@@ -16,7 +16,6 @@
 package com.openbravo.pos.sales.shared;
 
 import com.openbravo.basic.BasicException;
-import com.openbravo.data.gui.MessageInf;
 import com.openbravo.data.gui.modal.PosUIModal;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.panels.AppView;
@@ -31,6 +30,8 @@ import com.openbravo.pos.scripting.ScriptEngine;
 import com.openbravo.pos.scripting.ScriptException;
 import com.openbravo.pos.scripting.ScriptFactory;
 import com.openbravo.pos.ticket.TicketInfo;
+import com.openbravo.pos.ticket.immutable.TicketSnapshot;
+import com.openbravo.pos.ticket.immutable.TicketSnapshotFactory;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -131,6 +132,7 @@ public class JTicketsReprintPanel extends JPanel {
     }
 
     private class JButtonTicket extends JButton {
+        private static final long serialVersionUID = 1L;
 
         private final ReprintTicketInfo ticketInfo;
 
@@ -180,7 +182,9 @@ public class JTicketsReprintPanel extends JPanel {
         String sresource = (resourceService != null) ? resourceService.getResourceAsXML(sresourcename) : null;
         try {
             ScriptEngine script = ScriptFactory.getScriptEngine(ScriptFactory.VELOCITY);
-            script.put("taxes", ticket.getTaxLines());
+            TicketSnapshot ticketSnapshot = ticket != null ? TicketSnapshotFactory.fromTicket(ticket) : null;
+            script.put("ticketSnapshot", ticketSnapshot);
+            script.put("taxes", ticketSnapshot != null ? ticketSnapshot.taxes() : List.of());
             script.put("ticket", ticket);
             script.put("place", ticketext);
 
@@ -188,7 +192,7 @@ public class JTicketsReprintPanel extends JPanel {
             ticketParser.printTicket(script.eval(sresource).toString(), ticket);
         }
         catch (ScriptException | TicketPrinterException e) {
-            MessageInf msg = new MessageInf(MessageInf.SGN_WARNING, AppLocal.getIntString("message.cannotprintticket"), e);
+            LOGGER.log(Level.WARNING, "Cannot print ticket", e);
         }
     }
 
@@ -232,9 +236,9 @@ public class JTicketsReprintPanel extends JPanel {
         m_jButtonCancel.setMargin(new Insets(8, 8, 8, 8));
         m_jButtonCancel.setPreferredSize(new Dimension(100, 45));
         m_jButtonCancel.setRequestFocusEnabled(false);
-        m_jButtonCancel.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jButtonCancelActionPerformed(evt);
+        m_jButtonCancel.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                m_jButtonCancelActionPerformed();
             }
         });
         jPanel3.add(m_jButtonCancel);
@@ -242,7 +246,7 @@ public class JTicketsReprintPanel extends JPanel {
         add(jPanel3, BorderLayout.SOUTH);
     }
 
-    private void m_jButtonCancelActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jButtonCancelActionPerformed() {
         if (modalContext != null) {
             modalContext.close();
         }

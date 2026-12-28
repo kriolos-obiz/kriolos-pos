@@ -27,7 +27,7 @@ public class CustomerInfoGlobal {
 
     private static CustomerInfoGlobal INSTANCE;
     private CustomerInfoExt customerInfoExt;
-    private BrowsableEditableData editableData;
+    private BrowsableEditableData<?> editableData;
 
     private CustomerInfoGlobal() {}
 
@@ -47,11 +47,11 @@ public class CustomerInfoGlobal {
         this.customerInfoExt = customerInfoExt;
     }
 
-    public BrowsableEditableData getEditableData() {
+    public BrowsableEditableData<?> getEditableData() {
         return editableData;
     }
 
-    public void setEditableData(BrowsableEditableData editableData) {
+    public void setEditableData(BrowsableEditableData<?> editableData) {
         this.editableData = editableData;
     }
 

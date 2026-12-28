@@ -81,10 +81,12 @@ public final class FlatPOSThemeFactory implements POSThemeFactory {
 
     // Custom inner classes targeting properties binding assets accurately
     private static final class SpectrumLightVariant extends FlatLightLaf {
+        private static final long serialVersionUID = 1L;
         @Override public String getName() { return "KriolOS Spectrum Light"; }
     }
 
     private static final class SpectrumDarkVariant extends FlatDarkLaf {
+        private static final long serialVersionUID = 1L;
         @Override public String getName() { return "KriolOS Spectrum Darkest"; }
     }
 }

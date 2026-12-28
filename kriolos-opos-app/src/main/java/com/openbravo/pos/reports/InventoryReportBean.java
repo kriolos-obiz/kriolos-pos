@@ -2,36 +2,21 @@ package com.openbravo.pos.reports;
 
 import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.*;
-import com.openbravo.pos.panels.AppView;
-import com.openbravo.pos.container.BeanFactoryException;
 
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.sql.ResultSet;
 
 /**
  * Inventory Report Bean that delegates to ReportService.
  */
+@SuppressWarnings("rawtypes")
 public class InventoryReportBean extends PanelReportBean {
+    private static final long serialVersionUID = 1L;
 
-    private ReportService reportService;
-
-    @Override
-    public void init(AppView app) throws BeanFactoryException {
-        super.init(app);
-        reportService = app.getBean(ReportService.class);
-    }
-
-    private String sentence;
     private List<String> paramnames = new ArrayList<>();
     private List<Datas> fielddatas = new ArrayList<>();
     private List<String> fieldnames = new ArrayList<>();
-
-    @Override
-    public void setSentence(String sentence) {
-        this.sentence = sentence;
-    }
 
     @Override
     public void addParameter(String name) {

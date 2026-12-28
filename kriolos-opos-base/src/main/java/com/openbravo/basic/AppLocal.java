@@ -33,6 +33,7 @@ public class AppLocal {
     static {
         m_resources = new LocaleResources();
         m_resources.addBundleName("pos_messages");
+        m_resources.addBundleName("printer_messages");
         m_resources.addBundleName("erp_messages");
         m_resources.addBundleName("data_messages");
     }
@@ -43,7 +44,9 @@ public class AppLocal {
         ResourceBundle.clearCache();
         ResourceBundle.clearCache(Thread.currentThread().getContextClassLoader());
 
+        m_resources.clear();
         m_resources.addBundleName("pos_messages");
+        m_resources.addBundleName("printer_messages");
         m_resources.addBundleName("erp_messages");
         m_resources.addBundleName("data_messages");
     }

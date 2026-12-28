@@ -5,10 +5,6 @@ import com.openbravo.pos.spi.localization.LocalizationProvider;
 import com.openbravo.pos.spi.provider.ConfigurableProvider;
 import com.openbravo.pos.spi.annotation.PluginMetadata;
 import static com.openbravo.pos.l10n.ptcv.PtCvEscudoConfigSchema.PLUGIN_ID;
-import static com.openbravo.pos.l10n.ptcv.PtCvEscudoConfigSchema.KEY_FORCE_DECIMALS;
-import static com.openbravo.pos.l10n.ptcv.PtCvEscudoConfigSchema.CURRENCY_CVE;
-import static com.openbravo.pos.l10n.ptcv.PtCvEscudoConfigSchema.LANG_PT;
-import static com.openbravo.pos.l10n.ptcv.PtCvEscudoConfigSchema.COUNTRY_CV;
 import static com.openbravo.pos.l10n.ptcv.PtCvEscudoConfigSchema.SELECTOR_CV;
 import static com.openbravo.pos.l10n.ptcv.PtCvEscudoConfigSchema.SELECTOR_PT_CV;
 import java.text.NumberFormat;
@@ -35,12 +31,12 @@ import java.util.Map;
 )
 public class PtCvLocalizationProvider implements LocalizationProvider, ConfigurableProvider {
 
-    private final Locale cvLocale = new Locale.Builder().setLanguage(LANG_PT).setRegion(COUNTRY_CV).build();
+    private final Locale cvLocale = new Locale.Builder().setLanguage(PtCvEscudoConfigSchema.LANG_PT).setRegion(PtCvEscudoConfigSchema.COUNTRY_CV).build();
     private boolean forceTrailingDecimals;
 
     @Override
     public boolean supports(Locale locale) {
-        return locale != null && COUNTRY_CV.equalsIgnoreCase(locale.getCountry());
+        return locale != null && PtCvEscudoConfigSchema.COUNTRY_CV.equalsIgnoreCase(locale.getCountry());
     }
 
     @Override
@@ -59,7 +55,7 @@ public class PtCvLocalizationProvider implements LocalizationProvider, Configura
      */
     public NumberFormat getCurrencyFormatter_NO_OP() {
         NumberFormat nf = NumberFormat.getCurrencyInstance(cvLocale);
-        nf.setCurrency(Currency.getInstance(CURRENCY_CVE));
+        nf.setCurrency(Currency.getInstance(PtCvEscudoConfigSchema.CURRENCY_CVE));
 
         // Enforces fraction stripping boundaries based on operator preferences
         if (forceTrailingDecimals) {
@@ -196,14 +192,14 @@ public class PtCvLocalizationProvider implements LocalizationProvider, Configura
     @Override
     public void configure(Map<String, String> configurations) {
         if (configurations != null) {
-            this.forceTrailingDecimals = Boolean.parseBoolean(configurations.getOrDefault(KEY_FORCE_DECIMALS, "false"));
+            this.forceTrailingDecimals = Boolean.parseBoolean(configurations.getOrDefault(PtCvEscudoConfigSchema.KEY_FORCE_DECIMALS, "false"));
         }
     }
 
     @Override
     public Map<String, String> getCurrentConfiguration() {
         Map<String, String> currentSettings = new HashMap<>();
-        currentSettings.put(KEY_FORCE_DECIMALS, String.valueOf(this.forceTrailingDecimals));
+        currentSettings.put(PtCvEscudoConfigSchema.KEY_FORCE_DECIMALS, String.valueOf(this.forceTrailingDecimals));
         return Map.copyOf(currentSettings);
     }
 }

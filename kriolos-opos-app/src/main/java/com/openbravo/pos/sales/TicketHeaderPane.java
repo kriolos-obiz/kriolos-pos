@@ -37,6 +37,7 @@ import javax.swing.UIManager;
  * Pure Java Swing layout with zero NetBeans Matisse form dependencies.
  */
 public class TicketHeaderPane extends JPanel {
+    private static final long serialVersionUID = 1L;
 
     private final JPanel topBar;
     private final JPanel bagContainer;

@@ -22,17 +22,17 @@ import java.util.Comparator;
  *
  * @author JG uniCenta
  */
-public class ComparatorCreatorBasic implements ComparatorCreator {
+public class ComparatorCreatorBasic implements ComparatorCreator<Object> {
     
     private String[] m_sHeaders;
-    private Datas[] m_aDatas;
+    private Datas<?>[] m_aDatas;
     private int[] m_iAvailableIndexes;
     
     /** Creates a new instance of ComparatorCreatorBasic
      * @param sHeaders
      * @param aDatas
      * @param iAvailableIndexes */
-    public ComparatorCreatorBasic(String[] sHeaders, Datas[] aDatas, int[] iAvailableIndexes) {
+    public ComparatorCreatorBasic(String[] sHeaders, Datas<?>[] aDatas, int[] iAvailableIndexes) {
         
         m_sHeaders = sHeaders;
         m_aDatas = aDatas;
@@ -44,7 +44,7 @@ public class ComparatorCreatorBasic implements ComparatorCreator {
      * @param sHeaders
      * @param aDatas
      */
-    public ComparatorCreatorBasic(String[] sHeaders, Datas[] aDatas) {
+    public ComparatorCreatorBasic(String[] sHeaders, Datas<?>[] aDatas) {
         m_sHeaders = sHeaders;        
         m_aDatas = aDatas;
         m_iAvailableIndexes = new int[aDatas.length];
@@ -72,14 +72,14 @@ public class ComparatorCreatorBasic implements ComparatorCreator {
      * @param aiOrderBy
      * @return
      */
-    public Comparator createComparator(int[] aiOrderBy) {
+    public Comparator<Object> createComparator(int[] aiOrderBy) {
         return new ComparatorBasic(aiOrderBy);
     }
     
     /**
      *
      */
-    public class ComparatorBasic implements Comparator {
+    public class ComparatorBasic implements Comparator<Object> {
 
         private int[] m_aiOrderBy;
 
@@ -88,6 +88,8 @@ public class ComparatorCreatorBasic implements ComparatorCreator {
         public ComparatorBasic(int[] aiOrderBy) {
             m_aiOrderBy = aiOrderBy;
         }
+        @Override
+        @SuppressWarnings("unchecked")
         public int compare(Object o1, Object o2) {
             if (o1 == null) {
                 if (o2 == null) {
@@ -102,7 +104,7 @@ public class ComparatorCreatorBasic implements ComparatorCreator {
                 Object[] ao1 = (Object[]) o1;
                 Object[] ao2 = (Object[]) o2;
                 for (int i = 0; i < m_aiOrderBy.length; i++) {
-                    int result = m_aDatas[m_iAvailableIndexes[m_aiOrderBy[i]]].compare(ao1[m_iAvailableIndexes[m_aiOrderBy[i]]], ao2[m_iAvailableIndexes[m_aiOrderBy[i]]]);
+                    int result = ((Datas<Object>) m_aDatas[m_iAvailableIndexes[m_aiOrderBy[i]]]).compare(ao1[m_iAvailableIndexes[m_aiOrderBy[i]]], ao2[m_iAvailableIndexes[m_aiOrderBy[i]]]);
                     if (result != 0) {
                         return result;
                     }

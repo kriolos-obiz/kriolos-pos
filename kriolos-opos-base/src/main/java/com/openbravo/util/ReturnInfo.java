@@ -28,7 +28,7 @@ import com.openbravo.data.loader.SerializerRead;
  * @author JA - based on A Escartin Barcode
  * 15 Dec 2013
  */
-public class ReturnInfo implements SerializableRead, IKeyed {
+public class ReturnInfo implements SerializableRead, IKeyed<Integer> {
 
     private static final long serialVersionUID = 8906929819402L;
     private Integer idret;
@@ -45,7 +45,7 @@ public class ReturnInfo implements SerializableRead, IKeyed {
      * @return
      */
     @Override
-    public Object getKey() {
+    public Integer getKey() {
         return idret;
     }
 
@@ -79,14 +79,8 @@ public class ReturnInfo implements SerializableRead, IKeyed {
      *
      * @return
      */
-    public static SerializerRead getSerializerRead() {
-        return new SerializerRead() {
-            @Override
-            public Object readValues(DataRead dr) throws BasicException {
-                return new ReturnInfo(
-                        dr.getInt(1));
-            }
-        };
+    public static SerializerRead<ReturnInfo> getSerializerRead() {
+        return dr -> new ReturnInfo(dr.getInt(1));
     }
 
     /**

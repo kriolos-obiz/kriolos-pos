@@ -29,18 +29,18 @@ public interface PaymentConfiguration {
      *
      * @return
      */
-    public JPanel getComponent();
+    JPanel getComponent();
 
     /**
      *
      * @param config
      */
-    public void loadProperties(AppConfig config);
+    void loadProperties(AppConfig config);
 
     /**
      *
      * @param config
      */
-    public void saveProperties(AppConfig config);
+    void saveProperties(AppConfig config);
     
 }

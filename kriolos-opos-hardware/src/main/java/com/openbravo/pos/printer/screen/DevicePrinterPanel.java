@@ -18,7 +18,6 @@ package com.openbravo.pos.printer.screen;
 
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.spi.hardware.PosImage;
-import com.openbravo.pos.printer.SwingPosImage;
 import com.openbravo.pos.spi.hardware.printer.VirtualPrinter;
 import com.openbravo.pos.printer.ticket.BasicTicket;
 import com.openbravo.pos.printer.ticket.BasicTicketForScreen;
@@ -41,7 +40,7 @@ public class DevicePrinterPanel extends javax.swing.JPanel implements VirtualPri
     private final String printerName;
     private final JTicketContainer ticketContainer;    
     private BasicTicket currentTicket;
-    private javax.swing.JScrollPane m_jScrollView;
+    private JScrollPane m_jScrollView;
     
     /** 
      * Creates new form DevicePrinterPanel 
@@ -212,7 +211,7 @@ public class DevicePrinterPanel extends javax.swing.JPanel implements VirtualPri
         setLayout(new java.awt.BorderLayout());
 
         // Inicializa o ScrollPane passando logo o ticketContainer como Viewport
-        m_jScrollView = new javax.swing.JScrollPane(ticketContainer);
+        m_jScrollView = new JScrollPane(ticketContainer);
         m_jScrollView.setFont(new java.awt.Font("Arial", 0, 12));
         
         // 1. Desativa scrollbar horizontal (força wrap vertical)

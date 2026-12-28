@@ -7,7 +7,6 @@ import net.sf.jasperreports.charts.JRChartCustomizer;
 import org.jfree.chart.JFreeChart;
 import org.jfree.chart.plot.CategoryPlot;
 import org.jfree.chart.plot.DefaultDrawingSupplier;
-import org.jfree.chart.plot.PiePlot;
 import org.jfree.chart.plot.Plot;
 import org.jfree.chart.plot.XYPlot;
 import org.jfree.chart.renderer.category.CategoryItemRenderer;
@@ -85,9 +84,6 @@ public class KriolosChartCustomizer implements JRChartCustomizer {
                 }
             }
         }
-        // Customize PiePlot
-        else if (plot instanceof PiePlot) {
-            // PiePlot inherits the color sequence from the DefaultDrawingSupplier configured above
-        }
+        // PiePlot inherits the color sequence from the DefaultDrawingSupplier configured above
     }
 }

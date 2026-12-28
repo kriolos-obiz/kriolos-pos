@@ -16,6 +16,7 @@
 
 package com.openbravo.pos.scripting;
 
+import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.spi.scripting.ScriptEngineDefinition;
 import com.openbravo.pos.spi.scripting.ScriptEngineException;
 import com.openbravo.pos.spi.scripting.ScriptEngineManager;
@@ -77,6 +78,27 @@ public class ScriptFactory {
     }
 
     /**
+     * Public i18n lookup facade automatically exposed as {@code $msg} in Velocity templates,
+     * delegating to {@link AppLocal#getIntString(String)}.
+     */
+    public static final class TemplateMessages {
+
+        private static final TemplateMessages INSTANCE = new TemplateMessages();
+
+        public TemplateMessages() {
+            // Explicit constructor for JPMS exported package compliance
+        }
+
+        public String get(String key) {
+            return AppLocal.getIntString(key);
+        }
+
+        public String get(String key, Object... args) {
+            return AppLocal.getIntString(key, args);
+        }
+    }
+
+    /**
      * Internal adapter bridging the legacy {@link ScriptEngine} interface to
      * {@link ScriptEngineManager}.
      */
@@ -105,6 +127,7 @@ public class ScriptFactory {
         public Object eval(String src) throws ScriptException {
             try {
                 if (engineType == ScriptEngineType.TEMPLATE) {
+                    bindings.putIfAbsent("msg", TemplateMessages.INSTANCE);
                     return ScriptEngineManager.renderInline(engineId, src, bindings);
                 } else {
                     return ScriptEngineManager.execute(engineId, src, bindings);

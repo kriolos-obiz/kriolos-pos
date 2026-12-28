@@ -22,12 +22,12 @@ import com.openbravo.basic.BasicException;
  *
  * @author JG uniCenta
  */
-public class SerializerReadDouble implements SerializerRead {
+public class SerializerReadDouble implements SerializerRead<Double> {
     
     /**
      *
      */
-    public static final SerializerRead INSTANCE = new SerializerReadDouble();
+    public static final SerializerRead<Double> INSTANCE = new SerializerReadDouble();
     
     /** Creates a new instance of SerializerReadInteger */
     public SerializerReadDouble() {
@@ -39,7 +39,8 @@ public class SerializerReadDouble implements SerializerRead {
      * @return
      * @throws BasicException
      */
-    public Object readValues(DataRead dr) throws BasicException {
+    @Override
+    public Double readValues(DataRead dr) throws BasicException {
         return Datas.DOUBLE.getValue(dr,1);
     }    
 }

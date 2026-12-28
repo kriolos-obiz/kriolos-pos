@@ -179,7 +179,7 @@ public abstract class BasePdfDevicePrinter implements DevicePrinter {
      * receipts).
      */
     private void renderContinuousRoll(PDDocument doc, PDFont font) throws IOException {
-        float dynamicHeight = (getMarginVertical() * 2);
+        float dynamicHeight = getMarginVertical() * 2;
         for (ReceiptItem item : receiptBuffer) {
             if (item instanceof TextItem) {
                 dynamicHeight += getLineHeight();
@@ -209,7 +209,7 @@ public abstract class BasePdfDevicePrinter implements DevicePrinter {
                     PDImageXObject pdImage = PDImageXObject.createFromByteArray(doc, imgItem.data, "img");
                     float usableWidth = getPageWidth() - (2 * getMarginHorizontal());
                     float imgWidth = Math.min(pdImage.getWidth(), usableWidth);
-                    float imgHeight = (imgWidth / pdImage.getWidth()) * pdImage.getHeight();
+                    float imgHeight = imgWidth / pdImage.getWidth() * pdImage.getHeight();
                     currentY -= imgHeight;
                     stream.drawImage(pdImage, getMarginHorizontal(), currentY, imgWidth, imgHeight);
                     currentY -= 6.0f;
@@ -217,7 +217,7 @@ public abstract class BasePdfDevicePrinter implements DevicePrinter {
                     PDImageXObject pdImage = LosslessFactory.createFromImage(doc, imgItem.image);
                     float usableWidth = getPageWidth() - (2 * getMarginHorizontal());
                     float imgWidth = Math.min(pdImage.getWidth(), usableWidth);
-                    float imgHeight = (imgWidth / pdImage.getWidth()) * pdImage.getHeight();
+                    float imgHeight = imgWidth / pdImage.getWidth() * pdImage.getHeight();
                     currentY -= imgHeight;
                     stream.drawImage(pdImage, getMarginHorizontal(), currentY, imgWidth, imgHeight);
                     currentY -= imgItem.getHeight();
@@ -258,7 +258,7 @@ public abstract class BasePdfDevicePrinter implements DevicePrinter {
                 PDImageXObject pdImage = PDImageXObject.createFromByteArray(doc, imgItem.data, "img");
                 float usableWidth = getPageWidth() - (2 * getMarginHorizontal());
                 float imgWidth = Math.min(pdImage.getWidth(), usableWidth);
-                float imgHeight = (imgWidth / pdImage.getWidth()) * pdImage.getHeight();
+                float imgHeight = imgWidth / pdImage.getWidth() * pdImage.getHeight();
                 currentY -= imgHeight;
                 stream.drawImage(pdImage, getMarginHorizontal(), currentY, imgWidth, imgHeight);
                 currentY -= 6.0f;
@@ -266,7 +266,7 @@ public abstract class BasePdfDevicePrinter implements DevicePrinter {
                 PDImageXObject pdImage = LosslessFactory.createFromImage(doc, imgItem.image);
                 float usableWidth = getPageWidth() - (2 * getMarginHorizontal());
                 float imgWidth = Math.min(pdImage.getWidth(), usableWidth);
-                float imgHeight = (imgWidth / pdImage.getWidth()) * pdImage.getHeight();
+                float imgHeight = imgWidth / pdImage.getWidth() * pdImage.getHeight();
                 currentY -= imgHeight;
                 stream.drawImage(pdImage, getMarginHorizontal(), currentY, imgWidth, imgHeight);
                 currentY -= 6.0f;

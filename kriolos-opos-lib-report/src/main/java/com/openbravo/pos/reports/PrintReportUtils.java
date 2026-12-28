@@ -112,11 +112,11 @@ public class PrintReportUtils {
     }
 
     public static void loadReport(JRViewer400 reportviewer, String reportFilename,
-            BaseSentence statement, ReportFields fields, Object params,
+            BaseSentence<?> statement, ReportFields fields, Object params,
             Map<String, Object> reportParams)  throws BasicException {
 
         try {
-            JasperReport jasperReport = PrintReportUtils.createJasperReport(reportFilename);
+            JasperReport jasperReport = createJasperReport(reportFilename);
             if (jasperReport != null) {
 
                 JRDataSource data = new JRDataSourceBasic(statement, fields, params);

@@ -162,7 +162,7 @@ public class PeopleInfo implements SerializableRead, Serializable, IKeyed<String
                 dr.getString(2),
                 dr.getString(3),
                 dr.getString(4),
-                vis != null ? vis : false,
+                Boolean.TRUE.equals(vis),
                 dr.getString(6),
                 ImageUtils.readImage(dr.getBytes(7))
             );

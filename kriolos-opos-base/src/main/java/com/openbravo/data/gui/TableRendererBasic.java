@@ -27,21 +27,24 @@ import javax.swing.table.DefaultTableCellRenderer;
  * @author JG uniCenta
  */
 public class TableRendererBasic extends DefaultTableCellRenderer {
+
+    private static final long serialVersionUID = 1L;
     
-    private Formats[] m_aFormats;
+    private Formats<?>[] m_aFormats;
     
     /** Creates a new instance of TableRendererBasic
      * @param aFormats */
-    public TableRendererBasic(Formats[] aFormats) {
+    public TableRendererBasic(Formats<?>[] aFormats) {
         m_aFormats = aFormats;
     }
     
     @Override
+    @SuppressWarnings("unchecked")
     public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column){
 
         JLabel aux = (JLabel) super.getTableCellRendererComponent(table, null, isSelected, hasFocus, row, column);
         
-        aux.setText(m_aFormats[column].formatValue(value));
+        aux.setText(((Formats<Object>) m_aFormats[column]).formatValue(value));
         aux.setHorizontalAlignment(m_aFormats[column].getAlignment());
 
         return aux;

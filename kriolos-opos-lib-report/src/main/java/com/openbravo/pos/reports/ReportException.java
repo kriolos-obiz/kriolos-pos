@@ -21,7 +21,9 @@ package com.openbravo.pos.reports;
  * @author JG uniCenta
  */
 public class ReportException extends Exception {
-    
+
+    private static final long serialVersionUID = 1L;
+
     /**
      *
      */

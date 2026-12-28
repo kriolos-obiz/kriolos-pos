@@ -157,7 +157,7 @@ class ProductsWarehouseEditorTest {
             editor.getMinimumField().setText(Formats.DOUBLE.formatValue(5.0));
             editor.getMaximumField().setText(Formats.DOUBLE.formatValue(20.0));
 
-            assertTrue(editor.isValid());
+            assertTrue(editor.isFormValid());
             assertTrue(editor.isDataValid());
         }
 
@@ -169,7 +169,7 @@ class ProductsWarehouseEditorTest {
             editor.getMinimumField().setText(Formats.DOUBLE.formatValue(15.0));
             editor.getMaximumField().setText(Formats.DOUBLE.formatValue(15.0));
 
-            assertTrue(editor.isValid());
+            assertTrue(editor.isFormValid());
         }
 
         @Test
@@ -180,7 +180,7 @@ class ProductsWarehouseEditorTest {
             editor.getMinimumField().setText("");
             editor.getMaximumField().setText("");
 
-            assertTrue(editor.isValid());
+            assertTrue(editor.isFormValid());
         }
 
         @ParameterizedTest
@@ -192,7 +192,7 @@ class ProductsWarehouseEditorTest {
             editor.getMinimumField().setText(negativeMin);
             editor.getMaximumField().setText(Formats.DOUBLE.formatValue(50.0));
 
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
         }
 
         @ParameterizedTest
@@ -204,7 +204,7 @@ class ProductsWarehouseEditorTest {
             editor.getMinimumField().setText(Formats.DOUBLE.formatValue(10.0));
             editor.getMaximumField().setText(negativeMax);
 
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
         }
 
         @Test
@@ -215,7 +215,7 @@ class ProductsWarehouseEditorTest {
             editor.getMinimumField().setText(Formats.DOUBLE.formatValue(50.0));
             editor.getMaximumField().setText(Formats.DOUBLE.formatValue(10.0));
 
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
         }
 
         @Test

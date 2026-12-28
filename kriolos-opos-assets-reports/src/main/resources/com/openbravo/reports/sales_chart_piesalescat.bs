@@ -22,18 +22,19 @@ report.setTitleKey("Menu.CategoryProductSalesChart");
 report.setReport("/com/openbravo/reports/sales_chart_piesalescat");
 report.setResourceBundle("com/openbravo/reports/sales_chart_piesalescat_messages");
 
-report.setSentence("SELECT "+
-                   "categories.NAME AS CAT, " +
+report.setSentence("SELECT " +
+                   "COALESCE(ticketlines.PRODUCT_CATEGORY_NAME, categories.NAME) AS CAT, " +
                    "SUM(ticketlines.UNITS) AS UNITS, " +
-                   "SUM(ticketlines.PRICE * ticketlines.UNITS) AS TOTAL " +
+                   "SUM(COALESCE(ticketlines.LINE_SUBTOTAL, ticketlines.PRICE * ticketlines.UNITS)) AS TOTAL " +
                    "FROM ticketlines " +
+                   "INNER JOIN tickets ON ticketlines.TICKET = tickets.ID " +
+                   "INNER JOIN receipts ON tickets.ID = receipts.ID " +
                    "LEFT OUTER JOIN products ON ticketlines.PRODUCT = products.ID " +
-                   "LEFT OUTER JOIN categories ON products.CATEGORY = categories.ID " +
-                   "LEFT OUTER JOIN tickets ON ticketlines.TICKET = tickets.ID " +
-                   "LEFT OUTER JOIN receipts ON tickets.ID = receipts.ID " +
-                   "WHERE LENGTH(categories.NAME) > '1' AND ?(QBF_FILTER) " +
-                   "GROUP BY categories.ID, categories.NAME "+
-                   "ORDER BY categories.NAME ASC");
+                   "LEFT OUTER JOIN categories ON COALESCE(ticketlines.PRODUCT_CATEGORY_ID, products.CATEGORY) = categories.ID " +
+                   "WHERE LENGTH(COALESCE(ticketlines.PRODUCT_CATEGORY_NAME, categories.NAME)) > 1 AND ?(QBF_FILTER) " +
+                   "GROUP BY COALESCE(ticketlines.PRODUCT_CATEGORY_ID, categories.ID), " +
+                   "COALESCE(ticketlines.PRODUCT_CATEGORY_NAME, categories.NAME) " +
+                   "ORDER BY CAT ASC");
 
 report.addParameter("receipts.DATENEW");
 report.addParameter("receipts.DATENEW");
@@ -41,7 +42,6 @@ report.addParameter("receipts.DATENEW");
 paramdates = new com.openbravo.pos.reports.JParamsDatesInterval();
 
 paramdates.setStartDate(com.openbravo.beans.DateUtils.getToday());
-// JG - 8 Jan 14 paramdates.setEndDate(com.openbravo.beans.DateUtils.getToday());
 paramdates.setEndDate(com.openbravo.beans.DateUtils.getTodayMinutes());
 
 report.addQBFFilter(paramdates);

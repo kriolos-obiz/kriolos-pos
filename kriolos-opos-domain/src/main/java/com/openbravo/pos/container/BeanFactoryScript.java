@@ -16,9 +16,6 @@
 
 package com.openbravo.pos.container;
 
-import com.openbravo.pos.container.BeanFactoryApp;
-import com.openbravo.pos.container.BeanFactoryException;
-import com.openbravo.pos.container.BeanFactory;
 import com.openbravo.pos.panels.AppView;
 import com.openbravo.pos.scripting.ScriptEngine;
 import com.openbravo.pos.scripting.ScriptException;

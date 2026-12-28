@@ -220,7 +220,7 @@ public class LegacyBootstrapConfiguration implements BootstrapConfig {
 
     public void load(File file) {
         if (file == null || !file.exists()) {
-            LOGGER.log(Level.INFO, "Bootstrap configuration file does not exist: {0}", (file != null ? file.getAbsolutePath() : "null"));
+            LOGGER.log(Level.INFO, "Bootstrap configuration file does not exist: {0}", file != null ? file.getAbsolutePath() : "null");
             return;
         }
 
@@ -394,6 +394,10 @@ public class LegacyBootstrapConfiguration implements BootstrapConfig {
      */
     public static class SortedStoreProperties extends Properties {
         private static final long serialVersionUID = 1L;
+
+        public SortedStoreProperties() {
+            super();
+        }
 
         @Override
         public synchronized Enumeration<Object> keys() {

@@ -35,7 +35,7 @@ public class JavaPOS_Test {
         JposServiceLoader.getManager().getProperties().loadJposProperties();
         JposEntryRegistry registry = JposServiceLoader.getManager().getEntryRegistry();
 
-        Enumeration entriesEnum = registry.getEntries();
+        Enumeration<?> entriesEnum = registry.getEntries();
 
         while (entriesEnum.hasMoreElements()) {
             JposEntry entry = (JposEntry) entriesEnum.nextElement();

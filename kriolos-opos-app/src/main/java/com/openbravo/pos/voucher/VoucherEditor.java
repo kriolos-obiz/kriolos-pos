@@ -25,9 +25,7 @@ import com.openbravo.pos.admin.DataLogicSystem;
 import com.openbravo.pos.customers.CustomerInfo;
 import com.openbravo.pos.customers.CustomerService;
 import com.openbravo.pos.customers.DataLogicCustomers;
-import com.openbravo.pos.customers.JCustomerFinder;
 import com.openbravo.pos.customers.JCustomerFinderPanel;
-import com.openbravo.pos.customers.JDialogNewCustomer;
 import com.openbravo.pos.panels.AppView;
 import com.openbravo.pos.resources.ResourceService;
 import com.openbravo.pos.util.FormatsDoubleConverter;
@@ -56,7 +54,7 @@ import javax.swing.SwingConstants;
  * @author KiolOS
  * @author KriolOS
  */
-public final class VoucherEditor extends javax.swing.JPanel implements EditorRecord {
+public final class VoucherEditor extends javax.swing.JPanel implements EditorRecord<Object> {
 
     private static final Logger LOGGER = Logger.getLogger(VoucherEditor.class.getName());
     private static final long serialVersionUID = 1L;
@@ -225,15 +223,16 @@ public final class VoucherEditor extends javax.swing.JPanel implements EditorRec
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 
     VoucherModel toModel() {
         Double amt = null;
         try {
-            amt = (Double) Formats.DOUBLE.parseValue(voucherAmountTField.getText());
+            amt = Formats.DOUBLE.parseValue(voucherAmountTField.getText());
         } catch (BasicException e) {
+            Logger.getLogger(VoucherEditor.class.getName()).log(Level.FINE, "Ignored exception", e);
             // keep null
         }
         return new VoucherModel(
@@ -256,14 +255,14 @@ public final class VoucherEditor extends javax.swing.JPanel implements EditorRec
             case VoucherInfo.VOUCHER_STATUS_AVAILABLE -> {
                 var url = getClass().getResource("/com/openbravo/images/ok.png");
                 if (url != null) {
-                    statusIcon.setIcon(new javax.swing.ImageIcon(url));
+                    statusIcon.setIcon(new ImageIcon(url));
                 }
                 statusIcon.setToolTipText("Available");
             }
             case VoucherInfo.VOUCHER_STATUS_REDEEMED -> {
                 var url = getClass().getResource("/com/openbravo/images/refundit.png");
                 if (url != null) {
-                    statusIcon.setIcon(new javax.swing.ImageIcon(url));
+                    statusIcon.setIcon(new ImageIcon(url));
                 }
                 statusIcon.setToolTipText("Redeemed");
             }
@@ -449,14 +448,16 @@ public final class VoucherEditor extends javax.swing.JPanel implements EditorRec
             try {
                 binder.writeBean(toModel());
             } catch (SwingBinder.ValidationException ex) {
-                // validation status surfaced via isValid()
+                Logger.getLogger(VoucherEditor.class.getName()).log(Level.FINE, "Ignored exception", ex);
+                // validation status surfaced via isFormValid()
             }
         }
 
         Double amount = null;
         try {
-            amount = (Double) Formats.DOUBLE.parseValue(voucherAmountTField.getText());
+            amount = Formats.DOUBLE.parseValue(voucherAmountTField.getText());
         } catch (BasicException ex) {
+            Logger.getLogger(VoucherEditor.class.getName()).log(Level.FINE, "Ignored exception", ex);
             // fallback
         }
 
@@ -704,7 +705,7 @@ public final class VoucherEditor extends javax.swing.JPanel implements EditorRec
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
     /** 

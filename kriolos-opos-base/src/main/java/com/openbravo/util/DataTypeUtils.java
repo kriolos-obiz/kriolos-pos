@@ -27,7 +27,7 @@ public interface DataTypeUtils {
      * @param obj
      * @return true|false if {@link obj} is a Boolean. otherwich false
      */
-    public static Boolean toBoolean(Object obj){
+    static Boolean toBoolean(Object obj){
         Boolean ret = Boolean.FALSE;
         if (obj instanceof Boolean aBoolean){
             ret = aBoolean;
@@ -41,7 +41,7 @@ public interface DataTypeUtils {
      * @param obj
      * @return String other
      */
-    public static String toString(Object obj){
+    static String toString(Object obj){
         return (String)obj;
     }
 }

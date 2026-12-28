@@ -25,6 +25,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("SalesPeripheralCoordinator Test Suite")
+@SuppressWarnings("deprecation")
 class SalesPeripheralCoordinatorTest {
 
     private AppView createMockAppView(boolean hasScale, Double weight) {

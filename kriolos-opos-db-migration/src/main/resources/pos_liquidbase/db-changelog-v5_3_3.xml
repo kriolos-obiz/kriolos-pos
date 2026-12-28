@@ -1,0 +1,46 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+                   xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext
+                    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                    http://www.liquibase.org/xml/ns/pro
+                    http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.9.xsd
+                    http://www.liquibase.org/xml/ns/dbchangelog
+                    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
+
+    <!-- ====================================================================== -->
+    <!-- KP-251: Internationalize all Printer.*.xml templates via $msg &        -->
+    <!--         ticket.printDocTypeTitle() backed by printer_messages bundles  -->
+    <!-- ====================================================================== -->
+
+    <changeSet id="20261228-02" author="antigravity (KP-251)">
+        <comment>Sync internationalized Printer.*.xml templates into resources table</comment>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.CloseCash.xml"/><where>name = 'Printer.CloseCash'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.CloseCash.Preview.xml"/><where>name = 'Printer.CloseCash.Preview'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.PartialCash.xml"/><where>name = 'Printer.PartialCash'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.CustomerPaid.xml"/><where>name = 'Printer.CustomerPaid'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.CustomerPaid2.xml"/><where>name = 'Printer.CustomerPaid2'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.Inventory.xml"/><where>name = 'Printer.Inventory'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.PrintLastTicket.xml"/><where>name = 'Printer.PrintLastTicket'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.ReprintTicket.xml"/><where>name = 'Printer.ReprintTicket'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.Ticket.xml"/><where>name = 'Printer.Ticket'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.Ticket2.xml"/><where>name = 'Printer.Ticket2'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.Ticket_A4.xml"/><where>name = 'Printer.Ticket_A4'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.TicketClose.xml"/><where>name = 'Printer.TicketClose'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.TicketKitchen.xml"/><where>name = 'Printer.TicketKitchen'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.TicketNew.xml"/><where>name = 'Printer.TicketNew'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.TicketPreview.xml"/><where>name = 'Printer.TicketPreview'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.TicketPreview_A4.xml"/><where>name = 'Printer.TicketPreview_A4'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.TicketRemote.xml"/><where>name = 'Printer.TicketRemote'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.TicketTotal.xml"/><where>name = 'Printer.TicketTotal'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.Ticket.P1.xml"/><where>name = 'Printer.Ticket.P1'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.Ticket.P2.xml"/><where>name = 'Printer.Ticket.P2'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.Ticket.P3.xml"/><where>name = 'Printer.Ticket.P3'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.Ticket.P4.xml"/><where>name = 'Printer.Ticket.P4'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.Ticket.P5.xml"/><where>name = 'Printer.Ticket.P5'</where></update>
+        <update tableName="resources"><column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.Ticket.P6.xml"/><where>name = 'Printer.Ticket.P6'</where></update>
+    </changeSet>
+
+</databaseChangeLog>

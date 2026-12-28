@@ -29,6 +29,402 @@
     "available": [],
     "completed": [
       {
+        "id": "TASK-146",
+        "ticket": "KP-257",
+        "agent": "antigravity",
+        "branch": "fix/KP-257-altencrypter-aes-gcm",
+        "title": "Replace insecure DESEDE/ECB in AltEncrypter with AES/GCM/NoPadding and PBKDF2WithHmacSHA256",
+        "description": "Resolved CodeQL High security alerts (#8/#9 on PR #157) in AltEncrypter by replacing DESEDE/ECB/PKCS5Padding and SHA1PRNG with thread-safe AES/GCM/NoPadding (256-bit PBKDF2WithHmacSHA256, 65,536 iterations, random 16-byte salt, random 12-byte IV, 128-bit GCM auth tag, v2: prefix); added AltEncrypterTest JUnit 5 suite (9/9 passing, 93/93 in kriolos-opos-base, 5/5 in kriolos-opos-config, PMD 0 violations, -Werror 0 warnings, BUILD SUCCESS).",
+        "completed_at": "2026-12-28T23:42:15Z"
+      },
+      {
+        "id": "TASK-145",
+        "ticket": "KP-256",
+        "agent": "antigravity",
+        "branch": "feat/KP-256-config-locale-legacy-vs-spi",
+        "title": "Add Legacy vs SPI mode selector and LocalizationProvider SPI discovery to JPanelConfigLocale and SystemSettings",
+        "description": "Added Legacy vs SPI mode radio buttons (kriolos:config:locale:mode-legacy / mode-spi) and dynamic LocalizationProvider SPI dropdown (kriolos:config:locale:spi-provider via PluginManager.getPluginsByService) to JPanelConfigLocale, automatically disabling all legacy inputs in SPI mode and disabling the SPI selector in Legacy mode; persisted locale.provider.mode and locale.provider.spi.id; wired SystemSettings.applySpiLocalization() to apply provider locale, AppLocal.reload(), and all Formats.set*Formatter() instances on startup and logout reloadInitPhase(); added EN/PT i18n keys and verified with ConfigPanelsTest + SystemSettingsTest (5/5 passing, PMD 0 violations, -Werror 0 warnings, BUILD SUCCESS).",
+        "completed_at": "2026-12-28T23:20:40Z"
+      },
+      {
+        "id": "TASK-144",
+        "ticket": "KP-255",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-255-config-locale-preselection",
+        "title": "Fix JPanelConfigLocale pre-selection of persisted locale without JVM property shadowing",
+        "description": "Exposed SystemSettings.resolveConfiguredLocale(BootstrapConfig) reading persisted user.language/country/variant without JVM System.getProperty shadowing; updated JPanelConfigLocale.loadProperties() to pre-select the matching locale (even when user.variant is null) and guarded showHelp() against null locale when <Default> is selected; verified with ConfigPanelsTest + SystemSettingsTest (3/3 passing, PMD 0 violations, -Werror 0 warnings, BUILD SUCCESS).",
+        "completed_at": "2026-12-28T20:46:40Z"
+      },
+      {
+        "id": "TASK-143",
+        "ticket": "KP-254",
+        "agent": "antigravity",
+        "branch": "feat/KP-254-reload-init-phase-on-logout",
+        "title": "Add reloadInitPhase() on logout to reload config, locale, formats, and UI theme",
+        "description": "Enhanced SystemSettings.applySystemProperties() with applyLocale() (reading persisted user.language/country/variant without JVM System.getProperty shadowing + AppLocal.reload()) and applyFormats() (Formats.set*Pattern); added ApplicationShell.reloadInitPhase() invoked on logout in closeAppView() (skipped during tryToClose() shutdown) to reload bootstrap config, reapply locale/formats/theme/component orientation, refresh UI tree, and recreate AuthenticationPanel; added SystemSettingsTest (5/5 tests passing with FormsShellAndComponentsTest, PMD 0 violations, -Werror 0 warnings, BUILD SUCCESS).",
+        "completed_at": "2026-12-28T20:15:35Z"
+      },
+      {
+        "id": "TASK-142",
+        "ticket": "KP-253",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-253-catalog-card-html-rendering",
+        "title": "Render HTML display labels properly and extract placeholder initials from original product name in ProductCardV2",
+        "description": "Added original product name field to CatalogItem populated from ProductInfoExt.getName() in JCatalog.buildCatalogItem; updated ProductCardV2 to extract placeholder initials from the original name (with HTML-stripped fallback) and render custom Swing HTML display fragments via formatCardLabelHtml() (hiding empty <html> stubs while keeping plain text safely escaped); added ProductCardV2Test (4/4 passing, PMD 0 violations, -Werror 0 warnings, BUILD SUCCESS).",
+        "completed_at": "2026-12-28T19:15:30Z"
+      },
+      {
+        "id": "TASK-141",
+        "ticket": "KP-252",
+        "agent": "antigravity",
+        "branch": "refactor/KP-252-merge-printer-ticket-templates",
+        "title": "Merge Printer.Ticket.xml, Printer.Ticket.PT_CV.xml, and Printer.Ticket.PT_CV_1.xml into unified Printer.Ticket.xml",
+        "description": "Consolidated Printer.Ticket.xml, Printer.Ticket.PT_CV.xml, and Printer.Ticket.PT_CV_1.xml into a single unified 42-column localized Printer.Ticket.xml with 2-line item layout (42-col product name + 4/8/15/15 numeric row), clean Balance Due bold line, immutable $ticketSnapshot.taxes() summary, and no dummy QR/barcode debug lines; removed redundant Printer.Ticket.PT_CV.xml and Printer.Ticket.PT_CV_1.xml; updated PrinterTemplateTaxSummaryTest (22/22 passing, Liquibase migration tests 5/5 passing, BUILD SUCCESS).",
+        "completed_at": "2026-12-28T18:43:35Z"
+      },
+      {
+        "id": "TASK-141",
+        "ticket": "KP-252",
+        "agent": "antigravity",
+        "branch": "refactor/KP-252-merge-printer-ticket-templates",
+        "title": "Merge Printer.Ticket.xml, Printer.Ticket.PT_CV.xml, and Printer.Ticket.PT_CV_1.xml into unified Printer.Ticket.xml",
+        "description": "Consolidated Printer.Ticket.xml, Printer.Ticket.PT_CV.xml, and Printer.Ticket.PT_CV_1.xml into a single unified 42-column localized Printer.Ticket.xml with 2-line item layout (42-col product name + 4/8/15/15 numeric row), clean Balance Due bold line, immutable $ticketSnapshot.taxes() summary, and no dummy QR/barcode debug lines; removed redundant Printer.Ticket.PT_CV.xml and Printer.Ticket.PT_CV_1.xml; updated PrinterTemplateTaxSummaryTest (22/22 passing, Liquibase migration tests 5/5 passing, BUILD SUCCESS).",
+        "completed_at": "2026-12-28T18:43:35Z"
+      },
+      {
+        "id": "TASK-140",
+        "ticket": "KP-251",
+        "agent": "antigravity",
+        "branch": "feature/KP-251-i18n-printer-templates",
+        "title": "Internationalize all Printer.*.xml templates via printer_messages bundles and TicketInfo.printDocTypeTitle()",
+        "description": "Registered dedicated printer_messages ResourceBundle in AppLocal (with LocaleResources.clear() on reload), auto-injected $msg (TemplateMessages delegating to AppLocal.getIntString) into Velocity via ScriptFactory.SpiScriptEngineAdapter, added TicketInfo.printDocTypeTitle() resolving doc.type.<docType> transparently across locales/regions, created printer_messages.properties (EN, Crowdin-tracked), printer_messages_pt.properties (PT), and printer_messages_pt_CV.properties (regional CV override), internationalized all 27 text-bearing Printer.*.xml templates, added Liquibase db-changelog-v5_3_3.xml (191 total changesets), and verified with H2/SQLite migration tests (5/5), PMD, -Werror, and multi-locale PrinterTemplateTaxSummaryTest (24/24 passing, BUILD SUCCESS).",
+        "completed_at": "2026-12-28T18:14:40Z"
+      },
+      {
+        "id": "TASK-139",
+        "ticket": "KP-250",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-250-print-template-doc-series",
+        "title": "Render allocated Document Series number in TicketInfo.printId() and Printer.*.xml templates",
+        "description": "Updated TicketInfo.printId() to return allocated docNumber when present (falling back to legacy ticketId formatting) for full compatibility with custom templates; updated all 12 Printer.*.xml templates to use ${ticket.printDocNumber()} (and added Preview ticketType == 4 support to Printer.TicketPreview*.xml); added Liquibase db-changelog-v5_3_2.xml (changeset 20261228-01) to upgrade existing resources tables; verified on JDK 25 with Liquibase H2/SQLite migration tests, DocumentSeriesSalesIntegrationTest, PMD check, -Werror, and PrinterTemplateTaxSummaryTest (10/10 passing, BUILD SUCCESS).",
+        "completed_at": "2026-12-28T15:53:40Z"
+      },
+      {
+        "id": "TASK-138",
+        "ticket": "KP-249",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-249-jdk21-25-werror-compatibility",
+        "title": "Ensure -Werror and -Xlint compatibility across JDK 17, 21, and 25",
+        "description": "Replaced moving-target -Xlint:all in root pom.xml with an explicit, deterministic JDK 17+ -Xlint category set (unchecked, rawtypes, deprecation, cast, divzero, empty, fallthrough, finally, overrides, path, static, try, varargs, dep-ann, missing-explicit-ctor, auxiliaryclass, classfile, exports, opens, module, removal, text-blocks) so -Werror (failOnWarning=true) passes cleanly on JDK 17, JDK 21, and JDK 25+ without triggering post-JDK-17 Swing false positives (this-escape, JDK 18+ non-transient serial field checks, dangling-doc-comments). Verified full 34-module ./mvnw clean test-compile on both Temurin JDK 25.0.4 and Temurin JDK 17.0.12 (0 warnings, BUILD SUCCESS).",
+        "completed_at": "2026-12-28T15:02:35Z"
+      },
+      {
+        "id": "TASK-137",
+        "ticket": "KP-248",
+        "agent": "antigravity",
+        "branch": "chore/KP-248-enforce-javac-werror",
+        "title": "Enforce javac failOnWarning=true (-Werror) in root pom.xml",
+        "description": "Added <failOnWarning>true</failOnWarning> to maven-compiler-plugin in root pom.xml so any javac -Xlint:all warning fails compilation across all 34 modules (CLI-overridable via -Dmaven.compiler.failOnWarning=false). Verified full 34-module ./mvnw clean test-compile (COMPILE_EXIT=0, JAVAC_WARNINGS=0, POM_WARNINGS=0, BUILD SUCCESS in 01:01 min) and ./mvnw test -pl kriolos-opos-spi (28/28 passing).",
+        "completed_at": "2026-12-04T03:02:35Z"
+      },
+      {
+        "id": "TASK-136",
+        "ticket": "KP-247",
+        "agent": "antigravity",
+        "branch": "chore/KP-247-enforce-pmd-gate",
+        "title": "Enforce PMD failOnViolation=true in root pom.xml",
+        "description": "Enabled hard PMD static analysis enforcement in root pom.xml: set failOnViolation=true, aligned maven-pmd-plugin.version property to 3.28.0 across pluginManagement and reporting, and set linkXRef=false for build executions to eliminate Source XRef warnings. Verified ./mvnw verify -pl kriolos-opos-spi (28/28 tests + pmd:check BUILD SUCCESS) and full 34-module ./mvnw verify -DskipTests (34/34 pmd:check executions, XREF_WARNINGS=0, POM_WARNINGS=0, BUILD SUCCESS).",
+        "completed_at": "2026-12-03T18:48:00Z"
+      },
+      {
+        "id": "TASK-135",
+        "ticket": "KP-246",
+        "agent": "antigravity",
+        "branch": "chore/KP-246-pmd-phase4-app",
+        "title": "Eliminate all 3,121 PMD violations in kriolos-opos-app (34/34 modules clean)",
+        "description": "Eliminated all 3,121 PMD violations in kriolos-opos-app (including src/main/java-templates/com/openbravo/pos/generated/Version.java), bringing all 34 of 34 reactor modules to 0 PMD violations. Cleaned redundant qualifiers/modifiers/semicolons/imports, useless parentheses, 30 empty catch blocks (with FINE logging), 310 unused private event-handler/method parameters, 60+ unused private fields, 16 dead private methods, 7 unused local variables, 19 collapsible if statements, useless overriding method, hardcoded loopback IP in InstanceManager, and simplified ternaries. Verified ./mvnw clean test pmd:check -pl kriolos-opos-app: PMD_FAILURES=0, JAVAC_WARNINGS=0, 481/481 tests passing, BUILD SUCCESS.",
+        "completed_at": "2026-12-03T11:17:00Z"
+      },
+      {
+        "id": "TASK-134",
+        "ticket": "KP-245",
+        "agent": "antigravity",
+        "branch": "chore/KP-245-pmd-phase3-base",
+        "title": "Eliminate all 412 PMD violations in kriolos-opos-base (33/34 modules clean)",
+        "description": "Eliminated all 412 PMD violations in kriolos-opos-base (33 of 34 modules now at 0 PMD violations): removed 209 redundant qualifiers, 89 redundant interface modifiers, 34 useless parentheses, 31 unused private event-handler parameters, 14 unused imports, 11 dead private methods, 3 unused private fields, 3 unnecessary semicolons, 1 unused local variable; collapsed 6 nested if statements; added FINE logging to 12 empty catch blocks and warning log to empty parameter-mismatch check. Verified ./mvnw test pmd:check -pl kriolos-opos-base: PMD=0, JAVAC=0, 84/84 tests passing, BUILD SUCCESS.",
+        "completed_at": "2026-12-03T01:59:00Z"
+      },
+      {
+        "id": "TASK-133",
+        "ticket": "KP-244",
+        "agent": "antigravity",
+        "branch": "chore/KP-244-pmd-phase2-domain-hardware-report",
+        "title": "Eliminate all 370 PMD violations in kriolos-opos-lib-report, kriolos-opos-hardware, and kriolos-opos-domain",
+        "description": "Eliminated all 370 PMD violations across kriolos-opos-lib-report (100 -> 0), kriolos-opos-hardware (112 -> 0), and kriolos-opos-domain (158 -> 0), bringing 32 of 34 modules to 0 PMD violations. Fixed real CheckResultSet bug in DataLogicReceipts.getSharedTicketInfo(), added FINE logging to all 21 empty catch blocks, removed dead fields/methods/imports/redundant qualifiers/parentheses/modifiers, and simplified ternaries and control statements. Verified ./mvnw test pmd:check: PMD=0, JAVAC=0, 248/248 domain tests + hardware tests passing, BUILD SUCCESS.",
+        "completed_at": "2026-12-03T01:46:30Z"
+      },
+      {
+        "id": "TASK-132",
+        "ticket": "KP-243",
+        "agent": "antigravity",
+        "branch": "chore/KP-243-pmd-cleanup",
+        "title": "Eliminate all 50 PMD violations across 7 Phase-1 modules (29/34 modules clean)",
+        "description": "Audited PMD across all 34 modules (3,953 total violations; 22 modules already at 0) and eliminated all 50 PMD violations across 7 Phase-1 modules (kriolos-opos-spi [36, including real BrokenNullCheck NPE bug in PluginManager], kriolos-opos-ui [7], kriolos-opos-i18n-all [3], kriolos-opos-config [1], kriolos-opos-ui-api [1], kriolos-opos-ui-flatlaf [1], kriolos-opos-l10n-pt-cv [1]), bringing 29/34 modules to 0 PMD violations. Verified ./mvnw test pmd:check: PMD_VIOLATIONS=0, JAVAC_WARNINGS=0, 132/132 tests passing, BUILD SUCCESS.",
+        "completed_at": "2026-12-03T01:29:30Z"
+      },
+      {
+        "id": "TASK-131",
+        "ticket": "KP-242",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-242-immutable-printer-tax-summary",
+        "title": "Use immutable TicketSnapshot/TicketTaxSnapshot in Printer.*.xml templates with Liquibase resource update",
+        "description": "Added zero-calculation read-only formatting helpers (printTaxName, printTaxRate, printBase, printAmount, printTotal, plus backward-compatible getTaxName/printSubTotal/printTax) on TicketTaxSnapshot; bound immutable TicketSnapshot (ticketSnapshot) and snapshot.taxes() (taxes) in all Velocity print entry points (SalesPeripheralCoordinator, JTicketsBagTicket, JTicketsReprintPanel, ModernOne, ModernTwo); updated all 8 Printer.*.xml templates (Printer.Ticket, Printer.TicketPreview, Printer.PrintLastTicket, Printer.ReprintTicket, Printer.Ticket.PT_CV, Printer.Ticket.PT_CV_1, Printer.Ticket_A4, Printer.TicketPreview_A4) to iterate $ticketSnapshot.taxes() without template-side tax calculation; added Liquibase changeset db-changelog-v5_3_1.xml to update existing DB resources rows; added 9 Velocity rendering regression tests in PrinterTemplateTaxSummaryTest (JAVAC_WARNINGS=0, 481/481 app tests passing, domain + db-migration SQLite/H2 passing, BUILD SUCCESS).",
+        "completed_at": "2026-12-03T00:38:30Z"
+      },
+      {
+        "id": "TASK-128",
+        "ticket": "KP-239",
+        "agent": "antigravity",
+        "branch": "chore/KP-239-clean-app-javac-warnings",
+        "title": "Eliminate remaining 1,154 javac warnings across 128 main source files in kriolos-opos-app",
+        "description": "Eliminated all 1,154 remaining javac -Xlint:all warnings in kriolos-opos-app main sources (and 0 warnings across all 34 modules): added 92 missing serialVersionUID fields, parameterized SQLColumn/SQLTable/SQLDatabase/EnumerationIter<T>, updated ComboBoxValModel(List<? extends E>) in kriolos-opos-base, parameterized JComboBox/ComboBoxValModel/DefaultComboBoxModel/Datas/Formats/JPanelTable2/EditorRecord/EditorCreator/ComparatorCreator/SerializerWrite signatures, removed all 32 redundant casts, annotated VoucherPaymentInfo with @Deprecated, and applied targeted @SuppressWarnings on 57 remaining legacy boundaries. Verified clean build and tests on kriolos-opos-base + kriolos-opos-app: JAVAC_WARNINGS=0, 472/472 app tests passing, BUILD SUCCESS.",
+        "completed_at": "2026-12-02T23:58:00Z"
+      },
+      {
+        "id": "TASK-130",
+        "ticket": "KP-241",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-241-fix-svg-currentcolor",
+        "title": "Replace unsupported SVG currentColor with #6E6E6E and add ambient dark-mode ColorFilter in SvgIcon",
+        "description": "Replaced stroke=\"currentColor\" with stroke=\"#6E6E6E\" across all 20 SVG assets in kriolos-opos-assets-svg so svgSalamander parses without FileNotFoundException warnings. Added component-foreground ambient FlatSVGIcon.ColorFilter resolution in SvgIcon for seamless Light/Dark/Metal LaF theming when color is null. Added 21 regression tests in IconFactoryTest verifying all 20 SVGs render with zero SVGUniverse warnings and dynamically adapt to component foreground color (BUILD SUCCESS on kriolos-opos-assets-svg and kriolos-opos-ui; installed to local ~/.m2).",
+        "completed_at": "2026-12-02T22:59:30Z"
+      },
+      {
+        "id": "TASK-129",
+        "ticket": "KP-240",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-240-editor-isvalid-awt-override",
+        "title": "Fix hidden JPanelTable editors by renaming Component.isValid() overrides to isFormValid()",
+        "description": "Renamed accidental java.awt.Component.isValid() overrides to isFormValid() across 27 Swing editor/view panels and updated 17 internal isDataValid() delegates plus 20 unit test suites so AWT Container.validateTree() lays out editors when navigating existing valid records. Guarded JPanelTable.startNavigation() against duplicate chrome on re-activation with explicit revalidate()/repaint(), and added headless EDT regression tests in JPanelTableTest (472/472 tests passing in kriolos-opos-app, BUILD SUCCESS).",
+        "completed_at": "2026-12-02T22:00:00Z"
+      },
+      {
+        "id": "TASK-127",
+        "ticket": "KP-238",
+        "agent": "antigravity",
+        "branch": "chore/KP-238-clean-build-warnings",
+        "title": "Eliminate Maven POM/plugin warnings, noisy expected-exception test logs, and javac warnings across 33/34 modules",
+        "description": "Eliminated all Maven POM/plugin warnings across all 34 modules, configured src/test/resources/logging-test.properties in Surefire to silence noisy expected-exception test logs, and fixed all javac -Xlint:all warnings across 33/34 modules (0 warnings in kriolos-opos-base, kriolos-opos-domain, all 31 other modules, and 100% of test sources including kriolos-opos-app tests). Fixed SerializerReadClass<T> type parameter bug and ListProviderCreator wildcard filter typing. Verified full 34/34-module ./mvnw clean test BUILD SUCCESS. Remaining 1,149 main-source javac warnings in kriolos-opos-app (128 files) tracked in TASK-128 (KP-239).",
+        "completed_at": "2026-12-02T20:04:00Z"
+      },
+      {
+        "id": "TASK-126",
+        "ticket": "KP-237",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-237-password-dialog-enter-ok",
+        "title": "Trigger OK button on Enter (and Cancel on Escape) in JEditorTextPanel / JPasswordPanel",
+        "description": "Wired JEditorKeys ActionListener, WHEN_ANCESTOR_OF_FOCUSED_COMPONENT VK_ENTER/VK_ESCAPE bindings, and JRootPane defaultButton in JEditorTextPanel so pressing Enter triggers jcmdOK and Escape triggers jcmdCancel in JPasswordPanel and all JEditorTextPanel dialogs; verified with JPasswordPanelTest (3/3 passing, BUILD SUCCESS).",
+        "completed_at": "2026-12-02T13:09:15Z"
+      },
+      {
+        "id": "TASK-125",
+        "ticket": "KP-236",
+        "agent": "antigravity",
+        "branch": "refactor/KP-236-simplify-docseries-ui",
+        "title": "Remove locale selector and bootstrap controls from DocumentSeriesPanel UI",
+        "description": "Removed locale dropdown, year field, and bootstrap button from DocumentSeriesPanel toolbar and removed locale input field from DocumentSeriesView (keeping default locale automatically and preserving DocumentSeriesPresetProvider SPI for centralized Country Setup); verified with DocumentSeriesPanelTest and AuditJournalPanelTest (2/2 passing, BUILD SUCCESS).",
+        "completed_at": "2026-12-02T12:50:20Z"
+      },
+      {
+        "id": "TASK-124",
+        "ticket": "KP-235",
+        "agent": "antigravity",
+        "branch": "feature/KP-235-align-docseries-journal-ui-standard",
+        "title": "Align DocumentSeriesPanel (JPanelTable + EditorRecord) and AuditJournalPanel (RSyntaxTextArea) to KriolOS UI standard",
+        "description": "Refactored DocumentSeriesPanel to extend JPanelTable with standard JListNavigator, JLabelDirty, JCounter, JNavigator, JSaver chrome and toolbar extras; created DocumentSeriesView implementing EditorRecord<DocumentSeriesInfo> with KriolOS Arial 14pt typography, 30px inputs, DirtyManager integration, and 2-tab layout; restyled AuditJournalPanel with KriolOS touch controls and RSyntaxTextArea JSON viewer matching RolesView; verified headless EDT tests (2/2 passing, BUILD SUCCESS).",
+        "completed_at": "2026-12-02T11:26:40Z"
+      },
+      {
+        "id": "TASK-123",
+        "ticket": "KP-234",
+        "agent": "antigravity",
+        "branch": "refactor/KP-234-clean-jdbc-sqlite-timestamps",
+        "title": "Extract SQLite connection string helper in Session and remove DAO timestamp workarounds",
+        "description": "Extracted private normalizeJdbcUrl(String) helper in Session.FakeDataSouce to append date_class=text on jdbc:sqlite: URLs, removed custom readInstant/parseRawTimestamp workarounds from DataLogicJournal and DataLogicDocumentSeries in favor of standard JDBC rs.getTimestamp(...), and verified real SQLite end-to-end tests (248/248 passing in domain, BUILD SUCCESS).",
+        "completed_at": "2026-12-02T02:03:45Z"
+      },
+      {
+        "id": "TASK-122",
+        "ticket": "KP-233",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-233-sqlite-timestamp-resilience",
+        "title": "Configure SQLite date_class=text in Session and add resilient timestamp parsing",
+        "description": "Configured date_class=text for jdbc:sqlite: connections in Session.FakeDataSouce so sqlite-jdbc stores ISO timestamps; added SQLite-resilient readInstant parsing in DataLogicJournal and DataLogicDocumentSeries supporting Timestamp, epoch millis Number/String, and ISO strings; added real SQLite end-to-end test in DataLogicJournalTest (248/248 passing in domain, BUILD SUCCESS).",
+        "completed_at": "2026-12-02T01:58:55Z"
+      },
+      {
+        "id": "TASK-121",
+        "ticket": "KP-232",
+        "agent": "antigravity",
+        "branch": "bugfix/KP-232-sqlite-liquibase-compatibility",
+        "title": "Fix Liquibase v5.1.0/v5.2.0 constraints and FOR UPDATE for SQLite compatibility",
+        "description": "Replaced standalone addForeignKeyConstraint and addUniqueConstraint tags in db-changelog-v5_1_0.xml and db-changelog-v5_2_0.xml with SQLite-compatible inline column foreign keys and unique createIndex definitions; guarded SELECT ... FOR UPDATE in DataLogicDocumentSeries for SQLite; added sqlite-jdbc test scope and SqliteSchemaMigrationTest verifying all 188 Liquibase changesets on real SQLite (BUILD SUCCESS: 5/5 in db-migration, 247/247 in domain).",
+        "completed_at": "2026-12-02T01:45:40Z"
+      },
+      {
+        "id": "TASK-120",
+        "ticket": "KP-231",
+        "agent": "antigravity",
+        "branch": "feature/KP-231-pos-startup-bootstrap",
+        "title": "Wire DocumentSeries and AuditJournal interceptors at POS startup via PosLifecycleBootstrap",
+        "description": "Mapped DocumentSeriesService -> DataLogicDocumentSeries in BeanContainer, updated DocumentSeriesPanel to resolve the singleton via AppView.getBean, added PosLifecycleBootstrap composition root (config-driven via docseries.enabled and journal.enabled + SPI discovery), wired startup/login re-wiring and clean JournalService shutdown flush in ApplicationShell, verified with PosLifecycleBootstrapTest and full 34/34-module ./mvnw test BUILD SUCCESS.",
+        "completed_at": "2026-12-02T01:25:40Z"
+      },
+      {
+        "id": "TASK-119",
+        "ticket": "KP-230",
+        "agent": "antigravity",
+        "branch": "feature/KP-230-audit-journal-ui",
+        "title": "Add read-only AuditJournalPanel Admin UI, menu/role/i18n wiring, and spec sync",
+        "description": "Implemented read-only programmatic Swing AuditJournalPanel (kriolos:admin:audit-journal:*) with multi-criteria filter bar, JSON payload & SHA-256 hash inspector, one-click Verify Chain Integrity, and clean disabled-mode handling via JournalServiceRegistry; wired into MenuStatic, Menu.Root.bs, Role.Administrator.xml, Role.Manager.xml, and EN/PT i18n bundles; synced spec-audit-journal.adoc; verified with headless EDT AuditJournalPanelTest and full 34/34-module ./mvnw clean test BUILD SUCCESS.",
+        "completed_at": "2026-12-02T01:08:40Z"
+      },
+      {
+        "id": "TASK-118",
+        "ticket": "KP-229",
+        "agent": "antigravity",
+        "branch": "feature/KP-229-audit-journal-engine",
+        "title": "Implement DataLogicJournal, JdbcJournalProvider SPI, AsyncJournalDispatcher, and AuditJournalTicketInterceptor",
+        "description": "Implemented com.openbravo.pos.journal in kriolos-opos-domain: DataLogicJournal (append-only JDBC, monotonic SHA-256 prev_hash->entry_hash chaining, verifyChain() tamper detection, queryEvents(), lock-free recordAsync/flush buffer, ACID Transaction participation), JdbcJournalProvider (ServiceLoader SPI + module-info provides + META-INF/services), and AuditJournalTicketInterceptor (order=50, no-op when JournalService disabled); verified SPI discovery, tamper detection, and atomic DocumentSeries+AuditJournal checkout/rollback with DataLogicJournalTest and full 34/34-module ./mvnw clean test BUILD SUCCESS.",
+        "completed_at": "2026-12-02T01:02:45Z"
+      },
+      {
+        "id": "TASK-117",
+        "ticket": "KP-228",
+        "agent": "antigravity",
+        "branch": "feature/KP-228-audit-journal-schema-spi",
+        "title": "Add Liquibase v5.3.0 pos_journal schema and disableable Journal SPI in kriolos-opos-spi",
+        "description": "Added com.openbravo.pos.spi.journal in kriolos-opos-spi (JournalEventType, JournalEntry, RecordJournalEventCommand, JournalQuery, JournalChainVerificationResult, JournalService, JournalContext, JournalProvider, NoOpJournalService, JournalServiceRegistry) exported & declared uses in module-info.java; added Liquibase v5.3.0 db-changelog-v5_3_0.xml (pos_journal + 4 indexes) registered in db-changelog-master.xml; verified with JournalSpiTest and AuditJournalSchemaMigrationTest (188 changesets, BUILD SUCCESS).",
+        "completed_at": "2026-12-02T00:56:20Z"
+      },
+      {
+        "id": "TASK-116",
+        "ticket": "KP-227",
+        "agent": "antigravity",
+        "branch": "feature/KP-227-ticket-lifecycle-interceptor",
+        "title": "Decouple DataLogicSales from DataLogicDocumentSeries via TicketLifecycleInterceptor pipeline",
+        "description": "Introduced ordered in-transaction TicketLifecycleInterceptor SPI (beforeSave, afterSave, afterLoad, beforeDelete), removed all DocumentSeriesService/DataLogicDocumentSeries/ticket_references coupling from DataLogicSales, extracted DocumentSeriesTicketInterceptor (order=10) with deleteTicketReferences cleanup, updated DocumentSeriesSalesIntegrationTest to register the interceptor externally, and verified full 34/34-module ./mvnw clean test BUILD SUCCESS.",
+        "completed_at": "2026-12-02T00:47:15Z"
+      },
+      {
+        "id": "TASK-115",
+        "ticket": "KP-226",
+        "agent": "antigravity",
+        "branch": "feature/KP-226-doc-series-ui",
+        "title": "Add DocumentSeriesPanel Admin UI, menu/role registration, i18n keys, and spec sync",
+        "description": "Implemented programmatic Swing DocumentSeriesPanel (kriolos:admin:doc-series:*) with master-detail table, live format preview, locale bootstrap (pt-PT, pt-CV, default), manual fiscal certification code registration, one-click active = false toggle, and post-use structural immutability locking; registered in MenuStatic, Menu.Root.bs, Role.Administrator.xml, and Role.Manager.xml; added EN and PT i18n keys; synced spec-document-series.adoc; added headless EDT DocumentSeriesPanelTest (1/1 passing) and verified full 34/34-module ./mvnw clean test BUILD SUCCESS.",
+        "completed_at": "2026-12-02T00:22:15Z"
+      },
+      {
+        "id": "TASK-114",
+        "ticket": "KP-225",
+        "agent": "antigravity",
+        "branch": "feature/KP-225-doc-series-sales-integration",
+        "title": "Wire DocumentSeriesService and ticket_references atomically into DataLogicSales.saveTicket",
+        "description": "Added TicketInfo.RECEIPT_PREVIEW (4) and ticketReferences support on TicketInfo; wired DocumentSeriesService into DataLogicSales.saveTicket (atomic allocation inside checkout Transaction prior to TicketSnapshotFactory and WORM ticketsecurity signing, idempotency guard, graceful legacy ticketnum fallback, zero stock movement for previews, ticket_references persistence), hydrated ticketReferences in setTicketData, added FK-safe cleanup in deleteTicket, added DocumentSeriesSalesIntegrationTest (3/3 passing), and verified full 34/34-module ./mvnw clean test BUILD SUCCESS.",
+        "completed_at": "2026-12-02T00:13:00Z"
+      },
+      {
+        "id": "TASK-113",
+        "ticket": "KP-224",
+        "agent": "antigravity",
+        "branch": "feature/KP-224-doc-series-engine",
+        "title": "Implement Document Number Series domain model, formatter, locale presets, fiscal registration SPI, and DocumentSeriesService",
+        "description": "Implemented com.openbravo.pos.docseries in kriolos-opos-domain: DocumentType (17 standard types including sale.ticket_preview, sale.invoice_receipt, sale.delivery_note, treasury.z_closure), ResetPolicy (NEVER/DAILY/MONTHLY/YEARLY), RegistrationStatus, TicketReferenceRelation, DocumentSeriesInfo, IssuedDocumentNumber, TicketReference, DocumentSeriesException, 6 Command Pattern records, DocumentSeriesFormatter, DocumentSeriesPresetProvider SPI + BuiltInDocumentSeriesPresets (pt-PT, pt-CV, default) + DocumentSeriesPresetRegistry, FiscalSeriesRegistrationPort SPI, DocumentSeriesService & DataLogicDocumentSeries (SELECT ... FOR UPDATE, hierarchical Terminal>Store>Company resolution, post-use immutability lock, one-step deactivate/activate, ACID rollback composability); exported/opened package in module-info.java and verified 241/241 passing in kriolos-opos-domain.",
+        "completed_at": "2026-12-02T00:05:10Z"
+      },
+      {
+        "id": "TASK-112",
+        "ticket": "KP-223",
+        "agent": "antigravity",
+        "branch": "feature/KP-223-doc-series-schema",
+        "title": "Add Liquibase v5.2.0 Document Number Series (doc_series) and ticket_references schema",
+        "description": "Added db-changelog-v5_2_0.xml (changesets 20261201-07 and 20261201-08) creating doc_series (multi-scope sentinel defaults, locale_code, registration_status, fiscal_certification_code, reset_policy DEFAULT 'NEVER', active BOOLEAN DEFAULT TRUE, unique scope+code constraint) and ticket_references (linking invoices to originating Ticket Previews, Proformas, and Credit/Debit parent documents); registered in db-changelog-master.xml and verified all 187 Liquibase changesets with DocumentSeriesSchemaMigrationTest (3/3 passing in kriolos-opos-db-migration).",
+        "completed_at": "2026-12-01T23:54:30Z"
+      },
+      {
+        "id": "TASK-111",
+        "ticket": "KP-222",
+        "agent": "antigravity",
+        "branch": "feature/KP-222-liquibase-base-test",
+        "title": "Add AbstractLiquibaseDatabaseTest and migrate all 27 manual CREATE TABLE tests to Liquibase",
+        "description": "Published AbstractLiquibaseDatabaseTest as a test-jar from kriolos-opos-db-migration (with JVM-cached Liquibase H2 DDL replay), wired test-only scope in kriolos-opos-domain and kriolos-opos-app, migrated all 27 manual CREATE TABLE test files (plus 3 Immutable Ticket H2 tests) to extend AbstractLiquibaseDatabaseTest (0 manual CREATE TABLE statements remaining in src/test/), fixed PlaceServiceImpl TABLEMOVED boolean SQL literals discovered against real Liquibase DDL, aligned commons-lang3:3.20.0 in root pom.xml, and verified full 34/34-module ./mvnw clean test BUILD SUCCESS.",
+        "completed_at": "2026-12-01T23:30:30Z"
+      },
+      {
+        "id": "TASK-110",
+        "ticket": "KP-221",
+        "agent": "antigravity",
+        "branch": "feature/KP-221-remaining-reports-immutability",
+        "title": "Migrate remaining 15 sales/customer/chart reports to immutable ticket* snapshots",
+        "description": "Migrated all 15 remaining sales, customer, employee, supplier, category, closed-products, and chart report scripts to read from ticketlines, ticketcustomers, and tickets snapshots with COALESCE legacy fallback; added RemainingReportsImmutabilityTest on H2 and verified full 34/34-module ./mvnw clean test BUILD SUCCESS.",
+        "completed_at": "2026-12-01T22:13:00Z"
+      },
+      {
+        "id": "TASK-109",
+        "ticket": "KP-220",
+        "agent": "antigravity",
+        "branch": "feature/KP-220-immutable-close-cash-and-core-reports",
+        "title": "Migrate FinancialReportServiceImpl and Priority 1 tax/profit reports to immutable ticket* snapshots",
+        "description": "Migrated FinancialReportServiceImpl Queries 3, 4, 6, 7, 10, 11 and Priority 1 report scripts (sales_taxes, sales_saletaxes, sales_taxcatsales, sales_productsalesprofit, sales_productsalesprofit_1) to read from tickettaxes and ticketlines snapshots with COALESCE legacy fallback; verified with FinancialReportImmutabilityTest on H2 (0 drift after mutating products, categories, taxes, and taxcategories).",
+        "completed_at": "2026-12-01T21:57:00Z"
+      },
+      {
+        "id": "TASK-108",
+        "ticket": "KP-219",
+        "agent": "antigravity",
+        "branch": "feature/KP-219-extract-db-migration-module",
+        "title": "Extract Liquibase changelogs and DBMigrator into kriolos-opos-db-migration module",
+        "description": "Created dedicated Maven artifact kriolos-opos-db-migration owning pos_liquidbase/* changelogs, com/openbravo/pos/templates/* seed resources, DBMigrator (with execDBMigration(Session) and execDBMigration(Connection)), liquibase-core dependency, and ImmutableTicketSchemaMigrationTest; wired kriolos-opos-app to depend on kriolos-opos-db-migration and verified full 34/34-module ./mvnw clean test BUILD SUCCESS.",
+        "completed_at": "2026-12-01T21:37:30Z"
+      },
+      {
+        "id": "TASK-107",
+        "ticket": "KP-218",
+        "agent": "antigravity",
+        "branch": "feature/KP-218-immutable-ticket-persistence",
+        "title": "Persist and load Immutable Ticket snapshots and ticketsecurity in DataLogicSales",
+        "description": "Upgraded DataLogicSales.saveTicket to atomically persist v5.1.0 snapshots across tickets, ticketlines, tickettaxes (+ dual-write taxlines), ticketcustomers, and ticketsecurity with SHA-256 prev_hash chaining; fixed swapped STATUS update params; upgraded loadTicket/loadLastTicket/setTicketData for zero live joins with legacy COALESCE fallback; updated deleteTicket for FK-safe cleanup; verified with ImmutableTicketPersistenceTest on H2 and full kriolos-opos-domain test suite (225/225 passing).",
+        "completed_at": "2026-12-01T21:05:30Z"
+      },
+      {
+        "id": "TASK-106",
+        "ticket": "KP-217",
+        "agent": "antigravity",
+        "branch": "feature/KP-217-immutable-ticket-domain-security-spi",
+        "title": "Implement Immutable Ticket domain snapshots and pluggable TicketSecurityProvider SPI",
+        "description": "Added Java 17 snapshot records (TicketSnapshot, TicketLineSnapshot, TicketTaxSnapshot, TicketCustomerSnapshot, TicketFinalizedEvent, TicketSnapshotFactory), pluggable TicketSecurityProvider SPI (TicketSecurityRecord, TicketSecurityContext, WormSha256SecurityProvider, TicketSecurityRegistry), enhanced TicketInfo/TicketLineInfo/TicketTaxInfo, exported & opened packages in module-info.java, and verified with TicketSnapshotFactoryTest and TicketSecuritySpiTest (225/225 passing in kriolos-opos-domain).",
+        "completed_at": "2026-12-01T20:44:00Z"
+      },
+      {
+        "id": "TASK-105",
+        "ticket": "KP-216",
+        "agent": "antigravity",
+        "branch": "feature/KP-216-immutable-ticket-liquibase-schema",
+        "title": "Add Liquibase v5.1.0 Immutable Ticket schema and migration test",
+        "description": "Added db-changelog-v5_1_0.xml (6 changesets: extend tickets & ticketlines, create tickettaxes, ticketcustomers, ticketsecurity, and backfill tickettaxes from taxlines), registered in db-changelog-master.xml, and verified all 185 changesets + constraint enforcement with ImmutableTicketSchemaMigrationTest on H2 (1/1 passing).",
+        "completed_at": "2026-12-01T20:32:00Z"
+      },
+      {
+        "id": "TASK-104",
+        "ticket": "KP-215",
+        "agent": "antigravity",
+        "branch": "feature/KP-215-immutable-ticket-spec-and-baseline",
+        "title": "Document Immutable Ticket specification and add Golden Baseline Regression Test",
+        "description": "Expanded spec-sales-integrity-immutability.adoc with full ticket* data model (tickets, ticketlines, tickettaxes, ticketcustomers, ticketsecurity), Document Series (#87) & Audit Journal (#86) contracts, and added ImmutableTicketBaselineTest (3/3 passing).",
+        "completed_at": "2026-12-01T19:52:00Z"
+      },
+      {
         "id": "TASK-103",
         "ticket": "KP-214",
         "agent": "antigravity",

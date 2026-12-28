@@ -21,6 +21,8 @@ import java.util.Locale;
  */
 public class RollingNumberLabel extends JLabel {
 
+    private static final long serialVersionUID = 1L;
+
     /** Default duration of the rolling interpolation animation in milliseconds. */
     public static final int DEFAULT_ANIMATION_DURATION_MS = 500;
 

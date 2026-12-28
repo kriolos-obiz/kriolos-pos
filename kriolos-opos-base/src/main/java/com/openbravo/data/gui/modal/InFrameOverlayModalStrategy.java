@@ -19,7 +19,6 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Cursor;
-import java.awt.Dimension;
 import java.awt.EventQueue;
 import java.awt.Font;
 import java.awt.Graphics;
@@ -57,6 +56,10 @@ public class InFrameOverlayModalStrategy implements ModalStrategy {
     private JPanel overlayPanel;
     private JLayeredPane targetLayeredPane;
     private SecondaryLoop secondaryLoop;
+
+    public InFrameOverlayModalStrategy() {
+        super();
+    }
 
     @Override
     public void display(PosUIModal modal) {

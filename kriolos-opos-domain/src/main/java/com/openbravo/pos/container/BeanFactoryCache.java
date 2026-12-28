@@ -23,6 +23,9 @@ import com.openbravo.pos.panels.AppView;
  * @author adrianromero
  */
 public abstract class BeanFactoryCache implements BeanFactoryApp {
+
+    protected BeanFactoryCache() {
+    }
     
     private Object bean = null;
 

@@ -12,7 +12,6 @@ import com.openbravo.pos.admin.DataLogicSystem;
 import com.openbravo.pos.container.BeanFactoryException;
 import com.openbravo.pos.container.BeanFactoryApp;
 import com.openbravo.basic.AppLocal;
-import com.openbravo.pos.admin.DataLogicSystem;
 import com.openbravo.pos.admin.RecordDrawerOpenedCommand;
 import com.openbravo.pos.admin.SystemService;
 import com.openbravo.basic.BasicException;
@@ -50,7 +49,9 @@ import javax.swing.table.TableColumnModel;
  * @author adrianromero
  * @author KriolOS (Modernized Layout)
  */
+@SuppressWarnings("rawtypes")
 public class JPanelCloseMoney extends JPanel implements JPanelView, BeanFactoryApp {
+    private static final long serialVersionUID = 1L;
 
     private static final Logger LOGGER = Logger.getLogger(JPanelCloseMoney.class.getName());
     private AppView appView;
@@ -82,7 +83,7 @@ public class JPanelCloseMoney extends JPanel implements JPanelView, BeanFactoryA
         cashManagementService = new CashManagementServiceImpl(appView.getSession());
 
         m_jTicketTable.setDefaultRenderer(Object.class, new TableRendererBasic(
-                new Formats[] { new FormatsPayment(), Formats.CURRENCY, Formats.INT }));
+                new Formats<?>[] { new FormatsPayment(), Formats.CURRENCY, Formats.INT }));
         m_jTicketTable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
         m_jScrollTableTicket.getVerticalScrollBar().setPreferredSize(new Dimension(25, 25));
         m_jTicketTable.getTableHeader().setReorderingAllowed(false);
@@ -90,7 +91,7 @@ public class JPanelCloseMoney extends JPanel implements JPanelView, BeanFactoryA
         m_jTicketTable.getSelectionModel().setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
         m_jsalestable.setDefaultRenderer(Object.class, new TableRendererBasic(
-                new Formats[] { Formats.STRING, Formats.CURRENCY, Formats.CURRENCY, Formats.CURRENCY }));
+                new Formats<?>[] { Formats.STRING, Formats.CURRENCY, Formats.CURRENCY, Formats.CURRENCY }));
         m_jsalestable.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
         m_jScrollSales.getVerticalScrollBar().setPreferredSize(new Dimension(25, 25));
         m_jsalestable.getTableHeader().setReorderingAllowed(false);
@@ -233,7 +234,7 @@ public class JPanelCloseMoney extends JPanel implements JPanelView, BeanFactoryA
 
         @Override
         public int getAlignment() {
-            return javax.swing.SwingConstants.LEFT;
+            return SwingConstants.LEFT;
         }
     }
 
@@ -316,22 +317,22 @@ public class JPanelCloseMoney extends JPanel implements JPanelView, BeanFactoryA
         m_jPrintCash1 = new JButton(AppLocal.getIntString("button.closecashpreview"));
         m_jPrintCash1.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/printer.png")));
         m_jPrintCash1.setToolTipText(bundle.getString("tooltip.btn.closecashpreview"));
-        m_jPrintCash1.addActionListener(this::m_jPrintCash1ActionPerformed);
+        m_jPrintCash1.addActionListener(e -> m_jPrintCash1ActionPerformed());
 
         m_jCloseCash = new JButton(AppLocal.getIntString("button.closecash"));
         m_jCloseCash.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/calculator.png")));
         m_jCloseCash.setToolTipText(bundle.getString("tooltip.btn.closecash"));
-        m_jCloseCash.addActionListener(this::m_jCloseCashActionPerformed);
+        m_jCloseCash.addActionListener(e -> m_jCloseCashActionPerformed());
 
         m_jPrintCashPreview = new JButton(AppLocal.getIntString("button.partialcash"));
         m_jPrintCashPreview.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/printer.png")));
         m_jPrintCashPreview.setToolTipText(AppLocal.getIntString("tooltip.btn.partialcash"));
-        m_jPrintCashPreview.addActionListener(this::m_jPrintCashPreviewActionPerformed);
+        m_jPrintCashPreview.addActionListener(e -> m_jPrintCashPreviewActionPerformed());
 
         m_jReprintCash = new JButton(AppLocal.getIntString("button.closecashreprint"));
         m_jReprintCash.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/printer.png")));
         m_jReprintCash.setToolTipText(bundle.getString("tooltip.btn.closecashreprint"));
-        m_jReprintCash.addActionListener(this::m_jReprintCashActionPerformed);
+        m_jReprintCash.addActionListener(e -> m_jReprintCashActionPerformed());
 
         bottomLeft.add(m_jPrintCashPreview);
         bottomLeft.add(m_jPrintCash1);
@@ -363,7 +364,7 @@ public class JPanelCloseMoney extends JPanel implements JPanelView, BeanFactoryA
         panel.add(field, gbc);
     }
 
-    private void m_jCloseCashActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jCloseCashActionPerformed() {
 
         int res = JOptionPane.showConfirmDialog(this,
                 AppLocal.getIntString("message.wannaclosecash"),
@@ -467,38 +468,38 @@ public class JPanelCloseMoney extends JPanel implements JPanelView, BeanFactoryA
         }
     }
 
-    private void m_jPrintCashPreviewActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jPrintCashPreviewActionPerformed() {
         printPayments("Printer.PartialCash");
     }
 
-    private void m_jPrintCash1ActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jPrintCash1ActionPerformed() {
         printPayments("Printer.CloseCash.Preview");
     }
 
-    private void m_jReprintCashActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jReprintCashActionPerformed() {
         appView.getAppUserView().showTask("com.openbravo.pos.panels.JPanelCloseMoneyReprint");
     }
 
     // Variables declaration
-    private javax.swing.JTextField m_jCash;
-    private javax.swing.JButton m_jCloseCash;
-    private javax.swing.JTextField m_jCount;
-    private javax.swing.JTextField m_jLinesRemoved;
-    private javax.swing.JTextField m_jMaxDate;
-    private javax.swing.JTextField m_jMinDate;
-    private javax.swing.JTextField m_jNoCashSales;
-    private javax.swing.JButton m_jPrintCash1;
-    private javax.swing.JButton m_jPrintCashPreview;
-    private javax.swing.JButton m_jReprintCash;
-    private javax.swing.JTextField m_jSales;
-    private javax.swing.JTextField m_jSalesSubtotal;
-    private javax.swing.JTextField m_jSalesTaxes;
-    private javax.swing.JTextField m_jSalesTotal;
-    private javax.swing.JScrollPane m_jScrollSales;
-    private javax.swing.JScrollPane m_jScrollTableTicket;
-    private javax.swing.JTextField m_jSequence;
-    private javax.swing.JTable m_jTicketTable;
-    private javax.swing.JTable m_jsalestable;
+    private JTextField m_jCash;
+    private JButton m_jCloseCash;
+    private JTextField m_jCount;
+    private JTextField m_jLinesRemoved;
+    private JTextField m_jMaxDate;
+    private JTextField m_jMinDate;
+    private JTextField m_jNoCashSales;
+    private JButton m_jPrintCash1;
+    private JButton m_jPrintCashPreview;
+    private JButton m_jReprintCash;
+    private JTextField m_jSales;
+    private JTextField m_jSalesSubtotal;
+    private JTextField m_jSalesTaxes;
+    private JTextField m_jSalesTotal;
+    private JScrollPane m_jScrollSales;
+    private JScrollPane m_jScrollTableTicket;
+    private JTextField m_jSequence;
+    private JTable m_jTicketTable;
+    private JTable m_jsalestable;
     // End of variables declaration
 
 }

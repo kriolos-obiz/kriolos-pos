@@ -24,14 +24,18 @@ report.setResourceBundle("com/openbravo/reports/sales_chart_productsales_message
 
 report.setSentence(
             "SELECT " +
-            "products.REFERENCE, " +
-            "products.NAME, " +
+            "COALESCE(ticketlines.PRODUCT_REFERENCE, products.REFERENCE) AS REFERENCE, " +
+            "COALESCE(ticketlines.PRODUCT_NAME, products.NAME) AS NAME, " +
             "SUM(ticketlines.UNITS) AS UNITS, " +
-            "SUM(ticketlines.UNITS * ticketlines.PRICE) AS TOTAL " +
-            "FROM receipts, tickets, ticketlines, products " +
-            "WHERE receipts.ID = tickets.ID AND tickets.ID = ticketlines.TICKET AND ticketlines.PRODUCT = products.ID AND ?(QBF_FILTER) " +
-            "GROUP BY products.REFERENCE, products.NAME " +
-            "ORDER BY products.NAME");
+            "SUM(COALESCE(ticketlines.LINE_SUBTOTAL, ticketlines.UNITS * ticketlines.PRICE)) AS TOTAL " +
+            "FROM receipts " +
+            "INNER JOIN tickets ON receipts.ID = tickets.ID " +
+            "INNER JOIN ticketlines ON tickets.ID = ticketlines.TICKET " +
+            "LEFT OUTER JOIN products ON ticketlines.PRODUCT = products.ID " +
+            "WHERE ?(QBF_FILTER) " +
+            "GROUP BY COALESCE(ticketlines.PRODUCT_REFERENCE, products.REFERENCE), " +
+            "COALESCE(ticketlines.PRODUCT_NAME, products.NAME) " +
+            "ORDER BY NAME");
 
 report.addParameter("receipts.DATENEW");
 report.addParameter("receipts.DATENEW");
@@ -39,7 +43,6 @@ report.addParameter("receipts.DATENEW");
 paramdates = new com.openbravo.pos.reports.JParamsDatesInterval();
 
 paramdates.setStartDate(com.openbravo.beans.DateUtils.getToday());
-// JG - 8 Jan 14 paramdates.setEndDate(com.openbravo.beans.DateUtils.getToday());
 paramdates.setEndDate(com.openbravo.beans.DateUtils.getTodayMinutes());
 
 report.addQBFFilter(paramdates);
@@ -56,4 +59,3 @@ report.addField("UNITS", com.openbravo.data.loader.Datas.DOUBLE);
 report.addField("TOTAL", com.openbravo.data.loader.Datas.DOUBLE);
 
 report;
-

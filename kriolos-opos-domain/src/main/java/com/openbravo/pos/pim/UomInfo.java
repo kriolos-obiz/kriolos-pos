@@ -1,6 +1,5 @@
 package com.openbravo.pos.pim;
 
-import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.DataRead;
 import com.openbravo.data.loader.DataWrite;
 import com.openbravo.data.loader.IKeyed;
@@ -14,7 +13,7 @@ import java.util.Objects;
  *
  * @author KriolOS
  */
-public class UomInfo implements IKeyed, Serializable {
+public class UomInfo implements IKeyed<Object>, Serializable {
 
     private static final long serialVersionUID = 1L;
 

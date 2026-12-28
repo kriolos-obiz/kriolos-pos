@@ -72,7 +72,7 @@ class FloorsEditorTest {
         FloorsInfo floor = new FloorsInfo("floor-rooftop", "Rooftop Lounge");
         view.writeValueEdit(floor);
 
-        assertTrue(view.isValid(), "Valid floor entity must pass SwingBinder validation");
+        assertTrue(view.isFormValid(), "Valid floor entity must pass SwingBinder validation");
         assertNotNull(view.getBinder(), "SwingBinder instance must be present");
         assertTrue(view.getBinder().getInvalidFields().isEmpty(), "No fields should be flagged as invalid");
 
@@ -92,7 +92,7 @@ class FloorsEditorTest {
         FloorsInfo floor = new FloorsInfo("floor-invalid", invalidName);
         view.writeValueEdit(floor);
 
-        assertFalse(view.isValid(), "Floor with missing/blank name must fail validation");
+        assertFalse(view.isFormValid(), "Floor with missing/blank name must fail validation");
         assertFalse(view.getBinder().getInvalidFields().isEmpty(), "Name field must be marked as invalid");
         assertTrue(view.getBinder().getInvalidFields().contains(view.getNameField()),
                 "The invalid fields collection must contain m_jName component");

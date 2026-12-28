@@ -3,10 +3,10 @@ package com.openbravo.pos.payment;
 import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.Session;
 import com.openbravo.data.user.SaveProvider;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.Date;
-import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -18,27 +18,14 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author KriolOS
  */
 @DisplayName("PaymentMovement Type-Safe Persistence Pipeline Test Suite")
-class PaymentMovementPipelineTest {
+class PaymentMovementPipelineTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Should persist and delete PaymentMovement via SaveProvider and DataLogicPayments")
     void shouldPersistAndDeletePaymentMovementViaSaveProvider() throws Exception {
-        String dbName = "pay_pipe_db_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
-        try (Statement stmt = session.getConnection().createStatement()) {
-            stmt.executeUpdate("CREATE TABLE receipts ("
-                    + "ID VARCHAR(255) PRIMARY KEY, "
-                    + "MONEY VARCHAR(255) NOT NULL, "
-                    + "DATENEW TIMESTAMP NOT NULL)");
-
-            stmt.executeUpdate("CREATE TABLE payments ("
-                    + "ID VARCHAR(255) PRIMARY KEY, "
-                    + "RECEIPT VARCHAR(255) NOT NULL, "
-                    + "PAYMENT VARCHAR(255) NOT NULL, "
-                    + "TOTAL DOUBLE NOT NULL, "
-                    + "NOTES VARCHAR(255))");
-        }
+        Session session = session();
+        execSql("INSERT INTO closedcash (money, host, hostsequence, datestart) "
+                + "VALUES ('session-cash-1', 'POS-01', 1, CURRENT_TIMESTAMP)");
 
         DataLogicPayments dlPayments = new DataLogicPayments();
         dlPayments.init(session);

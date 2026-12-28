@@ -1,0 +1,61 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+                   xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext
+                    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                    http://www.liquibase.org/xml/ns/pro
+                    http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.9.xsd
+                    http://www.liquibase.org/xml/ns/dbchangelog
+                    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
+
+    <!-- ====================================================================== -->
+    <!-- KP-250: Update Printer.*.xml templates to display Document Series num  -->
+    <!-- ====================================================================== -->
+
+    <changeSet id="20261228-01" author="antigravity (KP-250)">
+        <comment>Update Printer.*.xml resources to render ticket.printDocNumber() for Document Number Series</comment>
+        <update tableName="resources">
+            <column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.Ticket.xml"/>
+            <where>name = 'Printer.Ticket'</where>
+        </update>
+        <update tableName="resources">
+            <column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.TicketPreview.xml"/>
+            <where>name = 'Printer.TicketPreview'</where>
+        </update>
+        <update tableName="resources">
+            <column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.PrintLastTicket.xml"/>
+            <where>name = 'Printer.PrintLastTicket'</where>
+        </update>
+        <update tableName="resources">
+            <column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.ReprintTicket.xml"/>
+            <where>name = 'Printer.ReprintTicket'</where>
+        </update>
+        <update tableName="resources">
+            <column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.Ticket_A4.xml"/>
+            <where>name = 'Printer.Ticket_A4'</where>
+        </update>
+        <update tableName="resources">
+            <column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.TicketPreview_A4.xml"/>
+            <where>name = 'Printer.TicketPreview_A4'</where>
+        </update>
+        <update tableName="resources">
+            <column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.TicketNew.xml"/>
+            <where>name = 'Printer.TicketNew'</where>
+        </update>
+        <update tableName="resources">
+            <column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.CustomerPaid.xml"/>
+            <where>name = 'Printer.CustomerPaid'</where>
+        </update>
+        <update tableName="resources">
+            <column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.TicketKitchen.xml"/>
+            <where>name = 'Printer.TicketKitchen'</where>
+        </update>
+        <update tableName="resources">
+            <column name="content" valueBlobFile="../com/openbravo/pos/templates/Printer.TicketRemote.xml"/>
+            <where>name = 'Printer.TicketRemote'</where>
+        </update>
+    </changeSet>
+
+</databaseChangeLog>

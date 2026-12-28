@@ -22,6 +22,8 @@ package com.openbravo.pos.sales;
  */
 public class TaxesException extends Exception {
 
+    private static final long serialVersionUID = 1L;
+
     /**
      * Creates a new instance of <code>TaxesException</code> without detail message.
      * @param t

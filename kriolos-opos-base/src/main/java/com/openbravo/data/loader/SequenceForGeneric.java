@@ -24,11 +24,11 @@ import java.util.logging.Logger;
  *
  * @author poolb
  */
-public class SequenceForGeneric extends BaseSentence {
+public class SequenceForGeneric extends BaseSentence<Integer> {
 
     private static final Logger LOGGER = Logger.getLogger("SequenceForGeneric");
-    private final BaseSentence updateSentence;
-    private final BaseSentence selectSetence;
+    private final BaseSentence<Void> updateSentence;
+    private final BaseSentence<Integer> selectSetence;
     private final String tableName;
     private final Session session;
 
@@ -36,15 +36,15 @@ public class SequenceForGeneric extends BaseSentence {
         this.tableName = tableName;
         this.session = session;
 
-        selectSetence = new StaticSentence(session, "SELECT seqnum FROM seqnumber WHERE tablename = ?", new SerializerWriteBasicExt(
-                new Datas[]{Datas.STRING},
+        selectSetence = new StaticSentence<>(session, "SELECT seqnum FROM seqnumber WHERE tablename = ?", new SerializerWriteBasicExt(
+                new Datas<?>[]{Datas.STRING},
                 new int[]{0}), SerializerReadInteger.INSTANCE);
 
-        updateSentence = new StaticSentence(
+        updateSentence = new StaticSentence<>(
                 session,
                 "UPDATE seqnumber SET seqnum = ? WHERE tablename = ?",
                 new SerializerWriteBasicExt(
-                        new Datas[]{Datas.INT, Datas.STRING},
+                        new Datas<?>[]{Datas.INT, Datas.STRING},
                         new int[]{0, 1}));
     }
 
@@ -57,7 +57,7 @@ public class SequenceForGeneric extends BaseSentence {
     @Override
     public DataResultSet<Integer> openExec(Object params) throws BasicException {
 
-        Integer dt = (Integer) selectSetence.find(new Object[]{this.tableName});
+        Integer dt = selectSetence.find(new Object[]{this.tableName});
         
         LOGGER.log(Level.INFO, "SEQUENCE CURRENT: "+this.tableName +"; seq: "+ dt);
         if (dt == null) {
@@ -81,7 +81,7 @@ public class SequenceForGeneric extends BaseSentence {
     }
 
     @Override
-    public DataResultSet moreResults() throws BasicException {
+    public DataResultSet<Integer> moreResults() throws BasicException {
         return selectSetence.moreResults();
     }
 
@@ -106,8 +106,8 @@ public class SequenceForGeneric extends BaseSentence {
     private int insert(int num) throws BasicException {
 
         LOGGER.log(Level.INFO, "INSERT SEQUENCE: "+this.tableName +"; seq: "+ num);
-        var ins = new PreparedSentence(session, "INSERT INTO seqnumber (tablename, seqnum) VALUES(?, ?)", new SerializerWriteBasicExt(
-                new Datas[]{Datas.STRING, Datas.INT},
+        var ins = new PreparedSentence<>(session, "INSERT INTO seqnumber (tablename, seqnum) VALUES(?, ?)", new SerializerWriteBasicExt(
+                new Datas<?>[]{Datas.STRING, Datas.INT},
                 new int[]{0, 1}));
         return ins.exec(new Object[]{this.tableName, num});
     }

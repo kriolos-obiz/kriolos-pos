@@ -20,12 +20,10 @@ package com.openbravo.pos.inventory;
 import com.openbravo.basic.BasicException;
 import com.openbravo.data.user.EditorListener;
 import com.openbravo.data.user.EditorRecord;
-import com.openbravo.data.user.ListProviderCreator;
 import com.openbravo.pos.catalog.CatalogService;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.panels.JPanelTable2;
 import com.openbravo.pos.pim.DataLogicPIM;
-import com.openbravo.pos.scanpal2.DeviceScanner;
 import com.openbravo.pos.ticket.ProductFilter;
 import java.awt.Component;
 import javax.swing.JButton;
@@ -36,7 +34,9 @@ import javax.swing.JButton;
  * Created on 1 de marzo de 2007, 22:15
  *
  */
+@SuppressWarnings("removal")
 public class PriceImportPanel extends JPanelTable2 implements EditorListener {
+    private static final long serialVersionUID = 1L;
 
     private ProductsEditor jeditor;
     private ProductFilter jproductfilter;    
@@ -75,7 +75,7 @@ public class PriceImportPanel extends JPanelTable2 implements EditorListener {
      * @return
      */
     @Override
-    public EditorRecord getEditor() {
+    public EditorRecord<?> getEditor() {
         return jeditor;
     }
     
@@ -101,14 +101,14 @@ public class PriceImportPanel extends JPanelTable2 implements EditorListener {
         btnScanPal.addActionListener(new java.awt.event.ActionListener() {
             @Override
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnScanPalActionPerformed(evt);
+                btnScanPalActionPerformed();
             }
         });      
         
         return btnScanPal;
     }
     
-    private void btnScanPalActionPerformed(java.awt.event.ActionEvent evt) {                                           
+    private void btnScanPalActionPerformed() {                                           
   
         JUploadProductsPanel.showMessage(this,  bd);
     }

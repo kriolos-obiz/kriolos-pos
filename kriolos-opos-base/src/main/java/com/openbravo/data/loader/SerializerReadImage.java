@@ -17,17 +17,18 @@
 package com.openbravo.data.loader;
 
 import com.openbravo.basic.BasicException;
+import java.awt.image.BufferedImage;
 
 /**
  *
  * @author JG uniCenta
  */
-public class SerializerReadImage implements SerializerRead {
+public class SerializerReadImage implements SerializerRead<BufferedImage> {
     
     /**
      *
      */
-    public static final SerializerRead INSTANCE = new SerializerReadImage();
+    public static final SerializerRead<BufferedImage> INSTANCE = new SerializerReadImage();
     
     /** Creates a new instance of SerializerReadImage */
     private SerializerReadImage() {
@@ -39,7 +40,8 @@ public class SerializerReadImage implements SerializerRead {
      * @return
      * @throws BasicException
      */
-    public Object readValues(DataRead dr) throws BasicException {
+    @Override
+    public BufferedImage readValues(DataRead dr) throws BasicException {
         return Datas.IMAGE.getValue(dr,1);
     }    
     

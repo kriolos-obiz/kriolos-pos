@@ -37,11 +37,13 @@ import java.util.List;
  *
  * @author JG uniCenta
  */
+@SuppressWarnings({"rawtypes", "removal", "unchecked"})
 public class CategoryFilter extends javax.swing.JPanel implements ReportEditorCreator {
+    private static final long serialVersionUID = 1L;
     
     private CatalogService catalogService;
     private DataLogicPIM dataLogicPIM;
-    private ComboBoxValModel m_CategoryModel;
+    private ComboBoxValModel<Object> m_CategoryModel;
 
     /** Creates new form JQBFProduct */
     public CategoryFilter() {
@@ -59,7 +61,7 @@ public class CategoryFilter extends javax.swing.JPanel implements ReportEditorCr
         catalogService = app.getBean(CatalogService.class);
         dataLogicPIM = (catalogService instanceof DataLogicPIM) ? (DataLogicPIM) catalogService : null;
 
-        m_CategoryModel = new ComboBoxValModel();          
+        m_CategoryModel = new ComboBoxValModel<>();          
 
     }
     
@@ -72,7 +74,7 @@ public class CategoryFilter extends javax.swing.JPanel implements ReportEditorCr
 
         List catlist = catalogService.getCategoriesListAll();
         catlist.add(0, null);
-        m_CategoryModel = new ComboBoxValModel(catlist);
+        m_CategoryModel = new ComboBoxValModel<>(catlist);
         m_jCategory.setModel(m_CategoryModel);
     }
     
@@ -81,9 +83,9 @@ public class CategoryFilter extends javax.swing.JPanel implements ReportEditorCr
      * @return
      */
     @Override
-    public SerializerWrite getSerializerWrite() {
+    public SerializerWrite<?> getSerializerWrite() {
         return new SerializerWriteBasic(
-                new Datas[] {
+                new Datas<?>[] {
                     Datas.OBJECT, Datas.STRING 
                 }
         );
@@ -123,7 +125,7 @@ public class CategoryFilter extends javax.swing.JPanel implements ReportEditorCr
      */
     private void initComponents() {
 
-        m_jCategory = new javax.swing.JComboBox();
+        m_jCategory = new javax.swing.JComboBox<>();
         jLabel1 = new javax.swing.JLabel();
 
         setName("kriolos:ticket:category-filter");
@@ -166,7 +168,7 @@ public class CategoryFilter extends javax.swing.JPanel implements ReportEditorCr
         );
     }
 
-    javax.swing.JComboBox getCategoryComboBox() {
+    javax.swing.JComboBox<Object> getCategoryComboBox() {
         return m_jCategory;
     }
 
@@ -180,6 +182,6 @@ public class CategoryFilter extends javax.swing.JPanel implements ReportEditorCr
     }
 
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JComboBox m_jCategory;
+    private javax.swing.JComboBox<Object> m_jCategory;
     
 }

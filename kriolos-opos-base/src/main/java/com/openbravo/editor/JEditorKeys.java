@@ -27,6 +27,8 @@ import javax.swing.event.EventListenerList;
  * @author JG uniCenta
  */
 public class JEditorKeys extends javax.swing.JPanel implements EditorKeys {
+
+    private static final long serialVersionUID = 1L;
     
     private final static char[] SET_DOUBLE = {'\u007f', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '-'};
     private final static char[] SET_DOUBLE_POSITIVE = {'\u007f', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.'};
@@ -151,14 +153,14 @@ public class JEditorKeys extends javax.swing.JPanel implements EditorKeys {
         }
     }
     
-    private class MyKeyNumberListener implements java.awt.event.ActionListener {
+    private class MyKeyNumberListener implements ActionListener {
         
         private char m_cCad;
         
         public MyKeyNumberListener(char cCad){
             m_cCad = cCad;
         }
-        public void actionPerformed(java.awt.event.ActionEvent evt) {
+        public void actionPerformed(ActionEvent evt) {
                      
             // como contenedor de editores
             if (editorcurrent != null) {
@@ -421,7 +423,7 @@ public class JEditorKeys extends javax.swing.JPanel implements EditorKeys {
         m_txtKeys.setPreferredSize(new java.awt.Dimension(0, 0));
         m_txtKeys.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusLost(java.awt.event.FocusEvent evt) {
-                m_txtKeysFocusLost(evt);
+                m_txtKeysFocusLost();
             }
         });
         m_txtKeys.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -459,7 +461,7 @@ public class JEditorKeys extends javax.swing.JPanel implements EditorKeys {
         
     }
 
-    private void m_txtKeysFocusLost(java.awt.event.FocusEvent evt) {
+    private void m_txtKeysFocusLost() {
 
         setInactive(editorcurrent); 
 

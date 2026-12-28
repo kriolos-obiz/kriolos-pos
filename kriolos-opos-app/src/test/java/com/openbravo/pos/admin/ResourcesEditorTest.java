@@ -84,16 +84,16 @@ class ResourcesEditorTest {
 
         // 1. Initial insert with empty name -> invalid
         view.getNameField().setText("");
-        assertFalse(view.isValid());
+        assertFalse(view.isFormValid());
         assertFalse(view.isDataValid());
 
         // 2. Whitespace-only name -> invalid
         view.getNameField().setText("   ");
-        assertFalse(view.isValid());
+        assertFalse(view.isFormValid());
 
         // 3. Valid name -> valid
         view.getNameField().setText("Printer.Ticket");
-        assertTrue(view.isValid());
+        assertTrue(view.isFormValid());
         assertTrue(view.isDataValid());
     }
 

@@ -13,9 +13,10 @@ public class CommStreamTest {
         listPorts();
     }
     
+    @SuppressWarnings("unchecked")
     public static void listPorts()
     {
-        java.util.Enumeration<CommPortIdentifier> portEnum = CommPortIdentifier.getPortIdentifiers();
+        Enumeration<CommPortIdentifier> portEnum = CommPortIdentifier.getPortIdentifiers();
         while ( portEnum.hasMoreElements() ) 
         {
             CommPortIdentifier portIdentifier = portEnum.nextElement();

@@ -1,10 +1,8 @@
 package com.openbravo.pos.sales;
 
 import com.openbravo.pos.panels.AppView;
-import com.openbravo.pos.sales.restaurant.JTicketsBagRestaurantMap; // keep import if needed elsewhere
 import com.openbravo.pos.sales.shared.JTicketsBagShared;
 import com.openbravo.pos.sales.simple.JTicketsBagSimple;
-import com.openbravo.pos.sales.TicketsEditor;
 import javax.swing.JComponent;
 
 /**
@@ -17,7 +15,9 @@ import javax.swing.JComponent;
  *   JTicketsBag bag = new JTicketsBagMode(appView, ticketsEditor, BagMode.SIMPLE);
  * </pre>
  */
+@SuppressWarnings("deprecation")
 public class JTicketsBagMode extends JTicketsBag {
+    private static final long serialVersionUID = 1L;
 
     private final JTicketsBag delegate;
 

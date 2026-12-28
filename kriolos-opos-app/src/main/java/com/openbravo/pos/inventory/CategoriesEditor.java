@@ -25,7 +25,6 @@ import com.openbravo.format.Formats;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.panels.AppView;
 import java.awt.Component;
-import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -42,7 +41,6 @@ import com.openbravo.pos.catalog.CategoryStock;
 import com.openbravo.pos.pim.CategoryInfo;
 import com.openbravo.pos.pim.DataLogicPIM;
 import com.openbravo.ui.data.binding.SwingBinder;
-import com.openbravo.util.DataTypeUtils;
 import java.awt.Font;
 import javax.swing.JTextField;
 import javax.swing.table.JTableHeader;
@@ -52,13 +50,15 @@ import javax.swing.table.JTableHeader;
  * @author adrianromero
  * @author KriolOS
  */
+@SuppressWarnings({"rawtypes", "removal", "unchecked"})
 public final class CategoriesEditor extends JPanel implements EditorRecord<CategoryInfo> {
+    private static final long serialVersionUID = 1L;
 
     private final static Logger LOGGER = Logger.getLogger(CategoriesEditor.class.getName());
 
     private String categoryId;
 
-    private ComboBoxValModel categoryParentModel;
+    private ComboBoxValModel<Object> categoryParentModel;
     private List<CategoryStock> categoryStockList;
     private CategoriesEditor.StockTableModel stockModel;
     private final CatalogService catalogService;
@@ -108,7 +108,7 @@ public final class CategoriesEditor extends JPanel implements EditorRecord<Categ
         this.dirty = dirty;
         this.catalogService = catalogService;
         this.dataLogicPIM = (catalogService instanceof DataLogicPIM) ? (DataLogicPIM) catalogService : null;
-        this.categoryParentModel = new ComboBoxValModel(); 
+        this.categoryParentModel = new ComboBoxValModel<>(); 
 
         if (dirty != null) {
             categoryNameText.getDocument().addDocumentListener(dirty);
@@ -152,7 +152,7 @@ public final class CategoriesEditor extends JPanel implements EditorRecord<Categ
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 
@@ -172,7 +172,7 @@ public final class CategoriesEditor extends JPanel implements EditorRecord<Categ
         if (catalogService != null) {
             List categories = catalogService.getCategoriesListAll();
             categories.add(0, null);
-            categoryParentModel = new ComboBoxValModel(categories);
+            categoryParentModel = new ComboBoxValModel<>(categories);
             categoryParentCombox.setModel(categoryParentModel);
         }
         jLblProdCount.setText(null);
@@ -396,6 +396,7 @@ public final class CategoriesEditor extends JPanel implements EditorRecord<Categ
     }
 
     class StockTableModel extends AbstractTableModel {
+        private static final long serialVersionUID = 1L;
 
         String nam = AppLocal.getIntString("label.prodname");
         String cod = AppLocal.getIntString("label.prodbarcode");
@@ -453,15 +454,15 @@ public final class CategoriesEditor extends JPanel implements EditorRecord<Categ
 
         jInternalFrame1 = new javax.swing.JInternalFrame();
         jLblCatName = new javax.swing.JLabel();
-        categoryNameText = new javax.swing.JTextField();
+        categoryNameText = new JTextField();
         jLblCatParent = new javax.swing.JLabel();
-        categoryParentCombox = new javax.swing.JComboBox();
+        categoryParentCombox = new javax.swing.JComboBox<>();
         jLblCatTextTip = new javax.swing.JLabel();
-        categoryTipText = new javax.swing.JTextField();
+        categoryTipText = new JTextField();
         jLblCatShowName = new javax.swing.JLabel();
         categoryShowName = new javax.swing.JCheckBox();
         jLblCatOrder = new javax.swing.JLabel();
-        categoryCatalogOrder = new javax.swing.JTextField();
+        categoryCatalogOrder = new JTextField();
         jLblInCatalog = new javax.swing.JLabel();
         categoryShowInCatalog = new javax.swing.JCheckBox();
         categoryImage = new com.openbravo.data.gui.JImageEditor();
@@ -474,10 +475,10 @@ public final class CategoriesEditor extends JPanel implements EditorRecord<Categ
 
         jInternalFrame1.setVisible(true);
 
-        setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        setFont(new Font("Arial", 0, 14)); // NOI18N
         setPreferredSize(new java.awt.Dimension(700, 500));
 
-        jLblCatName.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLblCatName.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLblCatName.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/info.png"))); // NOI18N
         jLblCatName.setText(AppLocal.getIntString("label.namem")); // NOI18N
         jLblCatName.setPreferredSize(new java.awt.Dimension(125, 30));
@@ -487,79 +488,79 @@ public final class CategoriesEditor extends JPanel implements EditorRecord<Categ
             }
         });
 
-        categoryNameText.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        categoryNameText.setFont(new Font("Arial", 0, 14)); // NOI18N
         categoryNameText.setPreferredSize(new java.awt.Dimension(250, 30));
 
-        jLblCatParent.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLblCatParent.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLblCatParent.setText(AppLocal.getIntString("label.prodcategory")); // NOI18N
         jLblCatParent.setPreferredSize(new java.awt.Dimension(125, 30));
 
-        categoryParentCombox.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        categoryParentCombox.setFont(new Font("Arial", 0, 14)); // NOI18N
         categoryParentCombox.setPreferredSize(new java.awt.Dimension(250, 30));
 
-        jLblCatTextTip.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLblCatTextTip.setFont(new Font("Arial", 0, 14)); // NOI18N
         java.util.ResourceBundle bundle = java.util.ResourceBundle.getBundle("pos_messages"); // NOI18N
         jLblCatTextTip.setText(bundle.getString("label.texttip")); // NOI18N
         jLblCatTextTip.setPreferredSize(new java.awt.Dimension(125, 30));
 
-        categoryTipText.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        categoryTipText.setFont(new Font("Arial", 0, 14)); // NOI18N
         categoryTipText.setPreferredSize(new java.awt.Dimension(250, 30));
 
-        jLblCatShowName.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLblCatShowName.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLblCatShowName.setText(bundle.getString("label.subcategorytitle")); // NOI18N
         jLblCatShowName.setPreferredSize(new java.awt.Dimension(150, 30));
 
-        categoryShowName.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        categoryShowName.setFont(new Font("Arial", 0, 14)); // NOI18N
         categoryShowName.setSelected(true);
         categoryShowName.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         categoryShowName.setPreferredSize(new java.awt.Dimension(30, 30));
 
-        jLblCatOrder.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLblCatOrder.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLblCatOrder.setText(bundle.getString("label.ccatorder")); // NOI18N
         jLblCatOrder.setInheritsPopupMenu(false);
         jLblCatOrder.setPreferredSize(new java.awt.Dimension(60, 30));
 
-        categoryCatalogOrder.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        categoryCatalogOrder.setHorizontalAlignment(javax.swing.JTextField.TRAILING);
+        categoryCatalogOrder.setFont(new Font("Arial", 0, 14)); // NOI18N
+        categoryCatalogOrder.setHorizontalAlignment(JTextField.TRAILING);
         categoryCatalogOrder.setMaximumSize(new java.awt.Dimension(60, 30));
         categoryCatalogOrder.setMinimumSize(new java.awt.Dimension(60, 30));
         categoryCatalogOrder.setPreferredSize(new java.awt.Dimension(60, 30));
 
-        jLblInCatalog.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLblInCatalog.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLblInCatalog.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLblInCatalog.setText(AppLocal.getIntString("label.CatalogueStatusYes")); // NOI18N
         jLblInCatalog.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         jLblInCatalog.setPreferredSize(new java.awt.Dimension(125, 30));
 
-        categoryShowInCatalog.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        categoryShowInCatalog.setFont(new Font("Arial", 0, 14)); // NOI18N
         categoryShowInCatalog.setMaximumSize(new java.awt.Dimension(30, 30));
         categoryShowInCatalog.setPreferredSize(new java.awt.Dimension(30, 30));
         categoryShowInCatalog.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                categoryShowInCatalogActionPerformed(evt);
+                categoryShowInCatalogActionPerformed();
             }
         });
 
-        jBtnShowTransactions.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jBtnShowTransactions.setFont(new Font("Arial", 0, 14)); // NOI18N
         jBtnShowTransactions.setText(bundle.getString("button.CatProds")); // NOI18N
         jBtnShowTransactions.setToolTipText("");
         jBtnShowTransactions.setPreferredSize(new java.awt.Dimension(140, 30));
         jBtnShowTransactions.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBtnShowTransactionsActionPerformed(evt);
+                jBtnShowTransactionsActionPerformed();
             }
         });
 
-        jLblProdCount.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jLblProdCount.setFont(new Font("Arial", 0, 14)); // NOI18N
         jLblProdCount.setText("...");
         jLblProdCount.setOpaque(true);
         jLblProdCount.setPreferredSize(new java.awt.Dimension(237, 30));
 
-        jScrollPane2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jScrollPane2.setFont(new Font("Arial", 0, 14)); // NOI18N
         jScrollPane2.setPreferredSize(new java.awt.Dimension(340, 502));
 
         jTableCategoryStock.setAutoCreateRowSorter(true);
-        jTableCategoryStock.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        jTableCategoryStock.setFont(new Font("Arial", 0, 14)); // NOI18N
         jTableCategoryStock.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null},
@@ -697,7 +698,7 @@ public final class CategoriesEditor extends JPanel implements EditorRecord<Categ
         jLblCatColor.getAccessibleContext().setAccessibleName("Catalog Color");
     }
 
-    private void categoryShowInCatalogActionPerformed(java.awt.event.ActionEvent evt) {
+    private void categoryShowInCatalogActionPerformed() {
 
         try {
             if (categoryShowInCatalog.isSelected()) {
@@ -740,7 +741,7 @@ public final class CategoriesEditor extends JPanel implements EditorRecord<Categ
         }
     }
 
-    private void jBtnShowTransactionsActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnShowTransactionsActionPerformed() {
         String pId = categoryId;
         if (pId != null) {
             stockModel = new CategoriesEditor.StockTableModel(getProductsByCategoryId(pId));
@@ -761,14 +762,14 @@ public final class CategoriesEditor extends JPanel implements EditorRecord<Categ
     }
 
 
-    private javax.swing.JTextField categoryCatalogOrder;
+    private JTextField categoryCatalogOrder;
     private com.openbravo.data.gui.JColorPicker categoryColorPicker;
     private com.openbravo.data.gui.JImageEditor categoryImage;
-    private javax.swing.JTextField categoryNameText;
-    private javax.swing.JComboBox categoryParentCombox;
+    private JTextField categoryNameText;
+    private javax.swing.JComboBox<Object> categoryParentCombox;
     private javax.swing.JCheckBox categoryShowInCatalog;
     private javax.swing.JCheckBox categoryShowName;
-    private javax.swing.JTextField categoryTipText;
+    private JTextField categoryTipText;
     private javax.swing.JButton jBtnShowTransactions;
     private javax.swing.JInternalFrame jInternalFrame1;
     private javax.swing.JLabel jLblCatColor;

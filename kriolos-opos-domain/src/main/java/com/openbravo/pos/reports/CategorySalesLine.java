@@ -8,6 +8,11 @@ import java.io.Serializable;
 
 public class CategorySalesLine implements SerializableRead, Serializable {
 
+    private static final long serialVersionUID = 1L;
+
+    public CategorySalesLine() {
+    }
+
     private String m_CategoryName;
     private Double m_CategoryUnits;
     private Double m_CategorySum;

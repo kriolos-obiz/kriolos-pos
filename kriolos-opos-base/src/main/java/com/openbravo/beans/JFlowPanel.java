@@ -30,6 +30,8 @@ import javax.swing.SwingConstants;
  * @author JG uniCenta
  */
 public class JFlowPanel extends JPanel implements Scrollable {
+
+    private static final long serialVersionUID = 1L;
     
     private int hgap = 5;
     private int vgap  = 5;
@@ -168,11 +170,11 @@ public class JFlowPanel extends JPanel implements Scrollable {
     }    
     
     public boolean getScrollableTracksViewportHeight() {
-        return (getParent().getHeight() > getPreferredSize().height);
+        return getParent().getHeight() > getPreferredSize().height;
     }
 
     public boolean getScrollableTracksViewportWidth() {
-        return (getParent().getWidth() > getPreferredSize().width);
+        return getParent().getWidth() > getPreferredSize().width;
     }
 
     public int getScrollableUnitIncrement(Rectangle visibleRect, int orientation, int direction) {
@@ -191,10 +193,10 @@ public class JFlowPanel extends JPanel implements Scrollable {
         } else {
             if (orientation == SwingConstants.HORIZONTAL) {
                 int hunit = getComponent(0).getWidth() + hgap;
-                return (visibleRect.width / hunit) * hunit;
+                return visibleRect.width / hunit * hunit;
             } else {
                 int vunit = getComponent(0).getHeight() + vgap;
-                return (visibleRect.width / vunit) * vunit;
+                return visibleRect.width / vunit * vunit;
             }
         }
     }   

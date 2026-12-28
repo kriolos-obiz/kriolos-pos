@@ -259,16 +259,22 @@ public final class Session {
         private final String m_spassword;
 
         public FakeDataSouce(String url, String user, String password) throws SQLException {
-            m_surl = url;
+            m_surl = normalizeJdbcUrl(url);
             m_sappuser = user;
             m_spassword = password;
         }
 
         public Connection getConnection() throws SQLException {
-
             return (m_sappuser == null && m_spassword == null)
                     ? DriverManager.getConnection(m_surl)
                     : DriverManager.getConnection(m_surl, m_sappuser, m_spassword);
+        }
+
+        private String normalizeJdbcUrl(String url) {
+            if (url != null && url.startsWith("jdbc:sqlite:") && !url.contains("date_class=")) {
+                return url + (url.contains("?") ? "&" : "?") + "date_class=text";
+            }
+            return url;
         }
     }
 }

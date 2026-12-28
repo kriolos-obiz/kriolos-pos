@@ -24,7 +24,6 @@ import com.openbravo.util.SAXParserUtils;
 import com.openbravo.util.ThumbNailBuilder;
 import java.awt.Component;
 import java.awt.Dimension;
-import java.awt.Image;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -50,6 +49,7 @@ import org.xml.sax.helpers.DefaultHandler;
  * @author JG uniCenta
  */
 public class JPanelButtons extends javax.swing.JPanel {
+    private static final long serialVersionUID = 1L;
 
     private static final Logger LOGGER = Logger.getLogger(JPanelButtons.class.getName());
 
@@ -228,10 +228,10 @@ public class JPanelButtons extends javax.swing.JPanel {
 
 
     
-    public static interface JPanelButtonListener {
+    public interface JPanelButtonListener {
 
-        public void eval(String resource);
+        void eval(String resource);
 
-        public void print(String resource);
+        void print(String resource);
     }
 }

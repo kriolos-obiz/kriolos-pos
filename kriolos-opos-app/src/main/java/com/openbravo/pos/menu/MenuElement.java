@@ -21,5 +21,5 @@ package com.openbravo.pos.menu;
  * @author adrianromero
  */
 public interface MenuElement {
-    public void addComponent(JPanelMenu menu);
+    void addComponent(JPanelMenu menu);
 }

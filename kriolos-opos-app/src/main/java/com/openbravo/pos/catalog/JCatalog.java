@@ -53,10 +53,10 @@ import javax.swing.event.ListSelectionListener;
  * @author poolborges
  * @author KriolOS
  */
+@SuppressWarnings("deprecation")
 public class JCatalog extends JPanel implements ListSelectionListener, CatalogSelector {
 
     private static final long serialVersionUID = 1L;
-    private static final int DEFAULT_CATALOG_PANEL_HEIGHT = 245;
 
     protected final EventListenerList listeners = new EventListenerList();
 
@@ -123,12 +123,6 @@ public class JCatalog extends JPanel implements ListSelectionListener, CatalogSe
         return Integer.parseInt(config.getProperty("catalog.categories.width", "240"));
     }
 
-    private ProductCardV2.ViewMode getCatalogCardViewMode() {
-        String mode = config.getProperty("catalog.card.viewmode", "DETAILED");
-        return "COMPACT".equalsIgnoreCase(mode)
-                ? ProductCardV2.ViewMode.COMPACT
-                : ProductCardV2.ViewMode.DETAILED;
-    }
 
     @Override
     public Component getComponent() {
@@ -260,6 +254,7 @@ public class JCatalog extends JPanel implements ListSelectionListener, CatalogSe
                 : product.getName();
 
         CatalogItem item = new CatalogItem(title);
+        item.setName(product.getName());
         item.setTextTip(product.getTextTip());
 
         if (product.getImage() != null) {
@@ -517,7 +512,7 @@ public class JCatalog extends JPanel implements ListSelectionListener, CatalogSe
             // Cell styling and padding configuration
             setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 10));
             setIconTextGap(12);
-            setVerticalAlignment(SwingConstants.CENTER);
+            setVerticalAlignment(CENTER);
 
             return this;
         }

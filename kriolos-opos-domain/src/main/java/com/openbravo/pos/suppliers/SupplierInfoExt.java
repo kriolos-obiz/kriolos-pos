@@ -28,6 +28,8 @@ import java.util.Date;
  * @author JG uniCenta 
  */
 public class SupplierInfoExt extends SupplierInfo {
+
+    private static final long serialVersionUID = 1L;
     
     protected String suppliertaxid;
     protected String card;
@@ -111,7 +113,7 @@ public class SupplierInfoExt extends SupplierInfo {
     public void updateCurDebt(Double amount, Date d) {
         
         curdebt = curdebt == null ? amount : curdebt + amount;
-        curdate =  (new Date());
+        curdate =  new Date();
 
         if (RoundUtils.compare(curdebt, 0.0) > 0) {
             if (curdate == null) {

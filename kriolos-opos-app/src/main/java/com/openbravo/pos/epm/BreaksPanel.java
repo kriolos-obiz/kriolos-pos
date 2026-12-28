@@ -36,6 +36,7 @@ import javax.swing.ListCellRenderer;
  */
 public class BreaksPanel extends JPanelTable {
 
+    private static final long serialVersionUID = 1L;
     private TableDefinition<BreaksInfo> tbreaks;
     private BreaksView jeditor;
 
@@ -102,7 +103,7 @@ public class BreaksPanel extends JPanelTable {
     }
 
     @Override
-    public ComparatorCreator getComparatorCreator() {
+    public ComparatorCreator<?> getComparatorCreator() {
         return tbreaks.getComparatorCreator(new int[] {1, 2});
     }
 

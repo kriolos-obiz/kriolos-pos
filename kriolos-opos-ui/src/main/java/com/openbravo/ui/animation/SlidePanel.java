@@ -18,6 +18,8 @@ import java.util.Map;
  */
 public class SlidePanel extends JPanel {
 
+    private static final long serialVersionUID = 1L;
+
     /** Default transition duration in milliseconds. */
     public static final int DEFAULT_TRANSITION_DURATION_MS = 400;
 
@@ -211,10 +213,8 @@ public class SlidePanel extends JPanel {
 
     @Override
     public void doLayout() {
-        if (animator == null || !animator.isRunning()) {
-            if (currentComponent != null) {
-                currentComponent.setBounds(0, 0, getWidth(), getHeight());
-            }
+        if ((animator == null || !animator.isRunning()) && currentComponent != null) {
+            currentComponent.setBounds(0, 0, getWidth(), getHeight());
         }
     }
 

@@ -39,19 +39,18 @@ import java.util.Optional;
  * Coordinates product stock inspection, stock availability verification, and stock metadata
  * resolution for POS ticket lines.
  */
+@SuppressWarnings("removal")
 public class SalesStockCoordinator {
 
     private static final System.Logger LOGGER = System.getLogger(SalesStockCoordinator.class.getName());
 
     private final InventoryService inventoryService;
     private final CatalogService catalogService;
-    private final DataLogicPIM dataLogicPIM;
     private final DataLogicInventory dlInventory;
 
     public SalesStockCoordinator(InventoryService inventoryService, CatalogService catalogService) {
         this.inventoryService = inventoryService;
         this.catalogService = catalogService;
-        this.dataLogicPIM = (catalogService instanceof DataLogicPIM) ? (DataLogicPIM) catalogService : null;
         this.dlInventory = null;
     }
 
@@ -67,7 +66,6 @@ public class SalesStockCoordinator {
     public SalesStockCoordinator(InventoryService inventoryService, DataLogicPIM dataLogicPIM, DataLogicInventory dlInventory) {
         this.inventoryService = inventoryService;
         this.catalogService = dataLogicPIM;
-        this.dataLogicPIM = dataLogicPIM;
         this.dlInventory = dlInventory;
     }
 

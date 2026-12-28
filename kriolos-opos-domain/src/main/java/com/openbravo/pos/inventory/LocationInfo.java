@@ -31,7 +31,7 @@ import java.io.Serializable;
  * @author adrianromero
  * @author KriolOS
  */
-public class LocationInfo implements SerializableRead, Serializable, IKeyed {
+public class LocationInfo implements SerializableRead, Serializable, IKeyed<String> {
     
     private static final long serialVersionUID = 9032683595230L;
     private String m_sID;
@@ -58,7 +58,7 @@ public class LocationInfo implements SerializableRead, Serializable, IKeyed {
      * @return
      */
     @Override
-    public Object getKey() {
+    public String getKey() {
         return m_sID;
     }
 

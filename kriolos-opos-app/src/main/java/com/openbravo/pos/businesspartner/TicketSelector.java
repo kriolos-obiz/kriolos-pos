@@ -30,29 +30,29 @@ public interface TicketSelector {
      *
      * @throws BasicException
      */
-    public void loadPartners() throws BasicException;
+    void loadPartners() throws BasicException;
 
     /**
      *
      * @param value
      */
-    public void setComponentEnabled(boolean value);
+    void setComponentEnabled(boolean value);
 
     /**
      *
      * @return
      */
-    public Component getComponent();
+    Component getComponent();
 
     /**
      *
      * @param l
      */
-    public void addActionListener(ActionListener l);
+    void addActionListener(ActionListener l);
 
     /**
      *
      * @param l
      */
-    public void removeActionListener(ActionListener l);
+    void removeActionListener(ActionListener l);
 }

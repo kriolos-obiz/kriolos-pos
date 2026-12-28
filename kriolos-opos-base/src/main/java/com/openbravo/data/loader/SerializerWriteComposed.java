@@ -29,22 +29,24 @@ import java.util.logging.Logger;
 public class SerializerWriteComposed implements SerializerWrite<Object[]> {
 
     private final static Logger LOGGER = Logger.getLogger(SerializerWriteComposed.class.getName());
-    private List<SerializerWrite> serwrites = new ArrayList<SerializerWrite>();
+    private List<SerializerWrite<?>> serwrites = new ArrayList<>();
 
     public SerializerWriteComposed() {}
 
-    public void add(SerializerWrite sw) {
+    public void add(SerializerWrite<?> sw) {
         serwrites.add(sw);
     }
 
+    @Override
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public void writeValues(DataWrite dp, Object[] parameters) throws BasicException {
 
         int posi = 0;
         try {
             DataWriteComposed dpc = new DataWriteComposed(dp);
-            for (SerializerWrite sw : serwrites) {
+            for (SerializerWrite<?> sw : serwrites) {
                 dpc.next();
-                sw.writeValues(dpc, parameters[posi++]);
+                ((SerializerWrite) sw).writeValues(dpc, parameters[posi++]);
             }
 
         } catch (Exception ex) {

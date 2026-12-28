@@ -54,31 +54,31 @@ public interface DeviceScanner extends ScannerDevice {
      *
      * @throws DeviceScannerException
      */
-    public void connectDevice() throws DeviceScannerException;
+    void connectDevice() throws DeviceScannerException;
 
     /**
      *
      */
-    public void disconnectDevice();
+    void disconnectDevice();
 
     /**
      *
      * @throws DeviceScannerException
      */
-    public void startDownloadProduct() throws DeviceScannerException;
+    void startDownloadProduct() throws DeviceScannerException;
 
     /**
      *
      * @return
      * @throws DeviceScannerException
      */
-    public ProductDownloaded recieveProduct() throws DeviceScannerException;
+    ProductDownloaded recieveProduct() throws DeviceScannerException;
     
     /**
      *
      * @throws DeviceScannerException
      */
-    public void startUploadProduct() throws DeviceScannerException;
+    void startUploadProduct() throws DeviceScannerException;
 
     /**
      *
@@ -87,11 +87,11 @@ public interface DeviceScanner extends ScannerDevice {
      * @param dPrice
      * @throws DeviceScannerException
      */
-    public void sendProduct(String sName, String sCode, Double dPrice) throws DeviceScannerException;
+    void sendProduct(String sName, String sCode, Double dPrice) throws DeviceScannerException;
 
     /**
      *
      * @throws DeviceScannerException
      */
-    public void stopUploadProduct() throws DeviceScannerException;    
+    void stopUploadProduct() throws DeviceScannerException;    
 }

@@ -91,6 +91,7 @@ public abstract class AbstractSerialScale implements Scale, SerialPortEventListe
             try {
                 m_in.close();
             } catch (IOException ex) {
+                Logger.getLogger(AbstractSerialScale.class.getName()).log(Level.FINE, "Hardware I/O exception ignored", ex);
                 //
             }
             m_in = null;
@@ -100,6 +101,7 @@ public abstract class AbstractSerialScale implements Scale, SerialPortEventListe
             try {
                 m_out.close();
             } catch (IOException ex) {
+                Logger.getLogger(AbstractSerialScale.class.getName()).log(Level.FINE, "Hardware I/O exception ignored", ex);
                 //
             }
             m_out = null;

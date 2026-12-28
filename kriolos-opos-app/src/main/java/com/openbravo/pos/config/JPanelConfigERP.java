@@ -27,6 +27,8 @@ import java.awt.Component;
  */
 public class JPanelConfigERP extends javax.swing.JPanel implements PanelConfig {
 
+    private static final long serialVersionUID = 1L;
+
     private DirtyManager dirty = new DirtyManager();
         
     /** Creates new form JPanelConfigERP */
@@ -144,7 +146,7 @@ public class JPanelConfigERP extends javax.swing.JPanel implements PanelConfig {
         jtxtName.setPreferredSize(new java.awt.Dimension(250, 30));
         jtxtName.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jtxtNameActionPerformed(evt);
+                jtxtNameActionPerformed();
             }
         });
 
@@ -235,7 +237,7 @@ public class JPanelConfigERP extends javax.swing.JPanel implements PanelConfig {
         jtxtPassword.setName("kriolos:config:erp:password");
     }
 
-    private void jtxtNameActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jtxtNameActionPerformed() {
     }
 
     private javax.swing.JLabel jLabel1;

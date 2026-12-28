@@ -43,7 +43,7 @@ public class FindInfo<T> implements Finder<T> {
     private int searchMatchType;   // MATCH TYPE
     private boolean searchIsCaseSensivite; // lowercase / uppercase
     
-    private Vectorer vectorerData;
+    private Vectorer<T> vectorerData;
     
     /** Creates a new instance of FindInfo
      * @param vec
@@ -51,7 +51,7 @@ public class FindInfo<T> implements Finder<T> {
      * @param iField
      * @param iMatch
      * @param bMatchCase */
-    public FindInfo(Vectorer vec, String sText, int iField, boolean bMatchCase, int iMatch) {
+    public FindInfo(Vectorer<T> vec, String sText, int iField, boolean bMatchCase, int iMatch) {
         vectorerData = vec;
         searchText = sText;
         searchField = iField;
@@ -71,7 +71,7 @@ public class FindInfo<T> implements Finder<T> {
     
     /** Creates a new instance of FindInfo
      * @param vec */
-    public FindInfo(Vectorer vec) {
+    public FindInfo(Vectorer<T> vec) {
         this(vec,  "", 0, true, MATCH_ANYPARTFIELD);
     }
     
@@ -79,7 +79,7 @@ public class FindInfo<T> implements Finder<T> {
      *
      * @return
      */
-    public Vectorer getVectorer() {
+    public Vectorer<T> getVectorer() {
         return vectorerData;
     }
 

@@ -24,7 +24,9 @@ import com.openbravo.pos.spi.hardware.display.DeviceDisplay;
  * @author  adrian
  */
 public class DeviceDisplayWindow extends javax.swing.JFrame implements DeviceDisplay {
-    
+
+    private static final long serialVersionUID = 1L;
+
     private String m_sName;
     private DeviceDisplayPanel m_display;
     

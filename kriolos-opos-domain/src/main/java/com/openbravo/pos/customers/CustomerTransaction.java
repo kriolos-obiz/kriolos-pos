@@ -16,10 +16,8 @@
 
 package com.openbravo.pos.customers;
 
-import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.DataRead;
 import com.openbravo.data.loader.SerializerRead;
-import com.openbravo.format.Formats;
 import java.util.Date;
 
 /**
@@ -190,22 +188,17 @@ public class CustomerTransaction {
      *
      * @return ticketlines for this customer
      */
-    public static SerializerRead getSerializerRead() {
-        return new SerializerRead() {
+    public static SerializerRead<CustomerTransaction> getSerializerRead() {
+        return (DataRead dr) -> {
+            String ticketId = dr.getString(1);
+            String productName = dr.getString(2);
+            String unit = dr.getString(3);
+            Double amount = dr.getDouble(4);
+            Double total = dr.getDouble(5);
+            Date date = dr.getDate(6);
+            String customerId = dr.getString(7);
 
-            @Override
-            public Object readValues(DataRead dr) throws BasicException {
-
-                String ticketId = dr.getString(1);
-                String productName = dr.getString(2);
-                String unit = dr.getString(3);
-                Double amount = dr.getDouble(4);
-                Double total = dr.getDouble(5);
-                Date date = dr.getDate(6);
-                String customerId = dr.getString(7);                
-
-                return new CustomerTransaction(ticketId, productName, unit, amount, total, date, customerId);                
-            }
+            return new CustomerTransaction(ticketId, productName, unit, amount, total, date, customerId);
         };
     }
 }

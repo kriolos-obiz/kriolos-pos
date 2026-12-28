@@ -63,10 +63,8 @@ public class ValidateBuilder {
              if (!isCurrency(value)){
                   listMessage.add(message);
              }
-        }else if (tipe == IS_DOUBLE_NULL){
-            if (!isDoubleNull(value)){
-                listMessage.add(message);
-            }
+        } else if (tipe == IS_DOUBLE_NULL && !isDoubleNull(value)) {
+            listMessage.add(message);
         }
     }
     
@@ -121,7 +119,7 @@ public class ValidateBuilder {
     
       private  boolean isDoubleNull(String n) {
             try {
-            Object a = Formats.DOUBLE.parseValue(n);
+            Formats.DOUBLE.parseValue(n);
              return true;   
         } catch (BasicException ex) {
             return false;

@@ -103,7 +103,7 @@ public final class RolesView extends javax.swing.JPanel implements EditorRecord<
                                 byte[] bytes = null;
                                 if (text != null && !text.trim().isEmpty()) {
                                     try {
-                                        bytes = (byte[]) Formats.BYTEA.parseValue(text);
+                                        bytes = Formats.BYTEA.parseValue(text);
                                     } catch (BasicException ex) {
                                         bytes = text.getBytes(StandardCharsets.UTF_8);
                                     }
@@ -120,12 +120,12 @@ public final class RolesView extends javax.swing.JPanel implements EditorRecord<
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
     public SwingBinder<RoleInfo> getBinder() {
@@ -211,7 +211,7 @@ public final class RolesView extends javax.swing.JPanel implements EditorRecord<
         String text = m_RSyntaxTextArea.getText();
         if (text != null && !text.trim().isEmpty()) {
             try {
-                permissions = (byte[]) Formats.BYTEA.parseValue(text);
+                permissions = Formats.BYTEA.parseValue(text);
             } catch (BasicException ex) {
                 permissions = text.getBytes(StandardCharsets.UTF_8);
             }
@@ -248,7 +248,7 @@ public final class RolesView extends javax.swing.JPanel implements EditorRecord<
      */
     private void initComponents() {
         jLabel2 = new javax.swing.JLabel();
-        m_jName = new javax.swing.JTextField();
+        m_jName = new JTextField();
 
         setName("kriolos:admin:roles-view");
         jLabel2.setName("kriolos:admin:roles-view:name-label");
@@ -286,6 +286,6 @@ public final class RolesView extends javax.swing.JPanel implements EditorRecord<
     }
 
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JTextField m_jName;
+    private JTextField m_jName;
 
 }

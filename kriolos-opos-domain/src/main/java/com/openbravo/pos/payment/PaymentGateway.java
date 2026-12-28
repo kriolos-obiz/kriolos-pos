@@ -22,5 +22,5 @@ package com.openbravo.pos.payment;
  */
 @FunctionalInterface
 public interface PaymentGateway {
-    public void execute(PaymentInfoMagcard payinfo);
+    void execute(PaymentInfoMagcard payinfo);
 }

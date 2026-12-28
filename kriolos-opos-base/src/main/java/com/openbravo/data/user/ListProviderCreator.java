@@ -29,10 +29,10 @@ import java.util.*;
 public class ListProviderCreator<T> implements ListProvider<T> {
     
     private SentenceList<T> sentenceList;
-    private EditorCreator<T> editorCreator;
+    private EditorCreator<?> editorCreator;
     private Object params;
     
-    public ListProviderCreator(SentenceList<T> sent, EditorCreator<T> prov) {
+    public ListProviderCreator(SentenceList<T> sent, EditorCreator<?> prov) {
         this.sentenceList = sent;
         this.editorCreator = prov;
         this.params = null;

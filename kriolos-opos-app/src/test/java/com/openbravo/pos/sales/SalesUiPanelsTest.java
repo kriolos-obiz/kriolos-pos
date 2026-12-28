@@ -21,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class SalesUiPanelsTest {
 
     @Test
+    @SuppressWarnings("deprecation")
     void salesUiPanelsAnchorRule72UrnsAndContracts() throws Exception {
         assertTrue(JPanel.class.isAssignableFrom(JPanelButtons.class));
         assertTrue(JPanel.class.isAssignableFrom(JRefundLines.class));

@@ -192,26 +192,26 @@ public class JPanelPrinter extends JPanel implements JPanelView {
     }
 
     private void initComponents() {
-        displayJPanel = new javax.swing.JPanel();
-        printersJPanel = new javax.swing.JPanel();
+        displayJPanel = new JPanel();
+        printersJPanel = new JPanel();
         printersJTabbedPane = new javax.swing.JTabbedPane();
 
         setBackground(Color.red);
         setPreferredSize(new java.awt.Dimension(480, 600));
         setRequestFocusEnabled(false);
-        setLayout(new java.awt.BorderLayout());
-        add(displayJPanel, java.awt.BorderLayout.NORTH);
+        setLayout(new BorderLayout());
+        add(displayJPanel, BorderLayout.NORTH);
 
         printersJPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
-        printersJPanel.setLayout(new java.awt.BorderLayout());
+        printersJPanel.setLayout(new BorderLayout());
 
-        printersJTabbedPane.setFont(new java.awt.Font("Arial", 0, 12));
-        printersJPanel.add(printersJTabbedPane, java.awt.BorderLayout.CENTER);
+        printersJTabbedPane.setFont(new Font("Arial", 0, 12));
+        printersJPanel.add(printersJTabbedPane, BorderLayout.CENTER);
 
-        add(printersJPanel, java.awt.BorderLayout.CENTER);
+        add(printersJPanel, BorderLayout.CENTER);
     }
 
-    private javax.swing.JPanel displayJPanel;
-    private javax.swing.JPanel printersJPanel;
+    private JPanel displayJPanel;
+    private JPanel printersJPanel;
     private javax.swing.JTabbedPane printersJTabbedPane;
 }

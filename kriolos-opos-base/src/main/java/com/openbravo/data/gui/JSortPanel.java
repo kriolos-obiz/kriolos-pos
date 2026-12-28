@@ -190,16 +190,16 @@ public class JSortPanel<T> extends JPanel {
      */
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
+        jPanel1 = new JPanel();
         jLabel2 = new javax.swing.JLabel();
         m_jSort1 = new javax.swing.JComboBox<>();
         jLabel3 = new javax.swing.JLabel();
         m_jSort2 = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
         m_jSort3 = new javax.swing.JComboBox<>();
-        jPanel2 = new javax.swing.JPanel();
-        jcmdCancel = new javax.swing.JButton();
-        jcmdOK = new javax.swing.JButton();
+        jPanel2 = new JPanel();
+        jcmdCancel = new JButton();
+        jcmdOK = new JButton();
 
         setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         setLayout(new java.awt.BorderLayout());
@@ -274,7 +274,7 @@ public class JSortPanel<T> extends JPanel {
         jcmdCancel.setPreferredSize(new java.awt.Dimension(110, 45));
         jcmdCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdCancelActionPerformed(evt);
+                jcmdCancelActionPerformed();
             }
         });
         jPanel2.add(jcmdCancel);
@@ -287,7 +287,7 @@ public class JSortPanel<T> extends JPanel {
         jcmdOK.setPreferredSize(new java.awt.Dimension(110, 45));
         jcmdOK.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdOKActionPerformed(evt);
+                jcmdOKActionPerformed();
             }
         });
         jPanel2.add(jcmdOK);
@@ -295,21 +295,21 @@ public class JSortPanel<T> extends JPanel {
         add(jPanel2, java.awt.BorderLayout.SOUTH);
     }
 
-    private void jcmdCancelActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jcmdCancelActionPerformed() {
         handleCancel();
     }
 
-    private void jcmdOKActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jcmdOKActionPerformed() {
         handleAccept();
     }
 
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JButton jcmdCancel;
-    private javax.swing.JButton jcmdOK;
+    private JPanel jPanel1;
+    private JPanel jPanel2;
+    private JButton jcmdCancel;
+    private JButton jcmdOK;
     private javax.swing.JComboBox<String> m_jSort1;
     private javax.swing.JComboBox<String> m_jSort2;
     private javax.swing.JComboBox<String> m_jSort3;

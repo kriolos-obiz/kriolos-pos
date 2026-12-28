@@ -167,7 +167,7 @@ public interface InventoryService {
      * @param filter editor creator filter (e.g. location parameter)
      * @return ListProvider for warehouse stock records
      */
-    default ListProvider getWarehouseStockListProvider(EditorCreator filter) {
+    default ListProvider<Object[]> getWarehouseStockListProvider(EditorCreator<?> filter) {
         return null;
     }
 
@@ -176,10 +176,10 @@ public interface InventoryService {
      *
      * @param sr serializer reader for rows
      * @return SentenceList for warehouse stock query
-     * @deprecated Use {@link #getWarehouseStockListProvider(EditorRecord)} instead.
+     * @deprecated Use {@link #getWarehouseStockListProvider(EditorCreator)} instead.
      */
     @Deprecated
-    default SentenceList getWarehouseStockList(SerializerRead sr) {
+    default <T> SentenceList<T> getWarehouseStockList(SerializerRead<T> sr) {
         return null;
     }
 
@@ -212,7 +212,7 @@ public interface InventoryService {
      *
      * @return SaveProvider for warehouse stocklevel records
      */
-    default SaveProvider getWarehouseStockSaveProvider() {
+    default SaveProvider<Object[]> getWarehouseStockSaveProvider() {
         return null;
     }
 }

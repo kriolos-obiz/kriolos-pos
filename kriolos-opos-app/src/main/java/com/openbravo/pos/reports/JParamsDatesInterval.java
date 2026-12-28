@@ -33,6 +33,7 @@ import java.util.Date;
  * @author JG uniCenta
  */
 public class JParamsDatesInterval extends javax.swing.JPanel implements ReportEditorCreator {
+    private static final long serialVersionUID = 1L;
 
     /** Creates new form JParamsClosedPos */
     public JParamsDatesInterval() {
@@ -76,8 +77,8 @@ public class JParamsDatesInterval extends javax.swing.JPanel implements ReportEd
      * @return
      */
     @Override
-    public SerializerWrite getSerializerWrite() {
-        return new SerializerWriteBasic(new Datas[] {Datas.OBJECT, Datas.TIMESTAMP, Datas.OBJECT, Datas.TIMESTAMP});
+    public SerializerWrite<?> getSerializerWrite() {
+        return new SerializerWriteBasic(new Datas<?>[] {Datas.OBJECT, Datas.TIMESTAMP, Datas.OBJECT, Datas.TIMESTAMP});
     }
 
     /**
@@ -150,7 +151,7 @@ public class JParamsDatesInterval extends javax.swing.JPanel implements ReportEd
         btnDateStart.setMaximumSize(new java.awt.Dimension(40, 33));
         btnDateStart.setMinimumSize(new java.awt.Dimension(40, 33));
         btnDateStart.setPreferredSize(new java.awt.Dimension(80, 45));
-        btnDateStart.addActionListener(evt -> btnDateStartActionPerformed(evt));
+        btnDateStart.addActionListener(evt -> btnDateStartActionPerformed());
 
         btnDateEnd.setName("kriolos:reports:params-dates-interval:btn-end-date");
         btnDateEnd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/date.png")));
@@ -158,7 +159,7 @@ public class JParamsDatesInterval extends javax.swing.JPanel implements ReportEd
         btnDateEnd.setMaximumSize(new java.awt.Dimension(40, 33));
         btnDateEnd.setMinimumSize(new java.awt.Dimension(40, 33));
         btnDateEnd.setPreferredSize(new java.awt.Dimension(80, 45));
-        btnDateEnd.addActionListener(evt -> btnDateEndActionPerformed(evt));
+        btnDateEnd.addActionListener(evt -> btnDateEndActionPerformed());
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -200,11 +201,11 @@ public class JParamsDatesInterval extends javax.swing.JPanel implements ReportEd
         );
     }
 
-    private void btnDateStartActionPerformed(java.awt.event.ActionEvent evt) {
+    private void btnDateStartActionPerformed() {
 
         Date date;
         try {
-            date = (Date) Formats.TIMESTAMP.parseValue(jTxtStartDate.getText());
+            date = Formats.TIMESTAMP.parseValue(jTxtStartDate.getText());
         } catch (BasicException e) {
             date = null;
         }
@@ -214,11 +215,11 @@ public class JParamsDatesInterval extends javax.swing.JPanel implements ReportEd
         }
     }
 
-    private void btnDateEndActionPerformed(java.awt.event.ActionEvent evt) {
+    private void btnDateEndActionPerformed() {
 
         Date date;
         try {
-            date = (Date) Formats.TIMESTAMP.parseValue(jTxtEndDate.getText());
+            date = Formats.TIMESTAMP.parseValue(jTxtEndDate.getText());
         } catch (BasicException e) {
             date = null;
         }

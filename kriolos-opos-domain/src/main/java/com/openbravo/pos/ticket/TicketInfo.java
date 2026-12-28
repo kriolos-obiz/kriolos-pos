@@ -23,13 +23,16 @@ import com.openbravo.data.loader.DataRead;
 import com.openbravo.data.loader.SerializableRead;
 import com.openbravo.format.Formats;
 import com.openbravo.pos.customers.CustomerInfoExt;
+import com.openbravo.pos.docseries.DocumentType;
+import com.openbravo.pos.docseries.TicketReference;
 import com.openbravo.pos.config.AppConfig;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.payment.PaymentInfo;
 import com.openbravo.pos.payment.PaymentInfoMagcard;
-import com.openbravo.pos.payment.PaymentInfoTicket;
+import com.openbravo.pos.ticket.security.TicketSecurityRecord;
 import com.openbravo.util.StringUtils;
 import java.io.*;
+import java.time.Instant;
 import java.util.*;
 
 /**
@@ -56,6 +59,10 @@ public final class TicketInfo implements SerializableRead, Externalizable {
      * TICKET TYPES: RECEIPT NO SALES
      */
     public static final int RECEIPT_NOSALE = 3;
+    /**
+     * TICKET TYPES: TICKET PREVIEW (non-revenue working document, e.g. Consulta de Mesa)
+     */
+    public static final int RECEIPT_PREVIEW = 4;
 
     /**
      * REFOUND TYPES: NON-REFOUND
@@ -78,20 +85,25 @@ public final class TicketInfo implements SerializableRead, Externalizable {
     private Date creationDate;
     private Properties attributes;
     private UserInfo userInfo;
-    private Double multiply;
     private CustomerInfoExt customer;
     private String m_sActiveCash;
     private List<TicketLineInfo> ticketLines;
     private List<PaymentInfo> payments;
     private List<TicketTaxInfo> taxes;
-    private final String response;
     private String loyaltyCardNumber;
     private Boolean isOldTicket;
     private boolean isTip;
-    private PaymentInfoTicket m_paymentInfo;
     private boolean isProcessed;
-    private final String locked;
     private int ticketStatus;
+    private double discountTotal;
+    private String currencyCode;
+    private String docSeriesId;
+    private String docType;
+    private String docNumber;
+    private String parentTicketId;
+    private Instant finalizedAt;
+    private List<TicketSecurityRecord> securityRecords = new ArrayList<>();
+    private List<TicketReference> ticketReferences = new ArrayList<>();
 
     /**
      * Creates new TicketModel
@@ -108,12 +120,10 @@ public final class TicketInfo implements SerializableRead, Externalizable {
         ticketLines = new ArrayList<>();
         payments = new ArrayList<>();
         taxes = null;
-        response = null;
         isOldTicket = false;
 
         isTip = Boolean.valueOf(getConfig().getProperty("machine.showTip"));
         isProcessed = false;
-        locked = null;
         ticketStatus = 0;
         this.host = getConfig().getProperty("machine.hostname");
     }
@@ -131,6 +141,7 @@ public final class TicketInfo implements SerializableRead, Externalizable {
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException {
         id = (String) in.readObject();
         ticketType = in.readInt();
@@ -164,6 +175,8 @@ public final class TicketInfo implements SerializableRead, Externalizable {
                 attributes.loadFromXML(new ByteArrayInputStream(attByteArray));
             }
         } catch (IOException e) {
+            java.util.logging.Logger.getLogger(TicketInfo.class.getName())
+                    .log(java.util.logging.Level.FINE, "Could not load ticket XML attributes", e);
         }
         userInfo = new UserInfo(dr.getString(7), dr.getString(8));
         customer = new CustomerInfoExt(dr.getString(9));
@@ -210,6 +223,14 @@ public final class TicketInfo implements SerializableRead, Externalizable {
 
     public String getId() {
         return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public void setHost(String host) {
+        this.host = host;
     }
 
     public int getTicketType() {
@@ -282,11 +303,11 @@ public final class TicketInfo implements SerializableRead, Externalizable {
         return getName(null);
     }
 
-    public java.util.Date getDate() {
+    public Date getDate() {
         return creationDate;
     }
 
-    public void setDate(java.util.Date dDate) {
+    public void setDate(Date dDate) {
         creationDate = dDate;
     }
 
@@ -320,13 +341,13 @@ public final class TicketInfo implements SerializableRead, Externalizable {
 
     public String getTransactionID() {
         return (!getPayments().isEmpty())
-                ? (getPayments().get(getPayments().size() - 1)).getTransactionID()
+                ? getPayments().get(getPayments().size() - 1).getTransactionID()
                 : StringUtils.getCardNumber(); //random transaction ID
     }
 
     public String getReturnMessage() {
-        return ((getPayments().get(getPayments().size() - 1)) instanceof PaymentInfoMagcard)
-                ? ((PaymentInfoMagcard) (getPayments().get(getPayments().size() - 1))).getReturnMessage()
+        return (getPayments().get(getPayments().size() - 1) instanceof PaymentInfoMagcard)
+                ? ((PaymentInfoMagcard) getPayments().get(getPayments().size() - 1)).getReturnMessage()
                 : AppLocal.getIntString("button.ok");
     }
 
@@ -430,7 +451,7 @@ public final class TicketInfo implements SerializableRead, Externalizable {
     }
 
     public double getServiceCharge() {
-        return (getTotal() + getTax());
+        return getTotal() + getTax();
 
     }
 
@@ -442,7 +463,7 @@ public final class TicketInfo implements SerializableRead, Externalizable {
     public double getTotalPaid() {
         double sum = 0.0;
         sum = payments.stream().filter((p)
-                -> (!"debtpaid".equals(p.getName()))).map((p)
+                -> !"debtpaid".equals(p.getName())).map((p)
                 -> p.getTotal()).reduce(sum, (accumulator, _item)
                 -> accumulator + _item);
         return sum;
@@ -500,6 +521,10 @@ public final class TicketInfo implements SerializableRead, Externalizable {
         isProcessed = isP;
     }
 
+    public boolean isProcessed() {
+        return isProcessed;
+    }
+
     public TicketTaxInfo getTaxLine(TaxInfo tax) {
 
         for (TicketTaxInfo taxline : taxes) {
@@ -531,9 +556,12 @@ public final class TicketInfo implements SerializableRead, Externalizable {
     }
 
     public String printId() {
+        if (docNumber != null && !docNumber.isBlank()) {
+            return docNumber;
+        }
         String tmpTicketId = "";
-        String receiptSize = (getConfig().getProperty("till.receiptsize"));
-        String receiptPrefix = (getConfig().getProperty("till.receiptprefix"));
+        String receiptSize = getConfig().getProperty("till.receiptsize");
+        String receiptPrefix = getConfig().getProperty("till.receiptprefix");
 
         if (ticketId > 0) {
             tmpTicketId = Integer.toString(ticketId);
@@ -580,7 +608,7 @@ public final class TicketInfo implements SerializableRead, Externalizable {
      * @return
      */
     public String getLoyaltyCardNumber() {
-        return (loyaltyCardNumber);
+        return loyaltyCardNumber;
     }
 
     public String printCustomer() {
@@ -616,7 +644,7 @@ public final class TicketInfo implements SerializableRead, Externalizable {
     }
 
     public boolean getOldTicket() {
-        return (isOldTicket);
+        return isOldTicket;
     }
 
     public void setOldTicket(Boolean otState) {
@@ -624,7 +652,7 @@ public final class TicketInfo implements SerializableRead, Externalizable {
     }
 
     public String getTicketHeaderFooterData(String data) {
-        String row = (getConfig().getProperty("tkt." + data));
+        String row = getConfig().getProperty("tkt." + data);
         return row;
     }
 
@@ -755,6 +783,120 @@ public final class TicketInfo implements SerializableRead, Externalizable {
     public static String formatDocumentNumber(String prefix, int number, String suffix, int leadingZeros) {
         String numberString = String.format("%0" + leadingZeros + "d", number);
         return (prefix != null ? prefix : "") + numberString + (suffix != null ? suffix : "");
+    }
+
+    public double getDiscountTotal() {
+        return discountTotal;
+    }
+
+    public void setDiscountTotal(double discountTotal) {
+        this.discountTotal = discountTotal;
+    }
+
+    public String getCurrencyCode() {
+        return currencyCode;
+    }
+
+    public void setCurrencyCode(String currencyCode) {
+        this.currencyCode = currencyCode;
+    }
+
+    public String getDocSeriesId() {
+        return docSeriesId;
+    }
+
+    public void setDocSeriesId(String docSeriesId) {
+        this.docSeriesId = docSeriesId;
+    }
+
+    public String getDocType() {
+        return docType;
+    }
+
+    public void setDocType(String docType) {
+        this.docType = docType;
+    }
+
+    public String getDocNumber() {
+        return docNumber;
+    }
+
+    public void setDocNumber(String docNumber) {
+        this.docNumber = docNumber;
+    }
+
+    public String printDocNumber() {
+        return (docNumber != null && !docNumber.isBlank()) ? docNumber : printId();
+    }
+
+    /**
+     * Resolves the localized display title for this ticket's document type
+     * using {@link AppLocal} ({@code printer_messages} / {@code doc.type.<code>}).
+     * Transparently adapts to the active {@link java.util.Locale} and regional overrides
+     * (e.g. {@code en}, {@code pt}, {@code pt_CV}).
+     *
+     * @return localized document type title
+     */
+    public String printDocTypeTitle() {
+        String effectiveDocType = resolveEffectiveDocType();
+        String localized = AppLocal.getIntString("doc.type." + effectiveDocType);
+        if (localized != null && !localized.startsWith("**")) {
+            return localized;
+        }
+        return DocumentType.resolveAcronym(effectiveDocType);
+    }
+
+    private String resolveEffectiveDocType() {
+        if (docType != null && !docType.isBlank()) {
+            return docType.trim();
+        }
+        return switch (ticketType) {
+            case RECEIPT_REFUND -> DocumentType.SALE_CREDIT_NOTE.code();
+            case RECEIPT_PAYMENT -> DocumentType.TREASURY_RECEIPT.code();
+            case RECEIPT_PREVIEW -> DocumentType.SALE_TICKET_PREVIEW.code();
+            default -> DocumentType.SALE_INVOICE_RECEIPT.code();
+        };
+    }
+
+    public String getParentTicketId() {
+        return parentTicketId;
+    }
+
+    public void setParentTicketId(String parentTicketId) {
+        this.parentTicketId = parentTicketId;
+    }
+
+    public Instant getFinalizedAt() {
+        return finalizedAt;
+    }
+
+    public void setFinalizedAt(Instant finalizedAt) {
+        this.finalizedAt = finalizedAt;
+    }
+
+    public List<TicketSecurityRecord> getSecurityRecords() {
+        return securityRecords == null ? List.of() : Collections.unmodifiableList(securityRecords);
+    }
+
+    public void setSecurityRecords(List<TicketSecurityRecord> securityRecords) {
+        this.securityRecords = securityRecords == null ? new ArrayList<>() : new ArrayList<>(securityRecords);
+    }
+
+    public List<TicketReference> getTicketReferences() {
+        return ticketReferences == null ? List.of() : Collections.unmodifiableList(ticketReferences);
+    }
+
+    public void setTicketReferences(List<TicketReference> ticketReferences) {
+        this.ticketReferences = ticketReferences == null ? new ArrayList<>() : new ArrayList<>(ticketReferences);
+    }
+
+    public void addTicketReference(TicketReference reference) {
+        if (reference != null) {
+            if (this.ticketReferences == null) {
+                this.ticketReferences = new ArrayList<>();
+            }
+            this.ticketReferences.add(reference);
+        }
     }
 
 }

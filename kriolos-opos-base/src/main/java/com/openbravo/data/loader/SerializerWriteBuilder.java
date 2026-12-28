@@ -27,7 +27,7 @@ import java.util.logging.Logger;
 public class SerializerWriteBuilder implements SerializerWrite<SerializableWrite> {
 
     private final static Logger LOGGER = Logger.getLogger(SerializerWriteBuilder.class.getName());
-    public static final SerializerWrite INSTANCE = new SerializerWriteBuilder();
+    public static final SerializerWrite<SerializableWrite> INSTANCE = new SerializerWriteBuilder();
 
     private SerializerWriteBuilder() {}
 

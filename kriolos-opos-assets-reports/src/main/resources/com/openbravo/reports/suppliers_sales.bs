@@ -23,19 +23,20 @@ report.setReport("/com/openbravo/reports/suppliers_sales");
 report.setResourceBundle("com/openbravo/reports/suppliers_messages");
 
 report.setSentence("SELECT " +
-       "suppliers.name AS SNAME, products.name AS PNAME, " +
+       "suppliers.name AS SNAME, " +
+       "COALESCE(ticketlines.PRODUCT_NAME, products.name) AS PNAME, " +
        "tickets.ticketid, tickets.tickettype, " +
        "SUM(ticketlines.units) AS UNITS, " +
-       "SUM(ticketlines.units * ticketlines.price) AS TOTAL, " +
+       "SUM(COALESCE(ticketlines.LINE_SUBTOTAL, ticketlines.units * ticketlines.price)) AS TOTAL, " +
        "receipts.datenew " +
-  "FROM receipts, suppliers, tickets, ticketlines LEFT OUTER JOIN products ON ticketlines.product = products.id " +
-  "WHERE suppliers.id = products.supplier " +
-		"AND ticketlines.product = products.id " +
-		"AND receipts.id = tickets.id " +
-		"AND tickets.id = ticketlines.ticket " +
-                "AND ?(QBF_FILTER) " +
-  "GROUP BY suppliers.name, receipts.datenew, tickets.id, products.name,tickets.tickettype " +
-  "ORDER BY suppliers.name, products.name, receipts.datenew");
+  "FROM receipts " +
+  "INNER JOIN tickets ON receipts.id = tickets.id " +
+  "INNER JOIN ticketlines ON tickets.id = ticketlines.ticket " +
+  "INNER JOIN products ON ticketlines.product = products.id " +
+  "INNER JOIN suppliers ON suppliers.id = products.supplier " +
+  "WHERE ?(QBF_FILTER) " +
+  "GROUP BY suppliers.name, receipts.datenew, tickets.ticketid, COALESCE(ticketlines.PRODUCT_NAME, products.name), tickets.tickettype " +
+  "ORDER BY suppliers.name, PNAME, receipts.datenew");
 
 report.addParameter("receipts.datenew");
 report.addParameter("receipts.datenew");

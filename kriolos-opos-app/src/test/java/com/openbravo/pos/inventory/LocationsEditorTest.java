@@ -69,7 +69,7 @@ class LocationsEditorTest {
         LocationInfo location = new LocationInfo("loc-wh-1", "Central Warehouse", "742 Evergreen Terrace");
         view.writeValueEdit(location);
 
-        assertTrue(view.isValid(), "Valid location entity must pass SwingBinder validation");
+        assertTrue(view.isFormValid(), "Valid location entity must pass SwingBinder validation");
         assertNotNull(view.getBinder(), "SwingBinder instance must be present");
         assertTrue(view.getBinder().getInvalidFields().isEmpty(), "No fields should be flagged as invalid");
 
@@ -90,7 +90,7 @@ class LocationsEditorTest {
         LocationInfo location = new LocationInfo("loc-invalid", invalidName, "Main Dock 3");
         view.writeValueEdit(location);
 
-        assertFalse(view.isValid(), "Location with missing/blank name must fail validation");
+        assertFalse(view.isFormValid(), "Location with missing/blank name must fail validation");
         assertFalse(view.getBinder().getInvalidFields().isEmpty(), "Name field must be marked as invalid");
         assertTrue(view.getBinder().getInvalidFields().contains(view.getNameField()),
                 "The invalid fields collection must contain m_jName component");

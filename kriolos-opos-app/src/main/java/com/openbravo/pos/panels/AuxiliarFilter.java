@@ -45,7 +45,9 @@ import javax.swing.event.EventListenerList;
  * @author jaroslawwozniak
  * @author adrianromero
  */
+@SuppressWarnings("removal")
 public class AuxiliarFilter extends javax.swing.JPanel implements ReportEditorCreator {
+    private static final long serialVersionUID = 1L;
 
     private ProductInfoExt product;
     private CatalogService catalogService;
@@ -90,7 +92,7 @@ public class AuxiliarFilter extends javax.swing.JPanel implements ReportEditorCr
      * @return
      */
     @Override
-    public SerializerWrite getSerializerWrite() {
+    public SerializerWrite<?> getSerializerWrite() {
         return SerializerWriteString.INSTANCE;
     }
 

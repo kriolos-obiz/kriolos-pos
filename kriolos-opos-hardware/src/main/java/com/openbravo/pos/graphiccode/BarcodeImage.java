@@ -41,9 +41,10 @@ import org.krysalis.barcode4j.impl.upcean.UPCEBean;
 import org.krysalis.barcode4j.output.java2d.Java2DCanvasProvider;
 
 /**
- * @deprecated by poolborges in 2025/09/24. 
+ * @deprecated by poolborges in 2025/09/24.
  * @author adrian
  */
+@Deprecated
 public class BarcodeImage {
 
     public static Image getCode(String textCode, String codeType){

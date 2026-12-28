@@ -24,6 +24,7 @@ import java.awt.Component;
  * @author adrian
  */
 public class JProductAttEditItem extends javax.swing.JPanel implements JProductAttEditI {
+    private static final long serialVersionUID = 1L;
 
     private String attid;
 

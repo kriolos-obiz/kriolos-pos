@@ -21,11 +21,9 @@ import com.openbravo.beans.JPasswordPanel;
 import com.openbravo.data.gui.ComboBoxValModel;
 import com.openbravo.data.loader.SentenceList;
 import com.openbravo.data.user.*;
-import com.openbravo.format.Formats;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.panels.AppView;
 import com.openbravo.ui.data.binding.SwingBinder;
-import com.openbravo.util.Hashcypher;
 import com.openbravo.util.StringUtils;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -35,7 +33,6 @@ import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.StringSelection;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.awt.image.BufferedImage;
 import java.util.UUID;
 import javax.swing.*;
 
@@ -139,12 +136,12 @@ public class PeopleView extends JPanel implements EditorRecord<PeopleInfo> {
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
     public SwingBinder<PeopleInfo> getBinder() {
@@ -163,7 +160,7 @@ public class PeopleView extends JPanel implements EditorRecord<PeopleInfo> {
         return m_jVisible;
     }
 
-    JComboBox getRoleComboBox() {
+    JComboBox<RoleInfo> getRoleComboBox() {
         return m_jRole;
     }
 
@@ -566,26 +563,24 @@ public class PeopleView extends JPanel implements EditorRecord<PeopleInfo> {
     }
 
     private void onSecurityAction() {
-        if (webCBSecurity.getSelectedIndex() == 0) {
-            if (JOptionPane.showConfirmDialog(this,
-                    AppLocal.getIntString("message.cardnew"),
-                    AppLocal.getIntString("title.editor"),
-                    JOptionPane.YES_NO_OPTION,
-                    JOptionPane.QUESTION_MESSAGE) == JOptionPane.YES_OPTION) {
-                m_jcard.setText("C" + StringUtils.getCardNumber());
-                m_Dirty.setDirty(true);
-            }
+        if (webCBSecurity.getSelectedIndex() == 0
+                && JOptionPane.showConfirmDialog(this,
+                        AppLocal.getIntString("message.cardnew"),
+                        AppLocal.getIntString("title.editor"),
+                        JOptionPane.YES_NO_OPTION,
+                        JOptionPane.QUESTION_MESSAGE) == JOptionPane.YES_OPTION) {
+            m_jcard.setText("C" + StringUtils.getCardNumber());
+            m_Dirty.setDirty(true);
         }
 
-        if (webCBSecurity.getSelectedIndex() == 1) {
-            if (JOptionPane.showConfirmDialog(this,
-                    AppLocal.getIntString("message.cardremove"),
-                    AppLocal.getIntString("title.editor"),
-                    JOptionPane.YES_NO_OPTION,
-                    JOptionPane.QUESTION_MESSAGE) == JOptionPane.YES_OPTION) {
-                m_jcard.setText(null);
-                m_Dirty.setDirty(true);
-            }
+        if (webCBSecurity.getSelectedIndex() == 1
+                && JOptionPane.showConfirmDialog(this,
+                        AppLocal.getIntString("message.cardremove"),
+                        AppLocal.getIntString("title.editor"),
+                        JOptionPane.YES_NO_OPTION,
+                        JOptionPane.QUESTION_MESSAGE) == JOptionPane.YES_OPTION) {
+            m_jcard.setText(null);
+            m_Dirty.setDirty(true);
         }
 
         if (webCBSecurity.getSelectedIndex() == 2) {

@@ -38,7 +38,6 @@ import java.nio.file.Paths;
 import java.util.UUID;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.swing.ButtonGroup;
 import javax.swing.GroupLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -124,7 +123,7 @@ public final class ResourcesView extends JPanel implements EditorRecord<Resource
                                 byte[] bytes = null;
                                 if (text != null && !text.trim().isEmpty()) {
                                     try {
-                                        bytes = (byte[]) Formats.BYTEA.parseValue(text);
+                                        bytes = Formats.BYTEA.parseValue(text);
                                     } catch (BasicException ex) {
                                         bytes = text.getBytes(StandardCharsets.UTF_8);
                                     }
@@ -141,19 +140,19 @@ public final class ResourcesView extends JPanel implements EditorRecord<Resource
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
-    javax.swing.JTextField getNameField() {
+    JTextField getNameField() {
         return m_jName;
     }
 
-    javax.swing.JComboBox<ResourceType> getTypeCombo() {
+    JComboBox<ResourceType> getTypeCombo() {
         return m_jType;
     }
 
@@ -319,7 +318,7 @@ public final class ResourcesView extends JPanel implements EditorRecord<Resource
         int type = restype != null && restype.getKey() != null ? (Integer) restype.getKey() : 0;
         byte[] content;
         if (restype == ResourceType.TEXT) {
-            content = (byte[]) Formats.BYTEA.parseValue(m_RSyntaxTextArea.getText());
+            content = Formats.BYTEA.parseValue(m_RSyntaxTextArea.getText());
         } else if (restype == ResourceType.IMAGE) {
             content = ImageUtils.writeImage(m_jImage.getImage());
         } else if (restype == ResourceType.BINARY) {
@@ -333,7 +332,8 @@ public final class ResourcesView extends JPanel implements EditorRecord<Resource
             try {
                 binder.writeBean(resource);
             } catch (SwingBinder.ValidationException ex) {
-                // validation state is surfaced by binder.validate() / isValid()
+                Logger.getLogger(ResourcesView.class.getName()).log(Level.FINE, "Ignored exception", ex);
+                // validation state is surfaced by binder.validate() / isFormValid()
             }
         }
 
@@ -398,7 +398,6 @@ public final class ResourcesView extends JPanel implements EditorRecord<Resource
     private JScrollPane jScrollPane1;
     private JButton m_jBtnReadScript;
     private JPanel m_jContainer;
-    private ButtonGroup m_jGroupType;
     private com.openbravo.data.gui.JImageEditor m_jImage;
     private JTextField m_jName;
     private JTextArea m_jText;
@@ -417,7 +416,6 @@ public final class ResourcesView extends JPanel implements EditorRecord<Resource
     }
 
     private void initComponents() {
-        m_jGroupType = new ButtonGroup();
         jPanel3 = new JPanel();
         m_jContainer = new JPanel();
         jScrollPane1 = new JScrollPane();
@@ -516,7 +514,7 @@ public final class ResourcesView extends JPanel implements EditorRecord<Resource
             m_jBtnReadScript.setVisible(true);
         }
 
-        CardLayout cl = (CardLayout) (m_jContainer.getLayout());
+        CardLayout cl = (CardLayout) m_jContainer.getLayout();
         cl.show(m_jContainer, viewType);
     }
 

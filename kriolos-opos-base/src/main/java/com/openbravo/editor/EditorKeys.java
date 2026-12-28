@@ -25,43 +25,43 @@ public interface EditorKeys {
     /**
      *
      */
-    public final static int MODE_UNDEFINED = -1;
+    int MODE_UNDEFINED = -1;
     
     /**
      *
      */
-    public final static int MODE_STRING = 0;
+    int MODE_STRING = 0;
 
     /**
      *
      */
-    public final static int MODE_DOUBLE = 1;
+    int MODE_DOUBLE = 1;
 
     /**
      *
      */
-    public final static int MODE_DOUBLE_POSITIVE = 2;
+    int MODE_DOUBLE_POSITIVE = 2;
 
     /**
      *
      */
-    public final static int MODE_INTEGER = 3;
+    int MODE_INTEGER = 3;
 
     /**
      *
      */
-    public final static int MODE_INTEGER_POSITIVE = 4;
+    int MODE_INTEGER_POSITIVE = 4;
     
     /**
      *
      * @param e
      * @param imode
      */
-    public void setActive(EditorComponent e, int imode);
+    void setActive(EditorComponent e, int imode);
 
     /**
      *
      * @param e
      */
-    public void setInactive(EditorComponent e);
+    void setInactive(EditorComponent e);
 }

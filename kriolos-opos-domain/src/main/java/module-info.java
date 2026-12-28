@@ -37,12 +37,14 @@ module kriolos.opos.domain {
     exports com.openbravo.pos.config;
     exports com.openbravo.pos.container;
     exports com.openbravo.pos.customers;
+    exports com.openbravo.pos.docseries;
     exports com.openbravo.pos.domain.audit;
     exports com.openbravo.pos.domain.navigation;
     exports com.openbravo.pos.domain.utils;
     exports com.openbravo.pos.epm;
     exports com.openbravo.pos.imports;
     exports com.openbravo.pos.inventory;
+    exports com.openbravo.pos.journal;
     exports com.openbravo.pos.panels;
     exports com.openbravo.pos.payment;
     exports com.openbravo.pos.pim;
@@ -53,7 +55,17 @@ module kriolos.opos.domain {
     exports com.openbravo.pos.scripting;
     exports com.openbravo.pos.suppliers;
     exports com.openbravo.pos.ticket;
+    exports com.openbravo.pos.ticket.immutable;
+    exports com.openbravo.pos.ticket.security;
     exports com.openbravo.pos.voucher;
 
+    opens com.openbravo.pos.docseries to com.fasterxml.jackson.databind;
     opens com.openbravo.pos.domain.audit to com.fasterxml.jackson.databind;
+    opens com.openbravo.pos.ticket.immutable to com.fasterxml.jackson.databind;
+    opens com.openbravo.pos.ticket.security to com.fasterxml.jackson.databind;
+
+    uses com.openbravo.pos.docseries.DocumentSeriesPresetProvider;
+    uses com.openbravo.pos.docseries.FiscalSeriesRegistrationPort;
+
+    provides com.openbravo.pos.spi.journal.JournalProvider with com.openbravo.pos.journal.JdbcJournalProvider;
 }

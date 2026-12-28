@@ -6,6 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import java.util.function.Predicate;
 
 /**
@@ -18,6 +20,8 @@ import java.util.function.Predicate;
  * @since 1.0.0
  */
 public class FormattedTextFieldBuilder<B, T> implements SwingBinder.BindingLifecycle<B> {
+
+    private static final Logger LOGGER = Logger.getLogger(FormattedTextFieldBuilder.class.getName());
 
     private final JFormattedTextField field;
     private final SwingBinder<B> binder;
@@ -112,7 +116,7 @@ public class FormattedTextFieldBuilder<B, T> implements SwingBinder.BindingLifec
                 field.commitEdit();
                 activeSetter.accept(targetBean, (T) field.getValue());
             } catch (Exception ex) {
-                // Fail-safe protection se o valor estiver corrompido
+                LOGGER.log(Level.FINE, "Skipped formatted field bean write due to invalid edit value", ex);
             }
         }
     }

@@ -32,6 +32,7 @@ import javax.swing.JPanel;
  * Designed in pure Java Swing with zero NetBeans form dependencies.
  */
 public class TicketToolbarPane extends JPanel {
+    private static final long serialVersionUID = 1L;
 
     private final JButton btnDelete;
     private final JButton btnList;

@@ -32,6 +32,7 @@ import java.awt.event.ActionListener;
  * @author adrianromero
  */
 public class AttributeUsePanel extends JPanelTable2 {
+    private static final long serialVersionUID = 1L;
 
     private AttributeUseEditor editor;
     private AttributeSetFilter filter;
@@ -93,7 +94,7 @@ public class AttributeUsePanel extends JPanelTable2 {
      * @return
      */
     @Override
-    public EditorRecord getEditor() {
+    public EditorRecord<?> getEditor() {
         return editor;
     }
 
@@ -120,6 +121,7 @@ public class AttributeUsePanel extends JPanelTable2 {
             try {
                 reload();
             } catch (BasicException w) {
+                java.util.logging.Logger.getLogger(ReloadActionListener.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", w);
             }
         }
     }

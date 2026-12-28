@@ -29,7 +29,6 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 
 /**
@@ -75,13 +74,13 @@ public class ModernOneProductCard extends JButton {
         // Product image / thumbnail if available
         if (product != null && product.getImage() != null) {
             Image img = product.getImage().getScaledInstance(48, 48, Image.SCALE_SMOOTH);
-            JLabel imgLabel = new JLabel(new ImageIcon(img), SwingConstants.CENTER);
+            JLabel imgLabel = new JLabel(new ImageIcon(img), CENTER);
             imgLabel.setOpaque(false);
             add(imgLabel, BorderLayout.CENTER);
         } else {
             // Product Name Label in Center (HTML multi-line wrap, clean typography)
             String name = (product != null && product.getName() != null) ? product.getName() : "";
-            JLabel nameLabel = new JLabel("<html><center>" + escapeHtml(name) + "</center></html>", SwingConstants.CENTER);
+            JLabel nameLabel = new JLabel("<html><center>" + escapeHtml(name) + "</center></html>", CENTER);
             nameLabel.setFont(nameLabel.getFont().deriveFont(Font.BOLD, 12f));
             nameLabel.setOpaque(false);
             add(nameLabel, BorderLayout.CENTER);
@@ -92,7 +91,7 @@ public class ModernOneProductCard extends JButton {
         footer.setOpaque(false);
 
         double price = (product != null) ? product.getPriceSell() : 0.0;
-        JLabel priceLabel = new JLabel(Formats.CURRENCY.formatValue(price), SwingConstants.CENTER);
+        JLabel priceLabel = new JLabel(Formats.CURRENCY.formatValue(price), CENTER);
         priceLabel.setFont(priceLabel.getFont().deriveFont(Font.BOLD, 13f));
         priceLabel.setOpaque(false);
         footer.add(priceLabel, BorderLayout.CENTER);

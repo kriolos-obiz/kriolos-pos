@@ -19,7 +19,6 @@ package com.openbravo.pos.sales.modern.two;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.pim.CategoryInfo;
 import java.awt.BorderLayout;
-import java.awt.Component;
 import java.awt.ComponentOrientation;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -203,7 +202,7 @@ public class ModernTwoCategoryBar extends JPanel {
         button.setPreferredSize(fixedDim);
         button.setMinimumSize(fixedDim);
         button.setMaximumSize(fixedDim);
-        button.setAlignmentY(Component.CENTER_ALIGNMENT);
+        button.setAlignmentY(CENTER_ALIGNMENT);
 
         button.putClientProperty("JButton.buttonType", "roundRect");
         button.putClientProperty("category", category);

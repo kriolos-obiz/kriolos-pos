@@ -26,12 +26,12 @@ import com.openbravo.basic.BasicException;
  */
 public interface DataResultSet<T> extends DataRead, AutoCloseable {
 
-    public T getCurrent() throws BasicException;
+    T getCurrent() throws BasicException;
 
-    public boolean next() throws BasicException;    
+    boolean next() throws BasicException;    
 
     @Override
-    public void close() throws BasicException;
+    void close() throws BasicException;
 
-    public int updateCount() throws BasicException;           
+    int updateCount() throws BasicException;           
 }

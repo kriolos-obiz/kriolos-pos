@@ -34,7 +34,9 @@ import javax.swing.event.DocumentListener;
  *
  * @author Jack Gerrard
  */
+@SuppressWarnings("deprecation")
 public class JParamsSuppliers extends javax.swing.JPanel implements ReportEditorCreator {
+    private static final long serialVersionUID = 1L;
     
     private SupplierService dlSuppliers;
     private SupplierInfo currentsupplier;
@@ -85,8 +87,8 @@ public class JParamsSuppliers extends javax.swing.JPanel implements ReportEditor
      * @return
      */
     @Override
-    public SerializerWrite getSerializerWrite() {
-        return new SerializerWriteBasic(new Datas[] {Datas.OBJECT, Datas.STRING, Datas.OBJECT, Datas.STRING});
+    public SerializerWrite<?> getSerializerWrite() {
+        return new SerializerWriteBasic(new Datas<?>[] {Datas.OBJECT, Datas.STRING, Datas.OBJECT, Datas.STRING});
     }
 
     /**
@@ -146,7 +148,7 @@ public class JParamsSuppliers extends javax.swing.JPanel implements ReportEditor
         btnSupplier.setMaximumSize(new java.awt.Dimension(48, 30));
         btnSupplier.setMinimumSize(new java.awt.Dimension(48, 30));
         btnSupplier.setPreferredSize(new java.awt.Dimension(48, 30));
-        btnSupplier.addActionListener(evt -> btnSupplierActionPerformed(evt));
+        btnSupplier.addActionListener(evt -> btnSupplierActionPerformed());
 
         jLabel2.setName("kriolos:reports:params-suppliers:label");
         jLabel2.setFont(new java.awt.Font("Arial", 0, 14));
@@ -184,7 +186,7 @@ public class JParamsSuppliers extends javax.swing.JPanel implements ReportEditor
         getAccessibleContext().setAccessibleName(bundle.getString("label.bycustomer"));
     }
 
-    private void btnSupplierActionPerformed(java.awt.event.ActionEvent evt) {
+    private void btnSupplierActionPerformed() {
 
         JSupplierFinder finder = JSupplierFinder.getSupplierFinder(this, dlSuppliers);
         finder.search(currentsupplier);

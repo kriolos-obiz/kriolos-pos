@@ -9,6 +9,11 @@ import java.io.Serializable;
 
 public class RemovedProductLines implements SerializableRead, Serializable {
 
+    private static final long serialVersionUID = 1L;
+
+    public RemovedProductLines() {
+    }
+
     private String m_Name;
     private String m_TicketId;
     private String m_ProductName;

@@ -25,6 +25,8 @@ import javax.swing.*;
  * @author JG uniCenta
  */
 public class JLabelDirty extends JLabel {
+
+    private static final long serialVersionUID = 1L;
     
     private static Icon m_IconModif = null;
     private static Icon m_IconNull = null;

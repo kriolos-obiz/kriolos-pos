@@ -16,9 +16,6 @@
  */
 package com.openbravo.pos.spi.hardware.display;
 
-import com.openbravo.pos.spi.hardware.display.DisplayDevice;
-import com.openbravo.pos.spi.hardware.display.DisplayProtocol;
-
 /**
  * High-level contract for customer visor and display operations.
  *
@@ -26,11 +23,11 @@ import com.openbravo.pos.spi.hardware.display.DisplayProtocol;
  */
 public interface DeviceDisplay extends DisplayDevice {
 
-    public static final int ANIMATION_NULL = 0;
-    public static final int ANIMATION_FLYER = 1;
-    public static final int ANIMATION_SCROLL = 2;
-    public static final int ANIMATION_BLINK = 3;
-    public static final int ANIMATION_CURTAIN = 4;
+    int ANIMATION_NULL = 0;
+    int ANIMATION_FLYER = 1;
+    int ANIMATION_SCROLL = 2;
+    int ANIMATION_BLINK = 3;
+    int ANIMATION_CURTAIN = 4;
 
     @Override
     default DisplayProtocol getProtocol() {

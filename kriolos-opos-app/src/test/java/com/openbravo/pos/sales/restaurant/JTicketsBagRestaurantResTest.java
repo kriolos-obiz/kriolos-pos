@@ -165,7 +165,7 @@ class JTicketsBagRestaurantResTest {
             editor.setCustomer(customer);
             editor.getChairsField().setValueInteger(4);
 
-            assertTrue(editor.isValid());
+            assertTrue(editor.isFormValid());
             assertTrue(editor.isDataValid());
         }
 
@@ -178,7 +178,7 @@ class JTicketsBagRestaurantResTest {
             editor.getCustomerField().setText("");
             editor.getChairsField().setValueInteger(4);
 
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
             assertFalse(editor.isDataValid());
         }
 
@@ -193,7 +193,7 @@ class JTicketsBagRestaurantResTest {
             editor.setCustomer(customer);
             editor.getChairsField().setValueInteger(invalidChairs);
 
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
         }
 
         @Test

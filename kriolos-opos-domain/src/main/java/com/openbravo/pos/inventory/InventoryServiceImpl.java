@@ -96,15 +96,15 @@ public class InventoryServiceImpl implements InventoryService {
             return;
         }
         if (command.attributeSetInstanceId() == null) {
-            PreparedSentence sentence = new PreparedSentence(session,
+            PreparedSentence<Object[], Void> sentence = new PreparedSentence<>(session,
                     "INSERT INTO stockcurrent (LOCATION, PRODUCT, UNITS) VALUES (?, ?, ?)",
-                    new SerializerWriteBasicExt(new Datas[]{Datas.STRING, Datas.STRING, Datas.DOUBLE},
+                    new SerializerWriteBasicExt(new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.DOUBLE},
                             new int[]{0, 1, 2}));
             sentence.exec(new Object[]{command.locationId(), command.productId(), command.units()});
         } else {
-            new PreparedSentence(session,
+            new PreparedSentence<>(session,
                     "INSERT INTO stockcurrent (LOCATION, PRODUCT, ATTRIBUTESETINSTANCE_ID, UNITS) VALUES (?, ?, ?, ?)",
-                    new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING, Datas.STRING, Datas.DOUBLE}))
+                    new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.STRING, Datas.DOUBLE}))
                     .exec(new Object[]{command.locationId(), command.productId(), command.attributeSetInstanceId(), command.units()});
         }
     }
@@ -125,15 +125,15 @@ public class InventoryServiceImpl implements InventoryService {
             return;
         }
         if (command.attributeSetInstanceId() == null) {
-            PreparedSentence sentence = new PreparedSentence(session,
+            PreparedSentence<Object[], Void> sentence = new PreparedSentence<>(session,
                     "UPDATE stockcurrent SET UNITS = ? WHERE LOCATION = ? AND PRODUCT = ?",
-                    new SerializerWriteBasicExt(new Datas[]{Datas.DOUBLE, Datas.STRING, Datas.STRING},
+                    new SerializerWriteBasicExt(new Datas<?>[]{Datas.DOUBLE, Datas.STRING, Datas.STRING},
                             new int[]{0, 1, 2}));
             sentence.exec(new Object[]{command.units(), command.locationId(), command.productId()});
         } else {
-            PreparedSentence sentence = new PreparedSentence(session,
+            PreparedSentence<Object[], Void> sentence = new PreparedSentence<>(session,
                     "UPDATE stockcurrent SET UNITS = ? WHERE LOCATION = ? AND PRODUCT = ? AND ATTRIBUTESETINSTANCE_ID = ?",
-                    new SerializerWriteBasic(new Datas[]{Datas.DOUBLE, Datas.STRING, Datas.STRING, Datas.STRING}));
+                    new SerializerWriteBasic(new Datas<?>[]{Datas.DOUBLE, Datas.STRING, Datas.STRING, Datas.STRING}));
             sentence.exec(new Object[]{command.units(), command.locationId(), command.productId(), command.attributeSetInstanceId()});
         }
     }
@@ -165,12 +165,13 @@ public class InventoryServiceImpl implements InventoryService {
     }
 
     @Override
-    public ListProvider getWarehouseStockListProvider(EditorCreator filter) {
+    public ListProvider<Object[]> getWarehouseStockListProvider(EditorCreator<?> filter) {
         return dlInventory != null ? dlInventory.getWarehouseStockListProvider(filter) : null;
     }
 
     @Override
-    public SentenceList getWarehouseStockList(SerializerRead sr) {
+    @Deprecated
+    public <T> SentenceList<T> getWarehouseStockList(SerializerRead<T> sr) {
         return dlInventory != null ? dlInventory.getWarehouseStockList(sr) : null;
     }
 
@@ -189,7 +190,7 @@ public class InventoryServiceImpl implements InventoryService {
     }
 
     @Override
-    public SaveProvider getWarehouseStockSaveProvider() {
+    public SaveProvider<Object[]> getWarehouseStockSaveProvider() {
         return dlInventory != null ? dlInventory.getWarehouseStockSaveProvider() : null;
     }
 }

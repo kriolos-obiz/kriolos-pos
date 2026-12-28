@@ -36,6 +36,7 @@ import javax.swing.ListCellRenderer;
  */
 public class LeavesPanel extends JPanelTable {
 
+    private static final long serialVersionUID = 1L;
     private TableDefinition<LeavesInfo> tleaves;
     private LeavesView jeditor;
 
@@ -99,7 +100,7 @@ public class LeavesPanel extends JPanelTable {
     }
 
     @Override
-    public ComparatorCreator getComparatorCreator() {
+    public ComparatorCreator<?> getComparatorCreator() {
         return tleaves.getComparatorCreator(new int[] {2, 3, 4, 5});
     }
 

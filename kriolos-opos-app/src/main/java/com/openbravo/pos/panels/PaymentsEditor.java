@@ -48,12 +48,12 @@ import javax.swing.LayoutStyle;
  * @author adrianromero
  * @author KriolOS
  */
-public final class PaymentsEditor extends javax.swing.JPanel implements EditorRecord<PaymentMovement> {
+public final class PaymentsEditor extends JPanel implements EditorRecord<PaymentMovement> {
 
     private static final long serialVersionUID = 1L;
     private static final System.Logger LOGGER = System.getLogger(PaymentsEditor.class.getName());
 
-    private final ComboBoxValModel m_ReasonModel;
+    private final ComboBoxValModel<Object> m_ReasonModel;
 
     private String m_sId;
     private String m_sPaymentId;
@@ -128,7 +128,7 @@ public final class PaymentsEditor extends javax.swing.JPanel implements EditorRe
 
         initComponents();
 
-        m_ReasonModel = new ComboBoxValModel();
+        m_ReasonModel = new ComboBoxValModel<>();
         m_ReasonModel.add(new PaymentReasonPositive("cashin", AppLocal.getIntString("transpayment.cashin")));
         m_ReasonModel.add(new PaymentReasonNegative("cashout", AppLocal.getIntString("transpayment.cashout")));
         m_jreason.setModel(m_ReasonModel);
@@ -150,7 +150,7 @@ public final class PaymentsEditor extends javax.swing.JPanel implements EditorRe
         binder = new SwingBinder<>(new PaymentModel());
 
         @SuppressWarnings("unchecked")
-        JComboBox<Object> reasonCombo = (JComboBox<Object>) m_jreason;
+        JComboBox<Object> reasonCombo = m_jreason;
         binder.forField(reasonCombo)
                 .bind(
                         model -> {
@@ -173,7 +173,7 @@ public final class PaymentsEditor extends javax.swing.JPanel implements EditorRe
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         Double val = jTotal != null ? jTotal.getValue() : null;
         boolean totalValid = val != null && Math.abs(val) > 0.0001;
         if (!totalValid && jTotal != null) {
@@ -188,7 +188,7 @@ public final class PaymentsEditor extends javax.swing.JPanel implements EditorRe
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
     public SwingBinder<PaymentModel> getBinder() {
@@ -203,7 +203,7 @@ public final class PaymentsEditor extends javax.swing.JPanel implements EditorRe
         return m_jNotes;
     }
 
-    public JComboBox getReasonComboBox() {
+    public JComboBox<Object> getReasonComboBox() {
         return m_jreason;
     }
 

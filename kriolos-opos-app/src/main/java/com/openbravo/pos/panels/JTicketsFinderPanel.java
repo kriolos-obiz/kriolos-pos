@@ -51,7 +51,6 @@ import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.Serial;
@@ -73,7 +72,6 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
-import javax.swing.event.ListSelectionEvent;
 
 /**
  * Panel-First modal for finding tickets, managed via {@link PosUIModal}.
@@ -81,7 +79,8 @@ import javax.swing.event.ListSelectionEvent;
  *
  * @author KriolOS
  */
-public class JTicketsFinderPanel extends JPanel implements EditorCreator {
+@SuppressWarnings({"rawtypes", "unchecked"})
+public class JTicketsFinderPanel extends JPanel implements EditorCreator<Object> {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -89,10 +88,8 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
 
     private ListProvider lpr;
     private ComboBoxValModel<TaxCategoryInfo> m_CategoryModel;
-    private TicketLifecycleService ticketLifecycleService;
     private TaxService taxService;
     private CustomerService customerService;
-    private DataLogicCustomers dlCustomers;
     private FindTicketsInfo selectedTicket;
     private PosUIModal modalContext;
 
@@ -212,12 +209,8 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
     }
 
     public void init(TicketLifecycleService ticketLifecycleService, TaxService taxService, CustomerService customerService) {
-        this.ticketLifecycleService = ticketLifecycleService;
         this.taxService = taxService;
         this.customerService = customerService;
-        if (customerService instanceof DataLogicCustomers) {
-            this.dlCustomers = (DataLogicCustomers) customerService;
-        }
 
         jScrollPane1.getVerticalScrollBar().setPreferredSize(new Dimension(35, 35));
 
@@ -461,7 +454,7 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
         }
         btnDateStart.setToolTipText("Open Calendar");
         btnDateStart.setPreferredSize(new Dimension(100, 30));
-        btnDateStart.addActionListener(this::btnDateStartActionPerformed);
+        btnDateStart.addActionListener(e -> btnDateStartActionPerformed());
         startDatePanel.add(btnDateStart);
 
         gbc.gridx = 1;
@@ -490,7 +483,7 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
         }
         btnDateEnd.setToolTipText("Open Calendar");
         btnDateEnd.setPreferredSize(new Dimension(100, 30));
-        btnDateEnd.addActionListener(this::btnDateEndActionPerformed);
+        btnDateEnd.addActionListener(e -> btnDateEndActionPerformed());
         endDatePanel.add(btnDateEnd);
 
         gbc.gridx = 1;
@@ -524,7 +517,7 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
         btnCustomer.setMargin(new Insets(8, 14, 8, 14));
         btnCustomer.setPreferredSize(new Dimension(100, 30));
         btnCustomer.setRequestFocusEnabled(false);
-        btnCustomer.addActionListener(this::btnCustomerActionPerformed);
+        btnCustomer.addActionListener(e -> btnCustomerActionPerformed());
         customerPanel.add(btnCustomer);
 
         gbc.gridx = 1;
@@ -591,7 +584,7 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
         jbtnReset.setText(AppLocal.getIntString("button.clean"));
         jbtnReset.setToolTipText("Clear Filter");
         jbtnReset.setPreferredSize(new Dimension(110, 45));
-        jbtnReset.addActionListener(this::jbtnResetActionPerformed);
+        jbtnReset.addActionListener(e -> jbtnResetActionPerformed());
         filterButtonsPanel.add(jbtnReset);
 
         jbtnExecute = new JButton();
@@ -606,7 +599,7 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
         jbtnExecute.setFocusable(false);
         jbtnExecute.setPreferredSize(new Dimension(110, 45));
         jbtnExecute.setRequestFocusEnabled(false);
-        jbtnExecute.addActionListener(this::jbtnExecuteActionPerformed);
+        jbtnExecute.addActionListener(e -> jbtnExecuteActionPerformed());
         filterButtonsPanel.add(jbtnExecute);
 
         resultsPanel.add(filterButtonsPanel, BorderLayout.PAGE_START);
@@ -622,7 +615,7 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
                 jListTicketsMouseClicked(evt);
             }
         });
-        jListTickets.addListSelectionListener(this::jListTicketsValueChanged);
+        jListTickets.addListSelectionListener(e -> jListTicketsValueChanged());
 
         jScrollPane1 = new JScrollPane(jListTickets);
         jScrollPane1.setPreferredSize(new Dimension(258, 60));
@@ -650,7 +643,7 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
         jcmdCancel.setMargin(new Insets(8, 16, 8, 16));
         jcmdCancel.setPreferredSize(new Dimension(110, 45));
         jcmdCancel.setRequestFocusEnabled(false);
-        jcmdCancel.addActionListener(this::jcmdCancelActionPerformed);
+        jcmdCancel.addActionListener(e -> jcmdCancelActionPerformed());
         actionButtonsPanel.add(jcmdCancel);
 
         jcmdOK = new JButton();
@@ -665,7 +658,7 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
         jcmdOK.setMargin(new Insets(8, 16, 8, 16));
         jcmdOK.setPreferredSize(new Dimension(110, 45));
         jcmdOK.setRequestFocusEnabled(false);
-        jcmdOK.addActionListener(this::jcmdOKActionPerformed);
+        jcmdOK.addActionListener(e -> jcmdOKActionPerformed());
         actionButtonsPanel.add(jcmdOK);
 
         eastContainer.add(actionButtonsPanel, BorderLayout.NORTH);
@@ -703,7 +696,7 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
         add(eastContainer, BorderLayout.LINE_END);
     }
 
-    private void jcmdOKActionPerformed(ActionEvent evt) {
+    private void jcmdOKActionPerformed() {
         selectedTicket = jListTickets.getSelectedValue();
         if (modalContext != null) {
             modalContext.setResult(selectedTicket);
@@ -711,14 +704,14 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
         }
     }
 
-    private void jcmdCancelActionPerformed(ActionEvent evt) {
+    private void jcmdCancelActionPerformed() {
         selectedTicket = null;
         if (modalContext != null) {
             modalContext.close();
         }
     }
 
-    private void jbtnExecuteActionPerformed(ActionEvent evt) {
+    private void jbtnExecuteActionPerformed() {
         executeSearch();
 
         jLblTicketCount.setVisible(true);
@@ -726,7 +719,7 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
         jLblReturnCount.setText(" Tickets found");
     }
 
-    private void jListTicketsValueChanged(ListSelectionEvent evt) {
+    private void jListTicketsValueChanged() {
         selectedTicket = jListTickets.getSelectedValue();
         jcmdOK.setEnabled(selectedTicket != null);
     }
@@ -741,17 +734,17 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
         }
     }
 
-    private void jbtnResetActionPerformed(ActionEvent evt) {
+    private void jbtnResetActionPerformed() {
         defaultValues();
     }
 
-    private void btnDateStartActionPerformed(ActionEvent evt) {
+    private void btnDateStartActionPerformed() {
         jLblTicketCount.setVisible(false);
         jLblReturnCount.setVisible(false);
 
         Date date;
         try {
-            date = (Date) Formats.TIMESTAMP.parseValue(jTxtStartDate.getText());
+            date = Formats.TIMESTAMP.parseValue(jTxtStartDate.getText());
         } catch (BasicException e) {
             date = null;
         }
@@ -761,13 +754,13 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
         }
     }
 
-    private void btnDateEndActionPerformed(ActionEvent evt) {
+    private void btnDateEndActionPerformed() {
         jLblTicketCount.setVisible(false);
         jLblReturnCount.setVisible(false);
 
         Date date;
         try {
-            date = (Date) Formats.TIMESTAMP.parseValue(jTxtEndDate.getText());
+            date = Formats.TIMESTAMP.parseValue(jTxtEndDate.getText());
         } catch (BasicException e) {
             date = null;
         }
@@ -777,7 +770,7 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
         }
     }
 
-    private void btnCustomerActionPerformed(ActionEvent evt) {
+    private void btnCustomerActionPerformed() {
         jLblTicketCount.setVisible(false);
         jLblReturnCount.setVisible(false);
 
@@ -870,7 +863,7 @@ public class JTicketsFinderPanel extends JPanel implements EditorCreator {
         return jLblReturnCount;
     }
 
-    public ListProvider getListProvider() {
+    public ListProvider<?> getListProvider() {
         return lpr;
     }
 

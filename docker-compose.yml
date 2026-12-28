@@ -8,11 +8,27 @@ services:
     ports:
       - "3306:3306"
     volumes:
-      - ./.mariadb:/var/lib/mysql:cached
+      #- ./.mariadb:/var/lib/mysql:cached
+      - kriolos_mariadb_data:/var/lib/mysql:cached
     environment:
       - MARIADB_ROOT_PASSWORD=docker
       - MARIADB_DATABASE=kriolospos
       - MARIADB_USER=kriolospos
       - MARIADB_PASSWORD=kriolospos
       - TZ=Europe/Lisbon
-      
+  kriolospos-pg:
+    image: postgres:19
+    #container_name: kriolospos-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: kriolospos
+      POSTGRES_PASSWORD: kriolospos
+      POSTGRES_DB: kriolospos
+    ports:
+      - "5432:5432"
+    volumes:
+      - kriolos_pg_data:/var/lib/postgresql
+
+volumes:
+  kriolos_mariadb_data:
+  kriolos_pg_data:

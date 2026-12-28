@@ -18,8 +18,6 @@ package com.openbravo.pos.sales;
 
 import com.openbravo.pos.customers.CustomerInfoExt;
 import com.openbravo.pos.panels.AppView;
-import com.openbravo.pos.sales.BagMode;
-import com.openbravo.pos.sales.JTicketsBagMode;
 import com.openbravo.pos.ticket.TicketInfo;
 
 
@@ -47,6 +45,7 @@ import javax.swing.JComponent;
  */
 
 public abstract class JTicketsBag extends JPanel {
+    private static final long serialVersionUID = 1L;
     
     protected final static System.Logger LOGGER = System.getLogger(JTicketsBag.class.getName());
     /**

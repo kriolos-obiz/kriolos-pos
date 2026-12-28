@@ -24,15 +24,15 @@ import java.awt.Component;
  */
 public interface EditorRecord<T> extends EditorCreator<T> {
 
-    public void writeValueEOF();
+    void writeValueEOF();
 
-    public void writeValueInsert(); 
+    void writeValueInsert(); 
 
-    public void writeValueEdit(T value); // not null por definicion.
+    void writeValueEdit(T value); // not null por definicion.
 
-    public void writeValueDelete(T value); // not null por definicion.
+    void writeValueDelete(T value); // not null por definicion.
 
-    public void refresh();
+    void refresh();
 
-    public Component getComponent(); 
+    Component getComponent(); 
 }

@@ -88,16 +88,16 @@ class AttributesEditorTest {
 
             // Empty name -> invalid
             editor.getNameField().setText("");
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
             assertFalse(editor.isDataValid());
 
             // Whitespace -> invalid
             editor.getNameField().setText("   ");
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
 
             // Valid name -> valid
             editor.getNameField().setText("Brand");
-            assertTrue(editor.isValid());
+            assertTrue(editor.isFormValid());
             assertTrue(editor.isDataValid());
         }
 
@@ -179,16 +179,16 @@ class AttributesEditorTest {
 
             // Empty value -> invalid
             editor.getValueField().setText("");
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
             assertFalse(editor.isDataValid());
 
             // Whitespace -> invalid
             editor.getValueField().setText("   ");
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
 
             // Valid value -> valid
             editor.getValueField().setText("Extra Large");
-            assertTrue(editor.isValid());
+            assertTrue(editor.isFormValid());
             assertTrue(editor.isDataValid());
         }
 
@@ -273,16 +273,16 @@ class AttributesEditorTest {
 
             // Empty name -> invalid
             editor.getNameField().setText("");
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
             assertFalse(editor.isDataValid());
 
             // Whitespace -> invalid
             editor.getNameField().setText("   ");
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
 
             // Valid name -> valid
             editor.getNameField().setText("Footwear Matrix");
-            assertTrue(editor.isValid());
+            assertTrue(editor.isFormValid());
             assertTrue(editor.isDataValid());
         }
 
@@ -363,20 +363,20 @@ class AttributesEditorTest {
 
             // Empty line number -> invalid
             editor.getLinenoField().setText("");
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
             assertFalse(editor.isDataValid());
 
             // Non-numeric line number -> invalid
             editor.getLinenoField().setText("abc");
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
 
             // Negative line number -> invalid
             editor.getLinenoField().setText("-1");
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
 
             // Valid positive integer -> valid
             editor.getLinenoField().setText("1");
-            assertTrue(editor.isValid());
+            assertTrue(editor.isFormValid());
             assertTrue(editor.isDataValid());
         }
 

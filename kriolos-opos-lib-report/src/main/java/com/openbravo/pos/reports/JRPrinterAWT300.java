@@ -203,7 +203,7 @@ public class JRPrinterAWT300 implements Printable {
         pageIndex += pageOffset;
 
         if (pageIndex < 0 || pageIndex >= jasperPrint.getPages().size()) {
-            return Printable.NO_SUCH_PAGE;
+            return NO_SUCH_PAGE;
         }
 
         try {
@@ -220,7 +220,7 @@ public class JRPrinterAWT300 implements Printable {
             throw new PrinterException(e.getMessage());
         }
 
-        return Printable.PAGE_EXISTS;
+        return PAGE_EXISTS;
     }
 
   
@@ -255,6 +255,9 @@ public class JRPrinterAWT300 implements Printable {
         try {
             job.setPrintService(job.getPrintService());
         } catch (PrinterException e) {
+            // Workaround for JDK bug 6255588: ignore print service reset failure
+            java.util.logging.Logger.getLogger(JRPrinterAWT300.class.getName())
+                    .log(java.util.logging.Level.FINE, "Ignored PrinterException during initPrinterJobFields", e);
         }
     }
 

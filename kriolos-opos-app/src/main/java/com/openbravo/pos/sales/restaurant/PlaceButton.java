@@ -18,12 +18,12 @@ package com.openbravo.pos.sales.restaurant;
 import java.awt.Dimension;
 import java.awt.Insets;
 import javax.swing.JButton;
-import javax.swing.SwingConstants;
 
 /**
  * Presentation component representing a table place in the floor map view.
  */
 public class PlaceButton extends JButton {
+    private static final long serialVersionUID = 1L;
 
     private final Place place;
     private int diffX = 0;
@@ -34,8 +34,8 @@ public class PlaceButton extends JButton {
         setFocusPainted(false);
         setFocusable(false);
         setRequestFocusEnabled(false);
-        setHorizontalTextPosition(SwingConstants.CENTER);
-        setVerticalTextPosition(SwingConstants.BOTTOM);
+        setHorizontalTextPosition(CENTER);
+        setVerticalTextPosition(BOTTOM);
         setText(place.getName());
         setMargin(new Insets(2, 5, 2, 5));
     }

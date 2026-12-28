@@ -32,7 +32,7 @@ import java.util.UUID;
  * @author adrian
  * @author KriolOS
  */
-public class AttributeValuesEditor extends javax.swing.JPanel implements EditorRecord {
+public class AttributeValuesEditor extends javax.swing.JPanel implements EditorRecord<Object> {
 
     private static final long serialVersionUID = 1L;
 
@@ -114,12 +114,12 @@ public class AttributeValuesEditor extends javax.swing.JPanel implements EditorR
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
     javax.swing.JTextField getValueField() {
@@ -232,7 +232,8 @@ public class AttributeValuesEditor extends javax.swing.JPanel implements EditorR
             try {
                 binder.writeBean(model);
             } catch (SwingBinder.ValidationException ex) {
-                // validation status surfaced via isValid()
+                java.util.logging.Logger.getLogger(AttributeValuesEditor.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", ex);
+                // validation status surfaced via isFormValid()
             }
         }
         return new Object[] {

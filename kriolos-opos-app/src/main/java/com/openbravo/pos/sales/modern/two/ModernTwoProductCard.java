@@ -28,7 +28,6 @@ import java.util.Locale;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
-import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 
 /**
@@ -70,8 +69,8 @@ public class ModernTwoProductCard extends JButton {
         // Product Name (top/center, multi-line HTML wrap)
         String name = product != null ? product.getName() : "";
         JLabel nameLabel = new JLabel("<html><center><b>" + escapeHtml(name) + "</b></center></html>");
-        nameLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        nameLabel.setVerticalAlignment(SwingConstants.CENTER);
+        nameLabel.setHorizontalAlignment(CENTER);
+        nameLabel.setVerticalAlignment(CENTER);
         nameLabel.setFont(nameLabel.getFont().deriveFont(Font.BOLD, 13f));
         add(nameLabel, BorderLayout.CENTER);
 
@@ -79,7 +78,7 @@ public class ModernTwoProductCard extends JButton {
         double price = product != null ? product.getPriceSell() : 0.0;
         String priceFormatted = Formats.CURRENCY.formatValue(price);
         JLabel priceLabel = new JLabel(priceFormatted);
-        priceLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        priceLabel.setHorizontalAlignment(CENTER);
         priceLabel.setFont(priceLabel.getFont().deriveFont(Font.BOLD, 14f));
         priceLabel.setForeground(UIManager.getColor("Actions.Blue"));
         if (priceLabel.getForeground() == null) {

@@ -3,11 +3,10 @@ package com.openbravo.pos.admin;
 import com.openbravo.data.loader.Session;
 import com.openbravo.data.loader.TableDefinition;
 import com.openbravo.data.user.SaveProvider;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import java.awt.image.BufferedImage;
 import java.nio.charset.StandardCharsets;
-import java.sql.Statement;
 import java.util.List;
-import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -19,31 +18,13 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author KriolOS
  */
 @DisplayName("People Type-Safe Persistence Pipeline Test Suite")
-class PeoplePipelineTest {
+class PeoplePipelineTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Should execute type-safe CRUD operations for PeopleInfo via TableDefinition and DefaultSaveProvider")
     void shouldExecuteTypeSafeCrudForPeople() throws Exception {
-        String dbName = "people_test_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
+        Session session = session();
         try {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.executeUpdate("CREATE TABLE roles ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "name VARCHAR(255) NOT NULL, "
-                        + "permissions VARBINARY(16777215))");
-
-                st.executeUpdate("CREATE TABLE people ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "name VARCHAR(255) NOT NULL, "
-                        + "apppassword VARCHAR(255), "
-                        + "role VARCHAR(36) NOT NULL, "
-                        + "visible BOOLEAN NOT NULL, "
-                        + "card VARCHAR(255), "
-                        + "image VARBINARY(16777215))");
-            }
-
             DataLogicAdmin dataLogic = new DataLogicAdmin();
             dataLogic.init(session);
 
@@ -100,56 +81,34 @@ class PeoplePipelineTest {
             // 4. Delete
             assertEquals(1, saveProvider.deleteData(person));
             assertTrue(tablePeople.getListSentence().list().isEmpty());
-
         } finally {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.execute("SHUTDOWN");
-            } catch (Exception ignored) {
-            }
+            // Session managed by AbstractLiquibaseDatabaseTest
         }
     }
 
     @Test
     @DisplayName("Should commit transaction and persist data even when connection autoCommit is disabled")
     void shouldCommitTransactionEvenWhenAutoCommitDisabled() throws Exception {
-        String dbName = "people_tx_test_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
+        Session session = session();
+        execSql("INSERT INTO roles (id, name, permissions) VALUES ('role-1', 'Admin', X'')");
 
-        try {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.executeUpdate("CREATE TABLE people ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "name VARCHAR(255) NOT NULL, "
-                        + "apppassword VARCHAR(255), "
-                        + "role VARCHAR(36) NOT NULL, "
-                        + "visible BOOLEAN NOT NULL, "
-                        + "card VARCHAR(255), "
-                        + "image VARBINARY(16777215))");
-            }
+        // Simulate driver or Liquibase leaving autoCommit disabled
+        session.getConnection().setAutoCommit(false);
 
-            // Simulate driver or Liquibase leaving autoCommit disabled
-            session.getConnection().setAutoCommit(false);
+        DataLogicAdmin dataLogic = new DataLogicAdmin();
+        dataLogic.init(session);
 
-            DataLogicAdmin dataLogic = new DataLogicAdmin();
-            dataLogic.init(session);
+        SaveProvider<PeopleInfo> saveProvider = dataLogic.getPeopleSaveProvider();
+        PeopleInfo person = new PeopleInfo("u-tx-1", "Tx User", "hash", "role-1", true, "CARD1", null);
 
-            SaveProvider<PeopleInfo> saveProvider = dataLogic.getPeopleSaveProvider();
-            PeopleInfo person = new PeopleInfo("u-tx-1", "Tx User", "hash", "role-1", true, "CARD1", null);
+        assertEquals(1, saveProvider.insertData(person));
 
-            assertEquals(1, saveProvider.insertData(person));
-
-            // Verify in a separate connection reading the DB that the row was committed
-            Session readSession = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-            try (Statement st = readSession.getConnection().createStatement()) {
-                var rs = st.executeQuery("SELECT count(*) FROM people WHERE id = 'u-tx-1'");
-                assertTrue(rs.next());
-                assertEquals(1, rs.getInt(1));
-            }
-        } finally {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.execute("SHUTDOWN");
-            } catch (Exception ignored) {
-            }
+        // Verify in a separate connection reading the DB that the row was committed
+        try (var conn = openConnection();
+             var st = conn.createStatement();
+             var rs = st.executeQuery("SELECT count(*) FROM people WHERE id = 'u-tx-1'")) {
+            assertTrue(rs.next());
+            assertEquals(1, rs.getInt(1));
         }
     }
 }

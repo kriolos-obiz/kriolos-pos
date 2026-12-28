@@ -29,6 +29,9 @@ import java.math.RoundingMode;
  */
 public abstract class AmountCalculatorUtil {
 
+    protected AmountCalculatorUtil() {
+    }
+
     // Define the scale (number of decimal places) for financial calculations
     public static final int SCALE = 4;
     // Define the rounding mode

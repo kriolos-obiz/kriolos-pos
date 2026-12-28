@@ -47,6 +47,7 @@ import javax.swing.UIManager;
  * Pure Java Swing layout with zero NetBeans Matisse form dependencies.
  */
 public class InputPane extends JPanel {
+    private static final long serialVersionUID = 1L;
 
     private final JNumberKeys numberKeys;
     private final JLabel priceLabel;

@@ -27,7 +27,6 @@ import com.openbravo.data.loader.Session;
 import com.openbravo.data.loader.StaticSentence;
 import com.openbravo.pos.container.BeanFactoryDataSingle;
 import java.util.List;
-import java.util.logging.Logger;
 
 /**
  * Data access logic for the {@code config_properties} table.
@@ -37,7 +36,6 @@ import java.util.logging.Logger;
  */
 public class DataLogicConfiguration extends BeanFactoryDataSingle {
 
-    private static final Logger LOGGER = Logger.getLogger(DataLogicConfiguration.class.getName());
 
     public record ConfigPropertyEntry(String posId, String key, String value) {}
 
@@ -86,7 +84,7 @@ public class DataLogicConfiguration extends BeanFactoryDataSingle {
         SentenceExec updateSentence = new PreparedSentence<>(
                 sessionDB,
                 "UPDATE config_properties SET config_value = ?, updated_at = ? WHERE pos_id = ? AND config_key = ?",
-                new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.TIMESTAMP, Datas.STRING, Datas.STRING})
+                new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.TIMESTAMP, Datas.STRING, Datas.STRING})
         );
 
         int updated = updateSentence.exec(new Object[]{value, now, posId, key});
@@ -96,7 +94,7 @@ public class DataLogicConfiguration extends BeanFactoryDataSingle {
                     sessionDB,
                     "INSERT INTO config_properties (pos_id, config_key, config_value, created_at, updated_at) "
                     + "VALUES (?, ?, ?, ?, ?)",
-                    new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING, Datas.STRING, Datas.TIMESTAMP, Datas.TIMESTAMP})
+                    new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.STRING, Datas.TIMESTAMP, Datas.TIMESTAMP})
             );
             insertSentence.exec(new Object[]{posId, key, value, now, now});
         }
@@ -106,7 +104,7 @@ public class DataLogicConfiguration extends BeanFactoryDataSingle {
         SentenceExec deleteSentence = new PreparedSentence<>(
                 sessionDB,
                 "DELETE FROM config_properties WHERE pos_id = ? AND config_key = ?",
-                new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING})
+                new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING})
         );
         deleteSentence.exec(new Object[]{posId, key});
     }

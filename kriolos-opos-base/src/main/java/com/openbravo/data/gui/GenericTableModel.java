@@ -17,7 +17,6 @@
 package com.openbravo.data.gui;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
@@ -26,6 +25,12 @@ import javax.swing.table.AbstractTableModel;
  * @author pauloborges
  */
 public class GenericTableModel<T> extends AbstractTableModel {
+
+    private static final long serialVersionUID = 1L;
+
+    public GenericTableModel() {
+        super();
+    }
 
     List<T> rows = new ArrayList<>();
     //private final Map<String, Column<T, ?>> columnKeys = new HashMap<>();
@@ -47,6 +52,9 @@ public class GenericTableModel<T> extends AbstractTableModel {
 
     public static class Column<T, V> {
 
+        public Column() {
+            super();
+        }
     }
 
     @FunctionalInterface
@@ -58,7 +66,7 @@ public class GenericTableModel<T> extends AbstractTableModel {
          * @param source the source to retrieve the value from
          * @return the value provided by the source
          */
-        public TARGET apply(SOURCE source);
+        TARGET apply(SOURCE source);
     }
 
 }

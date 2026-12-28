@@ -16,8 +16,6 @@
  */
 package com.openbravo.pos.spi.hardware.printer;
 
-import com.openbravo.pos.spi.hardware.printer.PrinterException;
-
 /**
  * Ticket printer exception.
  *

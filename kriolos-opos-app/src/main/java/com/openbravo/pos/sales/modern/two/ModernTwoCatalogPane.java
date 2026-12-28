@@ -27,7 +27,6 @@ import java.awt.BorderLayout;
 import java.awt.ComponentOrientation;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.Font;
 import java.awt.Insets;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -223,10 +222,9 @@ public class ModernTwoCatalogPane extends JPanel {
 
         List<ProductInfoExt> filtered = allProducts.stream()
                 .filter(p -> {
-                    if (currentCategory != null && currentCategory.getID() != null) {
-                        if (!currentCategory.getID().equals(p.getCategoryID())) {
-                            return false;
-                        }
+                    if (currentCategory != null && currentCategory.getID() != null
+                            && !currentCategory.getID().equals(p.getCategoryID())) {
+                        return false;
                     }
                     if (!currentSearchFilter.isEmpty()) {
                         String name = p.getName() != null ? p.getName().toLowerCase(Locale.ROOT) : "";

@@ -20,8 +20,14 @@ import com.openbravo.editor.JEditorKeys;
 import com.openbravo.editor.JEditorString;
 import com.openbravo.editor.JEditorText;
 import java.awt.Component;
+import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
+import javax.swing.AbstractAction;
 import javax.swing.Icon;
 import javax.swing.JPanel;
+import javax.swing.JRootPane;
+import javax.swing.KeyStroke;
+import javax.swing.SwingUtilities;
 
 /**
  * Text editor panel for input entry, presentable via {@link PosUIModal} or embedded directly into views.
@@ -61,12 +67,48 @@ public class JEditorTextPanel extends JPanel {
         jPanelKe.add(m_jKeyPad);
         jPanelInput.add(m_jtextEditor);
 
+        m_jKeyPad.addActionListener(e -> jcmdOK.doClick());
 
         m_jtextEditor.addEditorKeys(m_jKeyPad);
         m_jtextEditor.reset();
         m_jtextEditor.activate();
 
         m_jPanelTitle.setBorder(RoundedBorder.createGradientBorder());
+        initKeyboardShortcuts();
+    }
+
+    private void initKeyboardShortcuts() {
+        var inputMap = getInputMap(WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
+        var actionMap = getActionMap();
+
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0), "kriolos.editor.accept");
+        actionMap.put("kriolos.editor.accept", new AbstractAction() {
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                jcmdOK.doClick();
+            }
+        });
+
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), "kriolos.editor.cancel");
+        actionMap.put("kriolos.editor.cancel", new AbstractAction() {
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                jcmdCancel.doClick();
+            }
+        });
+    }
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        JRootPane rootPane = SwingUtilities.getRootPane(this);
+        if (rootPane != null) {
+            rootPane.setDefaultButton(jcmdOK);
+        }
     }
 
     /**
@@ -176,14 +218,14 @@ public class JEditorTextPanel extends JPanel {
      */
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
+        jPanel1 = new JPanel();
         jcmdCancel = new javax.swing.JButton();
         jcmdOK = new javax.swing.JButton();
-        jPanel2 = new javax.swing.JPanel();
-        jPanelGrid = new javax.swing.JPanel();
-        jPanelKe = new javax.swing.JPanel();
-        jPanelInput = new javax.swing.JPanel();
-        m_jPanelTitle = new javax.swing.JPanel();
+        jPanel2 = new JPanel();
+        jPanelGrid = new JPanel();
+        jPanelKe = new JPanel();
+        jPanelInput = new JPanel();
+        m_jPanelTitle = new JPanel();
         m_lblMessage = new javax.swing.JLabel();
 
         // Root size intentionally omitted: PosUIModal calls pack() which computes
@@ -197,8 +239,8 @@ public class JEditorTextPanel extends JPanel {
         jcmdCancel.setMargin(new java.awt.Insets(8, 16, 8, 16));
         jcmdCancel.setPreferredSize(new java.awt.Dimension(80, 45));
         jcmdCancel.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdCancelActionPerformed(evt);
+            public void actionPerformed(ActionEvent evt) {
+                jcmdCancelActionPerformed();
             }
         });
         jPanel1.add(jcmdCancel);
@@ -208,8 +250,8 @@ public class JEditorTextPanel extends JPanel {
         jcmdOK.setMargin(new java.awt.Insets(8, 16, 8, 16));
         jcmdOK.setPreferredSize(new java.awt.Dimension(80, 45));
         jcmdOK.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdOKActionPerformed(evt);
+            public void actionPerformed(ActionEvent evt) {
+                jcmdOKActionPerformed();
             }
         });
         jPanel1.add(jcmdOK);
@@ -250,21 +292,21 @@ public class JEditorTextPanel extends JPanel {
         add(m_jPanelTitle, java.awt.BorderLayout.NORTH);
     }
 
-    private void jcmdOKActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jcmdOKActionPerformed() {
         handleAccept();
     }
 
-    private void jcmdCancelActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jcmdCancelActionPerformed() {
         handleCancel();
     }
 
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanelGrid;
-    private javax.swing.JPanel jPanelInput;
-    private javax.swing.JPanel jPanelKe;
+    private JPanel jPanel1;
+    private JPanel jPanel2;
+    private JPanel jPanelGrid;
+    private JPanel jPanelInput;
+    private JPanel jPanelKe;
     private javax.swing.JButton jcmdCancel;
     private javax.swing.JButton jcmdOK;
-    private javax.swing.JPanel m_jPanelTitle;
+    private JPanel m_jPanelTitle;
     private javax.swing.JLabel m_lblMessage;
 }

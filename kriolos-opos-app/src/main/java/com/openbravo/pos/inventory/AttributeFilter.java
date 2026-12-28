@@ -21,9 +21,6 @@ import com.openbravo.data.gui.ComboBoxValModel;
 import com.openbravo.data.loader.*;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.panels.AppView;
-import com.openbravo.pos.inventory.AttributeInfo;
-import com.openbravo.pos.inventory.AttributeService;
-import com.openbravo.pos.inventory.DataLogicAttribute;
 import com.openbravo.pos.reports.ReportEditorCreator;
 import java.awt.Component;
 import java.awt.event.ActionListener;
@@ -35,9 +32,10 @@ import java.util.List;
  * @author adrianromero
  */
 public class AttributeFilter extends javax.swing.JPanel implements ReportEditorCreator {
+    private static final long serialVersionUID = 1L;
 
     private AttributeService attributeService;
-    private ComboBoxValModel attmodel;
+    private ComboBoxValModel<Object> attmodel;
 
     /** Creates new form AttributeUseFilter */
     public AttributeFilter() {
@@ -55,7 +53,7 @@ public class AttributeFilter extends javax.swing.JPanel implements ReportEditorC
         if (attributeService == null) {
             attributeService = app.getBean(DataLogicAttribute.class);
         }
-        attmodel = new ComboBoxValModel();
+        attmodel = new ComboBoxValModel<>();
     }
 
     /**
@@ -65,7 +63,7 @@ public class AttributeFilter extends javax.swing.JPanel implements ReportEditorC
     @Override
     public void activate() throws BasicException {
         List<AttributeInfo> a = attributeService != null ? attributeService.getAttributeList() : Collections.emptyList();
-        attmodel = new ComboBoxValModel(a);
+        attmodel = new ComboBoxValModel<>(a);
         attmodel.setSelectedFirst();
         jAttr.setModel(attmodel);
     }
@@ -75,7 +73,7 @@ public class AttributeFilter extends javax.swing.JPanel implements ReportEditorC
      * @return
      */
     @Override
-    public SerializerWrite getSerializerWrite() {
+    public SerializerWrite<?> getSerializerWrite() {
         return SerializerWriteString.INSTANCE;
     }
 
@@ -127,7 +125,7 @@ public class AttributeFilter extends javax.swing.JPanel implements ReportEditorC
         setName("kriolos:inventory:attribute-filter");
 
         jLabel8 = new javax.swing.JLabel();
-        jAttr = new javax.swing.JComboBox();
+        jAttr = new javax.swing.JComboBox<>();
 
         jLabel8.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel8.setText(AppLocal.getIntString("label.attribute")); // NOI18N
@@ -135,9 +133,9 @@ public class AttributeFilter extends javax.swing.JPanel implements ReportEditorC
 
         jAttr.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jAttr.setPreferredSize(new java.awt.Dimension(220, 30));
-        jAttr.addActionListener(new java.awt.event.ActionListener() {
+        jAttr.addActionListener(new ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jAttrActionPerformed(evt);
+                jAttrActionPerformed();
             }
         });
 
@@ -165,11 +163,11 @@ public class AttributeFilter extends javax.swing.JPanel implements ReportEditorC
                                 .addContainerGap(17, Short.MAX_VALUE)));
     }
 
-    private void jAttrActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_jAttrActionPerformed
+    private void jAttrActionPerformed() {// GEN-FIRST:event_jAttrActionPerformed
         // TODO add your handling code here:
     }// GEN-LAST:event_jAttrActionPerformed
 
-    private javax.swing.JComboBox jAttr;
+    private javax.swing.JComboBox<Object> jAttr;
     private javax.swing.JLabel jLabel8;
 
 }

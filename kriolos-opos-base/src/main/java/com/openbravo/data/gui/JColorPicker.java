@@ -43,11 +43,11 @@ public class JColorPicker extends JButton {
 
     private void initComponent() {
         this.addActionListener((java.awt.event.ActionEvent evt) -> {
-            jBtnColourActionPerformed(evt);
+            jBtnColourActionPerformed();
         });
     }
 
-    private void jBtnColourActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnColourActionPerformed() {
         this.color = JColorChooser.showDialog(this, "", this.color);
         if (color != null) {
             this.setBackground(color);

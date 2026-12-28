@@ -202,7 +202,7 @@ public class JRootMenu {
         @Override
         public void addChangePasswordAction() {
             
-           addAction(new ChangePasswordAction(parent, appview,
+           addAction(new ChangePasswordAction(parent,
                     "/com/openbravo/images/password.png", "Menu.ChangePassword"));
         }
 
@@ -257,13 +257,11 @@ public class JRootMenu {
         private static final long serialVersionUID = 1L;
 
         private final Component parent;
-        private final AppUserView appview;
 
-        private ChangePasswordAction(Component parentP, AppUserView appviewP, String icon, String keytext) {
+        private ChangePasswordAction(Component parentP, String icon, String keytext) {
             parent = parentP;
-            appview = appviewP;
-            putValue(Action.SMALL_ICON, new ImageIcon(JRootMenu.class.getResource(icon)));
-            putValue(Action.NAME, AppLocal.getIntString(keytext));
+            putValue(SMALL_ICON, new ImageIcon(JRootMenu.class.getResource(icon)));
+            putValue(NAME, AppLocal.getIntString(keytext));
             putValue(AppUserView.ACTION_TASKNAME, keytext);
 
         }
@@ -298,12 +296,10 @@ public class JRootMenu {
 
         private static final long serialVersionUID = 1L;
 
-        private final AppUserView m_appview;
 
         public ExitAction(Component _parent, AppUserView _appview, String icon, String keytext) {
-            m_appview = _appview;
-            putValue(Action.SMALL_ICON, new ImageIcon(JRootMenu.class.getResource(icon)));
-            putValue(Action.NAME, AppLocal.getIntString(keytext));
+            putValue(SMALL_ICON, new ImageIcon(JRootMenu.class.getResource(icon)));
+            putValue(NAME, AppLocal.getIntString(keytext));
             putValue(AppUserView.ACTION_TASKNAME, keytext);
         }
 

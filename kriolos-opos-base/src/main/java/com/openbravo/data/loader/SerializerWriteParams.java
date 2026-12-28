@@ -26,7 +26,10 @@ import java.util.logging.Logger;
 public class SerializerWriteParams implements SerializerWrite<DataParams> {
 
     private final static Logger LOGGER = Logger.getLogger(SerializerWriteParams.class.getName());
-    public static final SerializerWrite INSTANCE = new SerializerWriteParams();
+    public static final SerializerWrite<DataParams> INSTANCE = new SerializerWriteParams();
+
+    public SerializerWriteParams() {
+    }
 
     @Override
     public void writeValues(DataWrite dp, DataParams obj) throws BasicException {

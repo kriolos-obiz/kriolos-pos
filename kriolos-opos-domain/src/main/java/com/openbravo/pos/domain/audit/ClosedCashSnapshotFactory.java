@@ -22,7 +22,6 @@ import com.openbravo.pos.reports.PaymentsListLine;
 import com.openbravo.pos.reports.SalesLine;
 
 import java.math.BigDecimal;
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;

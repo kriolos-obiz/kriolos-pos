@@ -99,5 +99,5 @@ public interface CustomerService {
      * @deprecated ListProvider couples the UI and data layer directly. Use domain-level filtered queries.
      */
     @Deprecated(since = "1.0.0")
-    ListProvider<CustomerInfo> getCustomerListProvider(EditorCreator filter);
+    ListProvider<CustomerInfo> getCustomerListProvider(EditorCreator<?> filter);
 }

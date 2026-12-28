@@ -20,7 +20,9 @@ package com.openbravo.pos.payment;
  *
  * @author JG uniCenta
  */
-public class PaymentException extends java.lang.Exception {
+public class PaymentException extends Exception {
+
+    private static final long serialVersionUID = 1L;
     
     /**
      * Creates a new instance of <code>PaymentException</code> without detail message.

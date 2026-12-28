@@ -187,7 +187,7 @@ public class JFindPanel<T> extends JPanel {
     @SuppressWarnings("unchecked")
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
+        jPanel1 = new JPanel();
         jLabel1 = new javax.swing.JLabel();
         m_jFind = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
@@ -195,9 +195,9 @@ public class JFindPanel<T> extends JPanel {
         jLabel3 = new javax.swing.JLabel();
         m_jMatch = new javax.swing.JComboBox<>();
         m_jMatchCase = new javax.swing.JCheckBox();
-        jPanel2 = new javax.swing.JPanel();
-        jcmdCancel = new javax.swing.JButton();
-        jcmdOK = new javax.swing.JButton();
+        jPanel2 = new JPanel();
+        jcmdCancel = new JButton();
+        jcmdOK = new JButton();
 
         setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         setLayout(new java.awt.BorderLayout());
@@ -279,7 +279,7 @@ public class JFindPanel<T> extends JPanel {
         jcmdCancel.setPreferredSize(new java.awt.Dimension(110, 45));
         jcmdCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdCancelActionPerformed(evt);
+                jcmdCancelActionPerformed();
             }
         });
         jPanel2.add(jcmdCancel);
@@ -292,7 +292,7 @@ public class JFindPanel<T> extends JPanel {
         jcmdOK.setPreferredSize(new java.awt.Dimension(110, 45));
         jcmdOK.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jcmdOKActionPerformed(evt);
+                jcmdOKActionPerformed();
             }
         });
         jPanel2.add(jcmdOK);
@@ -300,21 +300,21 @@ public class JFindPanel<T> extends JPanel {
         add(jPanel2, java.awt.BorderLayout.SOUTH);
     }
 
-    private void jcmdCancelActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jcmdCancelActionPerformed() {
         handleCancel();
     }
 
-    private void jcmdOKActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jcmdOKActionPerformed() {
         handleAccept();
     }
 
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JButton jcmdCancel;
-    private javax.swing.JButton jcmdOK;
+    private JPanel jPanel1;
+    private JPanel jPanel2;
+    private JButton jcmdCancel;
+    private JButton jcmdOK;
     private javax.swing.JTextField m_jFind;
     private javax.swing.JComboBox<String> m_jMatch;
     private javax.swing.JCheckBox m_jMatchCase;

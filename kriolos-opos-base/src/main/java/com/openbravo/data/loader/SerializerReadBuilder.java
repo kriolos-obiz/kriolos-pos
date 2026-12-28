@@ -22,7 +22,7 @@ import com.openbravo.basic.BasicException;
  *
  * @author  adrian
  */
-public class SerializerReadBuilder  implements SerializerRead {
+public class SerializerReadBuilder implements SerializerRead<SerializableRead> {
     
     private SerializableBuilder m_sb;
     
@@ -38,7 +38,8 @@ public class SerializerReadBuilder  implements SerializerRead {
      * @return
      * @throws BasicException
      */
-    public Object readValues(DataRead dr) throws BasicException {
+    @Override
+    public SerializableRead readValues(DataRead dr) throws BasicException {
         SerializableRead sr = m_sb.createNew();
         sr.readValues(dr);
         return sr;

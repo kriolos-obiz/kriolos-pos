@@ -18,7 +18,9 @@ import org.jdesktop.core.animation.timing.TimingTargetAdapter;
  * @since 1.0.0
  */
 public class ToastNotification extends JWindow {
-    
+
+    private static final long serialVersionUID = 1L;
+
     private float opacity = 0.0f;
     private final int displayTimeMs = 3000; 
     private final JFrame parentFrame;
@@ -194,8 +196,8 @@ public class ToastNotification extends JWindow {
         }
 
         // Hardware accelerated execution architecture path (Translucency supported)
-        org.jdesktop.core.animation.timing.TimingSource swingSource = 
-                org.jdesktop.core.animation.timing.Animator.getDefaultTimingSource();
+        org.jdesktop.core.animation.timing.TimingSource swingSource =
+                Animator.getDefaultTimingSource();
 
         Animator fadeIn = new Animator.Builder(swingSource)
                 .setDuration(250, TimeUnit.MILLISECONDS)
@@ -239,7 +241,7 @@ public class ToastNotification extends JWindow {
      */
     private void finishToastLifespan() {
         setVisible(false);
-        ToastManager.removeToast(ToastNotification.this, parentFrame);
+        ToastManager.removeToast(this, parentFrame);
         dispose();
     }
 }

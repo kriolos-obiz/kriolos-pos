@@ -28,6 +28,9 @@ import java.util.function.BooleanSupplier;
  */
 public final class MenuHistoryEngine {
 
+    public MenuHistoryEngine() {
+    }
+
     private static final int MAX_HISTORY = 50;
 
     private final Deque<ScreenRoute> backStack    = new ArrayDeque<>();

@@ -219,7 +219,7 @@ class JCustomerFinderPanelTest {
 
     @Test
     @DisplayName("Should instantiate with CustomerService dependency without throwing exception")
-    @SuppressWarnings("unchecked")
+    @SuppressWarnings({"unchecked", "deprecation"})
     void shouldConstructWithCustomerService() {
         CustomerService customerService = mock(CustomerService.class);
         SentenceList<CustomerInfo> sentenceList = mock(SentenceList.class);

@@ -106,7 +106,7 @@ public final class PosHardwareManager {
 
     // --- Handheld Scanner Operations ---
 
-    public static void uploadProducts(BrowsableEditableData bd) throws Exception {
+    public static void uploadProducts(BrowsableEditableData<?> bd) throws Exception {
         
         if (!(scanner instanceof DeviceScanner deviceScanner)) {
             throw new IllegalStateException("Configured scanner does not support ScanPal2 product upload.");
@@ -115,7 +115,7 @@ public final class PosHardwareManager {
             deviceScanner.connectDevice();
             deviceScanner.startUploadProduct();
 
-            ListModel l = bd.getListModel();
+            ListModel<?> l = bd.getListModel();
             for (int i = 0; i < l.getSize(); i++) {
                 Object[] myprod = (Object[]) l.getElementAt(i);
                 deviceScanner.sendProduct(

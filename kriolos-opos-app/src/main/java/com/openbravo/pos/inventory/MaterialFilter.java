@@ -37,12 +37,14 @@ import com.openbravo.pos.pim.DataLogicPIM;
  * @author  Luis Ig. Bacas Riveiro	lbacas@opensistemas.com
  * @author  Pablo J. Urbano Santos	purbano@opensistemas.com
  */
-public class MaterialFilter extends javax.swing.JPanel implements EditorCreator {
+@SuppressWarnings({"deprecation", "rawtypes", "removal", "unchecked"})
+public class MaterialFilter extends javax.swing.JPanel implements EditorCreator<Object> {
+    private static final long serialVersionUID = 1L;
     
     private CatalogService catalogService;
     private DataLogicPIM dataLogicPIM;
     private SentenceList m_sentprods;
-    private ComboBoxValModel m_ProdsModel;
+    private ComboBoxValModel<Object> m_ProdsModel;
 
     /** Creates new form JQBFProduct
      * @param dlSales */
@@ -52,7 +54,7 @@ public class MaterialFilter extends javax.swing.JPanel implements EditorCreator 
         this.catalogService = app.getBean(CatalogService.class);
         this.dataLogicPIM = (catalogService instanceof DataLogicPIM) ? (DataLogicPIM) catalogService : null;
         m_sentprods = catalogService.getProductList();
-        m_ProdsModel = new ComboBoxValModel();
+        m_ProdsModel = new ComboBoxValModel<>();
          
         m_jCboName.setModel(new ListQBFModelNumber());
         m_jCboPriceBuy.setModel(new ListQBFModelNumber());
@@ -94,13 +96,13 @@ public class MaterialFilter extends javax.swing.JPanel implements EditorCreator 
 
         jPanel1 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
-        m_jCboName = new javax.swing.JComboBox();
+        m_jCboName = new javax.swing.JComboBox<>();
         m_jName = new javax.swing.JTextField();
         m_jPriceBuy = new javax.swing.JTextField();
-        m_jCboPriceBuy = new javax.swing.JComboBox();
+        m_jCboPriceBuy = new javax.swing.JComboBox<>();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        m_jCboProduct = new javax.swing.JComboBox();
+        m_jCboProduct = new javax.swing.JComboBox<>();
 
         setMaximumSize(new java.awt.Dimension(32767, 160));
         setOpaque(false);
@@ -167,9 +169,9 @@ public class MaterialFilter extends javax.swing.JPanel implements EditorCreator 
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JComboBox m_jCboName;
-    private javax.swing.JComboBox m_jCboPriceBuy;
-    private javax.swing.JComboBox m_jCboProduct;
+    private javax.swing.JComboBox<Object> m_jCboName;
+    private javax.swing.JComboBox<Object> m_jCboPriceBuy;
+    private javax.swing.JComboBox<Object> m_jCboProduct;
     private javax.swing.JTextField m_jName;
     private javax.swing.JTextField m_jPriceBuy;
     

@@ -138,7 +138,7 @@ public class I18nVerifier {
 
         public double getCoveragePercent() {
             if (totalBaseKeys == 0) return 100.0;
-            return ((double) (totalBaseKeys - missingKeys) / totalBaseKeys) * 100.0;
+            return (double) (totalBaseKeys - missingKeys) / totalBaseKeys * 100.0;
         }
     }
 
@@ -297,7 +297,7 @@ public class I18nVerifier {
                     summary.totalBaseKeys += audit.baseProperties.size();
                     summary.missingKeys += missing.size();
                     summary.untranslatedKeys += untranslated.size();
-                    summary.translatedKeys += (audit.baseProperties.size() - missing.size());
+                    summary.translatedKeys += audit.baseProperties.size() - missing.size();
                 }
             }
 
@@ -379,7 +379,7 @@ public class I18nVerifier {
                 map.put(name, props.getProperty(name));
             }
         } catch (Exception e) {
-            // ignore
+            System.err.println("Warning: could not load properties from " + file + ": " + e.getMessage());
         }
     }
 

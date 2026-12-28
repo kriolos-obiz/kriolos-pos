@@ -173,7 +173,7 @@ public class DeviceDisplayWindowDualScreen extends JFrame implements DeviceDispl
 
     @Override
     public boolean hasFeature(int feature) {
-        return ((0x3 & feature) > 0);
+        return (0x3 & feature) > 0;
     }
 
     @Override

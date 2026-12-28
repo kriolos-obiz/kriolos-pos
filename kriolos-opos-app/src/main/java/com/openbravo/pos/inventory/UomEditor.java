@@ -71,7 +71,7 @@ public final class UomEditor extends javax.swing.JPanel implements EditorRecord<
         });
     }
 
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.validate();
     }
 
@@ -93,7 +93,7 @@ public final class UomEditor extends javax.swing.JPanel implements EditorRecord<
         setName("kriolos:inventory:uom-editor");
 
         jLabel2 = new javax.swing.JLabel();
-        m_jName = new javax.swing.JTextField();
+        m_jName = new JTextField();
 
         setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
 
@@ -145,7 +145,7 @@ public final class UomEditor extends javax.swing.JPanel implements EditorRecord<
     }
 
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JTextField m_jName;
+    private JTextField m_jName;
 
     @Override
     public void writeValueEOF() {
@@ -225,6 +225,6 @@ public final class UomEditor extends javax.swing.JPanel implements EditorRecord<
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 }

@@ -33,6 +33,9 @@ public class ClosedCashSnapshotSerializerRead implements SerializerRead<ClosedCa
 
     public static final ClosedCashSnapshotSerializerRead INSTANCE = new ClosedCashSnapshotSerializerRead();
 
+    public ClosedCashSnapshotSerializerRead() {
+    }
+
     @Override
     public ClosedCashSnapshot readValues(DataRead dr) throws BasicException {
         return ClosedCashSnapshot.builder()

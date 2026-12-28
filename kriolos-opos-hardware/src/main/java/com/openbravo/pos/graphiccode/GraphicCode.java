@@ -88,7 +88,7 @@ public class GraphicCode {
                     ByteArrayOutputStream baos = new ByteArrayOutputStream();
                     for (int j = 0; j < tlvs.length; j++) {
                         if (j == 2) {
-                            tlvs[j] = (new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'")).format(Formats.TIMESTAMP.parseValue(tlvs[j]));
+                            tlvs[j] = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'").format(Formats.TIMESTAMP.parseValue(tlvs[j]));
                         }
                         baos.write((byte) j + 1);
                         byte[] dataBytes = tlvs[j].getBytes("UTF-8");
@@ -262,43 +262,6 @@ public class GraphicCode {
     }
 
 
-    private static BufferedImage createBarcode(BitMatrix bitMatrix, String codeText) {
-        int imageWidth = bitMatrix.getWidth();
-        int imageHeight = bitMatrix.getHeight();
-        int fontSize = 12;
-        int areaHeigth = imageHeight + fontSize + 2;
-        BufferedImage image = new BufferedImage(imageWidth, areaHeigth, BufferedImage.TYPE_INT_RGB);
-        image.createGraphics();
-        Graphics2D graphics = (Graphics2D) image.getGraphics();
-        graphics.setColor(Color.WHITE);
-        graphics.fillRect(0, 0, imageWidth, areaHeigth);
-        graphics.setColor(Color.BLACK);
-        for (int i = 0; i < imageWidth; i++) {
-            for (int j = 0; j < imageHeight; j++) {
-                if (bitMatrix.get(i, j)) {
-                    graphics.fillRect(i, j, 1, 1);
-                }
-            }
-        }
-
-        if (codeText != null) {
-
-            //Set X position 
-            int textX = imageWidth / 4;
-            // Set Y position
-            int textY = areaHeigth - 4;
-
-            //GENERATE HUMAN REDABLE IN BOTTON POSITION
-            //Font font = graphics.getFont().deriveFont((float)fontSize);
-            Font font = new Font("Monospaced", Font.PLAIN, fontSize);
-            graphics.setFont(font);
-            graphics.setColor(Color.BLACK);
-            graphics.drawString(codeText, textX, textY);
-        }
-
-        return image;
-    }
-    
     public enum CodePosition {
         TOP, BOTTOM, NONE
     }

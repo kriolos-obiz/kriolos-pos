@@ -39,7 +39,7 @@ import javax.swing.UIManager;
  *
  * @author JG uniCenta
  */
-public class JPaymentSlip extends javax.swing.JPanel implements JPaymentInterface {
+public class JPaymentSlip extends JPanel implements JPaymentInterface {
 
     private static final long serialVersionUID = 1L;
     

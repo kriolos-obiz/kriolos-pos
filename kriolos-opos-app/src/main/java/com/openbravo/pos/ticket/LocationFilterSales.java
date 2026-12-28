@@ -24,7 +24,6 @@ import com.openbravo.basic.BasicException;
 import com.openbravo.data.gui.ComboBoxValModel;
 import com.openbravo.data.gui.ListQBFModelNumber;
 import com.openbravo.data.loader.QBFCompareEnum;
-import com.openbravo.data.loader.SentenceList;
 import com.openbravo.data.user.EditorCreator;
 import com.openbravo.editor.JEditorKeys;
 import com.openbravo.editor.JEditorString;
@@ -38,11 +37,13 @@ import com.openbravo.pos.pim.DataLogicPIM;
  *
  * @author JG uniCenta
  */
-public class LocationFilterSales extends javax.swing.JPanel implements EditorCreator {
+@SuppressWarnings("removal")
+public class LocationFilterSales extends javax.swing.JPanel implements EditorCreator<Object> {
+    private static final long serialVersionUID = 1L;
     
     private CatalogService catalogService;
     private DataLogicPIM dataLogicPIM;
-    private ComboBoxValModel m_CategoryModel;
+    private ComboBoxValModel<Object> m_CategoryModel;
     
     /** 
      * Creates new form LocationFilterSales
@@ -55,7 +56,7 @@ public class LocationFilterSales extends javax.swing.JPanel implements EditorCre
         
         catalogService = app.getBean(CatalogService.class);
         dataLogicPIM = (catalogService instanceof DataLogicPIM) ? (DataLogicPIM) catalogService : null;
-        m_CategoryModel = new ComboBoxValModel();           
+        m_CategoryModel = new ComboBoxValModel<>();           
         
 //        m_jCboPriceBuy.setModel(new ListQBFModelNumber());
         m_jCboPriceBuy.setModel(ListQBFModelNumber.getMandatoryNumber());
@@ -84,7 +85,7 @@ public class LocationFilterSales extends javax.swing.JPanel implements EditorCre
         
         List<CategoryInfo> catlist = catalogService.getCategoriesListAll();
         catlist.add(0, null);
-        m_CategoryModel = new ComboBoxValModel(catlist);
+        m_CategoryModel = new ComboBoxValModel<>(catlist);
         m_jCategory.setModel(m_CategoryModel);
     }
     
@@ -143,16 +144,16 @@ public class LocationFilterSales extends javax.swing.JPanel implements EditorCre
     private void initComponents() {
 
         jLabel5 = new javax.swing.JLabel();
-        m_jtxtName = new com.openbravo.editor.JEditorString();
+        m_jtxtName = new JEditorString();
         jLabel2 = new javax.swing.JLabel();
-        m_jCategory = new javax.swing.JComboBox();
+        m_jCategory = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
-        m_jCboPriceBuy = new javax.swing.JComboBox();
+        m_jCboPriceBuy = new javax.swing.JComboBox<>();
         m_jPriceBuy = new com.openbravo.editor.JEditorCurrency();
         jLabel3 = new javax.swing.JLabel();
-        m_jCboPriceSell = new javax.swing.JComboBox();
+        m_jCboPriceSell = new javax.swing.JComboBox<>();
         m_jPriceSell = new com.openbravo.editor.JEditorCurrency();
-        m_jtxtBarCode = new com.openbravo.editor.JEditorString();
+        m_jtxtBarCode = new JEditorString();
         jLabel1 = new javax.swing.JLabel();
 
         setName("kriolos:ticket:location-filter-sales");
@@ -288,11 +289,11 @@ public class LocationFilterSales extends javax.swing.JPanel implements EditorCre
         );
     }
 
-    javax.swing.JComboBox getCategoryComboBox() {
+    javax.swing.JComboBox<Object> getCategoryComboBox() {
         return m_jCategory;
     }
 
-    com.openbravo.editor.JEditorString getNameEditor() {
+    JEditorString getNameEditor() {
         return m_jtxtName;
     }
 
@@ -310,12 +311,12 @@ public class LocationFilterSales extends javax.swing.JPanel implements EditorCre
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JComboBox m_jCategory;
-    private javax.swing.JComboBox m_jCboPriceBuy;
-    private javax.swing.JComboBox m_jCboPriceSell;
+    private javax.swing.JComboBox<Object> m_jCategory;
+    private javax.swing.JComboBox<Object> m_jCboPriceBuy;
+    private javax.swing.JComboBox<Object> m_jCboPriceSell;
     private com.openbravo.editor.JEditorCurrency m_jPriceBuy;
     private com.openbravo.editor.JEditorCurrency m_jPriceSell;
-    private com.openbravo.editor.JEditorString m_jtxtBarCode;
-    private com.openbravo.editor.JEditorString m_jtxtName;
+    private JEditorString m_jtxtBarCode;
+    private JEditorString m_jtxtName;
 
 }

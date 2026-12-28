@@ -19,6 +19,7 @@ import com.openbravo.basic.BasicException;
 import com.openbravo.app.config.LegacyBootstrapConfiguration;
 import com.openbravo.data.loader.Session;
 import com.openbravo.pos.container.BeanContainer;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import com.openbravo.pos.panels.AppView;
 import com.openbravo.pos.spi.config.BootstrapConfig;
 import org.junit.jupiter.api.AfterEach;
@@ -37,7 +38,7 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("ApplicationConfigurationService Test Suite (Issue #74)")
-public class ApplicationConfigurationServiceTest {
+public class ApplicationConfigurationServiceTest extends AbstractLiquibaseDatabaseTest {
 
     private Session session;
     private File tempFile;
@@ -47,22 +48,7 @@ public class ApplicationConfigurationServiceTest {
 
     @BeforeEach
     public void setUp() throws SQLException, IOException, BasicException {
-        // Create in-memory HSQLDB session
-        String dbName = "mem_config_test_" + UUID.randomUUID().toString().replace("-", "");
-        session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
-        // Setup test schema fixture (matches Liquibase v5_0_2 definition)
-        try (var stmt = session.getConnection().createStatement()) {
-            stmt.executeUpdate(
-                    "CREATE TABLE config_properties ("
-                    + "pos_id VARCHAR(36) NOT NULL, "
-                    + "config_key VARCHAR(128) NOT NULL, "
-                    + "config_value VARCHAR(4096), "
-                    + "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL, "
-                    + "updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL, "
-                    + "PRIMARY KEY (pos_id, config_key))"
-            );
-        }
+        session = session();
 
         tempFile = File.createTempFile("kriolos-config-test-", ".properties");
         bootstrapConfig = new LegacyBootstrapConfiguration(tempFile);

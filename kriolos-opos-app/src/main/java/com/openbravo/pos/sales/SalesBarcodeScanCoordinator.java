@@ -28,13 +28,13 @@ import com.openbravo.pos.ticket.ProductInfoExt;
 import com.openbravo.pos.ticket.TaxInfo;
 import com.openbravo.util.NotifyUtils;
 import java.awt.Component;
-import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
  * Coordinates POS barcode scanning resolution, including customer cards,
  * variable weight/price barcodes (EAN-13 and UPC-A), and standard product barcodes.
  */
+@SuppressWarnings("removal")
 public class SalesBarcodeScanCoordinator {
 
     private static final System.Logger LOGGER = System.getLogger(SalesBarcodeScanCoordinator.class.getName());

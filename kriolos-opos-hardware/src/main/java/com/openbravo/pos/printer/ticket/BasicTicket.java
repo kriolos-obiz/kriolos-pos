@@ -30,7 +30,7 @@ import java.util.List;
  */
 public abstract class BasicTicket implements PrintItem {
 
-    protected java.util.List<PrintItem> printItems;
+    protected List<PrintItem> printItems;
     protected PrintItemLine printItemLine;
 
     protected int m_iBodyHeight;

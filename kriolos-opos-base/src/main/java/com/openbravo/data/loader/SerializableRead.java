@@ -24,5 +24,5 @@ import com.openbravo.basic.BasicException;
  */
 @FunctionalInterface
 public interface SerializableRead {
-    public void readValues(DataRead dr) throws BasicException; 
+    void readValues(DataRead dr) throws BasicException; 
 }

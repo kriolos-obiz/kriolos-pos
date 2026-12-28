@@ -22,6 +22,9 @@ package com.openbravo.data.loader;
  */
 public class SessionDBPostgreSQL implements SessionDB {
 
+    public SessionDBPostgreSQL() {
+    }
+
     /**
      *
      * @return
@@ -74,7 +77,7 @@ public class SessionDBPostgreSQL implements SessionDB {
      * @return
      */
     @Override
-    public SentenceFind getSequenceSentence(Session s, String sequence) {
+    public SentenceFind<Integer> getSequenceSentence(Session s, String sequence) {
         return new SequenceForGeneric(s, sequence);
     }
     

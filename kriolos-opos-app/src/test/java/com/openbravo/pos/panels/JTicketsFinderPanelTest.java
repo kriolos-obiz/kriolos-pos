@@ -182,7 +182,8 @@ class JTicketsFinderPanelTest {
         FindTicketsInfo ticket1 = new FindTicketsInfo();
         FindTicketsInfo ticket2 = new FindTicketsInfo();
 
-        ListProvider listProvider = mock(ListProvider.class);
+        @SuppressWarnings("unchecked")
+        ListProvider<FindTicketsInfo> listProvider = mock(ListProvider.class);
         when(listProvider.loadData()).thenReturn(List.of(ticket1, ticket2));
 
         panel.setListProvider(listProvider);

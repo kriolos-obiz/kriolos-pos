@@ -31,7 +31,7 @@ import java.io.Serializable;
  * @author adrianromero
  * @author KriolOS
  */
-public class RoleInfo implements SerializableRead, Serializable, IKeyed {
+public class RoleInfo implements SerializableRead, Serializable, IKeyed<Object> {
     
     private static final long serialVersionUID = 9110127845966L;
 

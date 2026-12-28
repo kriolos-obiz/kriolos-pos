@@ -31,7 +31,7 @@ public interface Scale extends ScaleDevice {
      * @throws ScaleException
      */
     @Override
-    public Double readWeight() throws ScaleException;
+    Double readWeight() throws ScaleException;
 
     @Override
     default ScaleProtocol getProtocol() {

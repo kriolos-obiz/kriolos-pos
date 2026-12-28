@@ -179,7 +179,7 @@ class VoucherEditorTest {
             editor.setCustomerInfo(customer);
             editor.getAmountField().setText(Formats.DOUBLE.formatValue(25.00));
 
-            assertTrue(editor.isValid());
+            assertTrue(editor.isFormValid());
             assertTrue(editor.isDataValid());
         }
 
@@ -194,7 +194,7 @@ class VoucherEditorTest {
             editor.setCustomerInfo(customer);
             editor.getAmountField().setText(Formats.DOUBLE.formatValue(25.00));
 
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
         }
 
         @Test
@@ -206,7 +206,7 @@ class VoucherEditorTest {
             editor.getCustomerField().setText("");
             editor.getAmountField().setText(Formats.DOUBLE.formatValue(25.00));
 
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
         }
 
         @ParameterizedTest
@@ -221,7 +221,7 @@ class VoucherEditorTest {
             editor.setCustomerInfo(customer);
             editor.getAmountField().setText(amountInput);
 
-            assertFalse(editor.isValid());
+            assertFalse(editor.isFormValid());
         }
 
         @Test

@@ -31,6 +31,7 @@ import com.openbravo.pos.payment.TreasuryService;
  * @author KriolOS
  */
 public class JPanelPayments extends JPanelTable {
+    private static final long serialVersionUID = 1L;
     
     private PaymentsEditor jeditor;    
     private TreasuryService treasuryService = null;

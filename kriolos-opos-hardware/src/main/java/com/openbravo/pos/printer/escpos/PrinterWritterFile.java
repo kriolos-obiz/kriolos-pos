@@ -66,10 +66,8 @@ public class PrinterWritterFile extends PrinterWritter {
                     File file = new File(m_sFilePrinter);
                     File parentDir = file.getParentFile();
                     
-                    if (parentDir != null && !parentDir.exists()) {
-                        if (!parentDir.mkdirs()) {
-                            LOGGER.log(Level.WARNING, "Failed to create directories for path: {0}", parentDir.getAbsolutePath());
-                        }
+                    if (parentDir != null && !parentDir.exists() && !parentDir.mkdirs()) {
+                        LOGGER.log(Level.WARNING, "Failed to create directories for path: {0}", parentDir.getAbsolutePath());
                     }
                     
                     m_out = new FileOutputStream(file);

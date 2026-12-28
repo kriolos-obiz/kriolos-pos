@@ -83,10 +83,10 @@ public final class JDBCDataResultSet<T> implements DataResultSet<T> {
     }
 
     @Override
-    public java.util.Date getTimestamp(int columnIndex) throws BasicException {
+    public Date getTimestamp(int columnIndex) throws BasicException {
         try {
             java.sql.Timestamp ts = m_rs.getTimestamp(columnIndex);
-            return ts == null ? null : new java.util.Date(ts.getTime());
+            return ts == null ? null : new Date(ts.getTime());
         } catch (SQLException eSQL) {
             LOGGER.log(Level.SEVERE, "Exception on JDBCDataResultSet. ColumnIndex: "+columnIndex, eSQL);
             throw new BasicException(eSQL);

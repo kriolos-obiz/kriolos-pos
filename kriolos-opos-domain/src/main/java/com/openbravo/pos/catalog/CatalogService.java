@@ -260,7 +260,7 @@ public interface CatalogService {
      *
      * @return {@link ListProvider}
      */
-    ListProvider getProductListProvider();
+    ListProvider<Object[]> getProductListProvider();
 
     /**
      * Returns the filtered product list provider.
@@ -268,7 +268,7 @@ public interface CatalogService {
      * @param filter editor filter
      * @return {@link ListProvider}
      */
-    ListProvider getProductListProvider(EditorCreator filter);
+    ListProvider<Object[]> getProductListProvider(EditorCreator<?> filter);
 
     /**
      * Returns sentence query for products matching QBF filter.

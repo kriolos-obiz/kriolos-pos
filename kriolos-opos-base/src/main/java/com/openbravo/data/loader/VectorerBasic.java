@@ -23,11 +23,11 @@ import com.openbravo.basic.BasicException;
  *
  * @author JG uniCenta
  */
-public class VectorerBasic implements Vectorer {
+public class VectorerBasic implements Vectorer<Object> {
     
     private int[] m_aiIndex;
     private String[] m_asHeaders;
-    private Formats[] m_aFormats;
+    private Formats<?>[] m_aFormats;
     
     /**
      *
@@ -35,7 +35,7 @@ public class VectorerBasic implements Vectorer {
      * @param aFormats
      * @param aiIndex
      */
-    public VectorerBasic(String[] asHeaders, Formats[] aFormats, int[] aiIndex) {
+    public VectorerBasic(String[] asHeaders, Formats<?>[] aFormats, int[] aiIndex) {
         m_asHeaders = asHeaders;
         m_aFormats = aFormats;
         m_aiIndex = aiIndex;
@@ -64,11 +64,12 @@ public class VectorerBasic implements Vectorer {
      * @throws BasicException
      */
     @Override
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public String[] getValues(Object obj) throws BasicException {
         Object[] avalues = (Object[]) obj;
         String[] asvalues = new String[m_aiIndex.length];
         for (int i = 0; i < m_aiIndex.length; i++) {
-            asvalues[i] = m_aFormats[m_aiIndex[i]].formatValue(avalues[m_aiIndex[i]]);
+            asvalues[i] = ((Formats) m_aFormats[m_aiIndex[i]]).formatValue(avalues[m_aiIndex[i]]);
         }
         
         return asvalues;

@@ -33,8 +33,8 @@ public class JRDataSourceBasic implements JRDataSource {
 
     private static final Logger LOGGER = Logger.getLogger(JRDataSourceBasic.class.getName());
 
-    private BaseSentence sentence;
-    private DataResultSet dataResultSet = null;
+    private BaseSentence<?> sentence;
+    private DataResultSet<?> dataResultSet = null;
     private Object current = null;
 
     private ReportFields reportFields = null;
@@ -47,7 +47,7 @@ public class JRDataSourceBasic implements JRDataSource {
      * @param params
      * @throws com.openbravo.basic.BasicException
      */
-    public JRDataSourceBasic(BaseSentence sent, ReportFields fields, Object params) throws BasicException {
+    public JRDataSourceBasic(BaseSentence<?> sent, ReportFields fields, Object params) throws BasicException {
 
         this.sentence = sent;
         this.dataResultSet = sent.openExec((Object[])params);

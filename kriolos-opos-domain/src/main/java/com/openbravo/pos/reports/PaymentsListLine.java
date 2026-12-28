@@ -10,6 +10,11 @@ import java.io.Serializable;
 // Renamed from PaymentsLine to avoid confusion with PaymentInfo or similar
 public class PaymentsListLine implements SerializableRead, Serializable {
 
+    private static final long serialVersionUID = 1L;
+
+    public PaymentsListLine() {
+    }
+
     private String m_PaymentType;
     private Double m_PaymentValue;
     private String s_PaymentReason;

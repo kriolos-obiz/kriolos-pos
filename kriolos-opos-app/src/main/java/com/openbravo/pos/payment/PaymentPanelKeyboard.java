@@ -37,7 +37,7 @@ import javax.swing.LayoutStyle;
  *
  * @author adrianromero
  */
-public class PaymentPanelKeyboard extends javax.swing.JPanel implements PaymentPanel {
+public class PaymentPanelKeyboard extends JPanel implements PaymentPanel {
 
     private static final long serialVersionUID = 1L;
     
@@ -131,7 +131,7 @@ public class PaymentPanelKeyboard extends javax.swing.JPanel implements PaymentP
     }
 
     private boolean isValidCardNumber() {
-        return (LuhnAlgorithm.checkCC(m_jCardNumber.getText()) && m_jCardNumber.getText().length() > 13 && m_jCardNumber.getText().length() < 20);
+        return LuhnAlgorithm.checkCC(m_jCardNumber.getText()) && m_jCardNumber.getText().length() > 13 && m_jCardNumber.getText().length() < 20;
     }
 
     private boolean isValidExpirationDate() {

@@ -107,6 +107,7 @@ class CustomerServiceTest {
     }
 
     @Test
+    @SuppressWarnings("deprecation")
     @DisplayName("CustomerService mock implementation should satisfy domain contract")
     void testCustomerServiceContract() throws BasicException {
         CustomerService service = new CustomerService() {
@@ -190,7 +191,7 @@ class CustomerServiceTest {
             }
 
             @Override
-            public ListProvider<CustomerInfo> getCustomerListProvider(EditorCreator filter) {
+            public ListProvider<CustomerInfo> getCustomerListProvider(EditorCreator<?> filter) {
                 return null;
             }
         };

@@ -24,7 +24,6 @@ import com.openbravo.data.gui.ComboBoxValModel;
 import com.openbravo.data.gui.ListQBFModelNumber;
 import com.openbravo.data.loader.Datas;
 import com.openbravo.data.loader.QBFCompareEnum;
-import com.openbravo.data.loader.SentenceList;
 import com.openbravo.data.loader.SerializerWrite;
 import com.openbravo.data.loader.SerializerWriteBasic;
 import com.openbravo.pos.catalog.CatalogService;
@@ -39,11 +38,13 @@ import java.util.List;
  *
  * @author JG uniCenta
  */
+@SuppressWarnings({"rawtypes", "removal", "unchecked"})
 public class ProductFilter1 extends javax.swing.JPanel implements ReportEditorCreator {
+    private static final long serialVersionUID = 1L;
     
     private CatalogService catalogService;
     private DataLogicPIM dataLogicPIM;
-    private ComboBoxValModel m_CategoryModel;
+    private ComboBoxValModel<Object> m_CategoryModel;
 
     /** Creates new form JQBFProduct */
     public ProductFilter1() {
@@ -60,7 +61,7 @@ public class ProductFilter1 extends javax.swing.JPanel implements ReportEditorCr
         catalogService = app.getBean(CatalogService.class);
         dataLogicPIM = (catalogService instanceof DataLogicPIM) ? (DataLogicPIM) catalogService : null;
 
-        m_CategoryModel = new ComboBoxValModel();          
+        m_CategoryModel = new ComboBoxValModel<>();          
         m_jCboName.setModel(ListQBFModelNumber.getMandatoryString());
         m_jCboUnits.setModel(ListQBFModelNumber.getMandatoryString());        
 
@@ -74,7 +75,7 @@ public class ProductFilter1 extends javax.swing.JPanel implements ReportEditorCr
 
         List catlist = catalogService.getCategoriesListAll();
         catlist.add(0, null);
-        m_CategoryModel = new ComboBoxValModel(catlist);
+        m_CategoryModel = new ComboBoxValModel<>(catlist);
         m_jCategory.setModel(m_CategoryModel);
     }
     
@@ -82,9 +83,9 @@ public class ProductFilter1 extends javax.swing.JPanel implements ReportEditorCr
      *
      * @return
      */
-    public SerializerWrite getSerializerWrite() {
+    public SerializerWrite<?> getSerializerWrite() {
         return new SerializerWriteBasic(
-                new Datas[] {
+                new Datas<?>[] {
                     Datas.OBJECT, Datas.STRING, 
                     Datas.OBJECT, Datas.STRING, 
                     Datas.OBJECT, Datas.STRING,
@@ -139,11 +140,11 @@ public class ProductFilter1 extends javax.swing.JPanel implements ReportEditorCr
         jLabel5 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        m_jCategory = new javax.swing.JComboBox();
-        m_jCboName = new javax.swing.JComboBox();
+        m_jCategory = new javax.swing.JComboBox<>();
+        m_jCboName = new javax.swing.JComboBox<>();
         m_jName = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
-        m_jCboUnits = new javax.swing.JComboBox();
+        m_jCboUnits = new javax.swing.JComboBox<>();
         m_jUnits = new javax.swing.JTextField();
         jBtnReset = new javax.swing.JButton();
 
@@ -195,7 +196,7 @@ public class ProductFilter1 extends javax.swing.JPanel implements ReportEditorCr
         jBtnReset.setName("kriolos:ticket:product-filter-1:btn-reset");
         jBtnReset.setFont(new java.awt.Font("Arial", 0, 14));
         jBtnReset.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/reload.png")));
-        jBtnReset.addActionListener(evt -> jBtnResetActionPerformed(evt));
+        jBtnReset.addActionListener(evt -> jBtnResetActionPerformed());
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -257,7 +258,7 @@ public class ProductFilter1 extends javax.swing.JPanel implements ReportEditorCr
         );
     }
 
-    private void jBtnResetActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnResetActionPerformed() {
         m_jBarcode.setText(null);
         m_jCategory.setSelectedIndex(0);
         m_jCboName.setSelectedIndex(0);
@@ -270,7 +271,7 @@ public class ProductFilter1 extends javax.swing.JPanel implements ReportEditorCr
         return m_jBarcode;
     }
 
-    javax.swing.JComboBox getCategoryComboBox() {
+    javax.swing.JComboBox<Object> getCategoryComboBox() {
         return m_jCategory;
     }
 
@@ -293,9 +294,9 @@ public class ProductFilter1 extends javax.swing.JPanel implements ReportEditorCr
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JTextField m_jBarcode;
-    private javax.swing.JComboBox m_jCategory;
-    private javax.swing.JComboBox m_jCboName;
-    private javax.swing.JComboBox m_jCboUnits;
+    private javax.swing.JComboBox<Object> m_jCategory;
+    private javax.swing.JComboBox<Object> m_jCboName;
+    private javax.swing.JComboBox<Object> m_jCboUnits;
     private javax.swing.JTextField m_jName;
     private javax.swing.JTextField m_jUnits;
 

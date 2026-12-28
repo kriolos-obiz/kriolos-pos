@@ -16,10 +16,8 @@
  */
 package com.openbravo.pos.scale;
 
-import static com.openbravo.pos.scale.AbstractSerialScale.LOGGER;
 import gnu.io.*;
 import java.io.*;
-import java.util.TooManyListenersException;
 import java.util.logging.Level;
 
 /**

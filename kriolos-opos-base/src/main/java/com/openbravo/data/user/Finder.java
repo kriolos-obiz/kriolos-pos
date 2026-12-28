@@ -25,5 +25,5 @@ import com.openbravo.basic.BasicException;
  */
 @FunctionalInterface
 public interface Finder<T> {
-    public boolean match(T obj) throws BasicException;
+    boolean match(T obj) throws BasicException;
 }

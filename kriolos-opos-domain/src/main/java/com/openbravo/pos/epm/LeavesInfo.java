@@ -32,7 +32,7 @@ import java.util.Date;
  * @author Ali Safdar and Aneeqa Baber
  * @author KriolOS
  */
-public class LeavesInfo implements Serializable, IKeyed {
+public class LeavesInfo implements Serializable, IKeyed<Object> {
 
     private static final long serialVersionUID = 8936482715929L;
 
@@ -61,7 +61,7 @@ public class LeavesInfo implements Serializable, IKeyed {
             return null;
         }
         try {
-            return (Date) Formats.TIMESTAMP.parseValue(dateStr);
+            return Formats.TIMESTAMP.parseValue(dateStr);
         } catch (BasicException e) {
             return null;
         }

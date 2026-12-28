@@ -178,7 +178,7 @@ public class CustomerInfoExt extends CustomerInfo {
     public void updateCurDebt(double amount, Date d) {
         
         accdebt = accdebt == null ? amount : accdebt + amount;
-        curdate =  (new Date());
+        curdate =  new Date();
 
         if (RoundUtils.compare(accdebt, 0.0) > 0) {
             if (curdate == null) {                
@@ -188,9 +188,7 @@ public class CustomerInfoExt extends CustomerInfo {
         } else if (RoundUtils.compare(accdebt, 0.0) == 0) {       
             accdebt = null;
             curdate = null;
-        } else { // < 0
-//            curdate = null;
-        }      
+        }
     }
 
     /**
@@ -415,10 +413,10 @@ public class CustomerInfoExt extends CustomerInfo {
             return;
         }
         try {
-            this.memodate = (Date) Formats.TIMESTAMP.parseValue(memodateStr);
+            this.memodate = Formats.TIMESTAMP.parseValue(memodateStr);
         } catch (BasicException e) {
             try {
-                this.memodate = (Date) Formats.DATE.parseValue(memodateStr);
+                this.memodate = Formats.DATE.parseValue(memodateStr);
             } catch (BasicException ignored) {
                 this.memodate = null;
             }

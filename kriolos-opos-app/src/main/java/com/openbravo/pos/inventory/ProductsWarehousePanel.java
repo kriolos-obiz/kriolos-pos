@@ -34,6 +34,7 @@ import java.awt.event.ActionListener;
  * @author adrianromero
  */
 public class ProductsWarehousePanel extends JPanelTable2 {
+    private static final long serialVersionUID = 1L;
 
     private JParamsLocation m_paramslocation;
     private ProductsWarehouseEditor jeditor;
@@ -85,7 +86,7 @@ public class ProductsWarehousePanel extends JPanelTable2 {
      * @return
      */
     @Override
-    public EditorRecord getEditor() {
+    public EditorRecord<?> getEditor() {
         return jeditor;
     }
 
@@ -115,6 +116,7 @@ public class ProductsWarehousePanel extends JPanelTable2 {
             try {
                 ProductsWarehousePanel.this.bd.actionLoad();
             } catch (BasicException w) {
+                java.util.logging.Logger.getLogger(ReloadActionListener.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", w);
             }
         }
     }

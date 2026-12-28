@@ -8,6 +8,11 @@ import java.io.Serializable;
 
 public class SalesLine implements SerializableRead, Serializable {
 
+    private static final long serialVersionUID = 1L;
+
+    public SalesLine() {
+    }
+
     private String m_SalesTaxName;
     private Double m_SalesTaxes;
     private Double m_SalesTaxNet;

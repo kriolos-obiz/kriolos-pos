@@ -33,13 +33,14 @@ public class NormalBuilder implements ISQLBuilderStatic {
     }
 
     @Override
-    public String getSQL(SerializerWrite sw, Object params) throws BasicException {
+    @SuppressWarnings("unchecked")
+    public String getSQL(SerializerWrite<?> sw, Object params) throws BasicException {
         String sql = null;
         try {
 
             NormalParameter mydw = new NormalParameter(m_sSentence);
             if (sw != null) {
-                sw.writeValues(mydw, params);
+                ((SerializerWrite<Object>) sw).writeValues(mydw, params);
             }
             sql = mydw.getSentence();
         } catch (Exception ex) {

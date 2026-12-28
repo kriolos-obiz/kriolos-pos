@@ -12,6 +12,7 @@ module kriolos.opos.spi {
     exports com.openbravo.pos.spi.hardware.scale;
     exports com.openbravo.pos.spi.hardware.scanner;
     exports com.openbravo.pos.spi.i18n;
+    exports com.openbravo.pos.spi.journal;
     exports com.openbravo.pos.spi.localization;
     exports com.openbravo.pos.spi.provider;
     exports com.openbravo.pos.spi.scripting;
@@ -23,6 +24,7 @@ module kriolos.opos.spi {
     uses com.openbravo.pos.spi.hardware.PeripheralProvider;
     uses com.openbravo.pos.spi.i18n.I18nProvider;
     uses com.openbravo.pos.spi.core.PluginContractProvider;
+    uses com.openbravo.pos.spi.journal.JournalProvider;
 }
 
 

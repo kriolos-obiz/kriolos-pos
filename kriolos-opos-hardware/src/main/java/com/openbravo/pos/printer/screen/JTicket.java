@@ -36,12 +36,10 @@ class JTicket extends javax.swing.JPanel {
     // Margem extra inferior para acomodar o descent da tipografia e o remate do bilhete
     private static final int BOTTOM_PADDING = 12;
 
-    private final int columns;
     private final int linewidth;
     private final BasicTicket basict;
 
     private JTicket(BasicTicket t, int columns) {
-        this.columns = columns;
         this.linewidth = columns * 7;
         this.basict = t;
         initComponents();
@@ -110,8 +108,8 @@ class JTicket extends javax.swing.JPanel {
      * This method is called from within the constructor to initialize the form.
      */
     private void initComponents() {
-        setBackground(new java.awt.Color(255, 255, 255));
-        setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        setBackground(new Color(255, 255, 255));
+        setBorder(javax.swing.BorderFactory.createLineBorder(new Color(0, 0, 0)));
         setFont(new java.awt.Font("Arial", 0, 14));
         setLayout(new java.awt.BorderLayout());
     }

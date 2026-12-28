@@ -46,6 +46,7 @@ import com.openbravo.pos.sales.shared.JTicketsBagShared;
  * Deprecated: Use {@link com.openbravo.pos.sales.JTicketsBagMode} with {@link com.openbravo.pos.sales.BagMode#SIMPLE}.
  */
 public class JTicketsBagSimple extends JTicketsBagShared {
+    private static final long serialVersionUID = 1L;
 
     /**
      * Constructs a new simple ticket bag manager.

@@ -89,7 +89,7 @@ public class CustomersPanel extends JPanelTable {
     }
 
     @Override
-    public ComparatorCreator getComparatorCreator() {
+    public ComparatorCreator<?> getComparatorCreator() {
         return customerService.getTableCustomers().getComparatorCreator(new int[] {1, 2, 3});
     }
 

@@ -17,13 +17,11 @@ package com.openbravo.pos.admin;
 
 import com.openbravo.pos.container.BeanFactoryDataSingle;
 import com.openbravo.pos.container.BeanFactoryException;
-import com.openbravo.pos.admin.AppUser;
 import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.*;
 import com.openbravo.data.user.DefaultSaveProvider;
 import com.openbravo.data.user.SaveProvider;
 import com.openbravo.format.Formats;
-import com.openbravo.pos.admin.ResourceInfo;
 import com.openbravo.pos.resources.SetResourceCommand;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.util.ThumbNailBuilder;
@@ -67,9 +65,9 @@ public class DataLogicSystem extends BeanFactoryDataSingle implements SystemServ
                     AppLocal.getIntString("label.name"),
                     AppLocal.getIntString("label.type"),
                     "CONTENT"},
-                new Datas[]{
+                new Datas<?>[]{
                     Datas.STRING, Datas.STRING, Datas.INT, Datas.BYTES},
-                new Formats[]{
+                new Formats<?>[]{
                     Formats.STRING, Formats.STRING, Formats.INT, Formats.NULL},
                 new int[]{0},
                 ResourceInfo.getSerializerRead(),
@@ -103,7 +101,7 @@ public class DataLogicSystem extends BeanFactoryDataSingle implements SystemServ
     }
 
     public final String getUser() throws BasicException {
-        return ("");
+        return "";
     }
 
 
@@ -114,7 +112,7 @@ public class DataLogicSystem extends BeanFactoryDataSingle implements SystemServ
      * @return @throws BasicException
      */
     public final List<AppUser> listPeopleVisible() throws BasicException {
-        final SentenceList m_peoplevisible = new StaticSentence(this.session,
+        final SentenceList<AppUser> m_peoplevisible = new StaticSentence<>(this.session,
                 "SELECT ID, NAME, APPPASSWORD, CARD, ROLE "
                 + "FROM people "
                 + "WHERE VISIBLE = " + this.session.DB.TRUE() + " ORDER BY NAME",
@@ -129,11 +127,12 @@ public class DataLogicSystem extends BeanFactoryDataSingle implements SystemServ
      * @return
      * @throws BasicException
      */
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public final List<String> getPermissions(String role) throws BasicException {
         final SentenceList<String> m_permissionlist = new StaticSentence(this.session,
                 "SELECT PERMISSIONS FROM permissions WHERE ID = ?",
                 SerializerWriteString.INSTANCE,
-                new SerializerReadBasic(new Datas[]{Datas.STRING}));
+                new SerializerReadBasic(new Datas<?>[]{Datas.STRING}));
 
         return m_permissionlist.list(role);
     }
@@ -160,16 +159,17 @@ public class DataLogicSystem extends BeanFactoryDataSingle implements SystemServ
      * @param sRole
      * @return
      */
+    @SuppressWarnings("unchecked")
     public final String findRolePermissions(String sRole) {
 
-        final SentenceFind m_rolepermissions = new PreparedSentence(this.session,
+        final SentenceFind<byte[]> m_rolepermissions = new PreparedSentence<String, byte[]>(this.session,
                 "SELECT PERMISSIONS FROM roles WHERE ID = ?",
                 SerializerWriteString.INSTANCE,
                 SerializerReadBytes.INSTANCE);
 
         String content = new String();
         try {
-            content = Formats.BYTEA.formatValue((byte[]) m_rolepermissions.find(sRole));
+            content = Formats.BYTEA.formatValue(m_rolepermissions.find(sRole));
         } catch (BasicException e) {
             LOGGER.log(Level.SEVERE, "Exception on format permissions for role: " + sRole, e);
         }
@@ -187,9 +187,9 @@ public class DataLogicSystem extends BeanFactoryDataSingle implements SystemServ
         new Transaction<Integer>(this.session) {
             @Override
             public Integer transact() throws BasicException {
-                final SentenceExec m_changepassword = new StaticSentence(session,
+                final SentenceExec m_changepassword = new StaticSentence<>(session,
                         "UPDATE people SET APPPASSWORD = ? WHERE ID = ?",
-                        new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING}));
+                        new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING}));
                 return m_changepassword.exec(new Object[]{command.newPassword(), command.userId()});
             }
         }.execute();
@@ -204,10 +204,10 @@ public class DataLogicSystem extends BeanFactoryDataSingle implements SystemServ
     @Override
     public final void execUpdatePermissions(UpdateRolePermissionsCommand command) throws BasicException {
         Objects.requireNonNull(command, "command must not be null");
-        final SentenceExec m_updatepermissions = new StaticSentence(this.session,
+        final SentenceExec m_updatepermissions = new StaticSentence<>(this.session,
                 "INSERT INTO permissions (ID, PERMISSIONS) "
                 + "VALUES (?, ?)",
-                new SerializerWriteBasic(new Datas[]{
+                new SerializerWriteBasic(new Datas<?>[]{
             Datas.STRING,
             Datas.STRING}));
         m_updatepermissions.exec(new Object[]{command.roleId(), command.permissionsXml()});
@@ -223,9 +223,10 @@ public class DataLogicSystem extends BeanFactoryDataSingle implements SystemServ
     
 
 //// <editor-fold defaultstate="collapsed" desc="START OF RESOURCE">
+    @SuppressWarnings("unchecked")
     private byte[] getResource(String name) {
 
-        SentenceFind m_resourcebytes = new PreparedSentence(this.session,
+        SentenceFind<byte[]> m_resourcebytes = new PreparedSentence<String, byte[]>(this.session,
                 "SELECT CONTENT FROM resources WHERE NAME = ?",
                 SerializerWriteString.INSTANCE,
                 SerializerReadBytes.INSTANCE);
@@ -233,9 +234,8 @@ public class DataLogicSystem extends BeanFactoryDataSingle implements SystemServ
         byte[] resource;
 
         try {
-            resource = (byte[]) m_resourcebytes.find(name);
-            if (resource != null) {
-            } else {
+            resource = m_resourcebytes.find(name);
+            if (resource == null) {
                 LOGGER.log(Level.WARNING, "Resource NOT found name: {0}", name);
             }
         } catch (Exception e) {
@@ -262,14 +262,14 @@ public class DataLogicSystem extends BeanFactoryDataSingle implements SystemServ
     @Deprecated
     public final void setResource(String name, int type, byte[] data) {
 
-        Datas[] resourcedata = new Datas[]{Datas.STRING, Datas.STRING, Datas.INT, Datas.BYTES};
+        Datas<?>[] resourcedata = new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.INT, Datas.BYTES};
         Object[] value = new Object[]{UUID.randomUUID().toString(), name, type, data};
 
-        SentenceExec m_resourcebytesinsert = new PreparedSentenceExec(this.session,
+        SentenceExec m_resourcebytesinsert = new PreparedSentenceExec<Object[], Void>(this.session,
                 "INSERT INTO resources(ID, NAME, RESTYPE, CONTENT) VALUES (?, ?, ?, ?)",
                 resourcedata, new int[]{0, 1, 2, 3});
 
-        SentenceExec m_resourcebytesupdate = new PreparedSentenceExec(this.session,
+        SentenceExec m_resourcebytesupdate = new PreparedSentenceExec<Object[], Void>(this.session,
                 "UPDATE resources SET NAME = ?, RESTYPE = ?, CONTENT = ? WHERE NAME = ?",
                 resourcedata, new int[]{1, 2, 3, 1});
 
@@ -394,7 +394,7 @@ public class DataLogicSystem extends BeanFactoryDataSingle implements SystemServ
         final SentenceExec m_draweropened = new PreparedSentence<>(this.session,
                 "INSERT INTO draweropened ( NAME, TICKETID, OPENDATE) "
                 + "VALUES (?, ?, ?)",
-                new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING, Datas.TIMESTAMP}));
+                new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.TIMESTAMP}));
         m_draweropened.exec(new Object[]{command.name(), command.action(), command.openDate()});
     }
 
@@ -425,11 +425,11 @@ public class DataLogicSystem extends BeanFactoryDataSingle implements SystemServ
             } catch (BeanFactoryException ignored) {
             }
         }
-        final SentenceFind m_locationfind = new StaticSentence(this.session,
+        final SentenceFind<String> m_locationfind = new StaticSentence<>(this.session,
                 "SELECT NAME FROM locations WHERE ID = ?",
                 SerializerWriteString.INSTANCE,
                 SerializerReadString.INSTANCE);
-        return (String) m_locationfind.find(iLocation);
+        return m_locationfind.find(iLocation);
     }
 
     /**
@@ -438,7 +438,7 @@ public class DataLogicSystem extends BeanFactoryDataSingle implements SystemServ
      */
     @Deprecated
     public final void updatePlaces(com.openbravo.pos.sales.restaurant.UpdatePlacePositionCommand command) throws BasicException {
-        java.util.Objects.requireNonNull(command, "command must not be null");
+        Objects.requireNonNull(command, "command must not be null");
         if (app != null) {
             try {
                 com.openbravo.pos.sales.restaurant.RestaurantService restService =
@@ -459,9 +459,9 @@ public class DataLogicSystem extends BeanFactoryDataSingle implements SystemServ
             } catch (BeanFactoryException ignored) {
             }
         }
-        final SentenceExec m_updatePlaces = new StaticSentence(this.session,
+        final SentenceExec m_updatePlaces = new StaticSentence<>(this.session,
                 "UPDATE PLACES SET X = ?, Y = ? WHERE ID = ?",
-                new SerializerWriteBasic(new Datas[]{Datas.INT, Datas.INT, Datas.STRING}));
+                new SerializerWriteBasic(new Datas<?>[]{Datas.INT, Datas.INT, Datas.STRING}));
         m_updatePlaces.exec(new Object[]{command.x(), command.y(), command.id()});
     }
 
@@ -516,5 +516,5 @@ public class DataLogicSystem extends BeanFactoryDataSingle implements SystemServ
         public String readValues(DataRead dr) throws BasicException {
             return dr.getString(1);
         }
-    };
+    }
 }

@@ -3,12 +3,16 @@ package com.openbravo.pos.reports;
 import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
-import com.openbravo.pos.payment.PaymentInfo;
 
 /**
  * Domain object representing a financial report (e.g. for closing cash).
  */
 public class FinancialReport implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    public FinancialReport() {
+    }
 
     private String host;
     private String user;

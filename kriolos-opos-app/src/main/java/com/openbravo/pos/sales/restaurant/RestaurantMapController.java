@@ -39,6 +39,7 @@ import javax.swing.JOptionPane;
 /**
  * Coordinates restaurant table state, tickets, persistence operations, and concurrency locks.
  */
+@SuppressWarnings("deprecation")
 public class RestaurantMapController {
 
     private static final System.Logger LOGGER = System.getLogger(RestaurantMapController.class.getName());
@@ -219,10 +220,9 @@ public class RestaurantMapController {
 
         if (Boolean.parseBoolean(appView.getProperties().getProperty("table.showwaiterdetails"))) {
             String waiter = placeService.getWaiterNameInTable(tableName);
-            if (waiter == null || waiter.isBlank()) {
-                if (appView.getAppUserView() != null && appView.getAppUserView().getUser() != null) {
-                    placeService.setWaiterNameInTable(appView.getAppUserView().getUser().getName(), tableName);
-                }
+            if ((waiter == null || waiter.isBlank())
+                    && appView.getAppUserView() != null && appView.getAppUserView().getUser() != null) {
+                placeService.setWaiterNameInTable(appView.getAppUserView().getUser().getName(), tableName);
             }
         }
 
@@ -501,10 +501,9 @@ public class RestaurantMapController {
     }
 
     private void ensureTicketUser(TicketInfo ticket) {
-        if (ticket != null && ticket.getUser() == null) {
-            if (appView != null && appView.getAppUserView() != null && appView.getAppUserView().getUser() != null) {
-                ticket.setUser(appView.getAppUserView().getUser().getUserInfo());
-            }
+        if (ticket != null && ticket.getUser() == null
+                && appView != null && appView.getAppUserView() != null && appView.getAppUserView().getUser() != null) {
+            ticket.setUser(appView.getAppUserView().getUser().getUserInfo());
         }
     }
 }

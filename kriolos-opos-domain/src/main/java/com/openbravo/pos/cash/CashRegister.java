@@ -8,12 +8,18 @@ import java.util.Date;
 
 public class CashRegister implements SerializableRead, Serializable {
 
+    private static final long serialVersionUID = 1L;
+
     private String money;
     private String host;
     private Integer hostSequence;
     private Date startDate;
     private Date endDate;
     private Integer noSales;
+
+    public CashRegister() {
+        super();
+    }
 
     @Override
     public void readValues(DataRead dr) throws BasicException {

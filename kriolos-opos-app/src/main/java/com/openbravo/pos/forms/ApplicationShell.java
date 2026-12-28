@@ -15,6 +15,7 @@
 //    along with this program.  If not, see <http://www.gnu.org/licenses/>
 package com.openbravo.pos.forms;
 
+import com.openbravo.app.config.LegacyBootstrapConfiguration;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.spi.config.AppProperties;
 import com.openbravo.pos.admin.AppUser;
@@ -27,8 +28,9 @@ import com.openbravo.pos.config.ApplicationConfigurationService;
 import com.openbravo.pos.config.ApplicationProperties;
 import com.openbravo.pos.container.BeanContainer;
 import com.openbravo.pos.spi.config.BootstrapConfig;
-import com.openbravo.pos.spi.config.BootstrapConfigFactory;
 import com.openbravo.pos.spi.datasource.DataSourceFactory;
+import com.openbravo.pos.spi.journal.JournalService;
+import com.openbravo.pos.spi.journal.NoOpJournalService;
 import javax.sql.DataSource;
 import com.openbravo.pos.container.BeanFactoryApp;
 import com.openbravo.pos.container.BeanFactoryException;
@@ -37,7 +39,6 @@ import com.openbravo.pos.forms.components.AuthenticationPanel;
 import com.openbravo.basic.BasicException;
 import com.openbravo.data.gui.MessageInf;
 import com.openbravo.data.loader.Session;
-import com.openbravo.format.Formats;
 import com.openbravo.pos.cash.CashManagementService;
 import com.openbravo.pos.cash.CashManagementServiceImpl;
 import com.openbravo.pos.cash.CashRegister;
@@ -47,7 +48,6 @@ import com.openbravo.pos.spi.hardware.DeviceTicket;
 import com.openbravo.pos.ticket.TicketParser;
 import com.openbravo.pos.spi.hardware.printer.TicketPrinterException;
 import com.openbravo.pos.spi.hardware.scale.ScaleDevice;
-import com.openbravo.pos.spi.hardware.scanner.ScannerDevice;
 import com.openbravo.pos.scripting.ScriptEngine;
 import com.openbravo.pos.scripting.ScriptException;
 import com.openbravo.pos.scripting.ScriptFactory;
@@ -83,13 +83,13 @@ public class ApplicationShell extends JPanel implements AppView {
     @Deprecated
     private DataLogicSystem dlogicSystem;
     private CashManagementService cashManagementService;
+    private JournalService activeJournalService = NoOpJournalService.INSTANCE;
 
     private Properties hostSavedProperties = null;
     private CashRegister activeCash = new CashRegister();
     private String inventoryLocation;
 
     private ScaleDevice deviceScale;
-    private ScannerDevice deviceScanner;
     private DeviceTicket deviceTicket;
     private TicketParser ticketParser;
 
@@ -99,13 +99,7 @@ public class ApplicationShell extends JPanel implements AppView {
     private static final String HOST_PROP_KEY_ACTIVECASH = "activecash";
     private static final String HOST_PROP_KEY_LOCATION = "location";
 
-    private String getLineTimer() {
-        return Formats.TIME.formatValue(new Date());
-    }
 
-    private String getLineDate() {
-        return Formats.DATE.formatValue(new Date());
-    }
 
     public ApplicationShell(AppConfig config) {
         initComponents();
@@ -161,7 +155,7 @@ public class ApplicationShell extends JPanel implements AppView {
 
         deviceScale = PosHardwareManager.createDeviceScale(this, appProperties);
 
-        deviceScanner = PosHardwareManager.createDeviceScanner(appProperties);
+        PosHardwareManager.createDeviceScanner(appProperties);
     }
 
     private boolean checkActiveCash() {
@@ -227,14 +221,6 @@ public class ApplicationShell extends JPanel implements AppView {
         }
     }
 
-    private String readDataBaseVersion() {
-        try {
-            return (systemService != null) ? systemService.findVersion() : null;
-        }
-        catch (BasicException ed) {
-            return null;
-        }
-    }
 
     @Override
     public DeviceTicket getDeviceTicket() {
@@ -345,7 +331,7 @@ public class ApplicationShell extends JPanel implements AppView {
     }
 
     private void showView(String view) {
-        CardLayout cl = (CardLayout) (contentContainerPanel.getLayout());
+        CardLayout cl = (CardLayout) contentContainerPanel.getLayout();
         cl.show(contentContainerPanel, view);
     }
 
@@ -353,6 +339,7 @@ public class ApplicationShell extends JPanel implements AppView {
 
         LOGGER.log(Level.WARNING, "INFO :: showMainAppPanel");
         if (closeAppView()) {
+            activeJournalService = PosLifecycleBootstrap.wire(this);
 
             principalApp = new WordspacePanel(this, user);
 
@@ -376,29 +363,70 @@ public class ApplicationShell extends JPanel implements AppView {
 
     //Release hardware,files,...
     private void releaseResources() {
+        closeActiveJournal();
         if (deviceTicket != null) {
             deviceTicket.getDeviceDisplay().clearVisor();
         }
     }
 
-    public void tryToClose() {
+    private void closeActiveJournal() {
+        if (activeJournalService != null) {
+            try {
+                activeJournalService.close();
+            } catch (Exception ex) {
+                LOGGER.log(Level.WARNING, "Error closing active JournalService", ex);
+            }
+            activeJournalService = NoOpJournalService.INSTANCE;
+        }
+    }
 
-        if (closeAppView()) {
-            if (session != null) {
-                try {
-                    session.close();
+    private boolean exiting;
+
+    public void tryToClose() {
+        exiting = true;
+        try {
+            if (closeAppView()) {
+                if (session != null) {
+                    try {
+                        session.close();
+                    } catch (SQLException ex) {
+                        LOGGER.log(Level.WARNING, "", ex);
+                    }
                 }
-                catch (SQLException ex) {
-                    LOGGER.log(Level.WARNING, "", ex);
+                java.awt.Window parent = SwingUtilities.getWindowAncestor(this);
+                if (parent != null) {
+                    parent.dispose();
+                } else {
+                    this.setVisible(false);
+                    this.setEnabled(false);
                 }
             }
-            java.awt.Window parent = SwingUtilities.getWindowAncestor(this);
-            if (parent != null) {
-                parent.dispose();
-            } else {
-                this.setVisible(false);
-                this.setEnabled(false);
-            }
+        } finally {
+            exiting = false;
+        }
+    }
+
+    /**
+     * Reloads bootstrap configuration, locale/i18n bundles, number/date formats,
+     * UI theme, component orientation, and resets the login panel so configuration
+     * changes take effect on logout without restarting the JVM.
+     */
+    public void reloadInitPhase() {
+        if (bootstrapConfig instanceof LegacyBootstrapConfiguration legacyConfig) {
+            legacyConfig.load();
+        }
+        SystemSettings.applySystemProperties(bootstrapConfig);
+
+        applyComponentOrientation(ComponentOrientation.getOrientation(Locale.getDefault()));
+        if (mAuthPanel != null) {
+            contentContainerPanel.remove(mAuthPanel);
+            mAuthPanel = null;
+        }
+
+        java.awt.Window win = SwingUtilities.getWindowAncestor(this);
+        if (win != null) {
+            SwingUtilities.updateComponentTreeUI(win);
+            win.repaint();
         }
     }
 
@@ -420,7 +448,10 @@ public class ApplicationShell extends JPanel implements AppView {
 
             contentContainerPanel.remove(principalApp);
             principalApp = null;
-            showLoginPanel();
+            if (!exiting) {
+                reloadInitPhase();
+                showLoginPanel();
+            }
             contentContainerPanel.revalidate();
             contentContainerPanel.repaint();
             java.awt.Window win = SwingUtilities.getWindowAncestor(this);
@@ -477,7 +508,7 @@ public class ApplicationShell extends JPanel implements AppView {
                 new Object[]{dbConfig.name(), dbConfig.url()});
         waitCursorBegin();
 
-        javax.swing.SwingWorker<SystemService, String> worker = new javax.swing.SwingWorker<>() {
+        SwingWorker<SystemService, String> worker = new SwingWorker<>() {
             @Override
             protected SystemService doInBackground() throws Exception {
                 publish(AppLocal.getIntString("label.database.checkingparams"));
@@ -522,6 +553,7 @@ public class ApplicationShell extends JPanel implements AppView {
                 cashManagementService= null;
                 cashManagementService = new CashManagementServiceImpl(session);
                 hostSavedProperties = systemService.getResourceAsProperties(getHostPropertyId());
+                activeJournalService = PosLifecycleBootstrap.wire(ApplicationShell.this);
 
                 publish(AppLocal.getIntString("label.database.initcashinventory"));
                 setInventoryLocation();
@@ -614,38 +646,38 @@ public class ApplicationShell extends JPanel implements AppView {
      */
     private void initComponents() {
 
-        topPanel = new javax.swing.JPanel();
-        appTitleLabel = new javax.swing.JLabel();
-        appPowerByLabel = new javax.swing.JLabel();
-        appTopLabel = new javax.swing.JLabel();
-        contentContainerPanel = new javax.swing.JPanel();
-        statusBarPanel = new javax.swing.JPanel();
-        statusBarFirstPanel = new javax.swing.JPanel();
-        appInfoLabel = new javax.swing.JLabel();
-        statusBarSecondPanel = new javax.swing.JPanel();
-        appExitButton = new javax.swing.JButton();
+        topPanel = new JPanel();
+        appTitleLabel = new JLabel();
+        appPowerByLabel = new JLabel();
+        appTopLabel = new JLabel();
+        contentContainerPanel = new JPanel();
+        statusBarPanel = new JPanel();
+        statusBarFirstPanel = new JPanel();
+        appInfoLabel = new JLabel();
+        statusBarSecondPanel = new JPanel();
+        appExitButton = new JButton();
 
         setEnabled(false);
         setPreferredSize(new java.awt.Dimension(1024, 768));
         setLayout(new java.awt.BorderLayout());
 
         topPanel.setName("kriolos:forms:application-shell:top-panel");
-        topPanel.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, javax.swing.UIManager.getDefaults().getColor("Button.darkShadow")));
+        topPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, UIManager.getDefaults().getColor("Button.darkShadow")));
         topPanel.setPreferredSize(new java.awt.Dimension(449, 40));
         topPanel.setLayout(new java.awt.BorderLayout());
 
         appTitleLabel.setName("kriolos:forms:application-shell:title-label");
         appTitleLabel.setFont(new java.awt.Font("Arial", 1, 16));
-        appTitleLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        appTitleLabel.setHorizontalAlignment(SwingConstants.CENTER);
         appTitleLabel.setText(AppLocal.getIntString("label.apptitle"));
         appTitleLabel.setEnabled(false);
         topPanel.add(appTitleLabel, java.awt.BorderLayout.CENTER);
 
         appPowerByLabel.setName("kriolos:forms:application-shell:powered-by-label");
-        appPowerByLabel.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        appPowerByLabel.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 5, 0, 5));
+        appPowerByLabel.setHorizontalAlignment(SwingConstants.RIGHT);
+        appPowerByLabel.setBorder(BorderFactory.createEmptyBorder(0, 5, 0, 5));
         appPowerByLabel.setEnabled(false);
-        appPowerByLabel.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        appPowerByLabel.setHorizontalTextPosition(SwingConstants.RIGHT);
         appPowerByLabel.setMaximumSize(new java.awt.Dimension(180, 34));
         appPowerByLabel.setPreferredSize(new java.awt.Dimension(180, 34));
         topPanel.add(appPowerByLabel, java.awt.BorderLayout.LINE_END);
@@ -660,19 +692,19 @@ public class ApplicationShell extends JPanel implements AppView {
         add(topPanel, java.awt.BorderLayout.NORTH);
 
         contentContainerPanel.setName("kriolos:forms:application-shell:content-container");
-        contentContainerPanel.setLayout(new java.awt.CardLayout());
+        contentContainerPanel.setLayout(new CardLayout());
         add(contentContainerPanel, java.awt.BorderLayout.CENTER);
 
         statusBarPanel.setName("kriolos:forms:application-shell:status-bar");
-        statusBarPanel.setBorder(javax.swing.BorderFactory.createMatteBorder(1, 0, 0, 0, javax.swing.UIManager.getDefaults().getColor("Button.darkShadow")));
-        statusBarPanel.setLayout(new javax.swing.BoxLayout(statusBarPanel, javax.swing.BoxLayout.LINE_AXIS));
+        statusBarPanel.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, UIManager.getDefaults().getColor("Button.darkShadow")));
+        statusBarPanel.setLayout(new BoxLayout(statusBarPanel, BoxLayout.LINE_AXIS));
 
         statusBarFirstPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
         appInfoLabel.setName("kriolos:forms:application-shell:info-label");
         appInfoLabel.setFont(new java.awt.Font("Arial", 0, 11));
-        appInfoLabel.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        appInfoLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/display.png")));
+        appInfoLabel.setHorizontalAlignment(SwingConstants.LEFT);
+        appInfoLabel.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/display.png")));
         appInfoLabel.setText("*Hostname");
         appInfoLabel.setMaximumSize(new java.awt.Dimension(32767, 32767));
         appInfoLabel.setMinimumSize(new java.awt.Dimension(200, 40));
@@ -685,7 +717,7 @@ public class ApplicationShell extends JPanel implements AppView {
 
         appExitButton.setName("kriolos:forms:application-shell:exit-button");
         appExitButton.setFont(new java.awt.Font("Arial", 0, 12));
-        appExitButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/exit.png")));
+        appExitButton.setIcon(new ImageIcon(getClass().getResource("/com/openbravo/images/exit.png")));
         appExitButton.setText(AppLocal.getIntString("button.exit"));
         appExitButton.setFocusPainted(false);
         appExitButton.setFocusable(false);
@@ -699,36 +731,36 @@ public class ApplicationShell extends JPanel implements AppView {
         add(statusBarPanel, java.awt.BorderLayout.SOUTH);
     }
 
-    javax.swing.JPanel getTopPanel() {
+    JPanel getTopPanel() {
         return topPanel;
     }
 
-    javax.swing.JPanel getContentContainerPanel() {
+    JPanel getContentContainerPanel() {
         return contentContainerPanel;
     }
 
-    javax.swing.JPanel getStatusBarPanel() {
+    JPanel getStatusBarPanel() {
         return statusBarPanel;
     }
 
-    javax.swing.JLabel getAppInfoLabel() {
+    JLabel getAppInfoLabel() {
         return appInfoLabel;
     }
 
-    javax.swing.JButton getAppExitButton() {
+    JButton getAppExitButton() {
         return appExitButton;
     }
 
-    private javax.swing.JButton appExitButton;
-    private javax.swing.JLabel appInfoLabel;
-    private javax.swing.JLabel appPowerByLabel;
-    private javax.swing.JLabel appTitleLabel;
-    private javax.swing.JLabel appTopLabel;
-    private javax.swing.JPanel contentContainerPanel;
-    private javax.swing.JPanel statusBarFirstPanel;
-    private javax.swing.JPanel statusBarPanel;
-    private javax.swing.JPanel statusBarSecondPanel;
-    private javax.swing.JPanel topPanel;
+    private JButton appExitButton;
+    private JLabel appInfoLabel;
+    private JLabel appPowerByLabel;
+    private JLabel appTitleLabel;
+    private JLabel appTopLabel;
+    private JPanel contentContainerPanel;
+    private JPanel statusBarFirstPanel;
+    private JPanel statusBarPanel;
+    private JPanel statusBarSecondPanel;
+    private JPanel topPanel;
 
     @Override
     public boolean hasScale() {

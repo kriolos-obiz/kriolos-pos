@@ -14,7 +14,7 @@ package com.openbravo.reports;
 //    GNU General Public License for more details.
 //
 //    You should have received a copy of the GNU General Public License
-//    along with this program.  If not, see <http://www.gnu.org/licenses/>. 
+//    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 report = new com.openbravo.pos.reports.PanelReportBean();
 
@@ -23,21 +23,24 @@ report.setReport("/com/openbravo/reports/sales_categorysales_1");
 report.setResourceBundle("com/openbravo/reports/sales_categorysales_1_messages");
 
 report.setSentence("SELECT " +
-       "COALESCE(categories_1.NAME, categories.NAME) AS PARENTCAT, " +
-       "categories.NAME AS SUBCAT, " +
-       "products.REFERENCE AS PRODREF, " +
-       "products.NAME AS PRODNAME, " +
+       "COALESCE(categories_1.NAME, COALESCE(ticketlines.PRODUCT_CATEGORY_NAME, categories.NAME)) AS PARENTCAT, " +
+       "COALESCE(ticketlines.PRODUCT_CATEGORY_NAME, categories.NAME) AS SUBCAT, " +
+       "COALESCE(ticketlines.PRODUCT_REFERENCE, products.REFERENCE) AS PRODREF, " +
+       "COALESCE(ticketlines.PRODUCT_NAME, products.NAME) AS PRODNAME, " +
        "SUM(ticketlines.UNITS) AS UNITS, " +
-       "SUM(ticketlines.PRICE * ticketlines.UNITS) AS SALES " +
+       "SUM(COALESCE(ticketlines.LINE_SUBTOTAL, ticketlines.PRICE * ticketlines.UNITS)) AS SALES " +
     "FROM ticketlines ticketlines " +
-       "INNER JOIN taxes taxes ON taxes.ID = ticketlines.TAXID " +
-       "INNER JOIN products products ON products.ID = ticketlines.PRODUCT " +
        "INNER JOIN tickets tickets ON tickets.ID = ticketlines.TICKET " +
        "INNER JOIN receipts receipts ON tickets.ID = receipts.ID " +
-       "RIGHT OUTER JOIN categories categories ON categories.ID = products.CATEGORY " +
+       "LEFT OUTER JOIN taxes taxes ON taxes.ID = ticketlines.TAXID " +
+       "LEFT OUTER JOIN products products ON products.ID = ticketlines.PRODUCT " +
+       "LEFT OUTER JOIN categories categories ON categories.ID = COALESCE(ticketlines.PRODUCT_CATEGORY_ID, products.CATEGORY) " +
        "LEFT OUTER JOIN categories categories_1 ON categories.PARENTID = categories_1.ID " +
     "WHERE ?(QBF_FILTER) " +
-    "GROUP BY categories_1.NAME, categories.NAME, products.REFERENCE, products.NAME " +
+    "GROUP BY COALESCE(categories_1.NAME, COALESCE(ticketlines.PRODUCT_CATEGORY_NAME, categories.NAME)), " +
+       "COALESCE(ticketlines.PRODUCT_CATEGORY_NAME, categories.NAME), " +
+       "COALESCE(ticketlines.PRODUCT_REFERENCE, products.REFERENCE), " +
+       "COALESCE(ticketlines.PRODUCT_NAME, products.NAME) " +
     "ORDER BY PARENTCAT ASC, SUBCAT ASC, PRODNAME ASC");
 
 report.addParameter("receipts.DATENEW");
@@ -47,10 +50,6 @@ paramdates = new com.openbravo.pos.reports.JParamsDatesInterval();
 paramdates.setStartDate(com.openbravo.beans.DateUtils.getToday());
 paramdates.setEndDate(com.openbravo.beans.DateUtils.getTodayMinutes());
 report.addQBFFilter(paramdates);
-
-// report.addParameter("categories.PARENTID");
-// report.addParameter("categories.PARENTID");
-// report.addQBFFilter(new com.openbravo.pos.ticket.CategoryFilter_1());
 
 report.addParameter("products.NAME");
 report.addParameter("products.CATEGORY");

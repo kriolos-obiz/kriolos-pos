@@ -38,6 +38,7 @@ import javax.swing.JSeparator;
  * using a structured record without HTML string concatenation.
  */
 public class ProductStockInfoPanel extends JPanel {
+    private static final long serialVersionUID = 1L;
 
     private final ProductStockDetails details;
     private PosUIModal modalContext;

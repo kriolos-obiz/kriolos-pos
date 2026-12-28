@@ -99,7 +99,8 @@ class JProductFinderPanelTest {
         product2.setID("prod-2");
         product2.setName("Product Two");
 
-        ListProvider listProvider = mock(ListProvider.class);
+        @SuppressWarnings("unchecked")
+        ListProvider<ProductInfoExt> listProvider = mock(ListProvider.class);
         when(listProvider.loadData()).thenReturn(List.of(product1, product2));
 
         panel.setListProvider(listProvider);

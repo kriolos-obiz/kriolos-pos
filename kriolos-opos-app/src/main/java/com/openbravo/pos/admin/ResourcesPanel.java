@@ -54,11 +54,6 @@ public class ResourcesPanel extends JPanelTable {
     }
 
     @Override
-    public boolean deactivate() {
-        return super.deactivate();    
-    }
-
-    @Override
     public ListProvider<ResourceInfo> getListProvider() {
         return new ListProviderCreator<>(tresources);
     }
@@ -84,7 +79,7 @@ public class ResourcesPanel extends JPanelTable {
     }
 
     @Override
-    public ComparatorCreator getComparatorCreator() {
+    public ComparatorCreator<?> getComparatorCreator() {
         return tresources.getComparatorCreator(new int[] {1, 2});
     }
 

@@ -4,12 +4,10 @@ import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.Session;
 import com.openbravo.data.loader.TableDefinition;
 import com.openbravo.data.user.DefaultSaveProvider;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import com.openbravo.pos.pim.DataLogicUom;
 import com.openbravo.pos.pim.UomInfo;
-import java.sql.ResultSet;
-import java.sql.Statement;
 import java.util.List;
-import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -21,22 +19,13 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author KriolOS
  */
 @DisplayName("UOM Type-Safe Persistence Pipeline Test Suite")
-class UomPipelineTest {
+class UomPipelineTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Should execute type-safe CRUD operations via TableDefinition<UomInfo> and DefaultSaveProvider<UomInfo>")
     void shouldExecuteTypeSafeCrudOperations() throws Exception {
-        String dbName = "uom_test_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
-        try {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.executeUpdate("CREATE TABLE uom ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "name VARCHAR(255) NOT NULL)");
-            }
-
-            DataLogicUom dataLogicUom = new DataLogicUom();
+        Session session = session();
+        DataLogicUom dataLogicUom = new DataLogicUom();
             dataLogicUom.init(session);
 
             TableDefinition<UomInfo> tableUom = dataLogicUom.getTableUom();
@@ -73,13 +62,6 @@ class UomPipelineTest {
 
             List<UomInfo> afterDelete = tableUom.getListSentence().list();
             assertTrue(afterDelete.isEmpty(), "Table should be empty after deletion");
-
-        } finally {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.execute("SHUTDOWN");
-            } catch (Exception ignored) {
-            }
-        }
     }
 }
 

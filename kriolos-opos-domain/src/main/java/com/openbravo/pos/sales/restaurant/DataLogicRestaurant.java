@@ -51,7 +51,7 @@ public class DataLogicRestaurant extends BeanFactoryDataSingle implements Restau
 
     private Session sessionDB;
 
-    private static final Datas[] RESERVATION_DATA = new Datas[]{
+    private static final Datas<?>[] RESERVATION_DATA = new Datas<?>[]{
         Datas.STRING,     // R.ID 
         Datas.TIMESTAMP,  // R.CREATED
         Datas.TIMESTAMP,  // R.DATENEW
@@ -63,6 +63,9 @@ public class DataLogicRestaurant extends BeanFactoryDataSingle implements Restau
         Datas.BOOLEAN,    // R.ISDONE
         Datas.STRING      // R.DESCRIPTION
     };
+
+    public DataLogicRestaurant() {
+    }
 
     @Override
     public void init(Session s) {
@@ -124,33 +127,31 @@ public class DataLogicRestaurant extends BeanFactoryDataSingle implements Restau
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public ListProvider<Object[]> getReservationsListProvider(EditorCreator<?> filter) {
-        return new ListProviderCreator(getReservationsList(), filter);
+        return new ListProviderCreator<>(getReservationsList(), filter);
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public SaveProvider<Object[]> getReservationsSaveProvider() {
-        return new DefaultSaveProvider(getReservationsUpdate(), getReservationsInsert(), getReservationsDelete());
+        return new DefaultSaveProvider<>(getReservationsUpdate(), getReservationsInsert(), getReservationsDelete());
     }
 
     @Override
-    @SuppressWarnings("unchecked")
+    @Deprecated
     public SentenceList<FloorsInfo> getFloorsList() {
-        return new StaticSentence(sessionDB,
+        return new StaticSentence<>(sessionDB,
                 "SELECT ID, NAME FROM floors ORDER BY NAME",
                 null,
-                new SerializerReadClass(FloorsInfo.class));
+                new SerializerReadClass<>(FloorsInfo.class));
     }
 
     @Override
-    @SuppressWarnings("unchecked")
+    @Deprecated
     public SentenceList<FloorsInfo> getFloorTablesList() {
-        return new StaticSentence(sessionDB,
+        return new StaticSentence<>(sessionDB,
                 "SELECT ID, NAME, SEATS FROM places ORDER BY NAME",
                 null,
-                new SerializerReadClass(FloorsInfo.class));
+                new SerializerReadClass<>(FloorsInfo.class));
     }
 
     @Override
@@ -159,8 +160,8 @@ public class DataLogicRestaurant extends BeanFactoryDataSingle implements Restau
                 "floors",
                 new String[]{"ID", "NAME", "IMAGE"},
                 new String[]{"ID", AppLocal.getIntString("label.name"), "IMAGE"},
-                new Datas[]{Datas.STRING, Datas.STRING, Datas.IMAGE},
-                new Formats[]{Formats.STRING, Formats.STRING, Formats.NULL},
+                new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.IMAGE},
+                new Formats<?>[]{Formats.STRING, Formats.STRING, Formats.NULL},
                 new int[]{0},
                 FloorsInfo.getSerializerRead(),
                 FloorsInfo.getSerializerInsert(),
@@ -177,8 +178,8 @@ public class DataLogicRestaurant extends BeanFactoryDataSingle implements Restau
                     AppLocal.getIntString("label.seats"),
                     "X", "Y",
                     AppLocal.getIntString("label.placefloor")},
-                new Datas[]{Datas.STRING, Datas.STRING, Datas.STRING, Datas.INT, Datas.INT, Datas.STRING},
-                new Formats[]{Formats.STRING, Formats.STRING, Formats.STRING, Formats.INT, Formats.INT, Formats.NULL},
+                new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.STRING, Datas.INT, Datas.INT, Datas.STRING},
+                new Formats<?>[]{Formats.STRING, Formats.STRING, Formats.STRING, Formats.INT, Formats.INT, Formats.NULL},
                 new int[]{0},
                 Place.getSerializerRead(),
                 Place.getSerializerInsert(),
@@ -187,6 +188,7 @@ public class DataLogicRestaurant extends BeanFactoryDataSingle implements Restau
     }
 
     @Override
+    @Deprecated
     public SentenceList<Object[]> getReservationsList() {
         return new PreparedSentence<>(sessionDB,
                 "SELECT "
@@ -196,54 +198,60 @@ public class DataLogicRestaurant extends BeanFactoryDataSingle implements Restau
                 + "LEFT OUTER JOIN reservation_customers C ON R.ID = C.ID "
                 + "LEFT OUTER JOIN customers ON C.CUSTOMER = customers.ID "
                 + "WHERE R.DATENEW >= ? AND R.DATENEW < ?",
-                new SerializerWriteBasic(new Datas[]{Datas.TIMESTAMP, Datas.TIMESTAMP}),
+                new SerializerWriteBasic(new Datas<?>[]{Datas.TIMESTAMP, Datas.TIMESTAMP}),
                 new SerializerReadBasic(RESERVATION_DATA));
     }
 
+    @Override
+    @Deprecated
     public SentenceExec getReservationsUpdate() {
         return new SentenceExecTransaction(sessionDB) {
             @Override
             public int execInTransaction(Object[] params) throws BasicException {
-                new PreparedSentence(sessionDB,
+                new PreparedSentence<>(sessionDB,
                         "DELETE FROM reservation_customers WHERE ID = ?",
                         new SerializerWriteBasicExt(RESERVATION_DATA, new int[]{0})).exec(params);
 
                 if (params[3] != null) {
-                    new PreparedSentence(sessionDB,
+                    new PreparedSentence<>(sessionDB,
                             "INSERT INTO reservation_customers (ID, CUSTOMER) VALUES (?, ?)",
                             new SerializerWriteBasicExt(RESERVATION_DATA, new int[]{0, 3})).exec(params);
                 }
-                return new PreparedSentence(sessionDB,
+                return new PreparedSentence<>(sessionDB,
                         "UPDATE reservations SET ID = ?, CREATED = ?, DATENEW = ?, TITLE = ?, CHAIRS = ?, ISDONE = ?, DESCRIPTION = ? WHERE ID = ?",
                         new SerializerWriteBasicExt(RESERVATION_DATA, new int[]{0, 1, 2, 6, 7, 8, 9, 0})).exec(params);
             }
         };
     }
 
+    @Override
+    @Deprecated
     public SentenceExec getReservationsDelete() {
         return new SentenceExecTransaction(sessionDB) {
             @Override
             public int execInTransaction(Object[] params) throws BasicException {
-                new PreparedSentence(sessionDB,
+                new PreparedSentence<>(sessionDB,
                         "DELETE FROM reservation_customers WHERE ID = ?",
                         new SerializerWriteBasicExt(RESERVATION_DATA, new int[]{0})).exec(params);
-                return new PreparedSentence(sessionDB,
+                return new PreparedSentence<>(sessionDB,
                         "DELETE FROM reservations WHERE ID = ?",
                         new SerializerWriteBasicExt(RESERVATION_DATA, new int[]{0})).exec(params);
             }
         };
     }
 
+    @Override
+    @Deprecated
     public SentenceExec getReservationsInsert() {
         return new SentenceExecTransaction(sessionDB) {
             @Override
             public int execInTransaction(Object[] params) throws BasicException {
-                int i = new PreparedSentence(sessionDB,
+                int i = new PreparedSentence<>(sessionDB,
                         "INSERT INTO reservations (ID, CREATED, DATENEW, TITLE, CHAIRS, ISDONE, DESCRIPTION) VALUES (?, ?, ?, ?, ?, ?, ?)",
                         new SerializerWriteBasicExt(RESERVATION_DATA, new int[]{0, 1, 2, 6, 7, 8, 9})).exec(params);
 
                 if (params[3] != null) {
-                    new PreparedSentence(sessionDB,
+                    new PreparedSentence<>(sessionDB,
                             "INSERT INTO reservation_customers (ID, CUSTOMER) VALUES (?, ?)",
                             new SerializerWriteBasicExt(RESERVATION_DATA, new int[]{0, 3})).exec(params);
                 }
@@ -255,9 +263,9 @@ public class DataLogicRestaurant extends BeanFactoryDataSingle implements Restau
     @Override
     public void updatePlaces(UpdatePlacePositionCommand command) throws BasicException {
         Objects.requireNonNull(command, "command must not be null");
-        new StaticSentence(this.sessionDB,
+        new StaticSentence<>(this.sessionDB,
                 "UPDATE PLACES SET X = ?, Y = ? WHERE ID = ?",
-                new SerializerWriteBasic(new Datas[]{Datas.INT, Datas.INT, Datas.STRING}))
+                new SerializerWriteBasic(new Datas<?>[]{Datas.INT, Datas.INT, Datas.STRING}))
                 .exec(new Object[]{command.x(), command.y(), command.id()});
     }
 

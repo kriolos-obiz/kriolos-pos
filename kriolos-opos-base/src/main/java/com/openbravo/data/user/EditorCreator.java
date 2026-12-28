@@ -24,5 +24,5 @@ import com.openbravo.basic.BasicException;
  */
 @FunctionalInterface
 public interface EditorCreator<T> {
-    public T createValue() throws BasicException;
+    T createValue() throws BasicException;
 }

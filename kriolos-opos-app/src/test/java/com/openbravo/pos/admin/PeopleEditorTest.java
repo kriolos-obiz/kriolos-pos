@@ -124,7 +124,7 @@ class PeopleEditorTest {
         PeopleInfo person = new PeopleInfo("p-mgr", "Maria Manager", "pwd456", "role-mgr", true, "CARD88", null);
         view.writeValueEdit(person);
 
-        assertTrue(view.isValid(), "Valid person must pass SwingBinder validation");
+        assertTrue(view.isFormValid(), "Valid person must pass SwingBinder validation");
         assertTrue(view.isDataValid(), "isDataValid() must return true for valid person");
         assertNotNull(view.getBinder(), "SwingBinder instance must be present");
         assertTrue(view.getBinder().getInvalidFields().isEmpty(), "No fields should be marked as invalid");
@@ -147,7 +147,7 @@ class PeopleEditorTest {
         PeopleInfo person = new PeopleInfo("p-invalid", invalidName);
         view.writeValueEdit(person);
 
-        assertFalse(view.isValid(), "Person with missing or blank name must fail validation");
+        assertFalse(view.isFormValid(), "Person with missing or blank name must fail validation");
         assertFalse(view.isDataValid(), "isDataValid() must return false when validation fails");
         assertFalse(view.getBinder().getInvalidFields().isEmpty(), "Name field must be marked as invalid");
         assertTrue(view.getBinder().getInvalidFields().contains(view.getNameField()),

@@ -42,8 +42,8 @@ public class DataLogicAdmin extends BeanFactoryDataSingle implements PeopleServi
                 "people",
                  new String[]{"ID", "NAME", "APPPASSWORD", "ROLE", "VISIBLE", "CARD", "IMAGE"},
                  new String[]{"ID", AppLocal.getIntString("label.peoplename"), AppLocal.getIntString("label.Password"), AppLocal.getIntString("label.role"), AppLocal.getIntString("label.peoplevisible"), AppLocal.getIntString("label.card"), AppLocal.getIntString("label.peopleimage")},
-                 new Datas[]{Datas.STRING, Datas.STRING, Datas.STRING, Datas.STRING, Datas.BOOLEAN, Datas.STRING, Datas.IMAGE},
-                 new Formats[]{Formats.STRING, Formats.STRING, Formats.STRING, Formats.STRING, Formats.BOOLEAN, Formats.STRING, Formats.NULL},
+                 new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.STRING, Datas.STRING, Datas.BOOLEAN, Datas.STRING, Datas.IMAGE},
+                 new Formats<?>[]{Formats.STRING, Formats.STRING, Formats.STRING, Formats.STRING, Formats.BOOLEAN, Formats.STRING, Formats.NULL},
                  new int[]{0},
                  PeopleInfo.getSerializerRead(),
                  PeopleInfo.getSerializerInsert(),
@@ -55,8 +55,8 @@ public class DataLogicAdmin extends BeanFactoryDataSingle implements PeopleServi
                 "roles",
                  new String[]{"ID", "NAME", "PERMISSIONS"},
                  new String[]{"ID", AppLocal.getIntString("label.name"), "PERMISSIONS"},
-                 new Datas[]{Datas.STRING, Datas.STRING, Datas.BYTES},
-                 new Formats[]{Formats.STRING, Formats.STRING, Formats.NULL},
+                 new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.BYTES},
+                 new Formats<?>[]{Formats.STRING, Formats.STRING, Formats.NULL},
                  new int[]{0},
                  RoleInfo.getSerializerRead(),
                  RoleInfo.getSerializerInsert(),
@@ -81,24 +81,27 @@ public class DataLogicAdmin extends BeanFactoryDataSingle implements PeopleServi
     }
             
 
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public final SentenceList<PeopleInfo> getPeopleList() {
         return new StaticSentence(s,
                  "SELECT ID, NAME FROM people ORDER BY NAME",
                  null,
-                 new SerializerReadClass(PeopleInfo.class));
+                 new SerializerReadClass<>(PeopleInfo.class));
     }
     
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public final SentenceList<RoleInfo> getRolesList() {
         return new StaticSentence(s,
                  "SELECT ID, NAME FROM roles ORDER BY NAME",
                  null,
-                 new SerializerReadClass(RoleInfo.class));
+                 new SerializerReadClass<>(RoleInfo.class));
     }
     
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public final SentenceList<ResourceInfo> getResourceList() {
         return new StaticSentence(s,
                  "SELECT ID, NAME, RESTYPE, CONTENT FROM resources ORDER BY NAME",
                  null,
-                 new SerializerReadClass(ResourceInfo.class));
+                 new SerializerReadClass<>(ResourceInfo.class));
     }
 }

@@ -25,11 +25,11 @@ import java.util.List;
  */
 public interface SentenceList<T> {
 
-    public List<T> list() throws BasicException;
+    List<T> list() throws BasicException;
 
-    public List<T> list(Object params) throws BasicException;
+    List<T> list(Object params) throws BasicException;
 
-    public List<T> listPage(int offset, int length) throws BasicException;
+    List<T> listPage(int offset, int length) throws BasicException;
 
-    public List<T> listPage(Object params, int offset, int length) throws BasicException;    
+    List<T> listPage(Object params, int offset, int length) throws BasicException;    
 }

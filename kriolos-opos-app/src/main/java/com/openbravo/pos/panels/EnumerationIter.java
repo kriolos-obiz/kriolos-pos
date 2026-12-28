@@ -24,15 +24,15 @@ import java.util.Iterator;
  *
  * @author adrianromero
  */
-public class EnumerationIter implements Enumeration {
+public class EnumerationIter<T> implements Enumeration<T> {
     
-    private Iterator i;
+    private final Iterator<T> i;
 
     /**
      *
      * @param i
      */
-    public EnumerationIter(Iterator i) {
+    public EnumerationIter(Iterator<T> i) {
         this.i = i;
     }
     @Override
@@ -40,7 +40,7 @@ public class EnumerationIter implements Enumeration {
         return i.hasNext();
     }
     @Override
-    public Object nextElement() {
+    public T nextElement() {
         return i.next();
     } 
 }

@@ -4,10 +4,9 @@ import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.Session;
 import com.openbravo.data.loader.TableDefinition;
 import com.openbravo.data.user.DefaultSaveProvider;
-import java.sql.Statement;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import java.util.Date;
 import java.util.List;
-import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -19,42 +18,13 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author KriolOS
  */
 @DisplayName("Supplier Type-Safe Persistence Pipeline Test Suite")
-class SupplierPipelineTest {
+class SupplierPipelineTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Should execute type-safe CRUD operations for SupplierInfo via TableDefinition and DefaultSaveProvider")
     void shouldExecuteTypeSafeCrudForSuppliers() throws Exception {
-        String dbName = "suppliers_test_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
-        try {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.executeUpdate("CREATE TABLE suppliers ("
-                        + "ID VARCHAR(36) PRIMARY KEY, "
-                        + "SEARCHKEY VARCHAR(255) NOT NULL, "
-                        + "TAXID VARCHAR(255), "
-                        + "NAME VARCHAR(255) NOT NULL, "
-                        + "MAXDEBT DOUBLE, "
-                        + "ADDRESS VARCHAR(255), "
-                        + "ADDRESS2 VARCHAR(255), "
-                        + "POSTAL VARCHAR(255), "
-                        + "CITY VARCHAR(255), "
-                        + "REGION VARCHAR(255), "
-                        + "COUNTRY VARCHAR(255), "
-                        + "FIRSTNAME VARCHAR(255), "
-                        + "LASTNAME VARCHAR(255), "
-                        + "EMAIL VARCHAR(255), "
-                        + "PHONE VARCHAR(255), "
-                        + "PHONE2 VARCHAR(255), "
-                        + "FAX VARCHAR(255), "
-                        + "NOTES VARCHAR(1000), "
-                        + "VISIBLE BOOLEAN NOT NULL, "
-                        + "CURDATE TIMESTAMP, "
-                        + "CURDEBT DOUBLE, "
-                        + "VATID VARCHAR(255))");
-            }
-
-            DataLogicSuppliers dataLogic = new DataLogicSuppliers();
+        Session session = session();
+        DataLogicSuppliers dataLogic = new DataLogicSuppliers();
             dataLogic.init(session);
 
             TableDefinition<SupplierInfo> tableSuppliers = dataLogic.getTableSuppliers();
@@ -132,13 +102,6 @@ class SupplierPipelineTest {
             // 4. Delete
             assertEquals(1, saveProvider.deleteData(supplier));
             assertTrue(tableSuppliers.getListSentence().list().isEmpty());
-
-        } finally {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.execute("SHUTDOWN");
-            } catch (Exception ignored) {
-            }
-        }
     }
 }
 

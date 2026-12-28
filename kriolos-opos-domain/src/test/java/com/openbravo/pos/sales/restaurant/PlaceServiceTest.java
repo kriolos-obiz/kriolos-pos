@@ -17,6 +17,7 @@
 package com.openbravo.pos.sales.restaurant;
 
 import com.openbravo.data.loader.Session;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.sql.PreparedStatement;
@@ -30,7 +31,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("PlaceService Port & PlaceServiceImpl SQL Safety Test Suite")
-class PlaceServiceTest {
+class PlaceServiceTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("MoveCustomerCommand should validate business invariants")
@@ -49,29 +50,11 @@ class PlaceServiceTest {
     }
 
     @Test
-    @DisplayName("PlaceServiceImpl should execute all floor plan queries and state updates safely on HSQLDB")
+    @DisplayName("PlaceServiceImpl should execute all floor plan queries and state updates safely on Liquibase schema")
     void testPlaceServiceOperationsOnDatabase() throws Exception {
-        String dbName = "places_db_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
+        Session session = session();
 
         try (Statement stmt = session.getConnection().createStatement()) {
-            stmt.executeUpdate("CREATE TABLE floors ("
-                    + "ID VARCHAR(255) PRIMARY KEY, "
-                    + "NAME VARCHAR(255) NOT NULL, "
-                    + "IMAGE VARBINARY(1000))");
-
-            stmt.executeUpdate("CREATE TABLE places ("
-                    + "ID VARCHAR(255) PRIMARY KEY, "
-                    + "NAME VARCHAR(255) NOT NULL, "
-                    + "SEATS INT, "
-                    + "X INT, "
-                    + "Y INT, "
-                    + "FLOOR VARCHAR(255), "
-                    + "CUSTOMER VARCHAR(255), "
-                    + "WAITER VARCHAR(255), "
-                    + "TICKETID VARCHAR(255), "
-                    + "TABLEMOVED VARCHAR(10))");
-
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             BufferedImage dummyImg = new BufferedImage(1, 1, BufferedImage.TYPE_INT_RGB);
             ImageIO.write(dummyImg, "png", baos);
@@ -84,9 +67,9 @@ class PlaceServiceTest {
                 pstmt.executeUpdate();
             }
             stmt.executeUpdate("INSERT INTO places (ID, NAME, SEATS, X, Y, FLOOR, CUSTOMER, WAITER, TICKETID, TABLEMOVED) "
-                    + "VALUES ('place-1', 'Table 1', 4, 10, 20, 'floor-1', NULL, NULL, NULL, 'false')");
+                    + "VALUES ('place-1', 'Table 1', '4', 10, 20, 'floor-1', NULL, NULL, NULL, FALSE)");
             stmt.executeUpdate("INSERT INTO places (ID, NAME, SEATS, X, Y, FLOOR, CUSTOMER, WAITER, TICKETID, TABLEMOVED) "
-                    + "VALUES ('place-2', 'Table 2', 2, 50, 60, 'floor-1', NULL, NULL, NULL, 'false')");
+                    + "VALUES ('place-2', 'Table 2', '2', 50, 60, 'floor-1', NULL, NULL, NULL, FALSE)");
         }
 
         PlaceService service = new PlaceServiceImpl(session);

@@ -60,7 +60,7 @@ public class Row {
      *
      * @return
      */
-    public Vectorer getVectorer() {
+    public Vectorer<Object> getVectorer() {
         return new RowVectorer();
     }
     
@@ -76,7 +76,7 @@ public class Row {
      *
      * @return
      */
-    public ListCellRenderer getListCellRenderer() {  
+    public ListCellRenderer<Object> getListCellRenderer() {  
         return new ListCellRendererBasic(new RowRenderString());  
     }
     
@@ -84,8 +84,23 @@ public class Row {
      *
      * @return
      */
-    public ComparatorCreator getComparatorCreator() {
+    public ComparatorCreator<Object> getComparatorCreator() {
         return new RowComparatorCreator();
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static void setFieldValue(DataWrite dp, Datas<?> data, int index, Object value) throws BasicException {
+        ((Datas) data).setValue(dp, index, value);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static String formatFieldValue(com.openbravo.format.Formats<?> format, Object value) {
+        return ((com.openbravo.format.Formats) format).formatValue(value);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static int compareFieldValues(Datas<?> data, Object o1, Object o2) {
+        return ((Datas) data).compare(o1, o2);
     }
 
     /**
@@ -96,12 +111,12 @@ public class Row {
      * @return
      */
     public SentenceExec getExecSentence(Session s, String sql, final int... indexes) {
-        return new PreparedSentence(s, sql, 
+        return new PreparedSentence<>(s, sql, 
             new SerializerWrite<Object[]>() {
                 @Override
                 public void writeValues(DataWrite dp, Object[] obj) throws BasicException {
                     for (int i = 0; i < indexes.length; i++) {
-                        fields[indexes[i]].getData().setValue(dp, i + 1, obj[indexes[i]]);
+                        setFieldValue(dp, fields[indexes[i]].getData(), i + 1, obj[indexes[i]]);
                     }
                 }            
             }
@@ -114,8 +129,8 @@ public class Row {
      * @param t
      * @return
      */
-    public ListProvider getListProvider(Session s, Table t) {
-        return new ListProviderCreator(getListSentence(s, t));        
+    public ListProvider<Object[]> getListProvider(Session s, Table t) {
+        return new ListProviderCreator<>(getListSentence(s, t));        
     }
     
     /**
@@ -124,8 +139,8 @@ public class Row {
      * @param t
      * @return
      */
-    public SaveProvider getSaveProvider(Session s, Table t) {
-        return new DefaultSaveProvider(getUpdateSentence(s, t), getInsertSentence(s, t), getDeleteSentence(s, t));
+    public SaveProvider<Object[]> getSaveProvider(Session s, Table t) {
+        return new DefaultSaveProvider<>(getUpdateSentence(s, t), getInsertSentence(s, t), getDeleteSentence(s, t));
     }
     
     /**
@@ -135,8 +150,8 @@ public class Row {
      * @param sw
      * @return
      */
-    public SentenceList getListSentence(Session s, String sql, SerializerWrite sw) {
-        return new PreparedSentence(s, sql, sw, new RowSerializerRead());
+    public SentenceList<Object[]> getListSentence(Session s, String sql, SerializerWrite<?> sw) {
+        return new PreparedSentence<>(s, sql, sw, new RowSerializerRead());
     }
     
     /**
@@ -146,8 +161,8 @@ public class Row {
      * @param filter
      * @return
      */
-    public ListProvider getListProvider(Session s, String sql, FilterEditorCreator filter) {
-        return new ListProviderCreator(getListSentence(s, sql, filter.getSerializerWrite()), filter);
+    public ListProvider<Object[]> getListProvider(Session s, String sql, FilterEditorCreator filter) {
+        return new ListProviderCreator<>(getListSentence(s, sql, filter.getSerializerWrite()), filter);
     }
     
     /**
@@ -156,7 +171,7 @@ public class Row {
      * @param t
      * @return
      */
-    public SentenceList getListSentence(Session s, Table t) {
+    public SentenceList<Object[]> getListSentence(Session s, Table t) {
         return getListSentence(s, t.getListSQL(), null);
     }
     
@@ -167,12 +182,12 @@ public class Row {
      * @return
      */
     public SentenceExec getInsertSentence(Session s, final Table t) {
-        return new PreparedSentence(s,  t.getInsertSQL(), 
+        return new PreparedSentence<>(s,  t.getInsertSQL(), 
             new SerializerWrite<Object[]>() {
                 @Override
                 public void writeValues(DataWrite dp, Object[] obj) throws BasicException {
                     for (int i = 0; i < t.getColumns().length; i++) {
-                        fields[i].getData().setValue(dp, i + 1, obj[i]);
+                        setFieldValue(dp, fields[i].getData(), i + 1, obj[i]);
                     }           
                 }            
             }
@@ -186,14 +201,14 @@ public class Row {
      * @return
      */
     public SentenceExec getDeleteSentence(Session s, final Table t) {
-        return new PreparedSentence(s,  t.getDeleteSQL(), 
+        return new PreparedSentence<>(s,  t.getDeleteSQL(), 
             new SerializerWrite<Object[]>() {
                 @Override
                 public void writeValues(DataWrite dp, Object[] obj) throws BasicException {
                     int index = 1;
                     for (int i = 0; i < t.getColumns().length; i++) {
                         if (t.getColumns()[i].isPK()) {
-                            fields[i].getData().setValue(dp, index++, obj[i]);
+                            setFieldValue(dp, fields[i].getData(), index++, obj[i]);
                         }
                     }           
                 }            
@@ -208,19 +223,19 @@ public class Row {
      * @return
      */
     public SentenceExec getUpdateSentence(Session s, final Table t) {
-        return new PreparedSentence(s,  t.getUpdateSQL(), 
+        return new PreparedSentence<>(s,  t.getUpdateSQL(), 
             new SerializerWrite<Object[]>() {
                 @Override
                 public void writeValues(DataWrite dp, Object[] obj) throws BasicException {
                     int index = 1;
                     for (int i = 0; i < t.getColumns().length; i++) {
                         if (!t.getColumns()[i].isPK()) {
-                            fields[i].getData().setValue(dp, index++, obj[i]);
+                            setFieldValue(dp, fields[i].getData(), index++, obj[i]);
                         }
                     }   
                     for (int i = 0; i < t.getColumns().length; i++) {
                         if (t.getColumns()[i].isPK()) {
-                            fields[i].getData().setValue(dp, index++, obj[i]);
+                            setFieldValue(dp, fields[i].getData(), index++, obj[i]);
                         }
                     }                         
                 }            
@@ -232,8 +247,8 @@ public class Row {
      *
      * @return
      */
-    public Datas[] getDatas() {
-        Datas[] d = new Datas[fields.length];
+    public Datas<?>[] getDatas() {
+        Datas<?>[] d = new Datas<?>[fields.length];
         for (int i = 0; i < fields.length; i++) {
             d[i] = fields[i].getData();
         }
@@ -244,13 +259,13 @@ public class Row {
      *
      * @return
      */
-    public SerializerRead getSerializerRead() {
+    public SerializerRead<Object[]> getSerializerRead() {
         return new RowSerializerRead();
     }
     
-    private class RowSerializerRead implements SerializerRead {
+    private class RowSerializerRead implements SerializerRead<Object[]> {
         @Override
-        public Object readValues(DataRead dr) throws BasicException {             
+        public Object[] readValues(DataRead dr) throws BasicException {             
             Object[] m_values = new Object[fields.length];
             for (int i = 0; i < fields.length; i++) {
                 m_values[i] = fields[i].getData().getValue(dr, i + 1);
@@ -259,7 +274,7 @@ public class Row {
         }
     }  
     
-    private class RowVectorer implements Vectorer {
+    private class RowVectorer implements Vectorer<Object> {
         @Override
         public String[] getHeaders() throws BasicException {
 // JG Aug 2013 use Diamon Inference
@@ -278,7 +293,7 @@ public class Row {
             List<String> l = new ArrayList<>();
             for (int i = 0; i < fields.length; i++) {
                 if (fields[i].isSearchable()) {
-                    l.add(fields[i].getFormat().formatValue(values[i]));
+                    l.add(formatFieldValue(fields[i].getFormat(), values[i]));
                 }
             }
             return l.toArray(new String[l.size()]);
@@ -295,14 +310,14 @@ public class Row {
                     if (s.length() > 0) {
                         s.append(" - ");
                     }
-                    s.append(fields[i].getFormat().formatValue(values[i]));
+                    s.append(formatFieldValue(fields[i].getFormat(), values[i]));
                 }
             }
             return s.toString();
         }
     }
     
-    private class RowComparatorCreator implements ComparatorCreator {
+    private class RowComparatorCreator implements ComparatorCreator<Object> {
         
         private List<Integer> comparablefields = new ArrayList<>();
         
@@ -324,8 +339,8 @@ public class Row {
         }   
         
         @Override
-        public Comparator createComparator(final int[] orderby) {
-            return new Comparator() {
+        public Comparator<Object> createComparator(final int[] orderby) {
+            return new Comparator<Object>() {
                 @Override
                 public int compare(Object o1, Object o2) {
                     if (o1 == null) {
@@ -340,7 +355,8 @@ public class Row {
                         Object[] ao1 = (Object[]) o1;
                         Object[] ao2 = (Object[]) o2;
                         for (int i = 0; i < orderby.length; i++) {
-                            int result = fields[comparablefields.get(orderby[i])].getData().compare(
+                            int result = compareFieldValues(
+                                    fields[comparablefields.get(orderby[i])].getData(),
                                     ao1[comparablefields.get(orderby[i])], 
                                     ao2[comparablefields.get(orderby[i])]);
                             if (result != 0) {

@@ -34,12 +34,15 @@ import java.util.Date;
 public class DataLogicPayments extends BeanFactoryDataSingle implements TreasuryService {
 
     private Session sessionDB;
-    protected Datas[] paymenttabledatas;
+    protected Datas<?>[] paymenttabledatas;
+
+    public DataLogicPayments() {
+    }
 
     @Override
     public void init(Session sessionDB) {
         this.sessionDB = sessionDB;
-        this.paymenttabledatas = new Datas[]{
+        this.paymenttabledatas = new Datas<?>[]{
             Datas.STRING, Datas.STRING, Datas.TIMESTAMP,
             Datas.STRING, Datas.STRING, Datas.DOUBLE,
             Datas.STRING
@@ -50,13 +53,13 @@ public class DataLogicPayments extends BeanFactoryDataSingle implements Treasury
         return new SentenceExecTransaction(sessionDB) {
             @Override
             public int execInTransaction(Object[] params) throws BasicException {
-                new PreparedSentence(sessionDB,
+                new PreparedSentence<>(sessionDB,
                         "INSERT INTO receipts (ID, MONEY, DATENEW) "
                         + "VALUES (?, ?, ?)",
                         new SerializerWriteBasicExt(paymenttabledatas,
                                 new int[]{0, 1, 2}))
                         .exec(params);
-                return new PreparedSentence(sessionDB,
+                return new PreparedSentence<>(sessionDB,
                         "INSERT INTO payments (ID, RECEIPT, PAYMENT, TOTAL, NOTES) "
                         + "VALUES (?, ?, ?, ?, ?)",
                         new SerializerWriteBasicExt(paymenttabledatas,
@@ -65,6 +68,7 @@ public class DataLogicPayments extends BeanFactoryDataSingle implements Treasury
             }
 
             @Override
+            @SuppressWarnings("deprecation")
             public int execInTransaction(Object params) throws BasicException {
                 if (params instanceof PaymentMovement movement) {
                     recordPaymentMovement(movement);
@@ -79,11 +83,11 @@ public class DataLogicPayments extends BeanFactoryDataSingle implements Treasury
         return new SentenceExecTransaction(sessionDB) {
             @Override
             public int execInTransaction(Object[] params) throws BasicException {
-                new PreparedSentence(sessionDB,
+                new PreparedSentence<>(sessionDB,
                         "DELETE FROM payments WHERE ID = ?",
                         new SerializerWriteBasicExt(paymenttabledatas, new int[]{3}))
                         .exec(params);
-                return new PreparedSentence(sessionDB,
+                return new PreparedSentence<>(sessionDB,
                         "DELETE FROM receipts WHERE ID = ?",
                         new SerializerWriteBasicExt(paymenttabledatas, new int[]{0}))
                         .exec(params);
@@ -101,6 +105,7 @@ public class DataLogicPayments extends BeanFactoryDataSingle implements Treasury
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public void recordPaymentMovement(RecordPaymentMovementCommand command) throws BasicException {
         if (command == null) {
             return;
@@ -117,6 +122,7 @@ public class DataLogicPayments extends BeanFactoryDataSingle implements Treasury
     }
 
     @Override
+    @Deprecated
     public void recordPaymentMovement(PaymentMovement movement) throws BasicException {
         if (movement == null) {
             return;
@@ -124,11 +130,11 @@ public class DataLogicPayments extends BeanFactoryDataSingle implements Treasury
         new Transaction<Integer>(sessionDB) {
             @Override
             public Integer transact() throws BasicException {
-                new PreparedSentence(sessionDB,
+                new PreparedSentence<>(sessionDB,
                         "INSERT INTO receipts (ID, MONEY, DATENEW) VALUES (?, ?, ?)",
                         PaymentMovement.getSerializerReceiptInsert())
                         .exec(movement);
-                return new PreparedSentence(sessionDB,
+                return new PreparedSentence<>(sessionDB,
                         "INSERT INTO payments (ID, RECEIPT, PAYMENT, TOTAL, NOTES) VALUES (?, ?, ?, ?, ?)",
                         PaymentMovement.getSerializerPaymentInsert())
                         .exec(movement);
@@ -174,11 +180,11 @@ public class DataLogicPayments extends BeanFactoryDataSingle implements Treasury
         new Transaction<Integer>(sessionDB) {
             @Override
             public Integer transact() throws BasicException {
-                new PreparedSentence(sessionDB,
+                new PreparedSentence<>(sessionDB,
                         "DELETE FROM payments WHERE ID = ?",
                         PaymentMovement.getSerializerPaymentDelete())
                         .exec(movement);
-                return new PreparedSentence(sessionDB,
+                return new PreparedSentence<>(sessionDB,
                         "DELETE FROM receipts WHERE ID = ?",
                         PaymentMovement.getSerializerReceiptDelete())
                         .exec(movement);
@@ -201,6 +207,7 @@ public class DataLogicPayments extends BeanFactoryDataSingle implements Treasury
             }
 
             @Override
+            @SuppressWarnings("deprecation")
             public int insertData(PaymentMovement value) throws BasicException {
                 recordPaymentMovement(value);
                 return 1;

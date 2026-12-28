@@ -26,8 +26,12 @@ public class JEditorDoublePositive extends JEditorDouble {
 
     private static final long serialVersionUID = 1L;
 
+    public JEditorDoublePositive() {
+        super();
+    }
+
     @Override
-    protected Formats getFormat() {
+    protected Formats<Double> getFormat() {
         return Formats.DOUBLE;
     }
 

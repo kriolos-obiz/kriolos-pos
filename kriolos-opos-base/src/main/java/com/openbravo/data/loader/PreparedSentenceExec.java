@@ -35,18 +35,18 @@ public class PreparedSentenceExec<W extends Object, T> extends JDBCBaseSentence<
 
     private final String sql;
     //private PrepareStatementWriter preBuilder;
-    private final SerializerWrite serwrite;
+    private final SerializerWrite<?> serwrite;
     private final SerializerRead<T> serread;
     private PreparedStatement preparedStatement;
 
-    public PreparedSentenceExec(Session session, String sqlSentence, Datas[] param, int[] index) {
+    public PreparedSentenceExec(Session session, String sqlSentence, Datas<?>[] param, int[] index) {
         super(session);
         this.sql = sqlSentence;
         serwrite = new SerializerWriteBasicExt(param, index);
         serread = null;
     }
 
-    public PreparedSentenceExec(Session session, String sqlSentence, SerializerWrite serwrite) {
+    public PreparedSentenceExec(Session session, String sqlSentence, SerializerWrite<?> serwrite) {
         super(session);
         this.sql = sqlSentence;
         //this.preBuilder = new PrepareStatementWriter(param, index);
@@ -54,7 +54,7 @@ public class PreparedSentenceExec<W extends Object, T> extends JDBCBaseSentence<
         serread = null;
     }
 
-    public PreparedSentenceExec(Session session, String sqlSentence, SerializerWrite serwrite, SerializerRead<T> serread) {
+    public PreparedSentenceExec(Session session, String sqlSentence, SerializerWrite<?> serwrite, SerializerRead<T> serread) {
         super(session);
         this.sql = sqlSentence;
         //this.preBuilder = new PrepareStatementWriter(param, index);
@@ -68,77 +68,6 @@ public class PreparedSentenceExec<W extends Object, T> extends JDBCBaseSentence<
         //this.preBuilder = new PrepareStatementWriter(param, index);
         this.serwrite = null;
         this.serread = serread;
-    }
-
-    /**
-     *
-     * @return @throws BasicException
-     */
-    private int exec1() throws BasicException {
-        int rowsAffected = 0;
-        try (PreparedStatement preparedStatement = session.getConnection().prepareStatement(sql)) {
-            rowsAffected = preparedStatement.executeUpdate();
-        } catch (SQLException sqlex) {
-            LOGGER.log(System.Logger.Level.WARNING, "Exception while execute SQL: " + sql, sqlex);
-            throw new BasicException(sqlex);
-        } catch (Exception ex) {
-            LOGGER.log(System.Logger.Level.WARNING, "Exception while execute SQL: " + sql, ex);
-            throw new BasicException(ex);
-        }
-
-        return rowsAffected;
-    }
-
-    /**
-     *
-     * @param param
-     * @return
-     * @throws BasicException
-     */
-    private int exec2(Object param) throws BasicException {
-        int rowsAffected = 0;
-
-        if (param instanceof Object[]) {
-            rowsAffected = exec((Object[]) param);
-        } else {
-            try (PreparedStatement preparedStatement = session.getConnection().prepareStatement(sql)) {
-                //preBuilder.prepare(preparedStatement, param);
-                if (serwrite != null) {
-                    serwrite.writeValues(new PreparedSentenceDataWrite(preparedStatement), param);
-                }
-
-                rowsAffected = preparedStatement.executeUpdate();
-                preparedStatement.getConnection().commit();
-            } catch (SQLException sqlex) {
-                LOGGER.log(System.Logger.Level.WARNING, "Exception while execute SQL: " + sql, sqlex);
-                throw new BasicException(sqlex);
-            }
-        }
-
-        return rowsAffected;
-    }
-
-    /**
-     *
-     * @param params
-     * @return
-     * @throws BasicException
-     */
-    private int exec(Object[] params) throws BasicException {
-        int rowsAffected = 0;
-
-        LOGGER.log(System.Logger.Level.INFO, "SQL: " + sql);
-        try (PreparedStatement preparedStatement = session.getConnection().prepareStatement(sql)) {
-            if (serwrite != null) {
-                serwrite.writeValues(new PreparedSentenceDataWrite(preparedStatement), params);
-            }
-            rowsAffected = preparedStatement.executeUpdate();
-        } catch (SQLException sqlex) {
-            LOGGER.log(System.Logger.Level.WARNING, "Exception while execute SQL: " + sql, sqlex);
-            throw new BasicException(sqlex);
-        }
-
-        return rowsAffected;
     }
 
     @Override
@@ -179,13 +108,14 @@ public class PreparedSentenceExec<W extends Object, T> extends JDBCBaseSentence<
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public DataResultSet<T> openExec(Object params) throws BasicException {
         DataResultSet<T> result;
         LOGGER.log(System.Logger.Level.INFO, "SQL: " + sql);
         try {
             preparedStatement = session.getConnection().prepareStatement(sql);
             if (serwrite != null) {
-                serwrite.writeValues(new PreparedSentenceDataWrite(preparedStatement), params);
+                ((SerializerWrite<Object>) serwrite).writeValues(new PreparedSentenceDataWrite(preparedStatement), params);
             }
             if (preparedStatement.execute()) {
                 result = new JDBCDataResultSet<>(preparedStatement.getResultSet(), serread);
@@ -207,10 +137,10 @@ public class PreparedSentenceExec<W extends Object, T> extends JDBCBaseSentence<
 
     private final static class PrepareStatementWriter {
 
-        private final Datas[] paramsDataType;
+        private final Datas<?>[] paramsDataType;
         private final int[] paramValueIndex;
 
-        public PrepareStatementWriter(Datas[] paramsDataType, int[] paramValueIndex) {
+        public PrepareStatementWriter(Datas<?>[] paramsDataType, int[] paramValueIndex) {
 
             this.paramsDataType = paramsDataType;
             this.paramValueIndex = paramValueIndex;
@@ -219,7 +149,7 @@ public class PreparedSentenceExec<W extends Object, T> extends JDBCBaseSentence<
         public void prepare(PreparedStatement preparedStatement, Object param) throws SQLException {
             int posi = 0;
             int pindex = paramValueIndex[posi];
-            Datas da = paramsDataType[pindex];
+            Datas<?> da = paramsDataType[pindex];
             int paramPosi = posi + 1;
             int parameterCount = preparedStatement.getParameterMetaData().getParameterCount();
 
@@ -232,14 +162,13 @@ public class PreparedSentenceExec<W extends Object, T> extends JDBCBaseSentence<
             int parameterCount = preparedStatement.getParameterMetaData().getParameterCount();
             LOGGER.log(System.Logger.Level.WARNING, "Prepare statement has params total: " + parameterCount);
             if (paramsSize != parameterCount) {
-                //TODO MUST COMPARE PARAMETER AND THROW EXCEPTION
-                //throw new BasicException("SQL statement missing paramters: ");
+                LOGGER.log(System.Logger.Level.WARNING, "SQL statement parameter mismatch: expected {0}, provided {1}", parameterCount, paramsSize);
             }
             for (int posi = 0; posi < parameterCount; posi++) {
 
                 int pindex = paramValueIndex[posi];
 
-                Datas da = paramsDataType[pindex];
+                Datas<?> da = paramsDataType[pindex];
                 Object obj = params[pindex];
 
                 int paramPosi = posi + 1;
@@ -250,7 +179,7 @@ public class PreparedSentenceExec<W extends Object, T> extends JDBCBaseSentence<
             LOGGER.log(System.Logger.Level.INFO, "PreparedStatement parameterCount" + parameterCount + "; SQL:" + logSql);
         }
 
-        public static void preparedStatement(PreparedStatement preparedStatement, Datas da, Object obj, int paramPosi)
+        public static void preparedStatement(PreparedStatement preparedStatement, Datas<?> da, Object obj, int paramPosi)
                 throws SQLException {
 
             LOGGER.log(System.Logger.Level.DEBUG, "PreparedStatement :: VARIBLES{ "

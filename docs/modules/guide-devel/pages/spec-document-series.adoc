@@ -235,3 +235,23 @@ t.execute();
 ====
 The series increment and the ticket insert **MUST commit in the same physical database transaction**. If ticket saving fails or rolls back, the series allocation is rolled back simultaneously, strictly maintaining the legal gapless invariant!
 ====
+
+
+'''
+
+== 8. Implementation Summary (`v5.2.0` — `KP-223` to `KP-226`)
+
+The Document Number Series engine has been implemented across `kriolos-opos-db-migration`, `kriolos-opos-domain`, and `kriolos-opos-app`:
+
+* **Liquibase Schema (`db-changelog-v5_2_0.xml`, `KP-223`)**:
+** `doc_series`: Uses cross-DB-safe non-null sentinel defaults (`company_id='DEFAULT'`, `store_id='ALL'`, `terminal_id='ALL'`), `locale_code`, `registration_status` (`NOT_REQUIRED`, `PENDING_REGISTRATION`, `REGISTERED`, `FAILED`, `CANCELLED`), `fiscal_certification_code`, `reset_policy` (`NEVER`, `DAILY`, `MONTHLY`, `YEARLY`), and `active BOOLEAN NOT NULL DEFAULT TRUE`.
+** `ticket_references`: Links finalized invoices (`sale.invoice`, `sale.simplified`, `sale.invoice_receipt`) and credit/debit notes to one or more originating documents (`sale.ticket_preview` / *Consulta de Mesa* `CM` or generic `TP`, `sale.proforma`, or parent invoices) via `relation_type` (`ORIGINATING_DOC`, `CREDIT_FOR`, `DEBIT_FOR`, `SPLIT_FROM`).
+* **Domain Engine & Pluggable SPIs (`com.openbravo.pos.docseries`, `KP-224`)**:
+** 17 standard `DocumentType` values (including `sale.ticket_preview`, `sale.invoice_receipt`, `sale.delivery_note`, `treasury.z_closure`), immutable Command Pattern records (`CreateDocumentSeriesCommand`, `UpdateDocumentSeriesCommand`, `SetDocumentSeriesActiveCommand`, `RegisterDocumentSeriesCommand`, `AllocateDocumentNumberCommand`, `BootstrapLocaleSeriesCommand`), and `DocumentSeriesFormatter`.
+** `DocumentSeriesPresetProvider` SPI + `BuiltInDocumentSeriesPresets` (`pt-PT` Portugal AT/SAF-T, `pt-CV` Cabo Verde DNRE/e-Fatura, and `default`) discoverable via `ServiceLoader`.
+** `FiscalSeriesRegistrationPort` SPI for external tax authority web-service registration (AT `SeriesWS`/ATCUD, DNRE/LED) plus manual portal registration fallback (`registerManually`).
+** Post-use structural immutability lock (`current_index > 0` blocks structural edits & delete) and one-step `deactivate(seriesId)` / `activate(seriesId)`.
+* **ACID Checkout Integration (`DataLogicSales`, `KP-225`)**:
+** `DataLogicSales.saveTicket(...)` atomically allocates `doc_series_id`, `doc_type`, and `doc_number` inside the checkout `Transaction` before `TicketSnapshotFactory` and `ticketsecurity` hashing, persists `ticket_references`, skips stock movements for `TicketInfo.RECEIPT_PREVIEW`, enforces idempotency when `docNumber` is pre-assigned, and gracefully falls back to legacy `ticketnum` when no series is configured.
+* **Administration UI (`DocumentSeriesPanel`, `KP-226`)**:
+** Registered under `Menu.Maintenance` → `Menu.DocumentSeries` (`kriolos:admin:doc-series:panel`) with live next-number preview, one-click locale bootstrapping (`pt-PT`, `pt-CV`, `default`), fiscal validation code registration, one-click `active = false` deactivation, and automatic UI locking of structural fields once a series is used.

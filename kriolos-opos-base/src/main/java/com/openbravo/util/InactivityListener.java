@@ -49,7 +49,6 @@ public class InactivityListener implements ActionListener, AWTEventListener {
      */
     public final static long USER_EVENTS = KEY_EVENTS + MOUSE_EVENTS;
     private Action action;
-    private int interval;
     private long eventMask;
     private Timer timer = new Timer(0, this);
 

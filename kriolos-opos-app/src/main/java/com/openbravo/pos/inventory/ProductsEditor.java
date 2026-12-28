@@ -65,16 +65,17 @@ import javax.swing.filechooser.FileNameExtensionFilter;
  *
  * @author Jack Gerrard
  */
-public final class ProductsEditor extends javax.swing.JPanel implements EditorRecord {
+@SuppressWarnings({"deprecation", "removal"})
+public final class ProductsEditor extends javax.swing.JPanel implements EditorRecord<Object> {
 
     private static final Logger LOGGER = Logger.getLogger(ProductsEditor.class.getName());
     private static final long serialVersionUID = 1L;
 
-    private ComboBoxValModel m_CategoryModel;
-    private ComboBoxValModel taxcatmodel;
-    private ComboBoxValModel attmodel;
-    private ComboBoxValModel m_SuppliersModel;
-    private ComboBoxValModel m_UomModel;
+    private ComboBoxValModel<Object> m_CategoryModel;
+    private ComboBoxValModel<Object> taxcatmodel;
+    private ComboBoxValModel<Object> attmodel;
+    private ComboBoxValModel<Object> m_SuppliersModel;
+    private ComboBoxValModel<Object> m_UomModel;
 
     private String productId;
     private Double prodPricesell;
@@ -120,11 +121,11 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
 
         initComponents();
         
-        m_CategoryModel = new ComboBoxValModel();
-        taxcatmodel = new ComboBoxValModel();
-        attmodel = new ComboBoxValModel();
-        m_SuppliersModel = new ComboBoxValModel();
-        m_UomModel = new ComboBoxValModel();
+        m_CategoryModel = new ComboBoxValModel<>();
+        taxcatmodel = new ComboBoxValModel<>();
+        attmodel = new ComboBoxValModel<>();
+        m_SuppliersModel = new ComboBoxValModel<>();
+        m_UomModel = new ComboBoxValModel<>();
 
 // Tab General        
         m_jRef.getDocument().addDocumentListener(dirty);
@@ -284,23 +285,21 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
 
         taxeslogic = new TaxesLogic(taxService.getTaxListAll());
 
-        m_CategoryModel = new ComboBoxValModel(catalogService.getCategoriesListAll());
+        m_CategoryModel = new ComboBoxValModel<>(catalogService.getCategoriesListAll());
         m_jCategory.setModel(m_CategoryModel);
   
-        taxcatmodel = new ComboBoxValModel(taxService.getTaxCategoriesListAll());
+        taxcatmodel = new ComboBoxValModel<>(taxService.getTaxCategoriesListAll());
         m_jTax.setModel(taxcatmodel);
 
-        attmodel = new ComboBoxValModel(catalogService.getAttributeSetListAll());
+        attmodel = new ComboBoxValModel<>(catalogService.getAttributeSetListAll());
         attmodel.add(0, null);
         m_jAtt.setModel(attmodel);
 
-        m_SuppliersModel = new ComboBoxValModel(dlSuppliers.getSupplierListAll());
+        m_SuppliersModel = new ComboBoxValModel<>(dlSuppliers.getSupplierListAll());
         m_jSupplier.setModel(m_SuppliersModel);
 
-        m_UomModel = new ComboBoxValModel(catalogService.getUomListAll());
+        m_UomModel = new ComboBoxValModel<>(catalogService.getUomListAll());
         m_jUom.setModel(m_UomModel);
-
-        String pId = null;
     }
 
     /**
@@ -524,7 +523,7 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
      *
      * @return true if valid, false otherwise
      */
-    public boolean isValid() {
+    public boolean isFormValid() {
         return binder == null || binder.isValid();
     }
 
@@ -694,24 +693,24 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         m_jstockvolume.setText(Formats.DOUBLE.formatValue((Double) myprod[11]));
 //  JG 3 feb 16 speedup   m_jImage.setImage((BufferedImage) myprod[12]); 
         m_jImage.setImage(findImage(productId));
-        m_jCOM.setSelected(((Boolean) myprod[13]));
-        m_jScale.setSelected(((Boolean) myprod[14]));
-        m_jConstant.setSelected(((Boolean) myprod[15]));
-        m_jPrintKB.setSelected(((Boolean) myprod[16]));
-        m_jSendStatus.setSelected(((Boolean) myprod[17]));
-        m_jService.setSelected(((Boolean) myprod[18]));
+        m_jCOM.setSelected((Boolean) myprod[13]);
+        m_jScale.setSelected((Boolean) myprod[14]);
+        m_jConstant.setSelected((Boolean) myprod[15]);
+        m_jPrintKB.setSelected((Boolean) myprod[16]);
+        m_jSendStatus.setSelected((Boolean) myprod[17]);
+        m_jService.setSelected((Boolean) myprod[18]);
         txtAttributes.setText(Formats.BYTEA.formatValue((byte[]) myprod[19]));
         m_jDisplay.setText(Formats.STRING.formatValue((String) myprod[20]));
-        m_jVprice.setSelected(((Boolean) myprod[21]));
-        m_jVerpatrib.setSelected(((Boolean) myprod[22]));
+        m_jVprice.setSelected((Boolean) myprod[21]);
+        m_jVerpatrib.setSelected((Boolean) myprod[22]);
         m_jTextTip.setText(Formats.STRING.formatValue((String) myprod[23]));
-        m_jCheckWarrantyReceipt.setSelected(((Boolean) myprod[24]));
+        m_jCheckWarrantyReceipt.setSelected((Boolean) myprod[24]);
         m_jStockUnits.setText(Formats.DOUBLE.formatValue((Double) myprod[25]));
         m_jPrintTo.setSelectedItem(myprod[26]);
         m_SuppliersModel.setSelectedKey(myprod[27]);
         m_UomModel.setSelectedKey(myprod[28]);
         m_jdate.setText(Formats.TIMESTAMP.formatValue((Date) myprod[29]));
-        m_jInCatalog.setSelected(((Boolean) myprod[30]));
+        m_jInCatalog.setSelected((Boolean) myprod[30]);
         m_jCatalogOrder.setText(Formats.INT.formatValue((Integer) myprod[31]));
     }
 
@@ -849,6 +848,7 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
     }
 
     class StockTableModel extends AbstractTableModel {
+        private static final long serialVersionUID = 1L;
 
         String loc = AppLocal.getIntString("label.tblProdHeaderCol1");
         String qty = AppLocal.getIntString("label.tblProdHeaderCol2");
@@ -898,13 +898,9 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         }
     }
 
-    private void selectorBackgroundColor() {
-        bckgColor = JColorChooser.showDialog(this, "", Color.WHITE);
-    }
-
     private void setDisplay(int btn) {
 
-        String htmlString = (m_jDisplay.getText());
+        String htmlString = m_jDisplay.getText();
 
         switch (btn) {
             case 1:
@@ -938,7 +934,7 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
                 FileFilter imageFilter = new FileNameExtensionFilter(
                         "Image files", ImageIO.getReaderFileSuffixes());
                 fc.setFileFilter(imageFilter);
-                int returnValue = fc.showOpenDialog(null);
+                fc.showOpenDialog(null);
                 File selectedFile = fc.getSelectedFile();
                 if (selectedFile != null) {
                     m_jDisplay.insert("<img src=file:" + selectedFile.getAbsolutePath() + ">",
@@ -1236,16 +1232,16 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         m_jRef = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
         m_jCode = new javax.swing.JTextField();
-        m_jCodetype = new javax.swing.JComboBox();
+        m_jCodetype = new javax.swing.JComboBox<>();
         jLabel2 = new javax.swing.JLabel();
         m_jName = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
-        m_jCategory = new javax.swing.JComboBox();
+        m_jCategory = new javax.swing.JComboBox<>();
         jLabel13 = new javax.swing.JLabel();
-        m_jAtt = new javax.swing.JComboBox();
+        m_jAtt = new javax.swing.JComboBox<>();
         m_jVerpatrib = new javax.swing.JCheckBox();
         jLabel17 = new javax.swing.JLabel();
-        m_jSupplier = new javax.swing.JComboBox();
+        m_jSupplier = new javax.swing.JComboBox<>();
         jBtnSupplier = new javax.swing.JButton();
         m_jTitle = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
@@ -1255,7 +1251,7 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         jLabel14 = new javax.swing.JLabel();
         m_jConstant = new javax.swing.JCheckBox();
         webLabel1 = new javax.swing.JLabel();
-        m_jPrintTo = new javax.swing.JComboBox();
+        m_jPrintTo = new javax.swing.JComboBox<>();
         m_jSendStatus = new javax.swing.JCheckBox();
         m_jPrintKB = new javax.swing.JCheckBox();
         pricePanel = new javax.swing.JPanel();
@@ -1265,9 +1261,9 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         m_jGrossProfit = new javax.swing.JTextField();
         jLabel22 = new javax.swing.JLabel();
         jLabel26 = new javax.swing.JLabel();
-        m_jUom = new javax.swing.JComboBox();
+        m_jUom = new javax.swing.JComboBox<>();
         jLabel7 = new javax.swing.JLabel();
-        m_jTax = new javax.swing.JComboBox();
+        m_jTax = new javax.swing.JComboBox<>();
         jLabel16 = new javax.swing.JLabel();
         m_jPriceSellTax = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
@@ -1346,7 +1342,7 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         m_jRef.setPreferredSize(new java.awt.Dimension(150, 30));
         m_jRef.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusLost(java.awt.event.FocusEvent evt) {
-                m_jRefFocusLost(evt);
+                m_jRefFocusLost();
             }
         });
 
@@ -1358,12 +1354,12 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         m_jCode.setPreferredSize(new java.awt.Dimension(125, 30));
         m_jCode.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusLost(java.awt.event.FocusEvent evt) {
-                m_jCodeFocusLost(evt);
+                m_jCodeFocusLost();
             }
         });
 
         m_jCodetype.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        m_jCodetype.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "EAN-13", "EAN-8", "CODE128", "Upc-A", "Upc-E" }));
+        m_jCodetype.setModel(new javax.swing.DefaultComboBoxModel<Object>(new String[] { "EAN-13", "EAN-8", "CODE128", "Upc-A", "Upc-E" }));
         m_jCodetype.setPreferredSize(new java.awt.Dimension(80, 30));
 
         jLabel2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
@@ -1374,7 +1370,7 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         m_jName.setPreferredSize(new java.awt.Dimension(450, 30));
         m_jName.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusLost(java.awt.event.FocusEvent evt) {
-                m_jNameFocusLost(evt);
+                m_jNameFocusLost();
             }
         });
 
@@ -1396,9 +1392,9 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         m_jVerpatrib.setText(bundle.getString("label.mandatory")); // NOI18N
         m_jVerpatrib.setHorizontalTextPosition(javax.swing.SwingConstants.LEADING);
         m_jVerpatrib.setPreferredSize(new java.awt.Dimension(49, 30));
-        m_jVerpatrib.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                none(evt);
+        m_jVerpatrib.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                none();
             }
         });
 
@@ -1412,14 +1408,14 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         jBtnSupplier.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         jBtnSupplier.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/customer_add_sml.png"))); // NOI18N
         jBtnSupplier.setText(bundle.getString("label.supplier")); // NOI18N
-        jBtnSupplier.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBtnSupplierActionPerformed(evt);
+        jBtnSupplier.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                jBtnSupplierActionPerformed();
             }
         });
 
         m_jTitle.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        m_jTitle.setForeground(new java.awt.Color(102, 102, 102));
+        m_jTitle.setForeground(new Color(102, 102, 102));
         m_jTitle.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         m_jTitle.setText("...");
         m_jTitle.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
@@ -1435,9 +1431,9 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         m_jInCatalog.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
         m_jInCatalog.setSelected(true);
         m_jInCatalog.setPreferredSize(new java.awt.Dimension(30, 30));
-        m_jInCatalog.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jInCatalogActionPerformed(evt);
+        m_jInCatalog.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                m_jInCatalogActionPerformed();
             }
         });
 
@@ -1463,7 +1459,7 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         webLabel1.setPreferredSize(new java.awt.Dimension(130, 30));
 
         m_jPrintTo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        m_jPrintTo.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "0", "1", "2", "3", "4", "5", "6" }));
+        m_jPrintTo.setModel(new javax.swing.DefaultComboBoxModel<Object>(new String[] { "0", "1", "2", "3", "4", "5", "6" }));
         m_jPrintTo.setPreferredSize(new java.awt.Dimension(50, 30));
 
         m_jSendStatus.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
@@ -1616,12 +1612,12 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
 
         m_jGrossProfit.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         m_jGrossProfit.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
-        m_jGrossProfit.setDisabledTextColor(new java.awt.Color(0, 0, 0));
+        m_jGrossProfit.setDisabledTextColor(new Color(0, 0, 0));
         m_jGrossProfit.setEnabled(false);
         m_jGrossProfit.setPreferredSize(new java.awt.Dimension(110, 30));
-        m_jGrossProfit.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jGrossProfitActionPerformed(evt);
+        m_jGrossProfit.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                m_jGrossProfitActionPerformed();
             }
         });
 
@@ -1808,9 +1804,9 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         jBtnShowTrans.setText(bundle.getString("button.ProductStock")); // NOI18N
         jBtnShowTrans.setToolTipText("");
         jBtnShowTrans.setPreferredSize(new java.awt.Dimension(140, 25));
-        jBtnShowTrans.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBtnShowTransActionPerformed(evt);
+        jBtnShowTrans.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                jBtnShowTransActionPerformed();
             }
         });
 
@@ -1847,9 +1843,9 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
 
         m_jbtndate.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/date.png"))); // NOI18N
         m_jbtndate.setToolTipText("Open Calendar");
-        m_jbtndate.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jbtndateActionPerformed(evt);
+        m_jbtndate.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                m_jbtndateActionPerformed();
             }
         });
 
@@ -1984,9 +1980,9 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         jBtnXml.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jBtnXml.setText(bundle.getString("button.injectxml")); // NOI18N
         jBtnXml.setToolTipText(bundle.getString("tooltip.xmlheader")); // NOI18N
-        jBtnXml.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBtnXmlActionPerformed(evt);
+        jBtnXml.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                jBtnXmlActionPerformed();
             }
         });
         jPanel3.add(jBtnXml, java.awt.BorderLayout.PAGE_START);
@@ -2040,9 +2036,9 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         jButtonHTML.setMaximumSize(new java.awt.Dimension(96, 72));
         jButtonHTML.setMinimumSize(new java.awt.Dimension(96, 72));
         jButtonHTML.setPreferredSize(new java.awt.Dimension(96, 72));
-        jButtonHTML.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButtonHTMLActionPerformed(evt);
+        jButtonHTML.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                jButtonHTMLActionPerformed();
             }
         });
 
@@ -2064,20 +2060,20 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         jBtnBreak.setText(bundle.getString("button.prodhtmldisplayBreak")); // NOI18N
         jBtnBreak.setToolTipText("<html><center><h4>Inserts a Line Break<br> (a new line) for the button text");
         jBtnBreak.setPreferredSize(new java.awt.Dimension(70, 35));
-        jBtnBreak.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBtnBreakActionPerformed(evt);
+        jBtnBreak.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                jBtnBreakActionPerformed();
             }
         });
 
         jBtnColour.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jBtnColour.setForeground(new java.awt.Color(0, 204, 255));
+        jBtnColour.setForeground(new Color(0, 204, 255));
         jBtnColour.setText(bundle.getString("button.prodhtmldisplayColour")); // NOI18N
         jBtnColour.setToolTipText("<html><center><h4>Set the colour <br>for the button text");
         jBtnColour.setPreferredSize(new java.awt.Dimension(70, 35));
-        jBtnColour.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBtnColourActionPerformed(evt);
+        jBtnColour.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                jBtnColourActionPerformed();
             }
         });
 
@@ -2085,9 +2081,9 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         jBtnLarge.setText(bundle.getString("button.prodhtmldisplayLarge")); // NOI18N
         jBtnLarge.setToolTipText("<html><center><h4>Set the button<br> text to Large");
         jBtnLarge.setPreferredSize(new java.awt.Dimension(70, 35));
-        jBtnLarge.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBtnLargeActionPerformed(evt);
+        jBtnLarge.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                jBtnLargeActionPerformed();
             }
         });
 
@@ -2095,9 +2091,9 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         jBtnSmall.setText(bundle.getString("button.prodhtmldisplaySmall")); // NOI18N
         jBtnSmall.setToolTipText("<html><center><h4>Set the button<br>text to Small");
         jBtnSmall.setPreferredSize(new java.awt.Dimension(70, 35));
-        jBtnSmall.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBtnSmallActionPerformed(evt);
+        jBtnSmall.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                jBtnSmallActionPerformed();
             }
         });
 
@@ -2105,9 +2101,9 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         jBtnBold.setText(bundle.getString("button.prodhtmldisplayBold")); // NOI18N
         jBtnBold.setToolTipText("<html><center><h4>Set the button<br> text to Italic");
         jBtnBold.setPreferredSize(new java.awt.Dimension(70, 35));
-        jBtnBold.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBtnBoldActionPerformed(evt);
+        jBtnBold.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                jBtnBoldActionPerformed();
             }
         });
 
@@ -2115,9 +2111,9 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         jBtnItalic.setText(bundle.getString("button.prodhtmldisplayItalic")); // NOI18N
         jBtnItalic.setToolTipText("<html><center><h4>Set the button<br> text to Italic");
         jBtnItalic.setPreferredSize(new java.awt.Dimension(70, 35));
-        jBtnItalic.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBtnItalicActionPerformed(evt);
+        jBtnItalic.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                jBtnItalicActionPerformed();
             }
         });
 
@@ -2125,9 +2121,9 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         jBtnImage.setText(bundle.getString("button.prodhtmldisplayImage")); // NOI18N
         jBtnImage.setToolTipText("<html><center><h4>Insert image from<br>local disk or internet URL");
         jBtnImage.setPreferredSize(new java.awt.Dimension(70, 35));
-        jBtnImage.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBtnImageActionPerformed(evt);
+        jBtnImage.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                jBtnImageActionPerformed();
             }
         });
 
@@ -2135,9 +2131,9 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         jBtnReset.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/reload.png"))); // NOI18N
         jBtnReset.setText(bundle.getString("button.prodhtmldisplayReset")); // NOI18N
         jBtnReset.setPreferredSize(new java.awt.Dimension(100, 35));
-        jBtnReset.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBtnResetActionPerformed(evt);
+        jBtnReset.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                jBtnResetActionPerformed();
             }
         });
 
@@ -2145,18 +2141,18 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         jBtnStyle.setText(bundle.getString("button.prodhtmldisplayStyle")); // NOI18N
         jBtnStyle.setToolTipText("<html><center><h4>Insert <style> tag to change<br>button background colour");
         jBtnStyle.setPreferredSize(new java.awt.Dimension(70, 35));
-        jBtnStyle.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBtnStyleActionPerformed(evt);
+        jBtnStyle.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                jBtnStyleActionPerformed();
             }
         });
 
         colourChooser.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         colourChooser.setText(AppLocal.getIntString("button.prodhtmldisplayBackground")); // NOI18N
         colourChooser.setToolTipText(bundle.getString("tooltip.prodhtmldisplayColourChooser")); // NOI18N
-        colourChooser.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                colourChooserActionPerformed(evt);
+        colourChooser.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                colourChooserActionPerformed();
             }
         });
 
@@ -2237,62 +2233,62 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         jTabbedPane1.getAccessibleContext().setAccessibleName("Product Editor Tab");
     }
 
-    private void jButtonHTMLActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jButtonHTMLActionPerformed() {
         setButtonHTML();
     }
 
-    private void jBtnXmlActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnXmlActionPerformed() {
         if (txtAttributes.getText() == null || txtAttributes.getText().isBlank()) {
             txtAttributes.setText(getEmptyProperty());
         }
     }
 
-    private void jBtnSmallActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnSmallActionPerformed() {
         customOptionMode = 4;
         setDisplay(customOptionMode);
     }
 
-    private void jBtnBreakActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnBreakActionPerformed() {
         customOptionMode = 1;
         setDisplay(customOptionMode);
     }
 
-    private void jBtnColourActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnColourActionPerformed() {
         customOptionMode = 2;
         setDisplay(customOptionMode);
     }
 
-    private void jBtnLargeActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnLargeActionPerformed() {
         customOptionMode = 3;
         setDisplay(customOptionMode);
     }
 
-    private void jBtnBoldActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnBoldActionPerformed() {
         customOptionMode = 5;
         setDisplay(customOptionMode);
     }
 
-    private void jBtnItalicActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnItalicActionPerformed() {
         customOptionMode = 6;
         setDisplay(customOptionMode);
     }
 
-    private void jBtnImageActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnImageActionPerformed() {
         customOptionMode = 7;
         setDisplay(customOptionMode);
     }
 
-    private void jBtnResetActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnResetActionPerformed() {
         customOptionMode = 8;
         setDisplay(customOptionMode);
     }
 
-    private void jBtnStyleActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnStyleActionPerformed() {
         customOptionMode = 9;
         setDisplay(customOptionMode);
     }
 
-    private void m_jbtndateActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jbtndateActionPerformed() {
 
         Date date;
         try {
@@ -2307,7 +2303,7 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         }
     }
 
-    private void jBtnShowTransActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnShowTransActionPerformed() {
 
         if (productId != null) {
             StockTableModel stockModel = new StockTableModel(getProductOfName(productId));
@@ -2323,15 +2319,15 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         }
     }
 
-    private void m_jGrossProfitActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jGrossProfitActionPerformed() {
         // TODO add your handling code here:
     }
 
-    private void colourChooserActionPerformed(java.awt.event.ActionEvent evt) {
+    private void colourChooserActionPerformed() {
         // TODO add your handling code here:
     }
 
-    private void m_jInCatalogActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jInCatalogActionPerformed() {
 
         if (m_jInCatalog.isSelected()) {
             m_jCatalogOrder.setEnabled(true);
@@ -2341,31 +2337,31 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
         }
     }
 
-    private void jBtnSupplierActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnSupplierActionPerformed() {
         JDialogNewSupplier dialog = JDialogNewSupplier.getDialog(this, appView);
         dialog.setVisible(true);
 
         if (dialog.getSelectedSupplier() != null) {
-            m_SuppliersModel = new ComboBoxValModel(dlSuppliers.getSupplierListAll());
+            m_SuppliersModel = new ComboBoxValModel<>(dlSuppliers.getSupplierListAll());
             m_jSupplier.setModel(m_SuppliersModel);
         }
     }
 
-    private void none(java.awt.event.ActionEvent evt) {
+    private void none() {
 
     }
 
-    private void m_jNameFocusLost(java.awt.event.FocusEvent evt) {
+    private void m_jNameFocusLost() {
         setDisplay(customOptionMode);
     }
 
-    private void m_jCodeFocusLost(java.awt.event.FocusEvent evt) {
+    private void m_jCodeFocusLost() {
         if (m_jCode.getText().length() < 8) {
             m_jCodetype.setSelectedIndex(2);
         }
     }
 
-    private void m_jRefFocusLost(java.awt.event.FocusEvent evt) {
+    private void m_jRefFocusLost() {
         setCode();
     }
 
@@ -2435,13 +2431,13 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTable jTableProductStock;
-    private javax.swing.JComboBox m_jAtt;
+    private javax.swing.JComboBox<Object> m_jAtt;
     private javax.swing.JCheckBox m_jCOM;
     private javax.swing.JTextField m_jCatalogOrder;
-    private javax.swing.JComboBox m_jCategory;
+    private javax.swing.JComboBox<Object> m_jCategory;
     private javax.swing.JCheckBox m_jCheckWarrantyReceipt;
     private javax.swing.JTextField m_jCode;
-    private javax.swing.JComboBox m_jCodetype;
+    private javax.swing.JComboBox<Object> m_jCodetype;
     private javax.swing.JCheckBox m_jConstant;
     private javax.swing.JTextArea m_jDisplay;
     private javax.swing.JTextField m_jGrossProfit;
@@ -2452,17 +2448,17 @@ public final class ProductsEditor extends javax.swing.JPanel implements EditorRe
     private javax.swing.JTextField m_jPriceSell;
     private javax.swing.JTextField m_jPriceSellTax;
     private javax.swing.JCheckBox m_jPrintKB;
-    private javax.swing.JComboBox m_jPrintTo;
+    private javax.swing.JComboBox<Object> m_jPrintTo;
     private javax.swing.JTextField m_jRef;
     private javax.swing.JCheckBox m_jScale;
     private javax.swing.JCheckBox m_jSendStatus;
     private javax.swing.JCheckBox m_jService;
     private javax.swing.JTextField m_jStockUnits;
-    private javax.swing.JComboBox m_jSupplier;
-    private javax.swing.JComboBox m_jTax;
+    private javax.swing.JComboBox<Object> m_jSupplier;
+    private javax.swing.JComboBox<Object> m_jTax;
     private javax.swing.JTextField m_jTextTip;
     private javax.swing.JLabel m_jTitle;
-    private javax.swing.JComboBox m_jUom;
+    private javax.swing.JComboBox<Object> m_jUom;
     private javax.swing.JCheckBox m_jVerpatrib;
     private javax.swing.JCheckBox m_jVprice;
     private javax.swing.JButton m_jbtndate;

@@ -4,10 +4,9 @@ import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.Session;
 import com.openbravo.data.loader.TableDefinition;
 import com.openbravo.data.user.DefaultSaveProvider;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import com.openbravo.pos.sales.DataLogicTax;
-import java.sql.Statement;
 import java.util.List;
-import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -19,22 +18,13 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author KriolOS
  */
 @DisplayName("Tax Categories Type-Safe Persistence Pipeline Test Suite")
-class TaxCategoriesPipelineTest {
+class TaxCategoriesPipelineTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Should execute type-safe CRUD operations for TaxCategoryInfo")
     void shouldExecuteTypeSafeCrudForTaxCategories() throws Exception {
-        String dbName = "tax_cat_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
-        try {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.executeUpdate("CREATE TABLE taxcategories ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "name VARCHAR(255) NOT NULL)");
-            }
-
-            DataLogicTax dataLogicTax = new DataLogicTax();
+        Session session = session();
+        DataLogicTax dataLogicTax = new DataLogicTax();
             dataLogicTax.init(session);
 
             TableDefinition<TaxCategoryInfo> tableTaxCategories = dataLogicTax.getTableTaxCategories();
@@ -65,29 +55,13 @@ class TaxCategoriesPipelineTest {
             // 4. Delete
             assertEquals(1, saveProvider.deleteData(info));
             assertTrue(tableTaxCategories.getListSentence().list().isEmpty());
-
-        } finally {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.execute("SHUTDOWN");
-            } catch (Exception ignored) {
-            }
-        }
     }
 
     @Test
     @DisplayName("Should execute type-safe CRUD operations for TaxCustCategoryInfo")
     void shouldExecuteTypeSafeCrudForTaxCustCategories() throws Exception {
-        String dbName = "tax_cust_cat_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
-        try {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.executeUpdate("CREATE TABLE taxcustcategories ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "name VARCHAR(255) NOT NULL)");
-            }
-
-            DataLogicTax dataLogicTax = new DataLogicTax();
+        Session session = session();
+        DataLogicTax dataLogicTax = new DataLogicTax();
             dataLogicTax.init(session);
 
             TableDefinition<TaxCustCategoryInfo> tableTaxCustCategories = dataLogicTax.getTableTaxCustCategories();
@@ -118,13 +92,6 @@ class TaxCategoriesPipelineTest {
             // 4. Delete
             assertEquals(1, saveProvider.deleteData(info));
             assertTrue(tableTaxCustCategories.getListSentence().list().isEmpty());
-
-        } finally {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.execute("SHUTDOWN");
-            } catch (Exception ignored) {
-            }
-        }
     }
 }
 

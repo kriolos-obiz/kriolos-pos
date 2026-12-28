@@ -29,12 +29,14 @@ import javax.swing.table.AbstractTableModel;
  *
  * @author adrianromero
  */
+@SuppressWarnings({"rawtypes", "unchecked"})
 public class SQLTableModel extends AbstractTableModel {
+    private static final long serialVersionUID = 1L;
     
     private List m_aRows;
     
     private DataField[] m_df;
-    private Datas[] m_classes;
+    private Datas<?>[] m_classes;
     
     /** Creates a new instance of SQLTableModel
      * @param df */
@@ -113,6 +115,7 @@ public class SQLTableModel extends AbstractTableModel {
      * @param row
      * @return
      */
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public String getColumnString(int row) {
         Object [] rowvalues = (Object[]) m_aRows.get(row);
 // JG 16 May 2013 use StringBuilder instead of StringBuilder
@@ -121,13 +124,13 @@ public class SQLTableModel extends AbstractTableModel {
             if (i > 0) {
                 s.append(", ");
             }
-            s.append(m_classes[i].toString(rowvalues[i]));
+            s.append(((Datas) m_classes[i]).toString(rowvalues[i]));
         }
         return s.toString();
     }
     
     @Override
-    public Class getColumnClass(int columnIndex) {
+    public Class<?> getColumnClass(int columnIndex) {
         return m_classes[columnIndex].getClassValue();
     }
     @Override

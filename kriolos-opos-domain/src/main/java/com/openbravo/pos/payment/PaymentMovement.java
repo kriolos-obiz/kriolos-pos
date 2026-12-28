@@ -16,7 +16,6 @@
  */
 package com.openbravo.pos.payment;
 
-import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.DataWrite;
 import com.openbravo.data.loader.IKeyed;
 import com.openbravo.data.loader.SerializerWrite;

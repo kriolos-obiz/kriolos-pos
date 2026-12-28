@@ -27,10 +27,12 @@ import com.openbravo.data.user.StateListener;
  * @author  adrianromero
  */
 public class JCounter extends JPanel implements BrowseListener, StateListener  {
+
+    private static final long serialVersionUID = 1L;
     
     /** Creates new form JCounter
      * @param bd */
-    public JCounter(BrowsableEditableData bd) {
+    public JCounter(BrowsableEditableData<?> bd) {
         initComponents();
         bd.addBrowseListener(this);
         bd.addStateListener(this);
@@ -70,9 +72,9 @@ public class JCounter extends JPanel implements BrowseListener, StateListener  {
     private void initComponents() {
         setName("kriolos:base:counter");
 
-        jlblIndex = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jlblCounter = new javax.swing.JLabel();
+        jlblIndex = new JLabel();
+        jLabel2 = new JLabel();
+        jlblCounter = new JLabel();
 
         setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         setMaximumSize(new java.awt.Dimension(80, 20));
@@ -92,8 +94,8 @@ public class JCounter extends JPanel implements BrowseListener, StateListener  {
         add(jlblCounter);
     }
 
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jlblCounter;
-    private javax.swing.JLabel jlblIndex;
+    private JLabel jLabel2;
+    private JLabel jlblCounter;
+    private JLabel jlblIndex;
     
 }

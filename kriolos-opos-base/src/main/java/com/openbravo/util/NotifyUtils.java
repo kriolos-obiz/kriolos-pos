@@ -5,6 +5,9 @@ import java.awt.Toolkit;
 
 public class NotifyUtils {
 
+    private NotifyUtils() {
+    }
+
     public static void beep() {
         try {
             Toolkit.getDefaultToolkit().beep();

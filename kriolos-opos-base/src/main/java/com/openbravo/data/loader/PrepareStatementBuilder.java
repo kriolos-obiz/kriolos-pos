@@ -34,8 +34,9 @@ public class PrepareStatementBuilder implements ISQLBuilderStatic {
     }
 
     @Override
-    public String getSQL(SerializerWrite sw, Object params) throws BasicException {
-        sw.writeValues(dataWrite, params);
+    @SuppressWarnings("unchecked")
+    public String getSQL(SerializerWrite<?> sw, Object params) throws BasicException {
+        ((SerializerWrite<Object>) sw).writeValues(dataWrite, params);
 
         return this.m_ps.toString();
     }

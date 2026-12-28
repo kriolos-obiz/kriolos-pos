@@ -16,8 +16,6 @@
  */
 package io.github.kriolos.opos.ui.flatlaf;
 
-import java.util.logging.Logger;
-
 /**
  *
  * @author poolborges

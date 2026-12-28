@@ -8,6 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * Fluent builder for configuring two-way data bindings between {@link JTextField}
@@ -19,6 +21,8 @@ import java.util.function.Function;
  * @since 1.0.0
  */
 public class BindingBuilder<B, P> implements SwingBinder.BindingLifecycle<B> {
+
+    private static final Logger LOGGER = Logger.getLogger(BindingBuilder.class.getName());
 
     protected final JTextField field;
     protected final SwingBinder<B> binder;
@@ -123,7 +127,7 @@ public class BindingBuilder<B, P> implements SwingBinder.BindingLifecycle<B> {
                 P convertedValue = internalConverter.toModel(rawText);
                 activeSetter.accept(targetBean, convertedValue);
             } catch (Exception ex) {
-                // Fail-safe protection
+                LOGGER.log(Level.FINE, "Skipped bean write due to conversion failure", ex);
             }
         }
     }

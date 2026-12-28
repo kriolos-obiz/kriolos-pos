@@ -33,7 +33,6 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Insets;
-import java.awt.event.ActionEvent;
 import java.io.Serial;
 
 /**
@@ -136,7 +135,7 @@ public class JNewSupplierPanel extends JPanel {
         m_jBtnCancel.setMargin(new Insets(8, 16, 8, 16));
         m_jBtnCancel.setPreferredSize(new Dimension(110, 45));
         m_jBtnCancel.setRequestFocusEnabled(false);
-        m_jBtnCancel.addActionListener(this::m_jBtnCancelActionPerformed);
+        m_jBtnCancel.addActionListener(e -> m_jBtnCancelActionPerformed());
         actionsPanel.add(m_jBtnCancel);
 
         m_jBtnOK = new JButton();
@@ -151,13 +150,13 @@ public class JNewSupplierPanel extends JPanel {
         m_jBtnOK.setMargin(new Insets(8, 16, 8, 16));
         m_jBtnOK.setPreferredSize(new Dimension(110, 45));
         m_jBtnOK.setRequestFocusEnabled(false);
-        m_jBtnOK.addActionListener(this::m_jBtnOKActionPerformed);
+        m_jBtnOK.addActionListener(e -> m_jBtnOKActionPerformed());
         actionsPanel.add(m_jBtnOK);
 
         add(actionsPanel, BorderLayout.SOUTH);
     }
 
-    private void m_jBtnOKActionPerformed(ActionEvent evt) {
+    private void m_jBtnOKActionPerformed() {
         try {
             SupplierInfo supplier = createValue();
             if (supplier == null || tsuppliers == null || dlSupplier == null) {
@@ -185,7 +184,7 @@ public class JNewSupplierPanel extends JPanel {
         }
     }
 
-    private void m_jBtnCancelActionPerformed(ActionEvent evt) {
+    private void m_jBtnCancelActionPerformed() {
         selectedSupplier = null;
         if (modalContext != null) {
             modalContext.close();

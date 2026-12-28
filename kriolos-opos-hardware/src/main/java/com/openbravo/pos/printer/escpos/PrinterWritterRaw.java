@@ -45,10 +45,7 @@ public final class PrinterWritterRaw extends PrinterWritter {
     private final DocFlavor DOC_Flavor = DocFlavor.BYTE_ARRAY.AUTOSENSE;
 
     private final static String DOC_NAME = "Ticket";
-    private final String printerName;
-
     public PrinterWritterRaw(String printerName) {
-        this.printerName = printerName;
         this.m_printBuffer = new ByteArrayOutputStream();
 
         // Look up the requested print service first

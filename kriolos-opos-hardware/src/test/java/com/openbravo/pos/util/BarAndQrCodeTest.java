@@ -35,6 +35,7 @@ public class BarAndQrCodeTest {
     /**
      * @param args the command line arguments
      */
+    @SuppressWarnings("deprecation")
     public static void main(String[] args) {
         JFrame f = new JFrame();
         //f.setFont(new Font("SimSun",Font.PLAIN, 12));

@@ -17,7 +17,6 @@ package com.openbravo.data.loader;
 
 import com.openbravo.basic.AppLocal;
 import com.openbravo.basic.BasicException;
-import java.util.logging.Logger;
 
 /**
  *
@@ -25,8 +24,6 @@ import java.util.logging.Logger;
  */
 public class QBFBuilder implements ISQLBuilderStatic {
 
-    private static final Logger LOGGER = Logger.getLogger("com.openbravo.data.loader.QBFBuilder");
-    
     private final String m_sSentNullFilter;     // For null filter
     private final String m_sSentBeginPart;      // m_sSentBeginPart + ( filtro ) + m_sSentEndPart
     private final String m_sSentEndPart;
@@ -37,7 +34,7 @@ public class QBFBuilder implements ISQLBuilderStatic {
      * @param tb
      * @param asFindFields 
      */
-    public QBFBuilder(TableDefinition tb, String[] asFindFields) {
+    public QBFBuilder(TableDefinition<?> tb, String[] asFindFields) {
         StringBuilder sent = new StringBuilder();
         sent.append("select ");
         for (int i = 0; i < tb.getFields().length; i++) {
@@ -81,13 +78,14 @@ public class QBFBuilder implements ISQLBuilderStatic {
      * @throws BasicException
      */
     @Override
-    public String getSQL(SerializerWrite sw, Object params) throws BasicException {
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public String getSQL(SerializerWrite<?> sw, Object params) throws BasicException {
 
         QBFDataWrite dwrite = new QBFDataWrite(m_asFindFields);
         if (sw == null || params == null) {
             return m_sSentNullFilter;
         } else {
-            sw.writeValues(dwrite, params);
+            ((SerializerWrite) sw).writeValues(dwrite, params);
             String sFilter = dwrite.getFilter();
             if (sFilter.length() == 0) {
                 return m_sSentNullFilter;
@@ -202,12 +200,6 @@ public class QBFBuilder implements ISQLBuilderStatic {
             }
 
             return sFilter.toString();
-        }
-
-        private void logMissinQBF(int paramIndex, Object value) {
-            String valueS = value != null ? value.toString() : "null";
-            LOGGER.warning(String.format("Expected comparator for QBF on paramIndex: %d value: %s",
-                    paramIndex, valueS));
         }
 
         private String exceptionMessage(int paramIndex, Object value) {

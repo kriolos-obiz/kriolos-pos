@@ -25,7 +25,7 @@ import java.io.Serializable;
  *
  * @author poolborges
  */
-public class BusinessPartner implements Serializable, IKeyed {
+public class BusinessPartner implements Serializable, IKeyed<String> {
 
     private static final long serialVersionUID = 1L;
     

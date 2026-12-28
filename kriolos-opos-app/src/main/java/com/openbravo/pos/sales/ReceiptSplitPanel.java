@@ -157,7 +157,7 @@ public class ReceiptSplitPanel extends JPanel {
         m_jButtonCancel.setRequestFocusEnabled(false);
         m_jButtonCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jButtonCancelActionPerformed(evt);
+                m_jButtonCancelActionPerformed();
             }
         });
         jPanel2.add(m_jButtonCancel);
@@ -172,7 +172,7 @@ public class ReceiptSplitPanel extends JPanel {
         m_jButtonOK.setRequestFocusEnabled(false);
         m_jButtonOK.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jButtonOKActionPerformed(evt);
+                m_jButtonOKActionPerformed();
             }
         });
         jPanel2.add(m_jButtonOK);
@@ -197,7 +197,7 @@ public class ReceiptSplitPanel extends JPanel {
         jBtnToRightAll.setRequestFocusEnabled(false);
         jBtnToRightAll.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBtnToRightAllActionPerformed(evt);
+                jBtnToRightAllActionPerformed();
             }
         });
         gridBagConstraints = new GridBagConstraints();
@@ -214,7 +214,7 @@ public class ReceiptSplitPanel extends JPanel {
         jBtnToRightOne.setRequestFocusEnabled(false);
         jBtnToRightOne.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBtnToRightOneActionPerformed(evt);
+                jBtnToRightOneActionPerformed();
             }
         });
         gridBagConstraints = new GridBagConstraints();
@@ -232,7 +232,7 @@ public class ReceiptSplitPanel extends JPanel {
         jBtnToLeftOne.setRequestFocusEnabled(false);
         jBtnToLeftOne.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBtnToLeftOneActionPerformed(evt);
+                jBtnToLeftOneActionPerformed();
             }
         });
         gridBagConstraints = new GridBagConstraints();
@@ -250,7 +250,7 @@ public class ReceiptSplitPanel extends JPanel {
         jBtnToLeftAll.setRequestFocusEnabled(false);
         jBtnToLeftAll.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBtnToLeftAllActionPerformed(evt);
+                jBtnToLeftAllActionPerformed();
             }
         });
         gridBagConstraints = new GridBagConstraints();
@@ -268,7 +268,7 @@ public class ReceiptSplitPanel extends JPanel {
         add(jPanel1, BorderLayout.CENTER);
     }
 
-    private void m_jButtonOKActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jButtonOKActionPerformed() {
         if (receipttwo.getTicket().getLinesCount() > 0) {
             accepted = true;
             if (modalContext != null) {
@@ -278,35 +278,35 @@ public class ReceiptSplitPanel extends JPanel {
         }
     }
 
-    private void m_jButtonCancelActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jButtonCancelActionPerformed() {
         accepted = false;
         if (modalContext != null) {
             modalContext.close();
         }
     }
 
-    private void jBtnToRightAllActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnToRightAllActionPerformed() {
         TicketLineInfo[] lines = receiptone.getSelectedLines();
         if (lines != null) {
             receipttwo.addSelectedLines(lines);
         }
     }
 
-    private void jBtnToRightOneActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnToRightOneActionPerformed() {
         TicketLineInfo[] lines = receiptone.getSelectedLinesUnit();
         if (lines != null) {
             receipttwo.addSelectedLines(lines);
         }
     }
 
-    private void jBtnToLeftOneActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnToLeftOneActionPerformed() {
         TicketLineInfo[] lines = receipttwo.getSelectedLinesUnit();
         if (lines != null) {
             receiptone.addSelectedLines(lines);
         }
     }
 
-    private void jBtnToLeftAllActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jBtnToLeftAllActionPerformed() {
         TicketLineInfo[] lines = receipttwo.getSelectedLines();
         if (lines != null) {
             receiptone.addSelectedLines(lines);

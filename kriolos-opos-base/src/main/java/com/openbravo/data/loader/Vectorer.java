@@ -24,6 +24,6 @@ import com.openbravo.basic.BasicException;
  */
 public interface Vectorer<T> {
 
-    public String[] getHeaders() throws BasicException;
-    public String[] getValues(T obj) throws BasicException;
+    String[] getHeaders() throws BasicException;
+    String[] getValues(T obj) throws BasicException;
 }

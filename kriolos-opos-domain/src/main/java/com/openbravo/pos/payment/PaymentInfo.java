@@ -21,6 +21,10 @@ import com.openbravo.format.Formats;
 public abstract class PaymentInfo {
     
     protected final static String TRANSACTION_ID_UNDEFINED = "ID_UNDEFINED";
+
+    public PaymentInfo() {
+        super();
+    }
     
     public abstract String getName();
     public abstract double getTotal();

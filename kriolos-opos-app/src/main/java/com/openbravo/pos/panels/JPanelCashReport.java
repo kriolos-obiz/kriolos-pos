@@ -38,11 +38,9 @@ import com.openbravo.pos.ticket.TicketParser;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.text.ParseException;
-import java.util.Date;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -53,7 +51,9 @@ import java.util.logging.Logger;
  *
  * @author poolborges
  */
+@SuppressWarnings("rawtypes")
 public class JPanelCashReport extends JPanel implements JPanelView, BeanFactoryApp {
+    private static final long serialVersionUID = 1L;
 
     private static final Logger LOGGER = Logger.getLogger(JPanelCashReport.class.getName());
 
@@ -106,9 +106,9 @@ public class JPanelCashReport extends JPanel implements JPanelView, BeanFactoryA
         this.ticketParser = appView.createTicketParser();
 
         tblPayments.setDefaultRenderer(Object.class, new TableRendererBasic(
-                new Formats[]{new FormatsPayment(), Formats.CURRENCY, Formats.INT}));
+                new Formats<?>[]{new FormatsPayment(), Formats.CURRENCY, Formats.INT}));
         tblTaxes.setDefaultRenderer(Object.class, new TableRendererBasic(
-                new Formats[]{Formats.STRING, Formats.CURRENCY, Formats.CURRENCY, Formats.CURRENCY}));
+                new Formats<?>[]{Formats.STRING, Formats.CURRENCY, Formats.CURRENCY, Formats.CURRENCY}));
     }
 
     @Override

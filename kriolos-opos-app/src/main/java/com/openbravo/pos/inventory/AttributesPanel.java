@@ -27,7 +27,9 @@ import com.openbravo.pos.panels.JPanelTable2;
  *
  * @author adrian
  */
+@SuppressWarnings("rawtypes")
 public class AttributesPanel extends JPanelTable2 {
+    private static final long serialVersionUID = 1L;
     
     private EditorRecord editor;
 
@@ -62,7 +64,7 @@ public class AttributesPanel extends JPanelTable2 {
      * @return
      */
     @Override
-    public EditorRecord getEditor() {
+    public EditorRecord<?> getEditor() {
         return editor;
     }
 

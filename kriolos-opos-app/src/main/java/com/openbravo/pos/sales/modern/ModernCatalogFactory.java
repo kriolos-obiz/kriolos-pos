@@ -17,7 +17,6 @@
 package com.openbravo.pos.sales.modern;
 
 import com.openbravo.pos.panels.AppView;
-import com.openbravo.pos.sales.modern.ModernTouchCatalog;
 import com.openbravo.pos.ui.api.catalog.CatalogDefinition;
 import com.openbravo.pos.ui.api.catalog.CatalogFactory;
 import com.openbravo.pos.ui.api.catalog.CatalogManager;

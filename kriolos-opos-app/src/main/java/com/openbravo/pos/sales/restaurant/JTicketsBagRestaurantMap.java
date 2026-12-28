@@ -25,7 +25,6 @@ import com.openbravo.pos.sales.TicketsEditor;
 import com.openbravo.pos.ticket.TicketInfo;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -55,6 +54,7 @@ import javax.swing.border.EmptyBorder;
  * while button formatting is handled by {@link PlaceButtonRenderer}.
  */
 public class JTicketsBagRestaurantMap extends JTicketsBag {
+    private static final long serialVersionUID = 1L;
 
     private static final System.Logger LOGGER = System.getLogger(JTicketsBagRestaurantMap.class.getName());
 

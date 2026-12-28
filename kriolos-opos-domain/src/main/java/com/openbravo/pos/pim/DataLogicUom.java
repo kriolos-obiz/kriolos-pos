@@ -61,8 +61,8 @@ public class DataLogicUom extends BeanFactoryDataSingle {
                 "uom",
                 new String[]{"id", "name"},
                 new String[]{"id", AppLocal.getIntString("label.name")},
-                new Datas[]{Datas.STRING, Datas.STRING},
-                new Formats[]{Formats.STRING, Formats.STRING},
+                new Datas<?>[]{Datas.STRING, Datas.STRING},
+                new Formats<?>[]{Formats.STRING, Formats.STRING},
                 new int[]{0},
                 UomInfo.getSerializerRead(),
                 UomInfo.getSerializerInsert(),
@@ -78,7 +78,7 @@ public class DataLogicUom extends BeanFactoryDataSingle {
      * @throws BasicException on query error
      */
     public UomInfo getUomInfoById(String id) throws BasicException {
-        return (UomInfo) new PreparedSentence(sessionDB,
+        return new PreparedSentence<>(sessionDB,
                 "SELECT id, name FROM uom WHERE id = ?",
                 SerializerWriteString.INSTANCE, UomInfo.getSerializerRead()).find(id);
     }

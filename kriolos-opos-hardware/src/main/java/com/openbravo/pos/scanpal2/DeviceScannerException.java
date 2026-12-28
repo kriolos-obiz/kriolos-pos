@@ -24,7 +24,8 @@ import com.openbravo.pos.spi.hardware.scanner.ScannerException;
  */
 public class DeviceScannerException extends ScannerException {
 
-    
+    private static final long serialVersionUID = 1L;
+
     /**
      * Creates a new instance of <code>DeviceScannerException</code> without detail message.
      */

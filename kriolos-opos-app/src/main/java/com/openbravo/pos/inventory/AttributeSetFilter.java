@@ -21,9 +21,6 @@ import com.openbravo.data.loader.SerializerWrite;
 import com.openbravo.data.loader.SerializerWriteString;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.pos.panels.AppView;
-import com.openbravo.pos.inventory.AttributeService;
-import com.openbravo.pos.inventory.AttributeSetInfo;
-import com.openbravo.pos.inventory.DataLogicAttribute;
 import com.openbravo.pos.reports.ReportEditorCreator;
 import java.awt.Component;
 import java.awt.event.ActionListener;
@@ -35,9 +32,10 @@ import java.util.List;
  * @author adrianromero
  */
 public class AttributeSetFilter extends javax.swing.JPanel implements ReportEditorCreator {
+    private static final long serialVersionUID = 1L;
 
     private AttributeService attributeService;
-    private ComboBoxValModel attusemodel;
+    private ComboBoxValModel<Object> attusemodel;
 
     /**
      * Creates new form AttributeUseFilter
@@ -57,7 +55,7 @@ public class AttributeSetFilter extends javax.swing.JPanel implements ReportEdit
         if (attributeService == null) {
             attributeService = app.getBean(DataLogicAttribute.class);
         }
-        attusemodel = new ComboBoxValModel();
+        attusemodel = new ComboBoxValModel<>();
     }
 
     /**
@@ -67,7 +65,7 @@ public class AttributeSetFilter extends javax.swing.JPanel implements ReportEdit
     @Override
     public void activate() throws BasicException {
         List<AttributeSetInfo> a = attributeService != null ? attributeService.getAttributeSetList() : Collections.emptyList();
-        attusemodel = new ComboBoxValModel(a);
+        attusemodel = new ComboBoxValModel<>(a);
         attusemodel.setSelectedFirst();
         jAttrSet.setModel(attusemodel);
     }
@@ -77,7 +75,7 @@ public class AttributeSetFilter extends javax.swing.JPanel implements ReportEdit
      * @return
      */
     @Override
-    public SerializerWrite getSerializerWrite() {
+    public SerializerWrite<?> getSerializerWrite() {
         return SerializerWriteString.INSTANCE;
     }
 
@@ -127,7 +125,7 @@ public class AttributeSetFilter extends javax.swing.JPanel implements ReportEdit
         setName("kriolos:inventory:attribute-set-filter");
 
         jLabel8 = new javax.swing.JLabel();
-        jAttrSet = new javax.swing.JComboBox();
+        jAttrSet = new javax.swing.JComboBox<>();
 
         setPreferredSize(new java.awt.Dimension(354, 61));
 
@@ -163,7 +161,7 @@ public class AttributeSetFilter extends javax.swing.JPanel implements ReportEdit
                                 .addContainerGap(20, Short.MAX_VALUE)));
     }
 
-    private javax.swing.JComboBox jAttrSet;
+    private javax.swing.JComboBox<Object> jAttrSet;
     private javax.swing.JLabel jLabel8;
 
 }

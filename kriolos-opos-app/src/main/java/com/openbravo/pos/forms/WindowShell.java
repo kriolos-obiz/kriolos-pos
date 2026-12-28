@@ -15,7 +15,6 @@
 //    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 package com.openbravo.pos.forms;
 
-import com.openbravo.pos.spi.config.AppProperties;
 import com.openbravo.basic.AppLocal;
 import com.openbravo.basic.BasicException;
 import com.openbravo.data.gui.JMessagePanel;
@@ -23,11 +22,9 @@ import com.openbravo.data.gui.MessageInf;
 import com.openbravo.pos.config.AppConfig;
 import com.openbravo.pos.config.JPanelConfiguration;
 import com.openbravo.pos.instance.AppMessage;
-import com.openbravo.pos.spi.config.BootstrapConfig;
 import com.openbravo.util.OSValidator;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.awt.Frame;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
 import java.awt.Toolkit;
@@ -201,8 +198,8 @@ public class WindowShell extends javax.swing.JFrame implements AppMessage {
             @Override
             public void run() {
                 // 1. De-iconify (De-minimize) if the frame is minimized
-                if ((getExtendedState() & Frame.ICONIFIED) != 0) {
-                    setExtendedState(getExtendedState() & ~Frame.ICONIFIED);
+                if ((getExtendedState() & ICONIFIED) != 0) {
+                    setExtendedState(getExtendedState() & ~ICONIFIED);
                 }
 
                 // 2. Force the window to the front layer
@@ -230,7 +227,7 @@ public class WindowShell extends javax.swing.JFrame implements AppMessage {
      */
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         addWindowListener(new java.awt.event.WindowAdapter() {
             @Override
             public void windowClosed(java.awt.event.WindowEvent evt) {

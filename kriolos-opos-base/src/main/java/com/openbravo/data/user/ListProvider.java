@@ -25,6 +25,6 @@ import java.util.List;
  */
 public interface ListProvider<T> {
 
-    public List<T> loadData() throws BasicException;
-    public List<T> refreshData() throws BasicException; 
+    List<T> loadData() throws BasicException;
+    List<T> refreshData() throws BasicException; 
 }

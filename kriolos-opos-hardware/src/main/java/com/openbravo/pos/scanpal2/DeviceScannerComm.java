@@ -42,7 +42,6 @@ public class DeviceScannerComm implements DeviceScanner, SerialPortEventListener
     
     private Queue<byte[]> m_aLines;
     private ByteArrayOutputStream m_abuffer;
-    private int m_iStatus;
 //    private static final int STATUS_WAITING = 0;
 //    private static final int STATUS_LINEREADY = 1;
 //    private static final int STATUS_READING = 2;
@@ -112,6 +111,7 @@ public class DeviceScannerComm implements DeviceScanner, SerialPortEventListener
             m_in.close();
             m_CommPortPrinter.close();
         } catch (IOException e) {
+            java.util.logging.Logger.getLogger(DeviceScannerComm.class.getName()).log(java.util.logging.Level.FINE, "Hardware I/O exception ignored", e);
         } 
         
         synchronized(this) {
@@ -159,10 +159,12 @@ public class DeviceScannerComm implements DeviceScanner, SerialPortEventListener
                         try {
                             p.setQuantity(Double.parseDouble(sToken.substring(5).trim()));
                         } catch (NumberFormatException e) {
+                            java.util.logging.Logger.getLogger(DeviceScannerComm.class.getName()).log(java.util.logging.Level.FINE, "Hardware I/O exception ignored", e);
                         }
                     }
                 }
             } catch (UnsupportedEncodingException e) {
+                java.util.logging.Logger.getLogger(DeviceScannerComm.class.getName()).log(java.util.logging.Level.FINE, "Hardware I/O exception ignored", e);
             }
             writeLine(COMMAND_ACK);
             return p;
@@ -207,7 +209,9 @@ public class DeviceScannerComm implements DeviceScanner, SerialPortEventListener
             // Mandamos el checksum
             lineout.write(calcCheckSum1(lineout.toByteArray()));
         } catch (UnsupportedEncodingException e) {
+            java.util.logging.Logger.getLogger(DeviceScannerComm.class.getName()).log(java.util.logging.Level.FINE, "Hardware I/O exception ignored", e);
         } catch (IOException e) {
+            java.util.logging.Logger.getLogger(DeviceScannerComm.class.getName()).log(java.util.logging.Level.FINE, "Hardware I/O exception ignored", e);
         }
         
         writeLine(lineout.toByteArray());
@@ -262,6 +266,7 @@ public class DeviceScannerComm implements DeviceScanner, SerialPortEventListener
             try {
                 wait(1000);
             } catch (InterruptedException e) {
+                java.util.logging.Logger.getLogger(DeviceScannerComm.class.getName()).log(java.util.logging.Level.FINE, "Hardware I/O exception ignored", e);
             }  
             
             if (m_aLines.isEmpty()) {  
@@ -358,7 +363,7 @@ public class DeviceScannerComm implements DeviceScanner, SerialPortEventListener
                             }                                                             
                         }
                     }
-                } catch (IOException eIO) {}
+                } catch (IOException eIO) { java.util.logging.Logger.getLogger(DeviceScannerComm.class.getName()).log(java.util.logging.Level.FINE, "Hardware I/O exception ignored", eIO); }
                 break;
         }
     }

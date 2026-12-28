@@ -103,7 +103,7 @@ public abstract class JEditorText extends JEditorAbstract {
         
         m_iTicks = 0;
         m_cLastChar = '\u0000';
-        m_jtimer = new javax.swing.Timer(1000, new TimerAction());
+        m_jtimer = new Timer(1000, new TimerAction());
         m_lcount = 0L;
         m_iMode = getStartMode(); //MODE_Abc1;
         m_jtimer.start();

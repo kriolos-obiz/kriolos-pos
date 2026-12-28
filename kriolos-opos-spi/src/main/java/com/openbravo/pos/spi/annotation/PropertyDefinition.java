@@ -1,6 +1,5 @@
 package com.openbravo.pos.spi.annotation;
 
-import com.openbravo.pos.spi.provider.PropertyType;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

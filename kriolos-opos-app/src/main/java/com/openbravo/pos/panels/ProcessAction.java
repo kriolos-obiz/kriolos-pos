@@ -25,5 +25,5 @@ import com.openbravo.data.gui.MessageInf;
  */
 @FunctionalInterface
 public interface ProcessAction {
-    public MessageInf execute() throws BasicException;
+    MessageInf execute() throws BasicException;
 }

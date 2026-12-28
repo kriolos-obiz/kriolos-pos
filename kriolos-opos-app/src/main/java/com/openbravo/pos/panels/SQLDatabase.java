@@ -27,16 +27,16 @@ import javax.swing.tree.TreeNode;
  */
 public class SQLDatabase implements TreeNode {
     
-    private ArrayList m_aTables;
-    private HashMap m_mTables;
+    private ArrayList<SQLTable> m_aTables;
+    private HashMap<String, SQLTable> m_mTables;
     private String m_sName;
     
     /** Creates a new instance of SQLDatabase
      * @param name */
     public SQLDatabase(String name) {
         m_sName = name;
-        m_aTables = new ArrayList();
-        m_mTables = new HashMap();
+        m_aTables = new ArrayList<>();
+        m_mTables = new HashMap<>();
     }
     @Override
     public String toString() {
@@ -59,12 +59,12 @@ public class SQLDatabase implements TreeNode {
      * @return
      */
     public SQLTable getTable(String sTable) {
-        return (SQLTable) m_mTables.get(sTable);
+        return m_mTables.get(sTable);
     }
     
     @Override
-    public Enumeration children(){
-        return new EnumerationIter(m_aTables.iterator());
+    public Enumeration<? extends TreeNode> children() {
+        return new EnumerationIter<>(m_aTables.iterator());
     }
     @Override
     public boolean getAllowsChildren() {
@@ -72,7 +72,7 @@ public class SQLDatabase implements TreeNode {
     }
     @Override
     public TreeNode getChildAt(int childIndex) {
-        return (TreeNode) m_aTables.get(childIndex);
+        return m_aTables.get(childIndex);
     }
     @Override
     public int getChildCount() {

@@ -22,7 +22,9 @@ import java.util.List;
  *
  * @author adrian
  */
+@SuppressWarnings({"rawtypes", "unchecked"})
 public class JParamsLocationWithFirst extends JParamsLocation {
+    private static final long serialVersionUID = 1L;
     
     /** Creates a new instance of JParamsLocationWithFirst */
     public JParamsLocationWithFirst() {

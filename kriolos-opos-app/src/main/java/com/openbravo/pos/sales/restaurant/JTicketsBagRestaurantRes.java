@@ -60,7 +60,9 @@ import javax.swing.BorderFactory;
  * @author JG uniCenta
  * @author KriolOS
  */
-public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements EditorRecord {
+@SuppressWarnings({"rawtypes", "unchecked"})
+public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements EditorRecord<Object> {
+    private static final long serialVersionUID = 1L;
 
     /**
      * Presentation model for two-way Swing data binding.
@@ -303,10 +305,9 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
         });
     }
 
-    @Override
-    public boolean isValid() {
+    public boolean isFormValid() {
         if (txtCustomer == null || m_jtxtChairs == null || binder == null) {
-            return super.isValid();
+            return true;
         }
 
         boolean valid = true;
@@ -325,6 +326,7 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
         try {
             chairs = m_jtxtChairs.getValue();
         } catch (Exception e) {
+            java.util.logging.Logger.getLogger(JTicketsBagRestaurantRes.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", e);
             // null
         }
         if (chairs == null || chairs <= 0) {
@@ -341,7 +343,7 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
     }
 
     public boolean isDataValid() {
-        return isValid();
+        return isFormValid();
     }
 
     ReservationModel toModel() {
@@ -349,6 +351,7 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
         try {
             chairs = m_jtxtChairs.getValue();
         } catch (Exception e) {
+            java.util.logging.Logger.getLogger(JTicketsBagRestaurantRes.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", e);
             // null
         }
         return new ReservationModel(
@@ -365,7 +368,7 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
         );
     }
     
-    private class MyDateFilter implements EditorCreator {
+    private class MyDateFilter implements EditorCreator<Object> {
         @Override
         public Object createValue() throws BasicException {           
             return new Object[] {m_dcurrentday, new Date(m_dcurrentday.getTime() + 3600000L)};
@@ -580,7 +583,8 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
             try {
                 binder.writeBean(toModel());
             } catch (SwingBinder.ValidationException ex) {
-                // validation state surfaced via isValid()
+                java.util.logging.Logger.getLogger(JTicketsBagRestaurantRes.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", ex);
+                // validation state surfaced via isFormValid()
             }
         }
         
@@ -695,11 +699,11 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
         m_jPanelList = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
-        txtCustomer = new com.openbravo.editor.JEditorString();
+        txtCustomer = new JEditorString();
         jLabel3 = new javax.swing.JLabel();
-        m_jtxtChairs = new com.openbravo.editor.JEditorIntegerPositive();
+        m_jtxtChairs = new JEditorIntegerPositive();
         jLabel4 = new javax.swing.JLabel();
-        m_jtxtDescription = new com.openbravo.editor.JEditorString();
+        m_jtxtDescription = new JEditorString();
         jLabel1 = new javax.swing.JLabel();
         m_jPanelTime = new javax.swing.JPanel();
         jbtnShowCalendar = new javax.swing.JButton();
@@ -710,12 +714,12 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
         jPanelDate = new javax.swing.JPanel();
 
         setPreferredSize(new java.awt.Dimension(1000, 750));
-        setLayout(new java.awt.BorderLayout());
+        setLayout(new BorderLayout());
 
         jPanNorth.setPreferredSize(new java.awt.Dimension(1000, 350));
 
         m_jToolbar.setPreferredSize(new java.awt.Dimension(500, 55));
-        m_jToolbar.setLayout(new java.awt.BorderLayout());
+        m_jToolbar.setLayout(new BorderLayout());
 
         m_jbtnReceive.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         m_jbtnReceive.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/receive.png"))); // NOI18N
@@ -727,7 +731,7 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
         m_jbtnReceive.setRequestFocusEnabled(false);
         m_jbtnReceive.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jbtnReceiveActionPerformed(evt);
+                m_jbtnReceiveActionPerformed();
             }
         });
 
@@ -741,14 +745,14 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
         m_jbtnTables.setRequestFocusEnabled(false);
         m_jbtnTables.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jbtnTablesActionPerformed(evt);
+                m_jbtnTablesActionPerformed();
             }
         });
 
-        m_jPanelList.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        m_jPanelList.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
         m_jPanelList.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         m_jPanelList.setPreferredSize(new java.awt.Dimension(300, 200));
-        m_jPanelList.setLayout(new java.awt.BorderLayout());
+        m_jPanelList.setLayout(new BorderLayout());
 
         jLabel5.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jLabel5.setText(AppLocal.getIntString("rest.label.selectcustomer")); // NOI18N
@@ -764,7 +768,7 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
         jButton1.setRequestFocusEnabled(false);
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                jButton1ActionPerformed();
             }
         });
 
@@ -797,7 +801,7 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
 
         m_jPanelTime.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         m_jPanelTime.setPreferredSize(new java.awt.Dimension(200, 200));
-        m_jPanelTime.setLayout(new java.awt.BorderLayout());
+        m_jPanelTime.setLayout(new BorderLayout());
 
         jbtnShowCalendar.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         jbtnShowCalendar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/com/openbravo/images/date.png"))); // NOI18N
@@ -807,7 +811,7 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
         jbtnShowCalendar.setPreferredSize(new java.awt.Dimension(129, 45));
         jbtnShowCalendar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jbtnShowCalendarActionPerformed(evt);
+                jbtnShowCalendarActionPerformed();
             }
         });
 
@@ -902,18 +906,18 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
                 .addContainerGap())
         );
 
-        add(jPanNorth, java.awt.BorderLayout.CENTER);
+        add(jPanNorth, BorderLayout.CENTER);
 
         jPanSouth.setPreferredSize(new java.awt.Dimension(1000, 350));
 
         jCalendar.setPreferredSize(new java.awt.Dimension(1000, 350));
 
         jPanelTime.setPreferredSize(new java.awt.Dimension(250, 250));
-        jPanelTime.setLayout(new java.awt.BorderLayout());
+        jPanelTime.setLayout(new BorderLayout());
         jCalendar.add(jPanelTime);
 
         jPanelDate.setPreferredSize(new java.awt.Dimension(700, 345));
-        jPanelDate.setLayout(new java.awt.BorderLayout());
+        jPanelDate.setLayout(new BorderLayout());
         jCalendar.add(jPanelDate);
 
         javax.swing.GroupLayout jPanSouthLayout = new javax.swing.GroupLayout(jPanSouth);
@@ -937,10 +941,10 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
                     .addGap(0, 0, Short.MAX_VALUE)))
         );
 
-        add(jPanSouth, java.awt.BorderLayout.SOUTH);
+        add(jPanSouth, BorderLayout.SOUTH);
     }
 
-    private void m_jbtnReceiveActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jbtnReceiveActionPerformed() {
              
         m_bReceived = true;
         m_Dirty.setDirty(true);
@@ -956,13 +960,13 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
         
     }
 
-    private void m_jbtnTablesActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jbtnTablesActionPerformed() {
 
         m_restaurantmap.viewTables();
         
     }
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jButton1ActionPerformed() {
         if (customerService != null) {
             CustomerInfo c = JCustomerFinderPanel.show(this, customerService, customer);
             if (c == null) {       
@@ -973,7 +977,7 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
         }
     }
 
-    private void jbtnShowCalendarActionPerformed(java.awt.event.ActionEvent evt) {
+    private void jbtnShowCalendarActionPerformed() {
         if (jCalendar.isShowing()) {
             jCalendar.setVisible(false);
             jbtnShowCalendar.setText("Show Calendar");
@@ -1001,9 +1005,9 @@ public class JTicketsBagRestaurantRes extends javax.swing.JPanel implements Edit
     private javax.swing.JPanel m_jToolbar;
     private javax.swing.JButton m_jbtnReceive;
     private javax.swing.JButton m_jbtnTables;
-    private com.openbravo.editor.JEditorIntegerPositive m_jtxtChairs;
-    private com.openbravo.editor.JEditorString m_jtxtDescription;
-    private com.openbravo.editor.JEditorString txtCustomer;
+    private JEditorIntegerPositive m_jtxtChairs;
+    private JEditorString m_jtxtDescription;
+    private JEditorString txtCustomer;
     
     public RestaurantService getRestaurantService() {
         return restaurantService;

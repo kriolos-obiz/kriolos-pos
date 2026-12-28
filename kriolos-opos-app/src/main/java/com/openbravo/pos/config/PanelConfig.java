@@ -28,23 +28,23 @@ public interface PanelConfig {
      *
      * @param config
      */
-    public void loadProperties(AppConfig config);    
+    void loadProperties(AppConfig config);    
 
     /**
      *
      * @param config
      */
-    public void saveProperties(AppConfig config);   
+    void saveProperties(AppConfig config);   
 
     /**
      *
      * @return
      */
-    public boolean hasChanged();
+    boolean hasChanged();
 
     /**
      *
      * @return
      */
-    public Component getConfigComponent();    
+    Component getConfigComponent();    
 }

@@ -112,7 +112,7 @@ public class PrintableBasicTicket implements Printable {
             currentLine++;
         }
 
-        return printed ? Printable.PAGE_EXISTS : Printable.NO_SUCH_PAGE;
+        return printed ? PAGE_EXISTS : NO_SUCH_PAGE;
     }
 
 }

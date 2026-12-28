@@ -36,7 +36,9 @@ import javax.swing.ListCellRenderer;
  * @author KriolOS
  */
 public class RolesPanel extends JPanelTable {
-    
+
+    private static final long serialVersionUID = 1L;
+
     private TableDefinition<RoleInfo> troles;
     private RolesView jeditor;
 
@@ -75,7 +77,7 @@ public class RolesPanel extends JPanelTable {
     }
 
     @Override
-    public ComparatorCreator getComparatorCreator() {
+    public ComparatorCreator<?> getComparatorCreator() {
         return troles.getComparatorCreator(new int[] {1});
     }
 

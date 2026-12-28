@@ -3,10 +3,10 @@ package com.openbravo.pos.inventory;
 import com.openbravo.basic.BasicException;
 import com.openbravo.data.loader.Session;
 import com.openbravo.data.user.SaveProvider;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.Date;
-import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -18,44 +18,17 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author KriolOS
  */
 @DisplayName("StockDiaryInfo Type-Safe Persistence Pipeline Test Suite")
-class StockDiaryPipelineTest {
+class StockDiaryPipelineTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Should persist and revert StockDiaryInfo via SaveProvider and update stockcurrent balances")
     void shouldPersistAndRevertStockDiaryViaSaveProvider() throws Exception {
-        String dbName = "stock_pipe_db_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
-        try (Statement statement = session.getConnection().createStatement()) {
-            statement.executeUpdate("CREATE TABLE products ("
-                    + "ID VARCHAR(36) PRIMARY KEY, "
-                    + "ISCOM BOOLEAN NOT NULL)");
-
-            statement.executeUpdate("CREATE TABLE products_bundle ("
-                    + "ID VARCHAR(36) PRIMARY KEY, "
-                    + "PRODUCT VARCHAR(36) NOT NULL, "
-                    + "PRODUCT_BUNDLE VARCHAR(36) NOT NULL, "
-                    + "QUANTITY DOUBLE NOT NULL)");
-
-            statement.executeUpdate("CREATE TABLE stockcurrent ("
-                    + "LOCATION VARCHAR(36) NOT NULL, "
-                    + "PRODUCT VARCHAR(36) NOT NULL, "
-                    + "ATTRIBUTESETINSTANCE_ID VARCHAR(36), "
-                    + "UNITS DOUBLE NOT NULL)");
-
-            statement.executeUpdate("CREATE TABLE stockdiary ("
-                    + "ID VARCHAR(36) PRIMARY KEY, "
-                    + "DATENEW TIMESTAMP NOT NULL, "
-                    + "REASON INTEGER NOT NULL, "
-                    + "LOCATION VARCHAR(36) NOT NULL, "
-                    + "PRODUCT VARCHAR(36) NOT NULL, "
-                    + "ATTRIBUTESETINSTANCE_ID VARCHAR(36), "
-                    + "UNITS DOUBLE NOT NULL, "
-                    + "PRICE DOUBLE NOT NULL, "
-                    + "AppUser VARCHAR(255) NOT NULL)");
-
-            statement.executeUpdate("INSERT INTO products (ID, ISCOM) VALUES ('prod-pipe-1', FALSE)");
-        }
+        Session session = session();
+        execSql("INSERT INTO locations (id, name) VALUES ('loc-pipe-main', 'Main')");
+        execSql("INSERT INTO categories (id, name) VALUES ('cat-1', 'Cat')");
+        execSql("INSERT INTO taxcategories (id, name) VALUES ('tcat-1', 'Tax')");
+        execSql("INSERT INTO products (id, reference, code, name, pricebuy, pricesell, category, taxcat, iscom) "
+                + "VALUES ('prod-pipe-1', 'REF-P1', 'CODE-P1', 'Prod 1', 10.0, 12.0, 'cat-1', 'tcat-1', FALSE)");
 
         DataLogicInventory dlInventory = new DataLogicInventory();
         dlInventory.init(session);

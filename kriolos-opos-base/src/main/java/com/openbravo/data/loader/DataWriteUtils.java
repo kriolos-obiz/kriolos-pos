@@ -28,6 +28,10 @@ import java.util.Date;
  */
 public abstract class DataWriteUtils {
 
+    public DataWriteUtils() {
+        super();
+    }
+
     /**
      * SQL date-time formatter with millisecond precision. DateTimeFormatter is
      * immutable and safe for concurrent use by multiple threads.

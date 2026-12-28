@@ -43,6 +43,9 @@ public class Floor implements SerializableRead {
     private Container container;
     private Icon icon;
 
+    public Floor() {
+    }
+
     @Override
     public void readValues(DataRead dr) throws BasicException {
         id = dr.getString(1);

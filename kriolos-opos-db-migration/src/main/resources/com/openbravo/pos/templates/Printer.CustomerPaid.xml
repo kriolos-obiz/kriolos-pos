@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+    KriolOS POS - Open Source Point Of Sale
+    Copyright (c) 2019-2023 KriolOS.
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ -->
+ 
+<output>
+    <display>
+        <line>
+            <text align="left" length="10">${msg.get("printer.line.totalpaid")}</text>
+            <text align="right" length="10">${ticket.printTotalPaid()}</text>
+        </line>
+        <line>
+            <text align="center" length="20">${msg.get("printer.footer.thankyoucustom")}</text>
+        </line>
+    </display>
+    <ticket>
+        <image>Printer.Ticket.Logo</image>
+        <line></line>
+        <line>
+            <text align="center" length="42">${msg.get("printer.customer.paid")}</text>
+        </line>
+        <line>
+            <text align="center" length="42">You can change this template</text>
+        </line>
+        <line>
+            <text align="center" length="42">in the Resources panel</text>
+        </line>
+        <line></line>
+        <line>
+            <text align="left" length="15">${msg.get("printer.doc.receipt")}</text>
+            <text>${ticket.printDocNumber()}</text>
+        </line>
+        <line>
+            <text align="left" length="15">${msg.get("printer.doc.date")}</text>
+            <text>${ticket.printDate()}</text>
+        </line>
+        
+        #if ($ticket.getCustomer())
+            <line>
+                <text align="left" length="15">${msg.get("printer.customer.accountshort")}</text>
+                <text>${ticket.getCustomer().printTaxid()}</text>
+            </line>
+            <line>
+                <text align="left" length="15">${msg.get("printer.customer.name")}</text>
+                <text>${ticket.getCustomer().printName()}</text>
+            </line>
+
+        #end
+
+        <line></line>
+        <line size="1">
+            <text align ="left" length="32" bold="true">${msg.get("printer.line.totalpaid")}</text>
+            <text align ="right" length="10" bold="true">${ticket.printTotalPaid()}</text>
+        </line>
+        <line></line>
+        <line>
+            <text align ="left" length="32" bold="true">${msg.get("printer.customer.balance")}</text>
+            <text align ="right" length="10" bold="true">${customer.printCurDebt()}</text>
+        </line>
+
+    #foreach ($paymentline in $ticket.payments)
+        #if ($paymentline.name == "cash")
+            <line></line>
+            <line>
+                <text bold="true">${msg.get("printer.payment.cash")}</text>
+            </line>
+            <line>
+                <text align="left" length="22">${msg.get("printer.payment.tendered")}</text>
+                <text align ="right" length="20">${paymentline.printPaid()}</text>
+            </line>
+            <line>
+                <text align="left" length="22">${msg.get("printer.payment.change")}</text>
+                <text align ="right" length="20">${paymentline.printChange()}</text>
+            </line>
+        #end
+
+        #if ($paymentline.name == "ccard")
+            <line></line>
+            <line>
+                <text bold="true">${msg.get("printer.payment.magcard")}</text>
+            </line>
+            <line>
+            <text align ="right" length="42">${paymentline.printTotal()}</text>
+            </line>
+            <line>
+                <text align ="left" length="22">${msg.get("printer.payment.number")}</text>
+                <text>${paymentline.printCardNumber()}</text>
+            </line>
+            <line>
+                <text align ="left" length="22">${msg.get("printer.payment.expdate")}</text>
+                <text>${paymentline.printExpirationDate()}</text>
+            </line>
+            <line>
+                <text align ="left" length="22">${msg.get("printer.payment.operation")}</text>
+                <text>${paymentline.printTransactionID()}</text>
+            </line>
+            <line>
+                <text align ="left" length="22">${msg.get("printer.payment.authorization")}</text>
+                <text>${paymentline.printAuthorization()}</text>
+            </line>
+        #end
+
+        #if ($paymentline.name == "cheque")
+            <line></line>
+            <line>
+                <text bold="true">${msg.get("printer.payment.cheque")}</text>
+            </line>
+            <line>
+                <text align ="right" length="42">${paymentline.printTotal()}</text>
+            </line>
+        #end
+
+        #if ($paymentline.name == "voucherin")
+            <line></line>
+            <line>
+                <text bold="true">${msg.get("printer.payment.voucher")}</text>
+            </line>
+            <line>
+                <text align ="right" length="42">${paymentline.printTotal()}</text>
+            </line>
+        #end
+    #end
+       <line></line>
+        <line>
+            <text align="left" length="15">${msg.get("printer.doc.cashier")}</text>
+            <text>${ticket.printUser()}</text>
+        </line>
+        <line></line>
+        <line>
+            <text align="center" length="42">${msg.get("printer.footer.thankyoucustom")}</text>
+        </line>
+    </ticket>
+
+    #foreach ($paymentline in $ticket.payments)
+        #if ($paymentline.name == "cash")
+            <opendrawer/>
+        #end
+    
+        #if ($paymentline.name == "cashrefund")
+            <opendrawer/>
+        #end
+    #end
+</output>

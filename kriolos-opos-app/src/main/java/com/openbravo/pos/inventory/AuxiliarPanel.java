@@ -22,7 +22,6 @@ import com.openbravo.data.model.*;
 import com.openbravo.data.user.EditorRecord;
 import com.openbravo.format.Formats;
 import com.openbravo.basic.AppLocal;
-import com.openbravo.pos.inventory.DataLogicInventory;
 import com.openbravo.pos.panels.AuxiliarFilter;
 import com.openbravo.pos.panels.JPanelTable2;
 import com.openbravo.pos.ticket.ProductInfoExt;
@@ -36,6 +35,7 @@ import java.awt.event.ActionListener;
  * @author adrianromero
  */
 public class AuxiliarPanel extends JPanelTable2 {
+    private static final long serialVersionUID = 1L;
 
     private AuxiliarEditor editor;
     private AuxiliarFilter filter;
@@ -95,7 +95,7 @@ public class AuxiliarPanel extends JPanelTable2 {
      * @return
      */
     @Override
-    public EditorRecord getEditor() {
+    public EditorRecord<?> getEditor() {
         return editor;
     }
 
@@ -121,6 +121,7 @@ public class AuxiliarPanel extends JPanelTable2 {
             try {
                 reload((AuxiliarFilter) e.getSource());
             } catch (BasicException w) {
+                java.util.logging.Logger.getLogger(ReloadActionListener.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", w);
             }
         }
     }

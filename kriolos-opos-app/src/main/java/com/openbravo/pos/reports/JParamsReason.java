@@ -32,14 +32,15 @@ import java.awt.Component;
  * @author JG uniCenta
  */
 public class JParamsReason extends javax.swing.JPanel implements ReportEditorCreator {
+    private static final long serialVersionUID = 1L;
     
-    private ComboBoxValModel m_ReasonModel;
+    private ComboBoxValModel<Object> m_ReasonModel;
     
     /** Creates new form JParamsReason */
     public JParamsReason() {
         initComponents();
         
-        m_ReasonModel = new ComboBoxValModel();
+        m_ReasonModel = new ComboBoxValModel<>();
         m_ReasonModel.add(null);
         m_ReasonModel.add(MovementReason.IN_PURCHASE);                          //Supplier Purchase
         m_ReasonModel.add(MovementReason.OUT_SALE);                             //Sale
@@ -79,8 +80,8 @@ public class JParamsReason extends javax.swing.JPanel implements ReportEditorCre
      * @return
      */
     @Override
-    public SerializerWrite getSerializerWrite() {
-        return new SerializerWriteBasic(new Datas[] {Datas.OBJECT, Datas.INT});
+    public SerializerWrite<?> getSerializerWrite() {
+        return new SerializerWriteBasic(new Datas<?>[] {Datas.OBJECT, Datas.INT});
     }
 
     /**
@@ -113,7 +114,7 @@ public class JParamsReason extends javax.swing.JPanel implements ReportEditorCre
     private void initComponents() {
 
         jLabel2 = new javax.swing.JLabel();
-        m_jreason = new javax.swing.JComboBox();
+        m_jreason = new javax.swing.JComboBox<>();
 
         setName("kriolos:reports:params-reason");
         setMaximumSize(new java.awt.Dimension(265, 42));
@@ -156,11 +157,11 @@ public class JParamsReason extends javax.swing.JPanel implements ReportEditorCre
         );
     }
 
-    javax.swing.JComboBox getReasonComboBox() {
+    javax.swing.JComboBox<Object> getReasonComboBox() {
         return m_jreason;
     }
 
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JComboBox m_jreason;
+    private javax.swing.JComboBox<Object> m_jreason;
 
 }

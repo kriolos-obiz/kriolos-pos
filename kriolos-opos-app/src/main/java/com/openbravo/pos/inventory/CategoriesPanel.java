@@ -100,7 +100,7 @@ public class CategoriesPanel extends JPanelTable {
      * @return
      */
     @Override
-    public ComparatorCreator getComparatorCreator() {
+    public ComparatorCreator<?> getComparatorCreator() {
         return tcategories.getComparatorCreator(new int[]{1});
     }
     

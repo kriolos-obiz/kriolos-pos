@@ -24,6 +24,9 @@ import java.util.Base64;
  * @author JG uniCenta
  */
 public class Base64Encoder {
+
+    private Base64Encoder() {
+    }
     
     /**
      *

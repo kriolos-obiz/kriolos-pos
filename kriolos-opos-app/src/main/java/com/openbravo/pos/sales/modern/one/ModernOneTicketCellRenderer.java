@@ -23,7 +23,6 @@ import java.util.Locale;
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JTable;
-import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 import javax.swing.table.DefaultTableCellRenderer;
 
@@ -60,23 +59,23 @@ public class ModernOneTicketCellRenderer extends DefaultTableCellRenderer {
             // Typography & Alignment
             switch (column) {
                 case ModernOneTicketTableModel.COL_PRODUCT:
-                    label.setHorizontalAlignment(SwingConstants.LEADING);
+                    label.setHorizontalAlignment(LEADING);
                     label.setFont(table.getFont().deriveFont(Font.BOLD, 13f));
                     break;
                 case ModernOneTicketTableModel.COL_QTY:
-                    label.setHorizontalAlignment(SwingConstants.CENTER);
+                    label.setHorizontalAlignment(CENTER);
                     label.setFont(table.getFont().deriveFont(Font.BOLD, 13f));
                     break;
                 case ModernOneTicketTableModel.COL_PRICE:
-                    label.setHorizontalAlignment(SwingConstants.TRAILING);
+                    label.setHorizontalAlignment(TRAILING);
                     label.setFont(table.getFont().deriveFont(Font.PLAIN, 12f));
                     break;
                 case ModernOneTicketTableModel.COL_TOTAL:
-                    label.setHorizontalAlignment(SwingConstants.TRAILING);
+                    label.setHorizontalAlignment(TRAILING);
                     label.setFont(table.getFont().deriveFont(Font.BOLD, 14f));
                     break;
                 default:
-                    label.setHorizontalAlignment(SwingConstants.LEADING);
+                    label.setHorizontalAlignment(LEADING);
                     break;
             }
 

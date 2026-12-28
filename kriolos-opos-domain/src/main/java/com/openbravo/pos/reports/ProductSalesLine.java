@@ -8,12 +8,16 @@ import java.io.Serializable;
 
 public class ProductSalesLine implements SerializableRead, Serializable {
 
+    private static final long serialVersionUID = 1L;
+
+    public ProductSalesLine() {
+    }
+
     private String m_ProductName;
     private Double m_ProductUnits;
     private Double m_ProductPrice;
     private Double m_TaxRate;
     private Double m_ProductPriceTax;
-    private Double m_ProductPriceNet;
 
     @Override
     public void readValues(DataRead dr) throws BasicException {
@@ -23,7 +27,6 @@ public class ProductSalesLine implements SerializableRead, Serializable {
         m_TaxRate = dr.getDouble(4);
 
         m_ProductPriceTax = m_ProductPrice + m_ProductPrice * m_TaxRate;
-        m_ProductPriceNet = m_ProductPrice * m_TaxRate;
     }
 
     public String printProductName() {

@@ -41,7 +41,6 @@ public class PrintItemBarcode implements PrintItem {
     private final String textPosition;
     private final String code;
     private final double scale;
-    private int m_iWidth;
     private int m_iHeight;
 
     /**
@@ -95,7 +94,6 @@ public class PrintItemBarcode implements PrintItem {
 
         // Pre-calculate dimensional layout bounds factoring in scaling metrics
         BarcodeDimension dim = m_barcode.calcDimensions(this.code);
-        m_iWidth = (int) (dim.getWidthPlusQuiet() * scale);
         m_iHeight = (int) (dim.getHeightPlusQuiet() * scale);
     }
 

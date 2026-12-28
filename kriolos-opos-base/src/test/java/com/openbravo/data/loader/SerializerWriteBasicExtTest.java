@@ -31,12 +31,12 @@ class SerializerWriteBasicExtTest {
     private DataWrite mockDataWrite;
 
     @Mock
-    private Datas mockDataString;
+    private Datas<Object> mockDataString;
 
     @Mock
-    private Datas mockDataInteger;
+    private Datas<Object> mockDataInteger;
 
-    private Datas[] sampleDataTypes;
+    private Datas<?>[] sampleDataTypes;
 
     @BeforeEach
     void setUp() {
@@ -44,7 +44,7 @@ class SerializerWriteBasicExtTest {
         MockitoAnnotations.openMocks(this);
         
         // Prepare a controlled mockup metadata array
-        sampleDataTypes = new Datas[]{mockDataString, mockDataInteger};
+        sampleDataTypes = new Datas<?>[]{mockDataString, mockDataInteger};
     }
 
     // =========================================================================

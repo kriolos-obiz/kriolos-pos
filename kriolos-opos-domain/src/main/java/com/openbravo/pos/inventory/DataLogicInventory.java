@@ -36,14 +36,17 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
     private static final Logger LOGGER = Logger.getLogger(DataLogicInventory.class.getName());
     protected Session sessionDB;
 
-    public static final Datas[] STOCK_DIARY_DATAS = new Datas[]{
+    public static final Datas<?>[] STOCK_DIARY_DATAS = new Datas<?>[]{
         Datas.STRING, Datas.TIMESTAMP, Datas.INT, Datas.STRING, Datas.STRING,
         Datas.STRING, Datas.DOUBLE, Datas.DOUBLE, Datas.STRING, Datas.STRING, Datas.STRING
     };
 
-    public static final Datas[] STOCK_ADJUST_DATAS = new Datas[]{
+    public static final Datas<?>[] STOCK_ADJUST_DATAS = new Datas<?>[]{
         Datas.STRING, Datas.STRING, Datas.STRING, Datas.DOUBLE
     };
+
+    public DataLogicInventory() {
+    }
 
     public static final String SQL_BUNDLE_LIST = "SELECT B.ID, B.PRODUCT, B.PRODUCT_BUNDLE, B.QUANTITY, P.REFERENCE, P.CODE, P.NAME "
             + "FROM products_bundle B, products P "
@@ -54,26 +57,26 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
             + "WHERE COM.PRODUCT2 = P.ID AND COM.PRODUCT = ?";
 
     public static final String SQL_WAREHOUSE_STOCK_LIST = """
-        SELECT 
-            L.ID, 
-            P.ID, 
-            P.REFERENCE, 
+        SELECT
+            L.ID,
+            P.ID,
+            P.REFERENCE,
             P.NAME,
-            L.STOCKSECURITY, 
-            L.STOCKMAXIMUM, 
-            COALESCE(S.SUMUNITS, 0) 
-        FROM products P 
+            L.STOCKSECURITY,
+            L.STOCKMAXIMUM,
+            COALESCE(S.SUMUNITS, 0)
+        FROM products P
         LEFT OUTER JOIN (
-            SELECT ID, PRODUCT, LOCATION, STOCKSECURITY, STOCKMAXIMUM 
-            FROM stocklevel 
+            SELECT ID, PRODUCT, LOCATION, STOCKSECURITY, STOCKMAXIMUM
+            FROM stocklevel
             WHERE LOCATION = ?
-        ) L ON P.ID = L.PRODUCT 
+        ) L ON P.ID = L.PRODUCT
         LEFT OUTER JOIN (
-            SELECT PRODUCT, SUM(UNITS) AS SUMUNITS 
-            FROM stockcurrent 
-            WHERE LOCATION = ? 
+            SELECT PRODUCT, SUM(UNITS) AS SUMUNITS
+            FROM stockcurrent
+            WHERE LOCATION = ?
             GROUP BY PRODUCT
-        ) S ON P.ID = S.PRODUCT 
+        ) S ON P.ID = S.PRODUCT
         ORDER BY P.NAME
         """;
 
@@ -86,56 +89,53 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
     }
 
     @Override
-    public ListProvider getWarehouseStockListProvider(EditorCreator filter) {
-        return new ListProviderCreator(getWarehouseStockList(new SerializerRead() {
-            @Override
-            public Object readValues(DataRead dr) throws BasicException {
-                return new Object[]{
-                    dr.getString(1),
-                    dr.getString(2),
-                    dr.getString(3),
-                    dr.getString(4),
-                    filter != null && filter.createValue() != null ? ((Object[]) filter.createValue())[1] : null,
-                    dr.getDouble(5),
-                    dr.getDouble(6),
-                    dr.getDouble(7)
-                };
-            }
+    @SuppressWarnings("deprecation")
+    public ListProvider<Object[]> getWarehouseStockListProvider(EditorCreator<?> filter) {
+        return new ListProviderCreator<>(getWarehouseStockList((DataRead dr) -> new Object[]{
+            dr.getString(1),
+            dr.getString(2),
+            dr.getString(3),
+            dr.getString(4),
+            filter != null && filter.createValue() != null ? ((Object[]) filter.createValue())[1] : null,
+            dr.getDouble(5),
+            dr.getDouble(6),
+            dr.getDouble(7)
         }), filter);
     }
 
     @Override
-    public final SentenceList getWarehouseStockList(SerializerRead sr) {
-        return new PreparedSentence(sessionDB,
+    @Deprecated
+    public final <T> SentenceList<T> getWarehouseStockList(SerializerRead<T> sr) {
+        return new PreparedSentence<>(sessionDB,
                 SQL_WAREHOUSE_STOCK_LIST,
-                new SerializerWriteBasicExt(new Datas[] { Datas.OBJECT, Datas.STRING }, new int[] { 1, 1 }),
+                new SerializerWriteBasicExt(new Datas<?>[] { Datas.OBJECT, Datas.STRING }, new int[] { 1, 1 }),
                 sr);
     }
 
     public final SentenceExec getStockLevelInsert() {
-        return new PreparedSentence(sessionDB, SQL_STOCKLEVEL_INSERT,
-                new SerializerWriteBasic(new Datas[] {Datas.STRING, Datas.STRING, Datas.STRING, Datas.DOUBLE, Datas.DOUBLE}));
+        return new PreparedSentence<>(sessionDB, SQL_STOCKLEVEL_INSERT,
+                new SerializerWriteBasic(new Datas<?>[] {Datas.STRING, Datas.STRING, Datas.STRING, Datas.DOUBLE, Datas.DOUBLE}));
     }
 
     public final SentenceExec getStockLevelUpdate() {
-        return new PreparedSentence(sessionDB, SQL_STOCKLEVEL_UPDATE,
-                new SerializerWriteBasic(new Datas[] {Datas.DOUBLE, Datas.DOUBLE, Datas.STRING}));
+        return new PreparedSentence<>(sessionDB, SQL_STOCKLEVEL_UPDATE,
+                new SerializerWriteBasic(new Datas<?>[] {Datas.DOUBLE, Datas.DOUBLE, Datas.STRING}));
     }
 
     public final SentenceExec getStockCurrentInsert() {
-        return new PreparedSentence(sessionDB,
+        return new PreparedSentence<>(sessionDB,
                 "INSERT INTO stockcurrent ( LOCATION, PRODUCT, UNITS) VALUES (?, ?, ?)",
-                new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING, Datas.DOUBLE}));
+                new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.DOUBLE}));
     }
 
     public final SentenceList<LocationInfo> getLocationsSentence() {
-        return new StaticSentence(sessionDB,
+        return new StaticSentence<>(sessionDB,
                 "SELECT ID, "
                 + "NAME, "
                 + "ADDRESS FROM locations "
                 + "ORDER BY NAME",
                 null,
-                new SerializerReadClass(LocationInfo.class));
+                new SerializerReadClass<>(LocationInfo.class));
     }
 
     @Override
@@ -161,8 +161,8 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
                 new String[]{"ID", "NAME", "ADDRESS"},
                 new String[]{"ID", AppLocal.getIntString("label.locationname"),
                     AppLocal.getIntString("label.locationaddress")},
-                new Datas[]{Datas.STRING, Datas.STRING, Datas.STRING},
-                new Formats[]{Formats.STRING, Formats.STRING, Formats.STRING},
+                new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.STRING},
+                new Formats<?>[]{Formats.STRING, Formats.STRING, Formats.STRING},
                 new int[]{0},
                 LocationInfo.getSerializerRead(),
                 LocationInfo.getSerializerInsert(),
@@ -171,7 +171,7 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
     }
 
     public final ProductStock getProductStockState(String pId, String location) throws BasicException {
-        PreparedSentence preparedSentence = new PreparedSentence(sessionDB,
+        PreparedSentence<String, ProductStock> preparedSentence = new PreparedSentence<>(sessionDB,
                 "SELECT "
                 + "products.id, "
                 + "locations.id as Location, "
@@ -192,7 +192,7 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
                 SerializerWriteString.INSTANCE,
                 ProductStock.getSerializerRead());
 
-        return (ProductStock) preparedSentence.find(pId, location);
+        return preparedSentence.find(pId, location);
     }
 
     public final List<ProductStock> getProductStockList(String pId) throws BasicException {
@@ -223,7 +223,7 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
                                 GROUP BY
                                     P.ID, L.name, P.pricebuy, P.pricesell, P.memodate;
                                 """;
-        return new PreparedSentence(sessionDB,
+        return new PreparedSentence<>(sessionDB,
                 SQL_STOCK,
                 SerializerWriteString.INSTANCE,
                 ProductStock.getSerializerRead()).list(pId);
@@ -233,7 +233,7 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
         return new SentenceExecTransaction(sessionDB) {
             @Override
             public int execInTransaction(Object[] params) throws BasicException {
-                Object[] paramsArray = (Object[]) params;
+                Object[] paramsArray = params;
                 adjustStock(new StockAdjustmentCommand(
                         (String) paramsArray[4],
                         (String) paramsArray[3],
@@ -241,7 +241,7 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
                         paramsArray[6] instanceof Number n ? n.doubleValue() : 0.0
                 ));
 
-                return new PreparedSentence(sessionDB,
+                return new PreparedSentence<>(sessionDB,
                         "INSERT INTO stockdiary (ID, DATENEW, REASON, LOCATION, "
                         + "PRODUCT, ATTRIBUTESETINSTANCE_ID, "
                         + "UNITS, PRICE, AppUser) "
@@ -267,14 +267,14 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
             @Override
             public int execInTransaction(Object[] params) throws BasicException {
                 int updateresult = params[5] == null
-                        ? new PreparedSentence(sessionDB,
+                        ? new PreparedSentence<>(sessionDB,
                                 "UPDATE stockcurrent SET UNITS = (UNITS + ?) "
                                 + "WHERE LOCATION = ? AND PRODUCT = ? "
                                 + "AND ATTRIBUTESETINSTANCE_ID IS NULL",
                                 new SerializerWriteBasicExt(STOCK_DIARY_DATAS,
                                         new int[]{6, 3, 4}))
                                 .exec(params)
-                        : new PreparedSentence(sessionDB,
+                        : new PreparedSentence<>(sessionDB,
                                 "UPDATE stockcurrent SET UNITS = (UNITS + ?) "
                                 + "WHERE LOCATION = ? AND PRODUCT = ? "
                                 + "AND ATTRIBUTESETINSTANCE_ID = ?",
@@ -283,7 +283,7 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
                                 .exec(params);
 
                 if (updateresult == 0) {
-                    new PreparedSentence(sessionDB,
+                    new PreparedSentence<>(sessionDB,
                             "INSERT INTO stockcurrent (LOCATION, PRODUCT, "
                             + "ATTRIBUTESETINSTANCE_ID, UNITS) "
                             + "VALUES (?, ?, ?, ?)",
@@ -291,7 +291,7 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
                                     new int[]{3, 4, 5, 6}))
                             .exec(params);
                 }
-                return new PreparedSentence(sessionDB,
+                return new PreparedSentence<>(sessionDB,
                         "INSERT INTO stockdiary (ID, DATENEW, REASON, LOCATION, PRODUCT, "
                         + "ATTRIBUTESETINSTANCE_ID, UNITS, PRICE, AppUser, "
                         + "SUPPLIER, SUPPLIERDOC) "
@@ -323,15 +323,15 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
         return new SentenceExecTransaction(sessionDB) {
             @Override
             public int execInTransaction(Object[] params) throws BasicException {
-                int updateresult = ((Object[]) params)[5] == null
-                        ? new PreparedSentence(sessionDB,
+                int updateresult = params[5] == null
+                        ? new PreparedSentence<>(sessionDB,
                                 "UPDATE stockcurrent SET UNITS = (UNITS - ?) "
                                 + "WHERE LOCATION = ? AND PRODUCT = ? "
                                 + "AND ATTRIBUTESETINSTANCE_ID IS NULL",
                                 new SerializerWriteBasicExt(STOCK_DIARY_DATAS,
                                         new int[]{6, 3, 4}))
                                 .exec(params)
-                        : new PreparedSentence(sessionDB,
+                        : new PreparedSentence<>(sessionDB,
                                 "UPDATE stockcurrent SET UNITS = (UNITS - ?) "
                                 + "WHERE LOCATION = ? AND PRODUCT = ? "
                                 + "AND ATTRIBUTESETINSTANCE_ID = ?",
@@ -340,7 +340,7 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
                                 .exec(params);
 
                 if (updateresult == 0) {
-                    new PreparedSentence(sessionDB,
+                    new PreparedSentence<>(sessionDB,
                             "INSERT INTO stockcurrent (LOCATION, PRODUCT, "
                             + "ATTRIBUTESETINSTANCE_ID, UNITS) "
                             + "VALUES (?, ?, ?, -(?))",
@@ -348,7 +348,7 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
                                     new int[]{3, 4, 5, 6}))
                             .exec(params);
                 }
-                return new PreparedSentence(sessionDB,
+                return new PreparedSentence<>(sessionDB,
                         "DELETE FROM stockdiary WHERE ID = ?",
                         new SerializerWriteBasicExt(STOCK_DIARY_DATAS, new int[]{0}))
                         .exec(params);
@@ -390,14 +390,14 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
                     command.units()
             };
             int updateresult = command.attributeSetInstanceId() == null
-                    ? new PreparedSentence(sessionDB,
+                    ? new PreparedSentence<>(sessionDB,
                             "UPDATE stockcurrent SET UNITS = (UNITS + ?) "
                             + "WHERE LOCATION = ? AND PRODUCT = ? "
                             + "AND ATTRIBUTESETINSTANCE_ID IS NULL",
                             new SerializerWriteBasicExt(STOCK_ADJUST_DATAS,
                                     new int[]{3, 1, 0}))
                             .exec(params)
-                    : new PreparedSentence(sessionDB,
+                    : new PreparedSentence<>(sessionDB,
                             "UPDATE stockcurrent SET UNITS = (UNITS + ?) "
                             + "WHERE LOCATION = ? AND PRODUCT = ? "
                             + "AND ATTRIBUTESETINSTANCE_ID = ?",
@@ -406,7 +406,7 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
                             .exec(params);
 
             if (updateresult == 0) {
-                new PreparedSentence(sessionDB,
+                new PreparedSentence<>(sessionDB,
                         "INSERT INTO stockcurrent (LOCATION, PRODUCT, "
                         + "ATTRIBUTESETINSTANCE_ID, UNITS) "
                         + "VALUES (?, ?, ?, ?)",
@@ -418,6 +418,8 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
     }
 
     @Override
+    @Deprecated(forRemoval = true)
+    @SuppressWarnings("removal")
     public void adjustStock(Object[] params) throws BasicException {
         if (params != null && params.length >= 4) {
             adjustStock(new StockAdjustmentCommand(
@@ -430,33 +432,33 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
     }
 
     private List<ProductsBundleInfo> getProductsBundle(String productId) throws BasicException {
-        return new PreparedSentence(sessionDB,
+        return new PreparedSentence<>(sessionDB,
                 "SELECT ID, PRODUCT, PRODUCT_BUNDLE, QUANTITY FROM products_bundle WHERE PRODUCT = ?",
                 SerializerWriteString.INSTANCE,
                 ProductsBundleInfo.getSerializerRead()).list(productId);
     }
 
     public final double findProductStock(String warehouse, String id, String attsetinstid) throws BasicException {
-        PreparedSentence p = attsetinstid == null
-                ? new PreparedSentence(sessionDB, "SELECT UNITS FROM stockcurrent "
+        PreparedSentence<Object[], Double> p = attsetinstid == null
+                ? new PreparedSentence<>(sessionDB, "SELECT UNITS FROM stockcurrent "
                         + "WHERE LOCATION = ? AND PRODUCT = ? AND ATTRIBUTESETINSTANCE_ID IS NULL",
                         new SerializerWriteBasic(Datas.STRING, Datas.STRING),
                         SerializerReadDouble.INSTANCE)
-                : new PreparedSentence(sessionDB, "SELECT UNITS FROM stockcurrent "
+                : new PreparedSentence<>(sessionDB, "SELECT UNITS FROM stockcurrent "
                         + "WHERE LOCATION = ? AND PRODUCT = ? AND ATTRIBUTESETINSTANCE_ID = ?",
                         new SerializerWriteBasic(Datas.STRING, Datas.STRING, Datas.STRING),
                         SerializerReadDouble.INSTANCE);
 
-        Double d = (Double) p.find(warehouse, id, attsetinstid);
+        Double d = p.find(warehouse, id, attsetinstid);
         return d == null ? 0.0 : d;
     }
 
     public final String findLocationName(String iLocation) throws BasicException {
-        PreparedSentence locationFind = new PreparedSentence(this.sessionDB,
+        PreparedSentence<String, String> locationFind = new PreparedSentence<>(this.sessionDB,
                 "SELECT NAME FROM locations WHERE ID = ?",
                 SerializerWriteString.INSTANCE,
                 SerializerReadString.INSTANCE);
-        return (String) locationFind.find(iLocation);
+        return locationFind.find(iLocation);
     }
 
     @Override
@@ -482,9 +484,9 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
         if (attributeSetInstanceId == null) {
             getStockCurrentInsert().exec(new Object[]{locationId, productId, units});
         } else {
-            new PreparedSentence(sessionDB,
+            new PreparedSentence<>(sessionDB,
                     "INSERT INTO stockcurrent (LOCATION, PRODUCT, ATTRIBUTESETINSTANCE_ID, UNITS) VALUES (?, ?, ?, ?)",
-                    new SerializerWriteBasic(new Datas[]{Datas.STRING, Datas.STRING, Datas.STRING, Datas.DOUBLE}))
+                    new SerializerWriteBasic(new Datas<?>[]{Datas.STRING, Datas.STRING, Datas.STRING, Datas.DOUBLE}))
                     .exec(new Object[]{locationId, productId, attributeSetInstanceId, units});
         }
     }
@@ -497,6 +499,7 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
     }
 
     @Override
+    @Deprecated
     public void createStock(String locationId, String productId, double units) throws BasicException {
         createStock(CreateStockCommand.of(locationId, productId, units));
     }
@@ -507,20 +510,21 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
             return;
         }
         if (command.attributeSetInstanceId() == null) {
-            PreparedSentence sentence = new PreparedSentence(sessionDB,
+            PreparedSentence<Object[], Void> sentence = new PreparedSentence<>(sessionDB,
                     "UPDATE stockcurrent SET UNITS = ? WHERE LOCATION = ? AND PRODUCT = ?",
-                    new SerializerWriteBasicExt(new Datas[]{Datas.DOUBLE, Datas.STRING, Datas.STRING},
+                    new SerializerWriteBasicExt(new Datas<?>[]{Datas.DOUBLE, Datas.STRING, Datas.STRING},
                             new int[]{0, 1, 2}));
             sentence.exec(new Object[]{command.units(), command.locationId(), command.productId()});
         } else {
-            PreparedSentence sentence = new PreparedSentence(sessionDB,
+            PreparedSentence<Object[], Void> sentence = new PreparedSentence<>(sessionDB,
                     "UPDATE stockcurrent SET UNITS = ? WHERE LOCATION = ? AND PRODUCT = ? AND ATTRIBUTESETINSTANCE_ID = ?",
-                    new SerializerWriteBasic(new Datas[]{Datas.DOUBLE, Datas.STRING, Datas.STRING, Datas.STRING}));
+                    new SerializerWriteBasic(new Datas<?>[]{Datas.DOUBLE, Datas.STRING, Datas.STRING, Datas.STRING}));
             sentence.exec(new Object[]{command.units(), command.locationId(), command.productId(), command.attributeSetInstanceId()});
         }
     }
 
     @Override
+    @Deprecated
     public void updateStock(String locationId, String productId, double units) throws BasicException {
         updateStock(UpdateStockCommand.of(locationId, productId, units));
     }
@@ -631,7 +635,7 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
     }
 
     @Override
-    public SaveProvider getWarehouseStockSaveProvider() {
+    public SaveProvider<Object[]> getWarehouseStockSaveProvider() {
         SentenceExec updatesent = new SentenceExecTransaction(sessionDB) {
             @Override
             public int execInTransaction(Object[] params) throws BasicException {
@@ -644,6 +648,6 @@ public class DataLogicInventory extends BeanFactoryDataSingle implements StockSe
                 }
             }
         };
-        return new DefaultSaveProvider(updatesent, null, null);
+        return new DefaultSaveProvider<>(updatesent, null, null);
     }
 }

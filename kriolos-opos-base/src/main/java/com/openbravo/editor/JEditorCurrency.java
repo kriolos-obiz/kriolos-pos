@@ -23,12 +23,18 @@ import com.openbravo.format.Formats;
  */
 public class JEditorCurrency extends JEditorDouble {
 
+    private static final long serialVersionUID = 1L;
+
+    public JEditorCurrency() {
+        super();
+    }
+
     /**
      * Return Formats.Currency 
      * @return
      */
     @Override
-    protected Formats getFormat() {
+    protected Formats<Double> getFormat() {
         return Formats.CURRENCY;
     }
 }

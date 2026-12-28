@@ -17,14 +17,11 @@
 //    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 package com.openbravo.pos.customers;
 
-import java.util.logging.Logger;
-
 /**
  *
  * @author poolborges
  */
 public class CustomerEventHandler {
-    private static final Logger LOGGER = Logger.getLogger(CustomerEventHandler.class.getName());
     
     /**
      * saveCustomerData Trigger Script Execution on event

@@ -3,10 +3,9 @@ package com.openbravo.pos.admin;
 import com.openbravo.data.loader.Session;
 import com.openbravo.data.loader.TableDefinition;
 import com.openbravo.data.user.DefaultSaveProvider;
+import com.openbravo.pos.data.AbstractLiquibaseDatabaseTest;
 import java.nio.charset.StandardCharsets;
-import java.sql.Statement;
 import java.util.List;
-import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -18,23 +17,13 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author KriolOS
  */
 @DisplayName("Roles Type-Safe Persistence Pipeline Test Suite")
-class RolesPipelineTest {
+class RolesPipelineTest extends AbstractLiquibaseDatabaseTest {
 
     @Test
     @DisplayName("Should execute type-safe CRUD operations for RoleInfo via TableDefinition and DefaultSaveProvider")
     void shouldExecuteTypeSafeCrudForRoles() throws Exception {
-        String dbName = "roles_test_" + UUID.randomUUID().toString().replace("-", "");
-        Session session = new Session("jdbc:hsqldb:mem:" + dbName + ";sql.syntax_mys=true", "SA", "");
-
-        try {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.executeUpdate("CREATE TABLE roles ("
-                        + "id VARCHAR(36) PRIMARY KEY, "
-                        + "name VARCHAR(255) NOT NULL, "
-                        + "permissions VARBINARY(16777215))");
-            }
-
-            DataLogicAdmin dataLogic = new DataLogicAdmin();
+        Session session = session();
+        DataLogicAdmin dataLogic = new DataLogicAdmin();
             dataLogic.init(session);
 
             TableDefinition<RoleInfo> tableRoles = dataLogic.getTableRoles();
@@ -77,13 +66,6 @@ class RolesPipelineTest {
             // 4. Delete
             assertEquals(1, saveProvider.deleteData(role));
             assertTrue(tableRoles.getListSentence().list().isEmpty());
-
-        } finally {
-            try (Statement st = session.getConnection().createStatement()) {
-                st.execute("SHUTDOWN");
-            } catch (Exception ignored) {
-            }
-        }
     }
 }
 

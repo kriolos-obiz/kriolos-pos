@@ -16,6 +16,10 @@
  */
 package com.openbravo.data.loader;
 
+import java.sql.Date;
+import java.sql.Time;
+import java.sql.Timestamp;
+
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.net.URL;
@@ -24,7 +28,6 @@ import java.sql.Blob;
 import java.sql.Clob;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
-import java.sql.Date;
 import java.sql.NClob;
 import java.sql.Ref;
 import java.sql.RowId;
@@ -32,8 +35,6 @@ import java.sql.SQLData;
 import java.sql.SQLException;
 import java.sql.SQLXML;
 import java.sql.Struct;
-import java.sql.Time;
-import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -88,9 +89,9 @@ public class JdbcTypeValidator {
             Map.entry(Float.class, 1.0),
             Map.entry(Double.class, 1.0),
             Map.entry(byte[].class, 1.0),
-            Map.entry(java.sql.Date.class, 1.0),
-            Map.entry(java.sql.Time.class, 1.0),
-            Map.entry(java.sql.Timestamp.class, 1.0),
+            Map.entry(Date.class, 1.0),
+            Map.entry(Time.class, 1.0),
+            Map.entry(Timestamp.class, 1.0),
             
             // --- JDBC 3.0 (J2SE 1.4) ---
             Map.entry(URL.class, 3.0), // Mapped to DATALINK

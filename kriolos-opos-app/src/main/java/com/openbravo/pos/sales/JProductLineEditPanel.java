@@ -313,7 +313,7 @@ public class JProductLineEditPanel extends JPanel {
         m_jBtnPriceUpdate.setRequestFocusEnabled(false);
         m_jBtnPriceUpdate.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jBtnPriceUpdateActionPerformed(evt);
+                m_jBtnPriceUpdateActionPerformed();
             }
         });
 
@@ -411,7 +411,7 @@ public class JProductLineEditPanel extends JPanel {
 
         m_jKeys.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jKeysActionPerformed(evt);
+                m_jKeysActionPerformed();
             }
         });
         jPanel4.add(m_jKeys);
@@ -430,7 +430,7 @@ public class JProductLineEditPanel extends JPanel {
         m_jButtonCancel.setRequestFocusEnabled(false);
         m_jButtonCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jButtonCancelActionPerformed(evt);
+                m_jButtonCancelActionPerformed();
             }
         });
         jPanel1.add(m_jButtonCancel);
@@ -445,7 +445,7 @@ public class JProductLineEditPanel extends JPanel {
         m_jButtonOK.setRequestFocusEnabled(false);
         m_jButtonOK.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_jButtonOKActionPerformed(evt);
+                m_jButtonOKActionPerformed();
             }
         });
         jPanel1.add(m_jButtonOK);
@@ -455,7 +455,7 @@ public class JProductLineEditPanel extends JPanel {
         add(jPanel3, BorderLayout.EAST);
     }
 
-    private void m_jButtonCancelActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jButtonCancelActionPerformed() {
         accepted = false;
         returnLine = null;
         if (modalContext != null) {
@@ -463,7 +463,7 @@ public class JProductLineEditPanel extends JPanel {
         }
     }
 
-    private void m_jButtonOKActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jButtonOKActionPerformed() {
         if (m_bunitsok && m_bpriceok) {
             returnLine = new TicketLineInfo(m_oLine);
             accepted = true;
@@ -474,10 +474,10 @@ public class JProductLineEditPanel extends JPanel {
         }
     }
 
-    private void m_jKeysActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jKeysActionPerformed() {
     }
 
-    private void m_jBtnPriceUpdateActionPerformed(java.awt.event.ActionEvent evt) {
+    private void m_jBtnPriceUpdateActionPerformed() {
         try {
             CatalogService catalogService = appView.getBean(CatalogService.class); 
             catalogService.updateProductPrice(productID, m_jPrice.getValue());

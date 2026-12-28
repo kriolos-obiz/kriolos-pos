@@ -27,7 +27,7 @@ import java.awt.Component;
  */
 public interface ReportEditorCreator extends FilterEditorCreator {
 
-    public void init(AppView app);
-    public void activate() throws BasicException;
-    public Component getComponent();
+    void init(AppView app);
+    void activate() throws BasicException;
+    Component getComponent();
 }

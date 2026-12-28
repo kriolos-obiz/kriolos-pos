@@ -26,17 +26,19 @@ import javax.swing.table.AbstractTableModel;
  *
  * @author adrianromero
  */
+@SuppressWarnings({"rawtypes", "unchecked"})
 public class StockModel extends AbstractTableModel {
+    private static final long serialVersionUID = 1L;
     
     private BrowsableData m_bd;
-    private Formats[] m_formats;
+    private Formats<?>[] m_formats;
     private boolean[] m_bedit;
     
     /** Creates a new instance of StockModel
      * @param bd
      * @param f
      * @param bedit */
-    public StockModel(BrowsableData bd, Formats[] f, boolean[] bedit) {
+    public StockModel(BrowsableData bd, Formats<?>[] f, boolean[] bedit) {
         m_bd = bd;
         m_formats = f;
         m_bedit = bedit;
@@ -50,8 +52,9 @@ public class StockModel extends AbstractTableModel {
         return m_formats.length;
     }
     @Override
+    @SuppressWarnings({"unchecked", "rawtypes"})
     public Object getValueAt(int row, int column) {
-        return m_formats[column].formatValue(
+        return ((Formats) m_formats[column]).formatValue(
                 ((Object[]) m_bd.getElementAt(row))[column]);
     }     
     @Override
@@ -65,6 +68,7 @@ public class StockModel extends AbstractTableModel {
             record[column] = m_formats[column].parseValue((String) aValue);           
             m_bd.updateRecord(row, record);
         } catch (BasicException e) {           
+            java.util.logging.Logger.getLogger(StockModel.class.getName()).log(java.util.logging.Level.FINE, "Ignored exception", e);
         }
     }
 }

@@ -81,7 +81,7 @@ public class DefaultDeviceTicket implements DeviceTicket {
         m_deviceprinters = new HashMap<>();
 
         initDeviceFiscalPrinter(props);
-        initDeviceDisplay(props, pws);
+        initDeviceDisplay(props);
         initDevicePrinter(parent, props, pws);
     }
 
@@ -181,7 +181,7 @@ public class DefaultDeviceTicket implements DeviceTicket {
         }
     }
 
-    private void initDeviceDisplay(AppProperties props, PrinterWritterPool pws) {
+    private void initDeviceDisplay(AppProperties props) {
         String deviceUri = props != null ? props.getProperty("machine.display") : null;
         DisplayConfig config = DisplayConfig.parse(deviceUri);
         DisplayDevice device = PeripheralManager.getDisplay(config);
